@@ -1,0 +1,135 @@
+{
+  "frozen_at_utc": "2026-11-25T16:55:09.884640+00:00",
+  "languages": {
+    "Chinese": {
+      "accepted": [
+        "cmn_Hani"
+      ],
+      "n_references": 900,
+      "top_label_shares": {
+        "cmn_Hani": 0.9544,
+        "eng_Latn": 0.0067,
+        "gle_Latn": 0.0033,
+        "ita_Latn": 0.0089,
+        "kiu_Latn": 0.0044,
+        "zxx_Latn": 0.01
+      }
+    },
+    "German": {
+      "accepted": [
+        "deu_Latn"
+      ],
+      "n_references": 970,
+      "top_label_shares": {
+        "deu_Latn": 0.9392,
+        "eng_Latn": 0.0093,
+        "gle_Latn": 0.0062,
+        "ita_Latn": 0.0103,
+        "kiu_Latn": 0.0041,
+        "zxx_Latn": 0.0062
+      }
+    },
+    "Gujarati": {
+      "accepted": [
+        "guj_Gujr"
+      ],
+      "n_references": 948,
+      "top_label_shares": {
+        "cmn_Hani": 0.0021,
+        "ell_Grek": 0.0011,
+        "eng_Latn": 0.0021,
+        "gle_Latn": 0.0011,
+        "guj_Gujr": 0.9863,
+        "ita_Latn": 0.0063
+      }
+    },
+    "Icelandic": {
+      "accepted": [
+        "isl_Latn"
+      ],
+      "n_references": 946,
+      "top_label_shares": {
+        "cmn_Hani": 0.0021,
+        "fao_Latn": 0.0063,
+        "gle_Latn": 0.0021,
+        "hun_Latn": 0.0032,
+        "isl_Latn": 0.9725,
+        "ita_Latn": 0.0032
+      }
+    },
+    "Japanese": {
+      "accepted": [
+        "jpn_Jpan"
+      ],
+      "n_references": 937,
+      "top_label_shares": {
+        "cmn_Hani": 0.0075,
+        "eng_Latn": 0.0075,
+        "ita_Latn": 0.0096,
+        "jpn_Jpan": 0.9488,
+        "kiu_Latn": 0.0053,
+        "zxx_Latn": 0.0064
+      }
+    },
+    "Russian": {
+      "accepted": [
+        "rus_Cyrl"
+      ],
+      "n_references": 968,
+      "top_label_shares": {
+        "eng_Latn": 0.0021,
+        "gle_Latn": 0.0052,
+        "ita_Latn": 0.0021,
+        "kiu_Latn": 0.0041,
+        "rus_Cyrl": 0.97,
+        "zxx_Latn": 0.0062
+      }
+    },
+    "Spanish": {
+      "accepted": [
+        "spa_Latn"
+      ],
+      "n_references": 971,
+      "top_label_shares": {
+        "cmn_Hani": 0.0041,
+        "ita_Latn": 0.0062,
+        "kiu_Latn": 0.0041,
+        "por_Latn": 0.0082,
+        "spa_Latn": 0.9578,
+        "zxx_Latn": 0.0051
+      }
+    },
+    "Swahili": {
+      "accepted": [
+        "swc_Latn",
+        "swh_Latn"
+      ],
+      "n_references": 946,
+      "top_label_shares": {
+        "cmn_Hani": 0.0021,
+        "hay_Latn": 0.0021,
+        "ita_Latn": 0.0085,
+        "nya_Latn": 0.0021,
+        "swc_Latn": 0.1025,
+        "swh_Latn": 0.8721
+      }
+    },
+    "Zulu": {
+      "accepted": [
+        "nde_Latn",
+        "xho_Latn",
+        "zul_Latn"
+      ],
+      "n_references": 947,
+      "top_label_shares": {
+        "ita_Latn": 0.0063,
+        "nbl_Latn": 0.0169,
+        "nde_Latn": 0.0348,
+        "ssw_Latn": 0.0053,
+        "xho_Latn": 0.0264,
+        "zul_Latn": 0.8891
+      }
+    }
+  },
+  "rule": "accepted = {target code} plus every GlotLID label assigned to >= 2% of that language's reference translations (WMT24 refA via MTME; WMT24++ targets for sw/zu/gu/is), excluding eng_Latn and zxx_* (non-linguistic). Derived from references only, before any run."
+}

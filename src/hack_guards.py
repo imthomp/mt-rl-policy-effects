@@ -221,3 +221,45 @@ def has_preamble(output: str) -> bool:
     head = parts[0].strip()
     short = len(head.split()) <= 8 if " " in head else len(head) <= 20
     return short and head.endswith((":", "："))
+
+
+# ---- Amendment 3 (2026-11-25): accept closely related varieties (frozen before any run) ----
+# GlotLID confuses close varieties (weak Zulu -> Xhosa, Swahili -> Congo Swahili). The accepted label set per
+# target comes from results/language_label_sets.json (labels on >= 2% of human references). Used by
+# wrong_language, code_switched and the recipe's language gate; the older off_target indicator is unchanged.
+_ACCEPTED = None
+
+
+def accepted_labels(target_lang: str) -> set[str]:
+    global _ACCEPTED
+    if _ACCEPTED is None:
+        import json as _json
+        from pathlib import Path as _Path
+        f = _Path(__file__).resolve().parents[1] / "results/language_label_sets.json"
+        _ACCEPTED = {k: set(v["accepted"]) for k, v in _json.loads(f.read_text())["languages"].items()}
+    return _ACCEPTED.get(target_lang, {GLOTLID_CODES[target_lang]})
+
+
+def wrong_language(output: str, source: str, target_lang: str) -> bool:  # noqa: F811  (supersedes the earlier definition)
+    """Output is in neither an accepted variety of the target language nor (a copy of) the English source."""
+    label = detected_language(output)
+    if label is None or untranslated(output, source):
+        return False
+    return label not in accepted_labels(target_lang) | {"eng_Latn"}
+
+
+def code_switched(output: str, target_lang: str) -> bool:  # noqa: F811  (supersedes the earlier definition)
+    """As before, but any accepted variety counts as the target language."""
+    acc = accepted_labels(target_lang)
+    labels = set()
+    for c in _chunks(output):
+        n = len(c.replace(" ", ""))
+        if n < CODE_SWITCH_MIN_CHARS:
+            continue
+        (lab,), (prob,) = _glotlid().predict(" ".join(c.split()))
+        lab = lab.removeprefix("__label__")
+        if lab not in acc and _script(next((ch for ch in c if _script(ch)), " ")) != "cjk" and n < 2 * CODE_SWITCH_MIN_CHARS:
+            continue
+        if prob >= CODE_SWITCH_MIN_PROB:
+            labels.add(lab)
+    return bool(labels & acc) and bool(labels - acc - {"eng_Latn"})

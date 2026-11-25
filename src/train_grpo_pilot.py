@@ -288,9 +288,9 @@ def main() -> None:
         texts = [c[0]["content"].strip() if isinstance(c, list) else str(c).strip() for c in completions]
         scores = scorer(list(source), texts)
         if recipe and recipe["mode"] == "gate":
-            from hack_guards import GLOTLID_CODES, detected_language
-            code = GLOTLID_CODES[target_lang]
-            scores = [0.0 if detected_language(t) not in (code, None) else x for x, t in zip(scores, texts)]
+            from hack_guards import accepted_labels, detected_language
+            acc = accepted_labels(target_lang) | {None}  # amendment 3: accepted varieties; too-short outputs ungated
+            scores = [0.0 if detected_language(t) not in acc else x for x, t in zip(scores, texts)]
         elif recipe and recipe["mode"] == "guards":
             import hack_guards as hg
             checks = {

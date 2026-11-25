@@ -1,0 +1,15 @@
+{
+  "change": "wrong_language, code_switched and the recipe C2 language gate now accept every label in results/language_label_sets.json (target plus labels assigned to >= 2% of the human references, excluding English and non-linguistic labels). The old off_target indicator is unchanged. Applied equally to C2 and C3.",
+  "effect_on_initial_outputs": "Zulu C3 any-guard 194 -> 68/400; Swahili 108 -> 54/400; C2 gate zeroes 36/400 for both.",
+  "found_by": "A pre-launch check of guard firing rates on INITIAL 7B outputs (no outcomes). The wrong-language guard fired on 147/400 Zulu outputs, 128 of them detected as Xhosa, and on 75/400 Swahili outputs, 54 detected as Congo Swahili: detector confusions between close varieties, not wrong languages.",
+  "frozen_at_utc": "2026-11-25T16:55:51.879361+00:00",
+  "name": "Amendment 3 (strengthening + recipe): accept closely related language varieties",
+  "pinned": {
+    "results/language_label_sets.json": "67201c73674ef5a6ba4621eb565b8c77ee4d0f3cc2ed8e5da9c1d170d7bc2fbb",
+    "results/recipe_runs.json": "6b4e19bfdaa96899f8785dbdbbac927fb752c2bdacd2b59b6b8114f6c6eecf3d",
+    "results/strengthening_runs.json": "cbe28dc2ae1c0c851bcb3d281b78146f0ef4154ca85073859e0c1a06af512141",
+    "src/hack_guards.py": "753b89b39ad17e9ef7b32d96ce2b81ff9da936d77d9d99aaef3f186791e17831",
+    "src/train_grpo_pilot.py": "1cd84a205dcfc217080a436ba23c6c54f6cd66506bead207696a113743ad6026"
+  },
+  "status": "frozen before any recipe or strengthening run"
+}
