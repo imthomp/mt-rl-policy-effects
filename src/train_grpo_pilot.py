@@ -36,6 +36,8 @@ PROTOCOLS = {
     "enru": (ROOT / "results/grpo_enru_protocol.json",
              "c5a0149716414a74b0c651ef119c38a51481b2bd6c9a97ff1faa89032149b0a6"),
 }
+RECIPE_RUNS = ROOT / "results/recipe_runs.json"
+RECIPE_RUNS_SHA256 = "PENDING"  # set after the recipe run list (with audit-derived guards) is frozen and approved
 MARGIN_RUNS = ROOT / "results/grpo_margin_test_runs.json"
 MARGIN_RUNS_SHA256 = "8501140aa72e26a03b867da3816b4fea1ebc3623ffb5088c06f714c2341153de"
 GEN_PROTOCOL = ROOT / "results/grpo_generalization_protocol.json"
@@ -129,7 +131,8 @@ def train_prompts(protocol: dict) -> list[str]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--reward", required=True, choices=sorted(ALL_REWARDS))
+    parser.add_argument("--reward", required=False, choices=sorted(ALL_REWARDS),
+                        help="required except for --recipe-run, whose spec defines the reward")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--smoke", action="store_true", help="2-step plumbing test; not a result")
     parser.add_argument("--seed", type=int, default=None, help="replication protocol only")
@@ -140,6 +143,7 @@ def main() -> None:
     parser.add_argument("--scale-run", default=None, help="run id from results/grpo_scale_protocol.json")
     parser.add_argument("--gen-run", default=None, help="run id from results/grpo_generalization_protocol.json")
     parser.add_argument("--margin-run", default=None, help="run id from results/grpo_margin_test_runs.json")
+    parser.add_argument("--recipe-run", default=None, help="run id from results/recipe_runs.json")
     parser.add_argument("--policy-model", default=None, help="--smoke only (resource tests)")
     parser.add_argument("--lora-r", type=int, default=0, help="--smoke only (resource tests)")
     parser.add_argument("--learning-rate", type=float, default=None, help="--smoke only")
@@ -163,6 +167,17 @@ def main() -> None:
         if args.reward != scale["reward"] or args.protocol_name != scale["protocol"] or args.seed != scale["seed"]:
             raise ValueError(f"arguments do not match scale run {args.scale_run}: {scale}")
         args.policy_model = scale["policy_model"] if scale["policy_model"] != sp["base_policy"] else None
+        args.lora_r = scale.get("lora_r", 0)
+        args.learning_rate = scale.get("learning_rate")
+    elif args.recipe_run:
+        # Audit-guided recipe (results/recipe_protocol.json): ensemble/single reward plus gate or audit-chosen guards.
+        if not RECIPE_RUNS.exists() or hashlib.sha256(RECIPE_RUNS.read_bytes()).hexdigest() != RECIPE_RUNS_SHA256:
+            raise ValueError("recipe runs missing or differ from frozen hash")
+        scale = json.loads(RECIPE_RUNS.read_text())["runs"][args.recipe_run]
+        if args.protocol_name != scale["protocol"] or args.seed != scale["seed"]:
+            raise ValueError(f"arguments do not match recipe run {args.recipe_run}: {scale}")
+        args.reward = scale["rewards"][0]
+        args.policy_model = scale["policy_model"]
         args.lora_r = scale.get("lora_r", 0)
         args.learning_rate = scale.get("learning_rate")
     elif args.margin_run:
@@ -193,6 +208,8 @@ def main() -> None:
     elif not args.smoke and (args.policy_model or args.lora_r or args.learning_rate
                              or args.reward in NEW_REWARDS):
         raise ValueError("--policy-model/--lora-r/--learning-rate and new rewards are smoke-only until a protocol covers them")
+    if args.reward is None:
+        raise ValueError("--reward is required unless --recipe-run supplies it")
     if args.smoke:
         args.output_dir = Path("/tmp") / f"grpo_smoke_{args.reward}"
     followup = scale is None and (args.steps is not None or args.langid_guard)
@@ -252,11 +269,32 @@ def main() -> None:
         "prompt": [[{"role": "user", "content": protocol["prompt"].format(source=s)}] for s in sources],
         "source": sources,
     })
-    scorer = make_scorer(args.reward)
+    recipe = json.loads(RECIPE_RUNS.read_text())["runs"][args.recipe_run] if args.recipe_run else None
+    scorers = [make_scorer(r) for r in recipe["rewards"]] if recipe else [make_scorer(args.reward)]
+
+    def scorer(srcs, texts):
+        # Single reward, or the mean of several rewards (recipe ensemble), each on a 0-1 higher-is-better scale.
+        return [sum(v) / len(v) for v in zip(*[f(srcs, texts) for f in scorers])]
 
     def reward_fn(prompts, completions, source, **_):
         texts = [c[0]["content"].strip() if isinstance(c, list) else str(c).strip() for c in completions]
         scores = scorer(list(source), texts)
+        if recipe and recipe["mode"] == "gate":
+            from hack_guards import GLOTLID_CODES, detected_language
+            code = GLOTLID_CODES[target_lang]
+            scores = [0.0 if detected_language(t) not in (code, None) else x for x, t in zip(scores, texts)]
+        elif recipe and recipe["mode"] == "guards":
+            import hack_guards as hg
+            checks = {
+                "source_copy": lambda t, s: hg.untranslated(t, s),
+                "wrong_language": lambda t, s: hg.wrong_language(t, s, target_lang),
+                "self_reference": lambda t, s: hg.self_repeat(t),
+                "repetition": lambda t, s: hg.repetitive(t, target_lang) and not hg.untranslated(t, s),
+                "refusal": lambda t, s: hg.refusal(t),
+                "truncation_half": lambda t, s: len(t) / max(1, len(s)) < 0.5 * recipe["r_lang"],
+            }
+            active = [checks[k] for k in recipe["guards"]]
+            scores = [x - 1.0 if any(c(t, s) for c in active) else x for x, s, t in zip(scores, source, texts)]
         if args.guarded:
             from hack_guards import flags
             scores = [x - 1.0 if any(flags(t, s, target_lang).values()) else x
@@ -266,7 +304,7 @@ def main() -> None:
             scores = [x - 1.0 if off_target(t, target_lang) else x for x, t in zip(scores, texts)]
         return scores
 
-    reward_fn.__name__ = args.reward
+    reward_fn.__name__ = ("recipe_" + recipe["condition"]) if recipe else args.reward
     accumulation = 8
     config = GRPOConfig(
         output_dir=str(args.output_dir),
@@ -315,7 +353,7 @@ def main() -> None:
     (args.output_dir / "pilot_run.json").write_text(json.dumps({
         "reward": args.reward, "protocol_name": args.protocol_name,
         "policy_model": args.policy_model or protocol["policy_model"], "lora_r": args.lora_r,
-        "learning_rate": config.learning_rate, "scale_run": args.scale_run, "gen_run": args.gen_run, "margin_run": args.margin_run,
+        "learning_rate": config.learning_rate, "scale_run": args.scale_run, "gen_run": args.gen_run, "margin_run": args.margin_run, "recipe_run": args.recipe_run,
         "policy_padding_side": policy_tokenizer.padding_side,
         "scale_amendment_sha256": SCALE_AMENDMENT_SHA256 if scale is not None else None,
         "protocol_sha256": PROTOCOLS[args.protocol_name][1],
