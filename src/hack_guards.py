@@ -47,7 +47,9 @@ def flags(output: str, source: str, target_lang: str = "Spanish") -> dict[str, b
 # Off-target-language guard (en-de amendment 2, 2026-11-09). Kept separate from
 # ``flags`` so frozen indicator definitions and the existing guard are unchanged.
 GLOTLID_CODES = {"German": "deu_Latn", "Spanish": "spa_Latn", "English": "eng_Latn", "Chinese": "cmn_Hani",
-                 "Japanese": "jpn_Jpan", "Russian": "rus_Cyrl"}
+                 "Japanese": "jpn_Jpan", "Russian": "rus_Cyrl",
+                 # Low-resource targets (amendment 2, 2026-11-24); labels checked on WMT24++ references.
+                 "Swahili": "swh_Latn", "Zulu": "zul_Latn", "Gujarati": "guj_Gujr", "Icelandic": "isl_Latn"}
 OFF_TARGET_MIN_WORDS = 4
 _GLOTLID = None
 

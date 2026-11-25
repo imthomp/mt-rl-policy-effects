@@ -33,7 +33,8 @@ from train_grpo_pilot import load_protocol, make_scorer, train_prompts
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = ROOT / "results/strengthening_protocol.json"
 CHAR_LANGS = {"Chinese", "Japanese"}
-ALT_LANG = {"German": "Spanish", "Spanish": "German", "Chinese": "German", "Japanese": "German", "Russian": "German"}
+ALT_LANG = {"German": "Spanish", "Spanish": "German", "Chinese": "German", "Japanese": "German", "Russian": "German",
+            "Swahili": "German", "Zulu": "German", "Gujarati": "German", "Icelandic": "German"}
 SIGMA_PROMPTS, G = 100, 8
 
 

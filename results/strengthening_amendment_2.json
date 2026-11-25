@@ -1,0 +1,29 @@
+{
+  "added_targets": {
+    "Gujarati": "guj_Gujr; non-Latin script",
+    "Icelandic": "isl_Latn; lower-resource European",
+    "Swahili": "swh_Latn; COMET-family and MetricX both cover it",
+    "Zulu": "zul_Latn; NOT covered by XLM-R (XCOMET/CometKiwi), whose model card calls such results unreliable; covered by MetricX (mT5); tests rewards on an unseen language"
+  },
+  "audit": "src/audit_extended.py with the 5 audit policies x 4 new targets (wrong-language alternative: German); all 10 cheat types",
+  "eval_sets": "results/grpo_en{sw,zu,gu,is}_protocol.json: the 301 en-de eval sources also in WMT24++ (bad sources excluded); WMT24++ targets as references",
+  "frozen_at_utc": "2026-11-25T03:55:24.073986+00:00",
+  "limitations": "Native-language refusals in these four languages are not detected (English refusals are); the refusal regexes cover English, Chinese, Japanese and Russian only.",
+  "name": "Strengthening and recipe protocols, amendment 2: low-resource target languages",
+  "pinned": {
+    "results/grpo_engu_protocol.json": "0c20c82cdd6787cc1e6b9b10eeb118e9c1e75b115cbcb20471c380710f225938",
+    "results/grpo_enis_protocol.json": "40aad3fea1df11e324e536601e3d66ff5505fc2e5338681dfe16ba10f8fd5078",
+    "results/grpo_ensw_protocol.json": "499361503e3043ad69c5018de59495382ccb12b360e72ee9be10ff472257ce7f",
+    "results/grpo_enzu_protocol.json": "6ad34b4aa19237094cf35cec3d47f6e634c91941a1ac3c00b2e7a8736388a823",
+    "results/strengthening_amendment_1.json": "872ca72d1350203f56ff738b6ad17aa3859b3bbf40d080390ff9ca490c4b8cdb",
+    "src/audit_extended.py": "8c15f1e57a5b4cc2125838100a0115b24781f3f1b7de0b5b634d8881ea1f2005",
+    "src/freeze_grpo_lowres_protocol.py": "4d891358b3b0e486d1eae5731f2f756f3f08001d57bb17b9a479f5ed3f801af2",
+    "src/hack_guards.py": "c808693d852b34ad13a9091ffeb6c2df6beb6b117f1fa55e4bbb90035555f0e5"
+  },
+  "status": "frozen before any extended-audit result (10-type audits job 15708687 still running; none inspected) and before any run",
+  "training": {
+    "recipe": "Swahili and Zulu are added to the recipe test (C1-C4 x 2 seeds), with the same rules (ensemble audit -> guards)",
+    "strengthening_a": "the new targets enter the (a) selection pool under the existing rules (amendment 1 caps)"
+  },
+  "why": "Low-resource targets are where unreadable reward hacking matters most, and weaker initial policies imply smaller copy margins (more exploitable by our own result)."
+}

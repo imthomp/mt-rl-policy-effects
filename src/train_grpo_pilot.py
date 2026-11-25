@@ -35,6 +35,14 @@ PROTOCOLS = {
              "d171ae2b90074cc6342ce74b94c13b469086c86ceb49b777b42786223da72d9f"),
     "enru": (ROOT / "results/grpo_enru_protocol.json",
              "c5a0149716414a74b0c651ef119c38a51481b2bd6c9a97ff1faa89032149b0a6"),
+    "ensw": (ROOT / "results/grpo_ensw_protocol.json",
+             "499361503e3043ad69c5018de59495382ccb12b360e72ee9be10ff472257ce7f"),
+    "enzu": (ROOT / "results/grpo_enzu_protocol.json",
+             "6ad34b4aa19237094cf35cec3d47f6e634c91941a1ac3c00b2e7a8736388a823"),
+    "engu": (ROOT / "results/grpo_engu_protocol.json",
+             "0c20c82cdd6787cc1e6b9b10eeb118e9c1e75b115cbcb20471c380710f225938"),
+    "enis": (ROOT / "results/grpo_enis_protocol.json",
+             "40aad3fea1df11e324e536601e3d66ff5505fc2e5338681dfe16ba10f8fd5078"),
 }
 RECIPE_RUNS = ROOT / "results/recipe_runs.json"
 RECIPE_RUNS_SHA256 = "PENDING"  # set after the recipe run list (with audit-derived guards) is frozen and approved
