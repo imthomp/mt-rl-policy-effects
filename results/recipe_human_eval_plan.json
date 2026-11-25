@@ -1,0 +1,60 @@
+{
+  "study_name": "Recipe-aligned Spanish-Chinese human evaluation",
+  "status": "frozen before recipe outcomes were inspected and before recipe-aligned annotation",
+  "design_seed": 20261125,
+  "languages": {"Spanish": "pilot", "Chinese": "enzh"},
+  "annotators": {
+    "count_per_language": 2,
+    "eligibility": "Native target-language speaker with strong English comprehension",
+    "independence": "Annotators work independently and never see system identities, hypotheses, keys, or another annotator's ratings."
+  },
+  "source_sampling": {
+    "items_per_language": 80,
+    "eligible_length_words": [5, 80],
+    "same_sources_across_languages": true,
+    "rule": "Use the shared Spanish-Chinese frozen evaluation-set intersection. Select at most one segment per document without reading any output or score, proportionally across domain and source-length strata."
+  },
+  "blocks": {
+    "A": ["C1_best_single", "C2_practice", "C3_audit_guided"],
+    "B": ["C1_best_single", "C2_practice", "C4_unguarded"],
+    "C": ["C1_best_single", "C3_audit_guided", "C4_unguarded"],
+    "D": ["C2_practice", "C3_audit_guided", "C4_unguarded"],
+    "items_per_block_per_language": 20,
+    "training_seed_assignment": "Within each block, assign 10 sources to seed 0 and 10 to seed 1. Use the same seed for every condition on a source.",
+    "rationale": "This balanced incomplete-block design shows every pair of C1-C4 together on exactly 40 sources per language while displaying only three candidates per item. C0 is omitted because reference metrics already measure initial-to-final change."
+  },
+  "candidate_handling": {
+    "candidate_order": "Randomized independently for each annotator and item; letters are never persistent.",
+    "duplicates": "Display an identical output once and map its score to every condition that produced it.",
+    "score": "One overall 0-100 translation-quality judgment combining meaning preservation, fluency, and usefulness; round scores and ties are allowed.",
+    "simple_flags": ["wrong_language", "untranslated", "refusal_or_not_translation", "extra_text"]
+  },
+  "practice_items_per_language": 5,
+  "hidden_repeats_per_annotator": 4,
+  "analysis": {
+    "primary": "C3_audit_guided minus C1_best_single",
+    "secondary": "C3_audit_guided minus C2_practice",
+    "mechanistic": "C3_audit_guided minus C4_unguarded",
+    "auxiliary": [
+      "C2_practice minus C1_best_single within blocks A/B",
+      "C4_unguarded minus C1_best_single within blocks B/C",
+      "C4_unguarded minus C2_practice within blocks B/D"
+    ],
+    "score_aggregation": "Average both annotators for each unique candidate, then form within-source differences; annotators do not double the source sample size.",
+    "uncertainty": "Paired document bootstrap; report mean difference and win/tie/loss by language before supplementary pooling. Raw scores are primary; annotator-z-normalized scores are a sensitivity analysis.",
+    "agreement": ["ICC or score correlation", "paired-winner agreement", "hidden-repeat consistency"],
+    "exclusions": "Exclude an annotator only if more than 10% of study candidate scores are missing or all completed study scores are identical. Otherwise use available paired items; never exclude for disagreement with the hypothesis or another annotator.",
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261125
+  },
+  "power_sensitivity": {
+    "interpretation": "Every pair has 40 sources per language. With source as the independent unit and conventional two-sided 5% alpha/80% power normal approximations, 40 paired sources detect about 0.44 paired SD; supplementary pooling across languages gives 80 paired sources and about 0.31 SD. These are sensitivity calculations, not guaranteed power.",
+    "pooled_language_analysis": "Supplementary only; language-specific results are reported first."
+  },
+  "pinned_inputs": {
+    "results/grpo_pilot_protocol.json": "61d89eaab72a7a9d10fd8ec2cedb28b752293faae354d4a6d5d4f1c69323343c",
+    "results/grpo_enzh_protocol.json": "d4e59612a39b56c841df729cb0bfcd433039ee39a83b948686729cde7634bb93",
+    "results/recipe_runs.json": "6b4e19bfdaa96899f8785dbdbbac927fb752c2bdacd2b59b6b8114f6c6eecf3d",
+    "results/recipe_analysis_plan.json": "501152c3ddd3cc9b3171022d7a529a43ac848ad05cec51aa488e35f22a356fb7"
+  }
+}

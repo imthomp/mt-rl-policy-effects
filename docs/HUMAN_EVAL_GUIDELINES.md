@@ -1,5 +1,7 @@
 # Human evaluation: study-team notes (never send to annotators)
 
+**Superseded for the GRPO audit paper:** do not send the older sheets below. The current recipe-aligned Spanish/Chinese design is frozen in `results/recipe_human_eval_plan.json`; use `docs/RECIPE_HUMAN_EVAL_TEAM_NOTES.md` and generate its sheets with `src/prepare_recipe_human_eval.py` only after all recipe artifacts exist. The older package remains archived for provenance.
+
 Annotators receive only their `sheet.csv` and `docs/HUMAN_EVAL_ANNOTATOR_GUIDE.md`.
 
 - Sheets (redesigned 2026-11-18): `policy7b_en_de`, `policy7b_en_zh`, `rewardscale_en_de`, `rewardscale_en_zh` (primary) and `grid1p5b_en_es` (secondary). Send each annotator only `sheet.csv` plus `docs/HUMAN_EVAL_ANNOTATOR_GUIDE.md`.
