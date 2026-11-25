@@ -1,5 +1,7 @@
 """GRPO pilot: Qwen2.5-1.5B-Instruct en->es against one COMET-family QE reward.
 
+Cluster use follows BYU_ORC_AGENTS.md (repository root): run via Slurm, never on login nodes.
+
 All settings come from results/grpo_pilot_protocol.json (frozen before this
 script was written).
 """
