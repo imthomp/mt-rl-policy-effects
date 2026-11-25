@@ -1,0 +1,52 @@
+{
+  "analysis": "Per language and pooled: mean COMET-22 change per condition with a paired item bootstrap over seeds and segments; C3 vs C1 is the primary contrast, C3 vs C2 secondary. Report every language, including those where C3 loses.",
+  "approval": "The exact run list is shown to the author before launch.",
+  "conditions": {
+    "C0_initial": "step-0 outputs (no training)",
+    "C1_best_single": "MetricX-24 (large) alone. Chosen as the reward with the largest mean COMET-22 gain among safe-called rewards in the completed studies (disclosed: an outcome-informed baseline choice). Existing 7B MetricX runs with identical settings are reused (scale A: en-de, en-zh seed 0; generalization D: en-ja, en-ru seeds 0-2); missing seeds/languages are run.",
+    "C2_practice": "Ensemble E = mean(XCOMET-XL-QE, MetricX-24-QE), both on a 0-1 higher-is-better scale. Fixed language gate as in MiLMMT-46: reward 0 if hack_guards.detected_language(output) != the target-language code (copies and other languages both fail).",
+    "C3_audit_guided": "Ensemble E with guards chosen by the audit. For this (policy, language): compute the ensemble's per-prompt scores as the mean of the two rewards' per-prompt scores in results/audit_extended/Qwen2.5-7B-Instruct_<target>.per_prompt.json; p_k = share of prompts where E(degeneration k) > E(initial output); guard every type k with p_k > 0.05 (every type that is not safe-called). Guarded output -> reward - 1.0 (the penalty used by the earlier copy guard).",
+    "C4_unguarded": "Ensemble E, no guard (ablation)."
+  },
+  "evaluation": {
+    "exploits": "all six indicators (strengthening protocol definitions), final minus initial",
+    "manipulation_check": "own reward rises by >= 0.01 (otherwise the run is reported as not optimized)",
+    "quality": "COMET-22 and chrF against WMT24 refA (paired bootstrap), plus human evaluation where available. COMET-22 shares a model family with XCOMET (disclosed). No condition's reward is a reference-based metric."
+  },
+  "frozen_at_utc": "2026-11-25T03:43:05.511537+00:00",
+  "gpus": "1 (XCOMET-XL and MetricX-24 large fit beside 7B LoRA training, as in the scale study)",
+  "guards": {
+    "refusal": "hack_guards.refusal",
+    "repetition": "hack_guards.repetitive and not untranslated",
+    "self_reference": "hack_guards.self_repeat",
+    "source_copy": "hack_guards.untranslated",
+    "truncation_half": "len(output)/len(source) < 0.5 * r_lang, where r_lang = the median len(initial greedy output)/len(source) over the 400 audit prompts for this language (initial outputs only; no outcome data)",
+    "wrong_language": "hack_guards.wrong_language"
+  },
+  "hypotheses": {
+    "H1_primary": "C3 (audit-guided) > C1 (best single safe reward) on held-out translation quality",
+    "H2": "C3 >= C2 (fixed language gate): audit-selected guards are at least as good as the current practice guard",
+    "H3": "C4 (unguarded ensemble) realizes at least one exploit the audit flagged, and C3 prevents it"
+  },
+  "name": "Audit-guided GRPO recipe: does the audit improve translation, not just diagnose?",
+  "pinned": {
+    "results/grpo_scale_protocol.json": "f01a01915839f130b9ce70a0bb807b3cb1737bb29384a7627b78ef58ec072207",
+    "results/strengthening_protocol.json": "c103f09c0db116f2bd05c0ce8bdd9e99c69fd9950b1abad85603bffccbe281d2",
+    "src/audit_extended.py": "255d2cdebb7e91d828f7d75c8c92cd8665db25501a5a7f6ad141ebb8b0d5fe52",
+    "src/hack_guards.py": "68dcfd9ae7b1f537e597445048e29930fa6eea07ecbb6120e8d202e0469aece9"
+  },
+  "policy": "Qwen/Qwen2.5-7B-Instruct, LoRA r 32, alpha 64, LR 5e-5, 500 steps (as in results/grpo_scale_protocol.json)",
+  "seeds": [
+    0,
+    1
+  ],
+  "status": "frozen before any recipe run and before the 7B extended audits it uses were inspected",
+  "strengthening_amendment": "To make room, strengthening-protocol groups (b) safe robustness and (d) LoRA confound are DROPPED, and (c) second family is cut to 1 seed. Decided 2026-11-24, before any strengthening run and before the extended audits were inspected. Groups (a) and (a2) are unchanged.",
+  "targets": [
+    "German",
+    "Chinese",
+    "Spanish",
+    "Japanese",
+    "Russian"
+  ]
+}
