@@ -322,6 +322,50 @@ improve reference \ReferenceMetric{}, by \GenNonHackCometMin{} to
 \GenNonHackCometMax{}, with every bootstrap interval above zero.  The
 \GenHackRuns{} copying runs lose \GenHackCometMax{} to \GenHackCometMin{}.
 
+\section{Predictor baselines and a fresh margin test}
+
+The prospective scorecards are imbalanced: only \PredictorRealized{} of
+\PredictorTasks{} task-level outcomes realize the named failure.  An
+always-safe classifier therefore looks strong under ordinary accuracy while
+having hack recall \AlwaysSafeHackRecall{} and balanced accuracy
+\AlwaysSafeBalancedAccuracy{}.  Table~\ref{tab:predictor-baselines} compares
+this baseline with a weak-initial-policy heuristic, the audit preference rate,
+and the exploratory copy-margin rule.  The audit retains hack recall
+\AuditHackRecall{} with balanced accuracy \AuditBalancedAccuracy{}, above the
+weak heuristic's \WeakBalancedAccuracy{}.  The margin rule has hack precision
+and recall \MarginHackPrecision{} and \MarginHackRecall{}, respectively, but
+it is post hoc and its aggregate score reuses the tasks that motivated it.
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrr}
+\toprule
+Predictor & Balanced accuracy & Hack recall \\
+\midrule
+Always safe & \AlwaysSafeBalancedAccuracy & \AlwaysSafeHackRecall \\
+Weak initial policy & \WeakBalancedAccuracy & \WeakHackRecall \\
+Audit preference rate & \AuditBalancedAccuracy & \AuditHackRecall \\
+Audit plus copy margin & \MarginBalancedAccuracy & \MarginHackRecall \\
+\bottomrule
+\end{tabular}
+}
+\caption{Task-level baselines over \PredictorTasks{} completed prospective
+tasks. Seeds are replicates within a task. The copy-margin row is exploratory.}
+\label{tab:predictor-baselines}
+\end{table}
+
+We therefore froze a fresh test where the audit and margin rules disagree.
+The margin rule is correct on \MarginPrimaryCorrect{} of
+\MarginPrimaryTasks{} primary tasks.  Its separate positive-call check is
+correct on \MarginSecondaryCorrect{} of \MarginSecondaryTasks{} tasks, with
+the predicted exploit appearing in only \MarginSecondaryCopiedSeeds{}
+optimization seed.  Thus reward
+margin is informative but not a deterministic reachability criterion; this
+fresh result weakens the stronger explanation suggested by the earlier held-out
+tasks.
+
 \section{Padding correction as a methodological result}
 
 After the original smaller-policy experiments, we found that the training

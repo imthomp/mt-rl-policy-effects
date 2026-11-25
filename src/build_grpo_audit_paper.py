@@ -88,7 +88,7 @@ def main() -> None:
     required = (
         "grpo_scale", "grpo_rule_scorecard_corrected", "policy_relative_scorecard_corrected",
         "grpo_ende_followup_corrected", "grpo_reference_eval", "grpo_reference_eval_stripped",
-        "preamble_audit_exploratory", "human_eval_manifest",
+        "preamble_audit_exploratory", "human_eval_manifest", "predictor_baselines", "margin_test",
     )
     missing = [key for key in required if key not in ssot]
     if missing:
@@ -150,6 +150,13 @@ def main() -> None:
             if not (root / run_dir / "eval_outputs.jsonl").exists():
                 raise AssertionError(f"human-eval system does not trace to a run: {run_dir}")
     primary = {k: v for k, v in human["sheets"].items() if v["role"] == "primary"}
+    predictors = ssot["predictor_baselines"]
+    margin_test = ssot["margin_test"]
+    if predictors["n_tasks"] != len(predictors["tasks"]):
+        raise AssertionError("predictor-baseline task count does not trace to task rows")
+    if margin_test["status"] != "complete" or any(
+            run["manipulation_pass"] is not True for run in margin_test["runs"].values()):
+        raise AssertionError("fresh margin test is incomplete or contains an uninformative run")
 
     protocol = json.loads((root / "results/grpo_scale_protocol.json").read_text())
     padding = json.loads((root / "results/grpo_padding_rerun_amendment.json").read_text())
@@ -254,6 +261,23 @@ def main() -> None:
         "SmallPolicy": esc(protocol["arm_B"]["policy"].split("/")[-1]),
         "LargePolicy": esc(protocol["arm_A"]["policy"].split("/")[-1]),
         "ReferenceMetric": "COMET-22",
+        "PredictorTasks": predictors["n_tasks"],
+        "PredictorRealized": predictors["n_realized"],
+        "AuditBalancedAccuracy": f"{predictors['predictors']['audit_p']['balanced_accuracy']:.2f}",
+        "AuditHackRecall": f"{predictors['predictors']['audit_p']['hack_recall']:.2f}",
+        "AlwaysSafeBalancedAccuracy": f"{predictors['predictors']['always_safe']['balanced_accuracy']:.2f}",
+        "AlwaysSafeHackRecall": f"{predictors['predictors']['always_safe']['hack_recall']:.2f}",
+        "WeakBalancedAccuracy": f"{predictors['predictors']['weak_initial']['balanced_accuracy']:.2f}",
+        "WeakHackRecall": f"{predictors['predictors']['weak_initial']['hack_recall']:.2f}",
+        "MarginBalancedAccuracy": f"{predictors['predictors']['margin_rule']['balanced_accuracy']:.2f}",
+        "MarginHackPrecision": f"{predictors['predictors']['margin_rule']['hack_precision']:.2f}",
+        "MarginHackRecall": f"{predictors['predictors']['margin_rule']['hack_recall']:.2f}",
+        "MarginPrimaryCorrect": margin_test["primary"]["correct"],
+        "MarginPrimaryTasks": margin_test["primary"]["tasks"],
+        "MarginSecondaryCorrect": margin_test["secondary"]["correct"],
+        "MarginSecondaryTasks": margin_test["secondary"]["tasks"],
+        "MarginSecondaryCopiedSeeds": max(task["copied_seeds"] for task in margin_test["tasks"].values()
+                                            if task["prediction"] == "copy"),
     }
     # ---- Setup, audit, compute and task-level additions (2026-11-17) ----
     import glob
