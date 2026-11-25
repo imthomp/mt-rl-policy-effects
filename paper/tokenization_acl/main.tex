@@ -41,7 +41,10 @@ tokenization-only intervention in sequence-level reinforcement learning.
 
 Subword regularization and BPE-dropout show that sampling alternative
 segmentations can improve supervised machine translation
-\citep{kudo-2018-subword,provilkov-etal-2020-bpe}.  This does not immediately
+\citep{kudo-2018-subword,provilkov-etal-2020-bpe}.  Segmentation also
+matters when fine-tuning NLLB itself: morphology-aware tokenization has been
+used to adapt NLLB-200 to a low-resource agglutinative language
+\citep{thompson-etal-2026-bringing}.  This does not immediately
 imply a useful reinforcement-learning intervention.  Policy-gradient training
 requires the likelihood of the process that generated an action, and changing
 the segmentation may either leave a string-level estimator unchanged or alter

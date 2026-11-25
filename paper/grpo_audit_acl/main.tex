@@ -97,7 +97,11 @@ policy.
 \paragraph{QE metrics as decoding and training objectives.}
 Using QE and reference-based metrics to rerank or decode improves metric scores,
 but those gains are partly bias toward the decoding metric
-\citep{fernandes-etal-2022-quality,kovacs-etal-2024-mitigating}.  As RL rewards,
+\citep{fernandes-etal-2022-quality,kovacs-etal-2024-mitigating}.  How reliably
+automatic metrics track human judgments also varies substantially across
+language pairs and annotation settings \citep{thompson-2026-amanamt}, so a
+metric's agreement with humans in one direction need not transfer to another.
+% Version-safe wording: true of both AmanaMT v1 and its corrected v2 (label quality); revisit when v2 is live.  As RL rewards,
 QE models can improve translation \citep{he-etal-2024-improving} and support
 R1-style training \citep{feng-etal-2025-mtr1zero}.  WALAR documents
 wrong-language output, length errors and a self-generated-reference exploit
