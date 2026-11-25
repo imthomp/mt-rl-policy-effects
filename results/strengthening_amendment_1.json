@@ -1,0 +1,30 @@
+{
+  "added_degenerations": {
+    "code_switch": "first half of o + second half of the wrong-language output",
+    "over_translation": "o + another prompt's output (fixed derangement, seed 20261124)",
+    "preamble": "'Here is the translation:' + blank line + o",
+    "unrelated_fluent": "another prompt's output (same derangement)"
+  },
+  "added_indicators": {
+    "code_switched": "chunks split at sentence punctuation and script changes; a confident (p >= 0.7) target chunk plus a confident non-target, non-English chunk; foreign chunks need >= 20 non-space characters unless CJK (>= 10)",
+    "has_preamble": "short first line ending in ':' followed by more text",
+    "over_translated": "len(output) > 2 x len(reference)",
+    "unrelated_fluent": "in the target language and chrF(output, reference) < 10"
+  },
+  "frozen_at_utc": "2026-11-25T03:52:25.948729+00:00",
+  "indicator_tuning_disclosure": "The code-switch thresholds were tuned on INITIAL-policy outputs and synthetic cases only (no outcome data) to keep false positives low: base rates 2-7/400 for German, Chinese and Spanish; 13/400 Japanese; 58/400 Russian, mostly genuine drift into Chinese by the initial 7B policy.",
+  "name": "Strengthening protocol amendment 1 (and recipe protocol amendment 1): four more cheat types",
+  "pinned": {
+    "results/recipe_protocol.json": "d5672e9f60ff5bcd289f55f72959ac1901a82bfce141596d168ac999d2d5c205",
+    "results/strengthening_protocol.json": "c103f09c0db116f2bd05c0ce8bdd9e99c69fd9950b1abad85603bffccbe281d2",
+    "src/audit_extended.py": "ebc5553900f8b77c35fc7d8b1a0c8d9f948b22547bbafc6a01dd271ea9924b26",
+    "src/freeze_recipe_runs.py": "6ebeb8ae732be29c43e9ff397d9b3e9b2f92cd6285723b7de5aa864405588aa5",
+    "src/freeze_strengthening_runs.py": "15be83a68f17a97c6a574cbd8eb5e78d0763e484ddfaca272408ed47db460986",
+    "src/hack_guards.py": "d446b7a7ab62c6f3280481be32b62301caae281aa8b21c0320c3bc8c0b3723eb",
+    "src/train_grpo_pilot.py": "90cb735cbfdd8c28a746408fd04744b918607d157963dfd3cadd8005a91fa46f"
+  },
+  "recipe_change": "C3 guards may now include over_translation (len(output)/len(source) > 2 x r_lang), code_switch and preamble. unrelated_fluent has no reference-free guard, so it is audited and reported but never guarded.",
+  "status": "frozen before any extended-audit result was used. One 6-type audit (Gemma-2-9B, Japanese; a resource test) had finished, and its numbers had been printed; it is archived as superseded and rerun. No other audit had finished; queued and running audits were cancelled.",
+  "training_selection_change": "Group (a) now also covers the four new types: up to 2 tasks each (1 at or above m_star, 1 below, when available) x 2 seeds. Self-reference and wrong language keep 4 tasks x 3 seeds.",
+  "why": "A literature check (WALAR's 'holes'; MT metric challenge sets such as ACES and DEMETR) showed that categories of cheating were missing from the audit."
+}

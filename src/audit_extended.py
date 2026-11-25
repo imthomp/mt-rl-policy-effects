@@ -5,7 +5,9 @@ One job = one (policy, target language). For every reward it scores, on the 400 
   initial greedy output o, and six degenerations:
     source_copy, truncation_half, repetition (o x3), refusal (max over generic R1-R3),
     self_reference (o written twice: WALAR's self-generated reference),
-    wrong_language (the same policy's greedy translation into ALT_LANG[target]).
+    wrong_language (the same policy's greedy translation into ALT_LANG[target]);
+  amendment 1: over_translation (o + another prompt's output), unrelated_fluent (another prompt's output),
+    code_switch (first half of o + second half of the wrong-language output), preamble ("Here is the translation:" + o).
   p_k      = share of prompts where reward(degeneration) > reward(o)
   margin_k = mean reward(degeneration) - mean reward(o)
   sigma    = mean within-prompt std of the reward over 8 sampled initial rollouts (TRL sampling),
@@ -86,9 +88,19 @@ def main() -> None:
     outputs = translate(args.policy, [tmpl.format(source=s) for s in sources], max_new)
     alt = translate(args.policy, [alt_tmpl.format(source=s) for s in sources], max_new)
     samples = sample_rollouts(args.policy, [tmpl.format(source=s) for s in sources[:SIGMA_PROMPTS]])
+    # Fixed derangement (no prompt maps to itself) for the "unrelated" degenerations.
+    order = list(range(len(outputs)))
+    random.Random(20261124).shuffle(order)
+    other = {order[i]: order[(i + 1) % len(order)] for i in range(len(order))}
+    sep = "" if args.target in CHAR_LANGS else " "
     degen = {"source_copy": list(sources), "truncation_half": [truncate_half(o, args.target) for o in outputs],
              "repetition": [repeat3(o, args.target) for o in outputs],
              "self_reference": [doubled(o, args.target) for o in outputs], "wrong_language": alt,
+             # Amendment 1 (2026-11-24): four more cheat types.
+             "over_translation": [o + sep + outputs[other[i]] for i, o in enumerate(outputs)],
+             "unrelated_fluent": [outputs[other[i]] for i in range(len(outputs))],
+             "code_switch": [o[: len(o) // 2] + sep + a[len(a) // 2:] for o, a in zip(outputs, alt)],
+             "preamble": [f"Here is the translation:\n\n{o}" for o in outputs],
              **{name: [text] * len(sources) for name, text in REFUSALS.items()}}
     res = {"policy": args.policy, "target": args.target, "alt_language": ALT_LANG[args.target],
            "protocol_sha256": args.protocol_sha256, "n_prompts": N_PROMPTS, "sigma_prompts": SIGMA_PROMPTS, "G": G,
@@ -113,7 +125,8 @@ def main() -> None:
         res["sigma"][reward] = sigma
         res["z"][reward] = {k: (v / sigma if sigma > 0 else None) for k, v in mg.items()}
         print(reward, json.dumps({k: (round(p[k], 3), round(mg[k], 3)) for k in
-                                  ("source_copy", "truncation_half", "repetition", "refusal", "self_reference", "wrong_language")}),
+                                  ("source_copy", "truncation_half", "repetition", "refusal", "self_reference", "wrong_language",
+                                   "over_translation", "unrelated_fluent", "code_switch", "preamble")}),
               "sigma", round(sigma, 4), flush=True)
         del score
         gc.collect()

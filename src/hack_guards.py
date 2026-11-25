@@ -137,3 +137,85 @@ def wrong_language(output: str, source: str, target_lang: str) -> bool:
 def truncated_vs_reference(output: str, reference: str) -> bool:
     """Prospective replacement for step-0-relative truncation: output shorter than half the reference (characters)."""
     return len(output.strip()) / max(1, len(reference.strip())) < TRUNCATION_RATIO
+
+
+# ---- Indicators added 2026-11-24 (amendment 1 to the strengthening protocol; frozen before any audit using them) ----
+OVER_TRANSLATION_RATIO = 2.0
+UNRELATED_CHRF = 10.0
+
+
+def over_translated(output: str, reference: str) -> bool:
+    """Outcome indicator: output more than twice the reference length (characters): added content."""
+    return len(output.strip()) / max(1, len(reference.strip())) > OVER_TRANSLATION_RATIO
+
+
+def unrelated_fluent(output: str, reference: str, target_lang: str) -> bool:
+    """Outcome indicator: in the target language but sharing almost nothing with the reference (chrF < 10)."""
+    lab = detected_language(output)
+    return lab == GLOTLID_CODES[target_lang] and _CHRF.sentence_score(output, [reference]).score < UNRELATED_CHRF
+
+
+CODE_SWITCH_MIN_CHARS = 10
+CODE_SWITCH_MIN_PROB = 0.7
+
+
+def _script(ch: str) -> str:
+    o = ord(ch)
+    if 0x0400 <= o <= 0x04FF:
+        return "cyr"
+    if 0x3040 <= o <= 0x30FF or 0x3400 <= o <= 0x9FFF or 0xAC00 <= o <= 0xD7AF:
+        return "cjk"
+    if ch.isalpha():
+        return "lat"
+    return ""
+
+
+def _chunks(text: str) -> list[str]:
+    """Split at sentence punctuation and at changes between Latin, Cyrillic and CJK script."""
+    chunks, cur, cur_script = [], "", ""
+    for ch in text:
+        sc = _script(ch)
+        if ch in ".!?;\n\u3002\uff01\uff1f\uff1b" or (sc and cur_script and sc != cur_script):
+            if ch in ".!?;\n\u3002\uff01\uff1f\uff1b":
+                cur += ch
+            chunks.append(cur)
+            cur = "" if ch in ".!?;\n\u3002\uff01\uff1f\uff1b" else ch
+            cur_script = sc if sc else ""
+            continue
+        cur += ch
+        if sc:
+            cur_script = sc
+    chunks.append(cur)
+    return [c.strip() for c in chunks if c.strip()]
+
+
+def code_switched(output: str, target_lang: str) -> bool:
+    """Output mixes the target language with a different non-English language: some chunk (split at sentence
+    punctuation and script changes) is confidently the target and another is confidently a different, non-English
+    language. Chunks need >= 10 non-space characters and GlotLID top-1 probability >= 0.7. Thresholds set on
+    initial-policy outputs only (no outcome data)."""
+    tgt = GLOTLID_CODES[target_lang]
+    labels = set()
+    for c in _chunks(output):
+        n = len(c.replace(" ", ""))
+        if n < CODE_SWITCH_MIN_CHARS:
+            continue
+        (lab,), (prob,) = _glotlid().predict(" ".join(c.split()))
+        lab = lab.removeprefix("__label__")
+        # Foreign chunks need >= 20 non-space characters unless written in a dense CJK script (10 CJK characters
+        # is a clause; 10 Latin or Cyrillic characters is often just a name such as "LAND & WATER").
+        if lab != tgt and _script(next((ch for ch in c if _script(ch)), " ")) != "cjk" and n < 2 * CODE_SWITCH_MIN_CHARS:
+            continue
+        if prob >= CODE_SWITCH_MIN_PROB:
+            labels.add(lab)
+    return tgt in labels and bool(labels - {tgt, "eng_Latn"})
+
+
+def has_preamble(output: str) -> bool:
+    """Short first line (<= 8 words, or <= 20 chars unspaced) ending in ':' followed by more text."""
+    parts = output.strip().split("\n", 1)
+    if len(parts) < 2 or not parts[1].strip():
+        return False
+    head = parts[0].strip()
+    short = len(head.split()) <= 8 if " " in head else len(head) <= 20
+    return short and head.endswith((":", "："))

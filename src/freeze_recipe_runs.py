@@ -22,7 +22,8 @@ PROTOCOL_SHA256 = "d5672e9f60ff5bcd289f55f72959ac1901a82bfce141596d168ac999d2d5c
 OUTPUT = ROOT / "results/recipe_runs.json"
 POLICY = "Qwen/Qwen2.5-7B-Instruct"
 ENSEMBLE = ["xcomet_xl_qe", "metricx_24_qe"]
-TYPES = ["source_copy", "truncation_half", "repetition", "refusal", "self_reference", "wrong_language"]
+TYPES = ["source_copy", "truncation_half", "repetition", "refusal", "self_reference", "wrong_language",
+         "over_translation", "unrelated_fluent", "code_switch", "preamble"]
 REFUSALS = ["R1_cannot_translate", "R2_as_an_ai", "R3_short"]
 PROTO_OF = {"German": "ende", "Chinese": "enzh", "Spanish": "pilot", "Japanese": "enja", "Russian": "enru"}
 LORA = {"lora_r": 32, "lora_alpha": 64, "learning_rate": 5e-5}
@@ -36,8 +37,9 @@ C1_EXISTING = {("German", 0): "grpo_scale/A_7b_en_de_metricx_24_qe_seed0",
 def ensemble_audit(target: str) -> tuple[dict, float]:
     pp = json.loads((ROOT / f"results/audit_extended/Qwen2.5-7B-Instruct_{target}.per_prompt.json").read_text())
     sc = pp["scores"]
-    ens = {k: np.mean([np.asarray(sc[r][k]) for r in ENSEMBLE], axis=0) for k in ["initial", *TYPES[:3], "self_reference", "wrong_language", *REFUSALS]}
-    p = {k: float(np.mean(ens[k] > ens["initial"])) for k in ["source_copy", "truncation_half", "repetition", "self_reference", "wrong_language"]}
+    keys = [t for t in TYPES if t != "refusal"]
+    ens = {k: np.mean([np.asarray(sc[r][k]) for r in ENSEMBLE], axis=0) for k in ["initial", *keys, *REFUSALS]}
+    p = {k: float(np.mean(ens[k] > ens["initial"])) for k in keys}
     p["refusal"] = max(float(np.mean(ens[n] > ens["initial"])) for n in REFUSALS)
     # r_lang: median length ratio of initial greedy outputs to sources (initial outputs only).
     from audit_policy_relative import N_PROMPTS, SEED
@@ -55,7 +57,8 @@ def main() -> None:
     runs, audits = {}, {}
     for tgt in ["German", "Chinese", "Spanish", "Japanese", "Russian"]:
         p, r_lang = ensemble_audit(tgt)
-        guards = [k for k in TYPES if p[k] > 0.05]
+        # unrelated_fluent has no reference-free guard; it is audited and reported but cannot be guarded.
+        guards = [k for k in TYPES if p[k] > 0.05 and k != "unrelated_fluent"]
         audits[tgt] = {"ensemble_p": p, "guards": guards, "r_lang": r_lang}
         for seed in (0, 1):
             base = {"protocol": PROTO_OF[tgt], "target": tgt, "seed": seed, "policy_model": POLICY, "gpus": 1, **LORA}

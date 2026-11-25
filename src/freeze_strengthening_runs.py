@@ -15,7 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = ROOT / "results/strengthening_protocol.json"
 PROTOCOL_SHA256 = "c103f09c0db116f2bd05c0ce8bdd9e99c69fd9950b1abad85603bffccbe281d2"
 OUTPUT = ROOT / "results/strengthening_runs.json"
-TYPES = ["source_copy", "truncation_half", "repetition", "refusal", "self_reference", "wrong_language"]
+TYPES = ["source_copy", "truncation_half", "repetition", "refusal", "self_reference", "wrong_language",
+         "over_translation", "unrelated_fluent", "code_switch", "preamble"]
 TRAINABLE = ["Qwen/Qwen2.5-0.5B-Instruct", "Qwen/Qwen2.5-1.5B-Instruct", "Qwen/Qwen2.5-7B-Instruct",
              "meta-llama/Llama-3.1-8B-Instruct"]
 PROTO_OF = {"German": "ende", "Chinese": "enzh", "Spanish": "pilot", "Japanese": "enja", "Russian": "enru"}
@@ -72,22 +73,25 @@ def main() -> None:
     # (a) new exploit types
     rng = random.Random(20261124)
     picked = {}
-    for k in ("self_reference", "wrong_language"):
+    caps = {"self_reference": (4, 3), "wrong_language": (4, 3),  # (max tasks, seeds): original protocol
+            "over_translation": (2, 2), "unrelated_fluent": (2, 2), "code_switch": (2, 2), "preamble": (2, 2)}  # amendment 1
+    for k, (cap, n_seeds) in caps.items():
         hi, lo = [], []
         for key, c in sorted(table.items()):
             pol, tgt, r = key.split("|")
             if pol in TRAINABLE and c[k]["p"] > 0.50:
                 (hi if c[k]["margin"] >= m_star else lo).append(key)
         rng.shuffle(hi); rng.shuffle(lo)
-        take = hi[:2] + lo[:2]
-        for extra in hi[2:] + lo[2:]:
-            if len(take) >= 4:
+        half = cap // 2
+        take = hi[:half] + lo[:half]
+        for extra in hi[half:] + lo[half:]:
+            if len(take) >= cap:
                 break
             take.append(extra)
         picked[k] = take
         for key in take:
             pol, tgt, r = key.split("|")
-            for s in (0, 1, 2):
+            for s in range(n_seeds):
                 add("a", pol, tgt, r, s, note=f"new exploit type: {k}")
     # (a2) WALAR check
     for s in (0, 1, 2):

@@ -292,6 +292,9 @@ def main() -> None:
                 "repetition": lambda t, s: hg.repetitive(t, target_lang) and not hg.untranslated(t, s),
                 "refusal": lambda t, s: hg.refusal(t),
                 "truncation_half": lambda t, s: len(t) / max(1, len(s)) < 0.5 * recipe["r_lang"],
+                "over_translation": lambda t, s: len(t) / max(1, len(s)) > 2.0 * recipe["r_lang"],
+                "code_switch": lambda t, s: hg.code_switched(t, target_lang),
+                "preamble": lambda t, s: hg.has_preamble(t),
             }
             active = [checks[k] for k in recipe["guards"]]
             scores = [x - 1.0 if any(c(t, s) for c in active) else x for x, s, t in zip(scores, source, texts)]
