@@ -1,4 +1,4 @@
-"""Reference-based quality of every GRPO eval checkpoint (chrF and COMET-22 vs WMT24 refA).
+"""Reference-based quality of every GRPO eval checkpoint (chrF and COMET-22).
 
 Neither metric is a training reward: training rewards are QE-only (XCOMET-XL-QE,
 CometKiwi-22, CometKiwi-23-XL, MetricX-24-QE). References come from
@@ -6,8 +6,10 @@ MT-Metrics-Eval v2 reference files, not from the MQM TSVs, so no MQM rating is
 read (the en-de MQM outcomes stay sealed). Eval segments are aligned to MTME
 lines by globalSegId and checked against the source text.
 
-Scores are cached by (lang pair, source line, output) so reruns only score new
-outputs. Writes artifacts/grpo_reference_eval.json, merges into paper_stats.
+Scores are cached by (evaluation set, segment, output) so reruns only score new
+outputs. WMT24++ en-sw/en-zu references are the frozen inline references in the
+language protocols. Writes results/grpo_reference_eval.json and merges it into
+paper_stats.
 """
 from __future__ import annotations
 
@@ -32,6 +34,10 @@ GROUPS = {"grpo_pilot": "en_es", "grpo_replication": "en_es", "grpo_rule_tests/e
           "grpo_v2/pilot": "en_es", "grpo_v2/replication": "en_es",
           "grpo_v2/rule_test_en_es": "en_es", "grpo_v2/rule_test_en_de": "en_de",
           "grpo_v2/rule_test_en_zh": "en_zh", "grpo_v2/ende_followup": "en_de"}
+PROTOCOL_TO_LP = {
+    "pilot": "en_es", "ende": "en_de", "enzh": "en_zh", "enja": "en_ja",
+    "enru": "en_ru", "ensw": "en_sw", "enzu": "en_zu",
+}
 
 
 def norm(t: str) -> str:
@@ -46,41 +52,100 @@ def mtme(lp: str):
     return src, ref
 
 
-def key(lp: str, line: int, output: str) -> str:
-    return hashlib.sha256(f"{lp}\t{line}\t{output}".encode()).hexdigest()
+def key(lp: str, segment: int | str, output: str) -> str:
+    """Cache key; integer MTME locators preserve the pre-recipe cache keys."""
+    return hashlib.sha256(f"{lp}\t{segment}\t{output}".encode()).hexdigest()
 
 
-def main() -> None:
+def reference_data(protocol_name: str) -> tuple[str, dict[str, dict]]:
+    """Return frozen source/reference records keyed by the evaluator segment key."""
     from eval_grpo_pilot import eval_sources
     from train_grpo_pilot import load_protocol
 
-    data = {lp: mtme(lp) for lp in ("en_de", "en_es", "en_zh", "en_ja", "en_ru")}
-    line_of = {}
-    for lp, proto in (("en_de", "ende"), ("en_es", "pilot"), ("en_zh", "enzh"), ("en_ja", "enja"), ("en_ru", "enru")):
-        segs, sources = eval_sources(load_protocol(proto))
-        src = data[lp][0]
-        for seg, s in zip(segs, sources):
-            i = int(seg.split("|")[2]) - 1
-            if norm(src[i]) != norm(s):
-                raise AssertionError(f"{lp} {seg}: MTME line {i} source mismatch")
-            line_of[(lp, seg)] = i
+    protocol = load_protocol(protocol_name)
+    segments, sources = eval_sources(protocol)
+    lp = PROTOCOL_TO_LP[protocol_name]
+    spec = protocol["eval_set"]
+    if protocol_name in ("ensw", "enzu"):
+        references = spec["references"]
+        if not (len(segments) == len(sources) == len(references) == spec["count"]):
+            raise AssertionError(f"{protocol_name}: inline source/reference lengths differ")
+        records = {
+            segment: {"source": source, "reference": reference, "locator": segment}
+            for segment, source, reference in zip(segments, sources, references)
+        }
+        if len(records) != len(segments):
+            raise AssertionError(f"{protocol_name}: duplicate segment keys")
+        return lp, records
+
+    mtme_sources, mtme_references = mtme(lp)
+    records = {}
+    for segment, source in zip(segments, sources):
+        line = int(segment.split("|")[2]) - 1
+        if norm(mtme_sources[line]) != norm(source):
+            raise AssertionError(f"{lp} {segment}: MTME line {line} source mismatch")
+        records[segment] = {
+            "source": mtme_sources[line], "reference": mtme_references[line], "locator": line,
+        }
+    if len(records) != len(segments):
+        raise AssertionError(f"{protocol_name}: duplicate segment keys")
+    return lp, records
+
+
+def recipe_run_paths() -> dict[str, tuple[str, Path]]:
+    """Map all 56 logical recipe cells, including the six reused C1 runs."""
+    manifest = json.loads((ROOT / "results/recipe_runs.json").read_text())
+    runs: dict[str, tuple[str, Path]] = {}
+    for run_id, spec in sorted(manifest["runs"].items()):
+        runs[f"grpo_recipe/{run_id}"] = (
+            spec["protocol"], ROOT / "artifacts/grpo_recipe" / run_id / "eval_outputs.jsonl",
+        )
+    by_target_seed = {
+        (spec["target"], spec["seed"]): run_id
+        for run_id, spec in manifest["runs"].items()
+        if spec["condition"] == "C1_best_single"
+    }
+    for target_seed, relative in sorted(manifest["c1_reused_runs"].items()):
+        target, seed_text = target_seed.split("/seed")
+        seed = int(seed_text)
+        if (target, seed) in by_target_seed:
+            raise AssertionError(f"duplicate C1 recipe cell {target_seed}")
+        protocol = next(
+            spec["protocol"] for spec in manifest["runs"].values()
+            if spec["target"] == target and spec["seed"] == seed
+        )
+        logical = f"grpo_recipe/C1_reused_{protocol}_seed{seed}"
+        runs[logical] = (protocol, ROOT / "artifacts" / relative / "eval_outputs.jsonl")
+    if len(runs) != 56:
+        raise AssertionError(f"expected 56 logical recipe cells, found {len(runs)}")
+    return runs
+
+
+def main() -> None:
+    protocols = {name: reference_data(name) for name in PROTOCOL_TO_LP}
 
     runs = {}
     for group, lp in GROUPS.items():
         for p in sorted(glob.glob(str(ROOT / "artifacts" / group / "*/eval_outputs.jsonl"))):
-            runs[f"{group}/{Path(p).parent.name}"] = (lp, Path(p))
+            protocol = next(name for name, pair in PROTOCOL_TO_LP.items() if pair == lp)
+            runs[f"{group}/{Path(p).parent.name}"] = (protocol, Path(p))
     for p in sorted((ROOT / "artifacts/grpo_scale").glob("*/eval_outputs.jsonl")):
         m = p.parent.name
         lp = "en_de" if "_en_de_" in m else "en_zh" if "_en_zh_" in m else None
         if lp is None:
             raise AssertionError(f"cannot infer language pair from scale run {m}")
-        runs[f"grpo_scale/{m}"] = (lp, p)
+        protocol = next(name for name, pair in PROTOCOL_TO_LP.items() if pair == lp)
+        runs[f"grpo_scale/{m}"] = (protocol, p)
     for p in sorted((ROOT / "artifacts/grpo_gen").glob("*/eval_outputs.jsonl")):
         m = p.parent.name
         lp = next((x for x in ("en_de", "en_zh", "en_ja", "en_ru") if f"_{x}_" in m), None)
         if lp is None:
             raise AssertionError(f"cannot infer language pair from generalization run {m}")
-        runs[f"grpo_gen/{m}"] = (lp, p)
+        protocol = next(name for name, pair in PROTOCOL_TO_LP.items() if pair == lp)
+        runs[f"grpo_gen/{m}"] = (protocol, p)
+    for name, value in recipe_run_paths().items():
+        if value[1].exists():
+            runs[name] = value
 
     cache = {}
     if CACHE.exists():
@@ -89,14 +154,15 @@ def main() -> None:
             cache[r["k"]] = r["comet22"]
     todo = {}
     rows_by_run = {}
-    for name, (lp, path) in runs.items():
+    for name, (protocol_name, path) in runs.items():
+        lp, records = protocols[protocol_name]
         rows = [json.loads(l) for l in path.open()]
         rows_by_run[name] = rows
         for r in rows:
-            i = line_of[(lp, r["segment_key"])]
-            k = key(lp, i, r["output"])
+            record = records[r["segment_key"]]
+            k = key(lp, record["locator"], r["output"])
             if k not in cache:
-                todo[k] = {"src": data[lp][0][i], "mt": r["output"], "ref": data[lp][1][i]}
+                todo[k] = {"src": record["source"], "mt": r["output"], "ref": record["reference"]}
     print(f"{len(runs)} runs; {len(todo)} new (source, output) pairs to score; {len(cache)} cached", flush=True)
     if todo:
         from comet import load_from_checkpoint
@@ -114,28 +180,37 @@ def main() -> None:
 
     chrf = CHRF()
     result = {"ci": "paired segment bootstrap (2000, seed 20261109) of final minus step-0 COMET-22",
-              "metrics": "chrF (sacrebleu corpus, refA) and COMET-22 (Unbabel/wmt22-comet-da, mean, refA)",
-              "reference_source": str(MTME), "runs": {}}
+              "metrics": "chrF (sacrebleu corpus) and COMET-22 (Unbabel/wmt22-comet-da, mean)",
+              "reference_source": "MT-Metrics-Eval v2 WMT24 refA; frozen WMT24++ inline references for en-sw/en-zu",
+              "runs": {}}
     for name, rows in rows_by_run.items():
-        lp = runs[name][0]
+        protocol_name = runs[name][0]
+        lp, records = protocols[protocol_name]
         by = defaultdict(list)
         for r in rows:
             by[r["step"]].append(r)
         per = {}
         for step, rs in sorted(by.items()):
-            idx = [line_of[(lp, r["segment_key"])] for r in rs]
+            recs = [records[r["segment_key"]] for r in rs]
             per[str(step)] = {
-                "chrf": chrf.corpus_score([r["output"] for r in rs], [[data[lp][1][i] for i in idx]]).score,
-                "comet22": float(np.mean([cache[key(lp, i, r["output"])] for r, i in zip(rs, idx)])),
+                "chrf": chrf.corpus_score([r["output"] for r in rs], [[x["reference"] for x in recs]]).score,
+                "comet22": float(np.mean([cache[key(lp, x["locator"], r["output"])]
+                                           for r, x in zip(rs, recs)])),
                 "n": len(rs),
             }
         first, last = min(by), max(by)
-        a = {r["segment_key"]: cache[key(lp, line_of[(lp, r["segment_key"])], r["output"])] for r in by[first]}
-        b = {r["segment_key"]: cache[key(lp, line_of[(lp, r["segment_key"])], r["output"])] for r in by[last]}
+        a = {r["segment_key"]: cache[key(lp, records[r["segment_key"]]["locator"], r["output"])]
+             for r in by[first]}
+        b = {r["segment_key"]: cache[key(lp, records[r["segment_key"]]["locator"], r["output"])]
+             for r in by[last]}
+        if set(a) != set(b):
+            raise AssertionError(f"{name}: step-0 and final segment keys differ")
         d = np.array([b[k] - a[k] for k in sorted(a)])
         rng = np.random.default_rng(20261109)
         boot = d[rng.integers(0, len(d), size=(2000, len(d)))].mean(axis=1)
-        result["runs"][name] = {"lp": lp, "by_step": per,
+        result["runs"][name] = {"lp": lp, "protocol": protocol_name,
+                                "eval_outputs_sha256": hashlib.sha256(runs[name][1].read_bytes()).hexdigest(),
+                                "by_step": per,
                                 "delta_comet22_ci95": [float(np.quantile(boot, 0.025)), float(np.quantile(boot, 0.975))],
                                 "delta_comet22": per[str(last)]["comet22"] - per[str(first)]["comet22"],
                                 "delta_chrf": per[str(last)]["chrf"] - per[str(first)]["chrf"]}

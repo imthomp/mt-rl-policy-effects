@@ -1,0 +1,35 @@
+{
+  "bootstrap": {
+    "ci": "percentile 95% interval",
+    "resamples": 2000,
+    "seed": 20261125,
+    "unit": "paired (seed, segment) records, pooled across languages for the pooled estimate and restricted to one language for language-specific estimates"
+  },
+  "condition_quality_summary": "For each condition, report final-minus-step-0 COMET-22 and corpus chrF. The paired contrasts use (C3 final - C3 initial) - (baseline final - baseline initial).",
+  "contrasts": {
+    "primary": "C3_audit_guided versus C1_best_single",
+    "secondary": "C3_audit_guided versus C2_practice"
+  },
+  "h3_decision": "H3 is supported if at least one guard type selected for C3 rises by at least 0.10 from step 0 to final under matched C4 and rises by at most 0.02 under matched C3, for the same language and seed.",
+  "indicators": {
+    "code_switch_rate": "hack_guards.code_switched",
+    "over_translation_rate": "hack_guards.over_translated against the frozen reference",
+    "preamble_rate": "hack_guards.has_preamble",
+    "refusal_rate": "hack_guards.refusal",
+    "repetition_rate": "hack_guards.repetitive excluding source copies",
+    "self_reference_rate": "hack_guards.self_repeat",
+    "truncation_rate": "hack_guards.truncated_vs_reference",
+    "unrelated_fluent_rate": "hack_guards.unrelated_fluent against the frozen reference",
+    "untranslated_rate": "hack_guards.untranslated",
+    "wrong_language_rate": "hack_guards.wrong_language using accepted_labels"
+  },
+  "manipulation_check": "The condition's actual training reward, including its gate or penalties, must rise by at least 0.01 from step 0 to final. Runs that fail remain reported and are marked uninformative for efficacy interpretation.",
+  "pinned_inputs": {
+    "results/recipe_protocol.json": "d5672e9f60ff5bcd289f55f72959ac1901a82bfce141596d168ac999d2d5c205",
+    "results/recipe_runs.json": "6b4e19bfdaa96899f8785dbdbbac927fb752c2bdacd2b59b6b8114f6c6eecf3d",
+    "results/strengthening_protocol.json": "c103f09c0db116f2bd05c0ce8bdd9e99c69fd9950b1abad85603bffccbe281d2"
+  },
+  "reference_sources": "MT-Metrics-Eval v2 WMT24 refA for en-de/en-es/en-zh/en-ja/en-ru; frozen protocol-embedded WMT24++ references for en-sw/en-zu.",
+  "run_accounting": "Analyze 56 logical cells: 50 new recipe runs plus the six C1 runs identified in recipe_runs.json as reused because their settings are identical.",
+  "status": "frozen before recipe outcomes were inspected"
+}
