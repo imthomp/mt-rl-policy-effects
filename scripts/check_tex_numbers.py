@@ -23,6 +23,7 @@ STRUCTURAL_EXCEPTIONS = (
     re.compile(r"\\vspace\{[^}]+\}"),
     # LaTeX's [1] here declares the number of command arguments.
     re.compile(r"\\newcommand\{\\field\}\[1\]\{.*\}"),
+    re.compile(r"\\newcommand\{\\purpose\}\[1\]\{.*\}"),
     re.compile(r"\\cite[a-zA-Z*]*\{[^}]+\}"),
     # Mathematical zero vector in an analytic identity, not an empirical quantity.
     re.compile(r"\\mathbf\{0\}"),

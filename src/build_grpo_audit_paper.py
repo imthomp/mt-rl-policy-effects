@@ -57,6 +57,24 @@ def recipe_design_macros(root: Path, ssot: dict) -> dict:
     }
 
 
+def recipe_human_macros(root: Path) -> dict:
+    """Design of the frozen recipe-aligned human evaluation (results/recipe_human_eval_plan.json)."""
+    from itertools import combinations
+    plan = json.loads((root / "results/recipe_human_eval_plan.json").read_text())
+    blocks = {k: v for k, v in plan["blocks"].items() if isinstance(v, list)}
+    per_block = plan["blocks"]["items_per_block_per_language"]
+    conds = sorted({c for v in blocks.values() for c in v})
+    pair_cov = {pair: per_block * sum(set(pair) <= set(v) for v in blocks.values()) for pair in combinations(conds, 2)}
+    if len(set(pair_cov.values())) != 1:
+        raise AssertionError(f"pairs are not balanced: {pair_cov}")
+    sizes = {len(v) for v in blocks.values()}
+    return {"RHLanguages": len(plan["languages"]), "RHItems": plan["source_sampling"]["items_per_language"],
+            "RHAnnotators": plan["annotators"]["count_per_language"], "RHCandidates": sizes.pop(),
+            "RHPairSources": next(iter(pair_cov.values())), "RHRepeats": plan["hidden_repeats_per_annotator"],
+            "RHPractice": plan["practice_items_per_language"],
+            "RHFlags": len(plan["candidate_handling"]["simple_flags"])}
+
+
 def diag_failed(g: dict) -> list[dict]:
     """Cells whose frozen safe call failed (all relative truncation in the generalization study)."""
     return [c for c in g["failures"] if c["prediction"] == "safe"]
@@ -397,6 +415,7 @@ def main() -> None:
         **gen_macros(root, ssot),
         **definitions_macros(root),
         **recipe_design_macros(root, ssot),
+        **recipe_human_macros(root),
         "FigTaskPoints": len(ssot["audit_outcome_figure"]["points"]),
         "FigCorrect": ssot["audit_outcome_figure"]["counts"]["correct"],
         "FigIncorrect": ssot["audit_outcome_figure"]["counts"]["incorrect"],

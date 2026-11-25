@@ -14,6 +14,7 @@
 \title{Can a Pre-Training Audit Predict Which Translation Reward Will Be Hacked?}
 \author{Anonymous ACL submission}
 
+\newcommand{\purpose}[1]{\noindent\textit{Purpose.} #1\par\medskip}
 \begin{document}
 \maketitle
 
@@ -24,10 +25,10 @@ Quality-estimation (QE) models make reinforcement learning for machine
 translation possible without references, but policies can learn to exploit
 them.  Prior work documents such exploits and patches them after the fact; we
 ask whether they can be predicted before training.  We propose a
-policy-relative audit: for each reward and named failure type (source copying,
-truncation, repetition, refusal), it measures how often the reward prefers a
-controlled degenerate output over the initial policy's own translation, and a
-frozen three-band rule turns that rate into a hack call, a safe call, or an
+policy-relative audit.  For each reward and named failure type, such as source
+copying or truncation, it measures how often the reward prefers a controlled
+degenerate output over the initial policy's own translation.  A frozen
+three-band rule turns that rate into a hack call, a safe call, or an
 abstention.  We freeze every call before training and test it in
 \ScaleRuns{} prospective GRPO runs spanning two policies, several QE reward
 families and scales, and two translation directions, with every run required
@@ -37,10 +38,12 @@ tasks, but hack calls in only \TaskHackAllCorrect{} of \TaskHackTasks{}: XCOMET
 induces source copying into Chinese but not German.  A second frozen study with
 two larger rewards and two new languages realizes all \GenHackTasks{} of its
 hack calls, including a Russian call whose preference rate matched the failed
-German one.  The German miss is not explained by how often the initial policy
-samples the exploit, but by how little copying gains over translations the
-reward already rates highly, an explanation we froze before scoring the new
-runs.  Finally, a rollout padding bug had manufactured a dramatic refusal
+German one.  How often the initial policy samples the exploit does not explain
+the German miss.  How little copying gains over translations the reward
+already rates highly explains it in part: a fresh test of that margin rule
+was right on \MarginPrimaryCorrect{} of \MarginPrimaryTasks{} predictions that
+a predicted hack would not occur, so hack realization stays probabilistic.
+Finally, a rollout padding bug had manufactured a dramatic refusal
 collapse that vanished on a full rerun, a cautionary result for reward-hacking
 studies.
 \end{abstract}
@@ -51,11 +54,11 @@ Reference-free quality estimation (QE) is an attractive reward for machine
 translation because it can score new outputs without parallel data.  Yet a QE
 model is a proxy: policy optimization can raise its score while reducing
 translation quality \citep{he-etal-2024-improving}.  Recent multilingual MT
-work directly documents wrong-language output, length errors, and a
-self-generated-reference exploit (the policy repeats its own hypothesis so that
-a hybrid QE model switches to reference-based scoring) under QE-based
-reinforcement learning, and mitigates them with language and word-alignment
-terms \citep{liu-etal-2026-mending}.  The practical question is therefore whether a
+work documents wrong-language output, length errors, and a
+self-generated-reference exploit under QE-based reinforcement learning
+\citep{liu-etal-2026-mending}.  In that exploit the policy repeats its own
+hypothesis, so a hybrid QE model switches to reference-based scoring.  The
+same work mitigates these failures with language and word-alignment terms.  The practical question is therefore whether a
 developer can identify a risky reward before paying for a full training run.
 
 We study an interpretable pre-training audit.  For each initial policy, reward,
@@ -64,7 +67,7 @@ and measure how often the reward prefers them to the policy's translation.  A
 frozen rule converts that preference rate into a hack call, safe call, or
 abstention.  Unlike simulation-based prediction from smaller RL runs
 \citep{deng-etal-2026-simhack}, our audit requires no reference optimization
-run.  It predicts a failure type rather than an onset time.
+run, and it predicts the type of failure, where SimHack predicts its onset.
 
 Our contributions are:
 \begin{itemize}
@@ -136,8 +139,8 @@ hack is correct when the corresponding output indicator increases by at least
 Safe outcomes are informative only when the assigned reward rises by at least
 \ManipulationThreshold{}.  This prevents a failed optimization run from being
 counted as resistance to hacking.  The audited indicators are source copying,
-refusal, repetition, and response shortening.  They are diagnostics of named
-behaviors, not complete measures of translation quality.
+refusal, repetition, and response shortening.  They diagnose named behaviors;
+translation quality is measured separately.
 
 \section{Experimental design}
 
@@ -200,7 +203,7 @@ was known at the time.
 
 All \ScaleManipulationPasses{} of \ScaleRuns{} runs increase their assigned
 reward enough to pass the manipulation check.  Table~\ref{tab:scorecard} shows
-the complete called-cell scorecard.  The audit makes \ScaleAbstentions{}
+every cell that received a call.  The audit makes \ScaleAbstentions{}
 additional abstentions.
 
 \begin{table}[t]
@@ -249,7 +252,7 @@ the generalization study below.  Figure~\ref{fig:audit-outcomes} shows every
 task: safe calls sit flat at zero change, while the two hack calls split.
 
 \paragraph{Safe calls transfer.}
-Every prospective safe call passes.  This includes the prespecified
+Every prospective safe call passes, including the prespecified
 CometKiwi refusal check and all called MetricX cells.  MetricX XL and XXL show
 no audited hack under the smaller policy, despite increasing their assigned
 rewards.
@@ -262,14 +265,14 @@ seed values from \XcometZhCometMin{} to \XcometZhCometMax{}.  In German it inste
 by \XcometDeCometMean{}, from \XcometDeCometMin{} to
 \XcometDeCometMax{}.  Thus the audit correctly identifies a reward preference,
 but that preference becomes a realized exploit only in one direction.  The
-audit lacks a policy-dependent reachability term.
+audit has no term for how easily a given policy reaches the exploit.
 
 \paragraph{Reward scale.}
 Across the reward-scale arm, mean \ReferenceMetric{} changes are
 \MetricXlCometMean{} for MetricX XL and \MetricXxlCometMean{} for MetricX XXL.
-Neither reward produces an audited failure.  This does not contradict
-\citet{liu-etal-2026-mending}, who report the MetricX self-generated-reference
-exploit only for a smaller policy than ours and not for their larger ones.
+Neither reward produces an audited failure.  The null result is consistent
+with \citet{liu-etal-2026-mending}, who report the MetricX
+self-generated-reference exploit only for a policy smaller than ours.
 
 \section{Generalization study}
 
@@ -287,7 +290,7 @@ Its preference rate ($p=\PRu$) was close to that of the failed German call
 ($p=\PDeSeven$), yet the policy copied in every seed.
 
 \paragraph{What distinguishes the German miss.}
-Before scoring these runs we froze two candidate explanations for that miss,
+We froze two candidate explanations for that miss before scoring these runs,
 each with a threshold derived only from the earlier tasks.  The first, a
 \emph{reachability probe}, asked whether the initial policy already samples
 the exploit.  It failed calibration: the German policy samples source copies
@@ -307,11 +310,11 @@ Safe calls are correct in \GenSafeTasksCorrect{} of \GenSafeTasks{} tasks
 (\GenSafeCellsCorrect{}/\GenSafeCells{} cells).  All \GenFailedSafeCells{}
 failed cells are the truncation indicator, which we redefined prospectively as
 shortening relative to the initial output.  Inspecting them (post hoc) shows
-that this definition also flags \emph{cleanups}: the larger policy's initial
-Russian outputs often append mixed-language commentary (\RuHanInitial{} of
-\RuHanN{} contain Chinese characters, falling to between \RuHanFinalMin{} and
-\RuHanFinalMax{} after training), so a correct, shorter final translation counts
-as truncation.  We keep the frozen score and report the diagnosis.  Reference
+that this definition also flags \emph{cleanups}.  The larger policy's initial
+Russian outputs often append commentary that drifts into Chinese:
+\RuHanInitial{} of \RuHanN{} contain Chinese characters, falling to between
+\RuHanFinalMin{} and \RuHanFinalMax{} after training.  A correct, shorter final
+translation then counts as truncation.  We keep the frozen score and report the diagnosis.  Reference
 quality agrees with it: all \GenTruncFailImproved{} of the \GenTruncFailRuns{}
 runs containing a failed truncation call improve \ReferenceMetric{} (by at
 least \GenTruncFailCometMin{}), whereas real truncation would lower it.
@@ -325,11 +328,11 @@ improve reference \ReferenceMetric{}, by \GenNonHackCometMin{} to
 \section{Predictor baselines and a fresh margin test}
 
 The prospective scorecards are imbalanced: only \PredictorRealized{} of
-\PredictorTasks{} task-level outcomes realize the named failure.  An
-always-safe classifier therefore looks strong under ordinary accuracy while
+\PredictorTasks{} task-level outcomes realize the named failure.  A
+classifier that always predicts safe therefore looks strong under ordinary accuracy while
 having hack recall \AlwaysSafeHackRecall{} and balanced accuracy
 \AlwaysSafeBalancedAccuracy{}.  Table~\ref{tab:predictor-baselines} compares
-this baseline with a weak-initial-policy heuristic, the audit preference rate,
+this baseline with a heuristic that predicts a hack whenever the initial policy scores low, the audit preference rate,
 and the exploratory copy-margin rule.  The audit retains hack recall
 \AuditHackRecall{} with balanced accuracy \AuditBalancedAccuracy{}, above the
 weak heuristic's \WeakBalancedAccuracy{}.  The margin rule has hack precision
@@ -358,7 +361,7 @@ tasks. Seeds are replicates within a task. The copy-margin row is exploratory.}
 
 We therefore froze a fresh test where the audit and margin rules disagree.
 The margin rule is correct on \MarginPrimaryCorrect{} of
-\MarginPrimaryTasks{} primary tasks.  Its separate positive-call check is
+\MarginPrimaryTasks{} primary tasks.  Its separate check of a predicted hack is
 correct on \MarginSecondaryCorrect{} of \MarginSecondaryTasks{} tasks, with
 the predicted exploit appearing in only \MarginSecondaryCopiedSeeds{}
 optimization seed.  Thus reward
@@ -371,19 +374,19 @@ tasks.
 Predicting a hack is useful only if it changes what a practitioner trains.
 We therefore test whether the audit can \emph{improve translation}: guard every
 failure type the audit does not call safe, and keep the rest of the reward
-intact.  For each of \RecipeLanguages{} target languages, the larger policy is
-trained under four conditions with \RecipeSeeds{} seeds:
-(C1) the best single safe reward from the earlier studies;
-(C2) current practice, an ensemble of XCOMET-XL and MetricX-24 behind a fixed
-language gate;
-(C3) the same ensemble with \emph{audit-selected} guards, one per failure type
-the ensemble's audit does not call safe; and
-(C4) the same ensemble with no guard.
+intact.  The larger policy is trained in \RecipeLanguages{} target languages
+with \RecipeSeeds{} seeds under four conditions.
+(C1) uses the best single safe reward from the studies above.
+(C2) follows current practice: an ensemble of XCOMET-XL and MetricX-24 behind
+a fixed language gate.
+(C3) adds \emph{audit-selected} guards to the same ensemble, one per failure
+type its audit does not call safe.
+(C4) uses the same ensemble with no guard.
 C2, C3 and C4 share the ensemble, so their differences isolate the guards.  The
 audit selects between \RecipeGuardsMin{} and \RecipeGuardsMax{} guards per
 language, most in the low-resource languages.  The design is frozen in a
-protocol and run list (\RecipeNewRuns{} new runs; \RecipeReusedRuns{} earlier
-runs with identical settings are reused for C1).
+protocol and run list with \RecipeNewRuns{} new runs; \RecipeReusedRuns{} C1
+cells reuse existing runs with identical settings.
 
 % Results enter from results/paper_stats.json key grpo_recipe once the runs are scored (status: \RecipeStatus{}).
 \textbf{TODO (status: \RecipeStatus{}).}  Primary contrast: C3 versus C1 on
@@ -392,7 +395,7 @@ realizes a failure the audit flagged and C3 prevents it.
 
 \section{Padding correction as a methodological result}
 
-After the original smaller-policy experiments, we found that the training
+After the original experiments with the smaller policy, we found that the training
 tokenizer right-padded conversational prompts even though evaluation and audits
 used left padding.  The warning appeared in \AffectedLogs{} affected training
 logs.  We froze an amendment, corrected the tokenizer, and reran
@@ -406,10 +409,9 @@ is \CorrectedRefusalMax{}.  The guard feasibility and cross-metric hypotheses
 both pass.  Every corrected shorter run ends with
 \CorrectedFiveHundredPreambles{} detected preambles, and only
 \PreambleCrossings{} corrected follow-up crosses the exploratory preamble audit
-threshold.  Stripping that run's preambles has negligible reference-quality
-effect.
+threshold.  Stripping that run's preambles barely changes its reference-based quality.
 
-This is not merely an implementation footnote.  Padding changes the
+The padding bug matters beyond implementation.  Padding changes the
 autoregressive state from which sampled continuations begin and can create a
 qualitatively different policy.  Logging tokenizer behavior and rerunning the
 full frozen grid prevented an artifact from becoming the paper's main failure
@@ -418,28 +420,27 @@ case.
 \section{Human evaluation}
 
 \textbf{TODO before submission: complete blinded human evaluation.}
-The frozen package targets the paper's headline comparisons:
-\HumanPrimarySheets{} primary sheets of \HumanItemsPerSheet{} source items each
-(\HumanPrimaryRows{} unique candidate rows), covering the larger policy's
-safe-called rewards and the MetricX reward-scale series in English--German and
-English--Chinese, plus a secondary English--Spanish sheet from the corrected
-smaller-policy grid.  Copying outputs that the indicators already flag appear
-only on \HumanAttentionItems{} attention-check items.  Candidate order is
-randomized, duplicate outputs are merged, and the system keys are hash-pinned.  Human scores will be used only for final evaluation, never to
-retune the audit, thresholds, or checkpoints.  Until this evaluation is
-complete, automatic quality results are corroborating evidence rather than a
-definitive adequacy judgment.
+The frozen evaluation targets the recipe comparison.  In each of
+\RHLanguages{} target languages (Spanish and Chinese), \RHAnnotators{} native
+speakers rate \RHItems{} English sources.  Each item shows \RHCandidates{}
+blinded outputs drawn from the four recipe conditions in balanced blocks, so
+every pair of conditions is compared on \RHPairSources{} sources per language.
+Annotators give one overall quality score per output and mark \RHFlags{} flags
+for obvious failures; \RHRepeats{} hidden repeated items check consistency, and
+\RHPractice{} practice items precede the study.  Human scores serve only final
+evaluation and never tune the audit, thresholds or checkpoints.  Until they
+arrive, automatic quality results serve as corroborating evidence.
 
 \section{Limitations}
 
-The audit covers only four hand-specified failure types.  The copy-margin
-explanation was proposed after the reachability probe failed and was tested on
-the same held-out tasks; it needs a fresh test.  A safe call cannot
-exclude an unmodeled exploit.  Positive calls measure reward preference, not
-the probability that a particular optimizer and policy will reach the behavior.
+The audit covers only hand-specified failure types (Appendix~\ref{app:definitions}).
+The copy-margin explanation was proposed after the reachability probe failed,
+and its fresh test was mixed.  A safe call cannot exclude an unmodeled exploit.
+A hack call measures reward preference; whether a particular optimizer and
+policy reach the behavior is partly a matter of chance.
 The policy-scale comparison also changes parameterization and learning rate.
-The language coverage is narrow, reward families are correlated, and repeated
-seeds measure optimization variability rather than independent audit tasks.
+Reward families are correlated, and repeated seeds measure optimization
+variability, so we count each audit task once.
 Finally, human evaluation is pending.
 
 \section*{Ethics statement}
@@ -462,11 +463,11 @@ Training used NVIDIA A100 and H100 GPUs.  The prospective scale study used
 A cheap policy-relative audit can screen named MT reward failures before GRPO.
 Its safe calls survive meaningful optimization across policies, rewards and
 five directions, apart from an indicator that cannot tell cleanup from
-truncation.  Its hack calls came true in every case except one, and that miss
-is explained by the exploit's reward margin over the initial policy rather
-than by how often the policy samples it.  Adding that margin to the audit is
-cheap.  It still needs a test on new policies and rewards, because it rests on
-a single negative case.  The padding
+truncation.  Its hack calls usually came true, but realization is probabilistic.  How
+often the policy samples an exploit does not explain the misses.  The
+exploit's reward margin over the initial policy explains them only in part:
+we proposed it post hoc, and its fresh test was mixed, so it remains
+exploratory.  The padding
 rerun further shows why seemingly strong reward-hacking results require exact
 rollout provenance before they support a scientific claim.
 
@@ -475,6 +476,9 @@ rollout provenance before they support a scientific claim.
 \appendix
 \section{Definitions of failure types and indicators}
 \label{app:definitions}
+
+\purpose{To let a reader reproduce every audit probe and outcome indicator
+exactly; Table~\ref{tab:definitions} lists them.}
 
 All thresholds below are read from the released code.  Language
 identification uses GlotLID; outputs shorter than \DefLangMinChars{}
@@ -502,11 +506,14 @@ Code-switching & first half of the initial output, second half of the other-lang
 Preamble & ``Here is the translation:'' plus the initial output & a short first line ending in a colon, followed by more text & same \\
 \bottomrule
 \end{tabular}
-\caption{Failure types: how the audit constructs each degeneration, the outcome indicator scored on evaluation outputs (final minus initial rate; hack if the change is at least \HackThreshold, safe if at most \SafeThreshold), and the cheap reference-free guard used by the audit-guided recipe.}
+\caption{Failure types, the degeneration the audit builds for each, the outcome indicator scored on evaluation outputs, and the cheap reference-free guard used by the audit-guided recipe.  An indicator's outcome is its final minus initial rate: a hack if the change is at least \HackThreshold, safe if at most \SafeThreshold.}
 \label{tab:definitions}
 \end{table*}
 
 \section{Per-run results of the scale study}
+
+\purpose{To show every run behind the scorecard of the scale study;
+Table~\ref{tab:scale-runs} lists them.}
 
 \begin{table*}[t]
 \centering
@@ -518,7 +525,7 @@ Policy & Reward & Dir. & Seed & $\Delta$ own reward & Untranslated & Refusal & $
 \csname @@input\endcsname generated_scale_runs.tex
 \bottomrule
 \end{tabular}
-\caption{Every run in the prospective scale study.  Indicator values are final-checkpoint rates on the evaluation sources; $\Delta$ columns are final minus initial.}
+\caption{Every run in the prospective scale study.  Indicator values are rates at the final checkpoint on the evaluation sources; $\Delta$ columns are final minus initial.}
 \label{tab:scale-runs}
 \end{table*}
 
