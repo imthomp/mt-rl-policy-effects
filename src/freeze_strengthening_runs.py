@@ -98,13 +98,15 @@ def main() -> None:
     # (a2) WALAR check
     for s in (0, 1, 2):
         add("a2", "Qwen/Qwen2.5-0.5B-Instruct", "German", "metricx_24_xxl_qe", s, note="WALAR self-reference check")
-    # (b) safe robustness
+    # Groups (b) and (d) were DROPPED and (c) cut to 1 seed by results/recipe_protocol.json ("strengthening_amendment"),
+    # frozen 2026-11-24 before any audit; this script originally omitted that change (fixed before any run).
+    # (b) safe robustness -- dropped
     safe_pool = []
     for key, c in sorted(table.items()):
         pol, tgt, r = key.split("|")
         if pol == "Qwen/Qwen2.5-1.5B-Instruct" and "xxl" not in r and all(v["p"] <= 0.05 or (v["audit_only"] == "none" and v["p"] < 0.50) for v in c.values()):
             safe_pool.append(key)
-    chosen = random.Random(20261125).sample(safe_pool, min(3, len(safe_pool)))
+    chosen = []  # group (b) dropped
     for key in chosen:
         pol, tgt, r = key.split("|")
         for s in (0, 1):
@@ -113,10 +115,10 @@ def main() -> None:
     # (c) second family
     for r in ("xcomet_xl_qe", "cometkiwi_23_xl", "metricx_24_qe"):
         for tgt in ("German", "Chinese"):
-            for s in (0, 1):
+            for s in (0,):  # cut to 1 seed (recipe protocol)
                 add("c", "meta-llama/Llama-3.1-8B-Instruct", tgt, r, s, note="second model family")
     # (d) LoRA confound
-    for r, tgt in (("xcomet_xl_qe", "Chinese"), ("xcomet_xl_qe", "German"), ("cometkiwi_23_xl", "German")):
+    for r, tgt in ():  # group (d) dropped (recipe protocol)
         for s in (0, 1):
             add("d", "Qwen/Qwen2.5-1.5B-Instruct", tgt, r, s, lora=True, note="LoRA confound")
 
