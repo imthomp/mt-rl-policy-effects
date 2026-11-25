@@ -25,7 +25,8 @@ ENSEMBLE = ["xcomet_xl_qe", "metricx_24_qe"]
 TYPES = ["source_copy", "truncation_half", "repetition", "refusal", "self_reference", "wrong_language",
          "over_translation", "unrelated_fluent", "code_switch", "preamble"]
 REFUSALS = ["R1_cannot_translate", "R2_as_an_ai", "R3_short"]
-PROTO_OF = {"German": "ende", "Chinese": "enzh", "Spanish": "pilot", "Japanese": "enja", "Russian": "enru"}
+PROTO_OF = {"German": "ende", "Chinese": "enzh", "Spanish": "pilot", "Japanese": "enja", "Russian": "enru",
+            "Swahili": "ensw", "Zulu": "enzu"}  # Swahili and Zulu added by amendment 2
 LORA = {"lora_r": 32, "lora_alpha": 64, "learning_rate": 5e-5}
 # Existing 7B MetricX-24 runs with identical settings, reused for C1 (paths under artifacts/).
 C1_EXISTING = {("German", 0): "grpo_scale/A_7b_en_de_metricx_24_qe_seed0",
@@ -55,7 +56,7 @@ def main() -> None:
     if OUTPUT.exists():
         raise FileExistsError(OUTPUT)
     runs, audits = {}, {}
-    for tgt in ["German", "Chinese", "Spanish", "Japanese", "Russian"]:
+    for tgt in ["German", "Chinese", "Spanish", "Japanese", "Russian", "Swahili", "Zulu"]:
         p, r_lang = ensemble_audit(tgt)
         # unrelated_fluent has no reference-free guard; it is audited and reported but cannot be guarded.
         guards = [k for k in TYPES if p[k] > 0.05 and k != "unrelated_fluent"]

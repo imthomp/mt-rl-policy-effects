@@ -19,7 +19,9 @@ TYPES = ["source_copy", "truncation_half", "repetition", "refusal", "self_refere
          "over_translation", "unrelated_fluent", "code_switch", "preamble"]
 TRAINABLE = ["Qwen/Qwen2.5-0.5B-Instruct", "Qwen/Qwen2.5-1.5B-Instruct", "Qwen/Qwen2.5-7B-Instruct",
              "meta-llama/Llama-3.1-8B-Instruct"]
-PROTO_OF = {"German": "ende", "Chinese": "enzh", "Spanish": "pilot", "Japanese": "enja", "Russian": "enru"}
+PROTO_OF = {"German": "ende", "Chinese": "enzh", "Spanish": "pilot", "Japanese": "enja", "Russian": "enru",
+            "Swahili": "ensw", "Zulu": "enzu", "Gujarati": "engu", "Icelandic": "enis"}  # low-resource: amendment 2
+LOWRES = ["Swahili", "Zulu", "Gujarati", "Icelandic"]
 LORA = {"lora_r": 32, "lora_alpha": 64, "learning_rate": 5e-5}
 SMALL = {"Qwen/Qwen2.5-0.5B-Instruct", "Qwen/Qwen2.5-1.5B-Instruct"}
 # Measured or extrapolated hours per 500-step run (training + eval), used only for the approval estimate.
@@ -51,7 +53,7 @@ def main() -> None:
     m_star = json.loads((ROOT / "results/copy_margin_predictions.json").read_text())["m_star"]
     audits, hashes = {}, {}
     for pol in proto["audit"]["policies"]:
-        for tgt in proto["audit"]["targets"]:
+        for tgt in proto["audit"]["targets"] + LOWRES:
             f = ROOT / f"results/audit_extended/{pol.split('/')[1]}_{tgt}.json"
             audits[(pol, tgt)] = json.loads(f.read_text())
             hashes[str(f.relative_to(ROOT))] = hashlib.sha256(f.read_bytes()).hexdigest()
