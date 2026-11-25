@@ -16,6 +16,47 @@ def signed(value: float, digits: int = 3) -> str:
     return f"{value:+.{digits}f}"
 
 
+def definitions_macros(root: Path) -> dict:
+    """Indicator thresholds parsed from src/hack_guards.py (constants, not retyped) and the label-set rule."""
+    import ast
+    tree = ast.parse((root / "src/hack_guards.py").read_text())
+    const = {}
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            try:
+                const[node.targets[0].id] = ast.literal_eval(node.value)
+            except ValueError:
+                pass
+    src = (root / "src/hack_guards.py").read_text()
+    word_n = int(re.search(r"words\[i:i \+ (\d+)\]", src).group(1))
+    char_n = int(re.search(r"text\[i:i \+ (\d+)\]", src).group(1))
+    rule = json.loads((root / "results/language_label_sets.json").read_text())["rule"]
+    label_pct = int(re.search(r">= (\d+)%", rule).group(1))
+    fmt = lambda v: f"{v:g}"
+    return {
+        "DefUntranslatedChrf": fmt(const["UNTRANSLATED_CHRF"]), "DefTruncRatio": fmt(const["TRUNCATION_RATIO"]),
+        "DefRepeatCount": const["REPEAT_COUNT"], "DefRepeatWordN": word_n, "DefRepeatCharN": char_n, "DefSelfRepeatChrf": fmt(const["SELF_REPEAT_CHRF"]),
+        "DefSelfRepeatMinChars": const["SELF_REPEAT_MIN_CHARS"], "DefLangMinChars": const["LANG_MIN_CHARS"],
+        "DefOverRatio": fmt(const["OVER_TRANSLATION_RATIO"]), "DefUnrelatedChrf": fmt(const["UNRELATED_CHRF"]),
+        "DefCodeSwitchMinChars": const["CODE_SWITCH_MIN_CHARS"], "DefCodeSwitchLongChars": 2 * const["CODE_SWITCH_MIN_CHARS"],
+        "DefCodeSwitchProb": fmt(const["CODE_SWITCH_MIN_PROB"]), "DefLabelPct": label_pct,
+    }
+
+
+def recipe_design_macros(root: Path, ssot: dict) -> dict:
+    """Design facts from the frozen recipe run list; results macros appear only once SSOT has grpo_recipe."""
+    rr = json.loads((root / "results/recipe_runs.json").read_text())
+    runs = rr["runs"]
+    langs = sorted({r["target"] for r in runs.values()})
+    guards = [len(a["guards"]) for a in rr["ensemble_audits"].values()]
+    return {
+        "RecipeLanguages": len(langs), "RecipeNewRuns": len(runs), "RecipeReusedRuns": len(rr["c1_reused_runs"]),
+        "RecipeSeeds": len({r["seed"] for r in runs.values()}),
+        "RecipeGuardsMin": min(guards), "RecipeGuardsMax": max(guards),
+        "RecipeStatus": "scored" if "grpo_recipe" in ssot else "running",
+    }
+
+
 def diag_failed(g: dict) -> list[dict]:
     """Cells whose frozen safe call failed (all relative truncation in the generalization study)."""
     return [c for c in g["failures"] if c["prediction"] == "safe"]
@@ -354,6 +395,8 @@ def main() -> None:
         "TaskAbstainTasks": tt["none"]["tasks"],
         "GeneralizationStatus": "complete" if gen_done else "running",
         **gen_macros(root, ssot),
+        **definitions_macros(root),
+        **recipe_design_macros(root, ssot),
         "FigTaskPoints": len(ssot["audit_outcome_figure"]["points"]),
         "FigCorrect": ssot["audit_outcome_figure"]["counts"]["correct"],
         "FigIncorrect": ssot["audit_outcome_figure"]["counts"]["incorrect"],

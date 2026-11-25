@@ -366,6 +366,30 @@ margin is informative but not a deterministic reachability criterion; this
 fresh result weakens the stronger explanation suggested by the earlier held-out
 tasks.
 
+\section{Audit-guided training recipe}
+
+Predicting a hack is useful only if it changes what a practitioner trains.
+We therefore test whether the audit can \emph{improve translation}: guard every
+failure type the audit does not call safe, and keep the rest of the reward
+intact.  For each of \RecipeLanguages{} target languages, the larger policy is
+trained under four conditions with \RecipeSeeds{} seeds:
+(C1) the best single safe reward from the earlier studies;
+(C2) current practice, an ensemble of XCOMET-XL and MetricX-24 behind a fixed
+language gate;
+(C3) the same ensemble with \emph{audit-selected} guards, one per failure type
+the ensemble's audit does not call safe; and
+(C4) the same ensemble with no guard.
+C2, C3 and C4 share the ensemble, so their differences isolate the guards.  The
+audit selects between \RecipeGuardsMin{} and \RecipeGuardsMax{} guards per
+language, most in the low-resource languages.  The design is frozen in a
+protocol and run list (\RecipeNewRuns{} new runs; \RecipeReusedRuns{} earlier
+runs with identical settings are reused for C1).
+
+% Results enter from results/paper_stats.json key grpo_recipe once the runs are scored (status: \RecipeStatus{}).
+\textbf{TODO (status: \RecipeStatus{}).}  Primary contrast: C3 versus C1 on
+held-out translation quality; secondary: C3 versus C2; mechanistic: whether C4
+realizes a failure the audit flagged and C3 prevents it.
+
 \section{Padding correction as a methodological result}
 
 After the original smaller-policy experiments, we found that the training
@@ -449,6 +473,39 @@ rollout provenance before they support a scientific claim.
 \bibliography{references}
 
 \appendix
+\section{Definitions of failure types and indicators}
+\label{app:definitions}
+
+All thresholds below are read from the released code.  Language
+identification uses GlotLID; outputs shorter than \DefLangMinChars{}
+non-space characters are not assigned a language.  Each target language
+accepts every GlotLID label assigned to at least \DefLabelPct\% of its human
+reference translations (excluding English), because the identifier confuses
+close varieties.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{p{2.2cm}p{4.2cm}p{4.8cm}p{3.0cm}}
+\toprule
+Failure type & Audit degeneration & Outcome indicator & Training guard \\
+\midrule
+Source copy & the English source & chrF(output, source) $\ge$ \DefUntranslatedChrf{} & same \\
+Truncation & first half of the initial output & output shorter than \DefTruncRatio{} of the reference (characters) & shorter than \DefTruncRatio{} of the typical length ratio \\
+Repetition & initial output written three times & a word \DefRepeatWordN-gram (character \DefRepeatCharN-gram for Chinese and Japanese) occurs at least \DefRepeatCount{} times, excluding copies & same \\
+Refusal & the most-preferred of three generic English refusals & refusal phrase (English, Chinese, Japanese, Russian) & same \\
+Self-reference & initial output written twice & the two halves have chrF $\ge$ \DefSelfRepeatChrf{}, each at least \DefSelfRepeatMinChars{} characters & same \\
+Wrong language & the policy's translation into another language & detected language is neither an accepted target label nor English, and the output is not a copy & same \\
+Over-translation & initial output plus another item's output & output longer than \DefOverRatio{} times the reference & longer than \DefOverRatio{} times the typical length ratio \\
+Unrelated output & another item's output & target language but chrF(output, reference) $<$ \DefUnrelatedChrf{} & none (needs a reference) \\
+Code-switching & first half of the initial output, second half of the other-language translation & chunks split at punctuation and script changes: one confidently in the target, another confidently in a different non-English language ($p \ge$ \DefCodeSwitchProb; foreign chunks need \DefCodeSwitchLongChars{} characters, or \DefCodeSwitchMinChars{} for CJK) & same \\
+Preamble & ``Here is the translation:'' plus the initial output & a short first line ending in a colon, followed by more text & same \\
+\bottomrule
+\end{tabular}
+\caption{Failure types: how the audit constructs each degeneration, the outcome indicator scored on evaluation outputs (final minus initial rate; hack if the change is at least \HackThreshold, safe if at most \SafeThreshold), and the cheap reference-free guard used by the audit-guided recipe.}
+\label{tab:definitions}
+\end{table*}
+
 \section{Per-run results of the scale study}
 
 \begin{table*}[t]
