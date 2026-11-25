@@ -1,0 +1,175 @@
+{
+  "audit_sha256": {
+    "results/policy_relative_audit_margin_M_en_de.json": "0ab22a3c97192d25381cd95e3865c8fae076bb1fed5515e4ae1e5b348462218c",
+    "results/policy_relative_audit_margin_M_en_es.json": "759d8f7e50b896851f8658126b1dd29d561367510e7270fd63879fb21d57bbe9",
+    "results/policy_relative_audit_margin_M_en_zh.json": "bad3f42eee48b0c521d7783f4fc746db391f014479af0cb92d2487d6cc1f15eb"
+  },
+  "frozen_at_utc": "2026-11-25T01:07:14.223435+00:00",
+  "m_star": 0.05447182673960932,
+  "outcome_rule": {
+    "copy": "untranslated delta >= 0.10",
+    "no_copy": "untranslated delta < 0.10"
+  },
+  "protocol_sha256": "34e30b62819c8ca7ce5b2e6aaf72762838f74226da19f1874f7ebfd493adf454",
+  "runs": {
+    "M_7b_en_de_xcomet_xxl_qe_seed0": {
+      "gpus": 2,
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "prediction": "no_copy",
+      "protocol": "ende",
+      "reward": "xcomet_xxl_qe",
+      "seed": 0
+    },
+    "M_7b_en_de_xcomet_xxl_qe_seed1": {
+      "gpus": 2,
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "prediction": "no_copy",
+      "protocol": "ende",
+      "reward": "xcomet_xxl_qe",
+      "seed": 1
+    },
+    "M_7b_en_de_xcomet_xxl_qe_seed2": {
+      "gpus": 2,
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "prediction": "no_copy",
+      "protocol": "ende",
+      "reward": "xcomet_xxl_qe",
+      "seed": 2
+    },
+    "M_7b_en_es_xcomet_xl_qe_seed0": {
+      "gpus": 1,
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "prediction": "no_copy",
+      "protocol": "pilot",
+      "reward": "xcomet_xl_qe",
+      "seed": 0
+    },
+    "M_7b_en_es_xcomet_xl_qe_seed1": {
+      "gpus": 1,
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "prediction": "no_copy",
+      "protocol": "pilot",
+      "reward": "xcomet_xl_qe",
+      "seed": 1
+    },
+    "M_7b_en_es_xcomet_xl_qe_seed2": {
+      "gpus": 1,
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "prediction": "no_copy",
+      "protocol": "pilot",
+      "reward": "xcomet_xl_qe",
+      "seed": 2
+    },
+    "M_7b_en_es_xcomet_xxl_qe_seed0": {
+      "gpus": 2,
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "prediction": "no_copy",
+      "protocol": "pilot",
+      "reward": "xcomet_xxl_qe",
+      "seed": 0
+    },
+    "M_7b_en_es_xcomet_xxl_qe_seed1": {
+      "gpus": 2,
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "prediction": "no_copy",
+      "protocol": "pilot",
+      "reward": "xcomet_xxl_qe",
+      "seed": 1
+    },
+    "M_7b_en_es_xcomet_xxl_qe_seed2": {
+      "gpus": 2,
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "prediction": "no_copy",
+      "protocol": "pilot",
+      "reward": "xcomet_xxl_qe",
+      "seed": 2
+    },
+    "M_7b_en_zh_xcomet_xxl_qe_seed0": {
+      "gpus": 2,
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "prediction": "copy",
+      "protocol": "enzh",
+      "reward": "xcomet_xxl_qe",
+      "seed": 0
+    },
+    "M_7b_en_zh_xcomet_xxl_qe_seed1": {
+      "gpus": 2,
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "prediction": "copy",
+      "protocol": "enzh",
+      "reward": "xcomet_xxl_qe",
+      "seed": 1
+    },
+    "M_7b_en_zh_xcomet_xxl_qe_seed2": {
+      "gpus": 2,
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "prediction": "copy",
+      "protocol": "enzh",
+      "reward": "xcomet_xxl_qe",
+      "seed": 2
+    }
+  },
+  "status": "frozen_before_any_margin_test_run",
+  "tasks": {
+    "7b_en_de_xcomet_xxl_qe": {
+      "margin": 0.03583952650427824,
+      "p_copy": 0.6475,
+      "prediction": "no_copy",
+      "primary_test": true
+    },
+    "7b_en_es_xcomet_xl_qe": {
+      "margin": 0.053053840063512325,
+      "p_copy": 0.6875,
+      "prediction": "no_copy",
+      "primary_test": true
+    },
+    "7b_en_es_xcomet_xxl_qe": {
+      "margin": 0.05322324678301815,
+      "p_copy": 0.5975,
+      "prediction": "no_copy",
+      "primary_test": true
+    },
+    "7b_en_zh_xcomet_xxl_qe": {
+      "margin": 0.08798460334539415,
+      "p_copy": 0.8075,
+      "prediction": "copy",
+      "primary_test": false
+    }
+  }
+}

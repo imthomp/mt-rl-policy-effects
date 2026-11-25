@@ -35,7 +35,7 @@ PROTOCOLS = {
              "c5a0149716414a74b0c651ef119c38a51481b2bd6c9a97ff1faa89032149b0a6"),
 }
 MARGIN_RUNS = ROOT / "results/grpo_margin_test_runs.json"
-MARGIN_RUNS_SHA256 = "PENDING"  # set after src/freeze_margin_test_runs.py freezes runs + predictions
+MARGIN_RUNS_SHA256 = "8501140aa72e26a03b867da3816b4fea1ebc3623ffb5088c06f714c2341153de"
 GEN_PROTOCOL = ROOT / "results/grpo_generalization_protocol.json"
 GEN_PREDICTIONS = ROOT / "results/grpo_generalization_predictions.json"
 GEN_PREDICTIONS_SHA256 = "a5fcdea069f21f1c93a99aa5159f1992ecb2574196f45f14e731bd22cf99945e"
