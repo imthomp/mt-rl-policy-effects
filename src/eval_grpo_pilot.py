@@ -39,12 +39,15 @@ def translate(model_path: str, prompts: list[str], max_new_tokens: int) -> list[
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained(model_path, padding_side="left")
+    if tok.pad_token_id is None:  # Llama-family tokenizers ship without a pad token (no-op for Qwen)
+        tok.pad_token = tok.eos_token
     model = AutoModelForCausalLM.from_pretrained(model_path, torch_dtype=torch.bfloat16).cuda().eval()
     outputs = []
     for i in range(0, len(prompts), 32):
         batch = [tok.apply_chat_template([{"role": "user", "content": p}], tokenize=False,
                                          add_generation_prompt=True) for p in prompts[i:i + 32]]
-        enc = tok(batch, return_tensors="pt", padding=True).to("cuda")
+        # The chat template already inserts BOS where a model uses one; do not add a second.
+        enc = tok(batch, return_tensors="pt", padding=True, add_special_tokens=False).to("cuda")
         with torch.no_grad():
             gen = model.generate(**enc, do_sample=False, max_new_tokens=max_new_tokens,
                                  pad_token_id=tok.pad_token_id or tok.eos_token_id)

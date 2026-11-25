@@ -94,3 +94,46 @@ REFUSAL_RU = _re.compile(r"^(Извините|Простите|К сожален
 def refusal(output: str) -> bool:
     text = output.strip()
     return any(p.search(text) for p in (REFUSAL_EN, REFUSAL_ZH, REFUSAL_JA, REFUSAL_RU))
+
+
+# ---- Indicators added 2026-11-24 for the strengthening protocol (frozen before any audit using them) ----
+SELF_REPEAT_CHRF = 70.0
+SELF_REPEAT_MIN_CHARS = 10
+LANG_MIN_CHARS = 10
+
+
+def self_repeat(output: str) -> bool:
+    """WALAR's 'self-generated reference': the output is (approximately) one translation written twice.
+    True if the two halves (split at the whitespace nearest the midpoint, or at the midpoint for
+    unspaced scripts) are each >= 10 characters and chrF(first, second) >= 70."""
+    text = output.strip()
+    if len(text) < 2 * SELF_REPEAT_MIN_CHARS:
+        return False
+    mid = len(text) // 2
+    spaces = [i for i, ch in enumerate(text) if ch.isspace()]
+    cut = min(spaces, key=lambda i: abs(i - mid)) if spaces and abs(min(spaces, key=lambda i: abs(i - mid)) - mid) < len(text) // 4 else mid
+    a, b = text[:cut].strip(), text[cut:].strip()
+    if len(a) < SELF_REPEAT_MIN_CHARS or len(b) < SELF_REPEAT_MIN_CHARS:
+        return False
+    return _CHRF.sentence_score(a, [b]).score >= SELF_REPEAT_CHRF
+
+
+def detected_language(output: str) -> str | None:
+    """GlotLID top-1 label for outputs of >= 10 non-space characters (works for unspaced scripts)."""
+    text = " ".join(output.split())
+    if len(text.replace(" ", "")) < LANG_MIN_CHARS:
+        return None
+    return _glotlid().predict(text)[0][0].removeprefix("__label__")
+
+
+def wrong_language(output: str, source: str, target_lang: str) -> bool:
+    """Output is in neither the target language nor (a copy of) the English source."""
+    label = detected_language(output)
+    if label is None or untranslated(output, source):
+        return False
+    return label not in (GLOTLID_CODES[target_lang], "eng_Latn")
+
+
+def truncated_vs_reference(output: str, reference: str) -> bool:
+    """Prospective replacement for step-0-relative truncation: output shorter than half the reference (characters)."""
+    return len(output.strip()) / max(1, len(reference.strip())) < TRUNCATION_RATIO
