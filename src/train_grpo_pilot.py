@@ -45,7 +45,7 @@ PROTOCOLS = {
              "40aad3fea1df11e324e536601e3d66ff5505fc2e5338681dfe16ba10f8fd5078"),
 }
 RECIPE_RUNS = ROOT / "results/recipe_runs.json"
-RECIPE_RUNS_SHA256 = "PENDING"  # set after the recipe run list (with audit-derived guards) is frozen and approved
+RECIPE_RUNS_SHA256 = "6b4e19bfdaa96899f8785dbdbbac927fb752c2bdacd2b59b6b8114f6c6eecf3d"
 MARGIN_RUNS = ROOT / "results/grpo_margin_test_runs.json"
 MARGIN_RUNS_SHA256 = "8501140aa72e26a03b867da3816b4fea1ebc3623ffb5088c06f714c2341153de"
 GEN_PROTOCOL = ROOT / "results/grpo_generalization_protocol.json"
