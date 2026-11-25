@@ -7,7 +7,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=160G
 #SBATCH --gres=gpu:1
-#SBATCH --time=01:15:00
+#SBATCH --time=01:45:00
 #SBATCH --output=artifacts/logs/RL_audit_ext_%A_%a.out
 # Extended audit (results/strengthening_protocol.json). Array index -> (policy, target), 5 policies x 5 targets.
 # The partition is set only because the lab's matrix QOS requires dw/dwmatrix (see BYU_ORC_AGENTS.md rule 3).
