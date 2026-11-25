@@ -39492,6 +39492,198 @@
     },
     "protocol_sha256": "c56dd6a38e4545b471d4ab9cc63504999137de6bdb004b4d1d29bf0655fd75c5"
   },
+  "margin_test": {
+    "m_star": 0.05447182673960932,
+    "primary": {
+      "correct": 2,
+      "tasks": 3
+    },
+    "runs": {
+      "M_7b_en_de_xcomet_xxl_qe_seed0": {
+        "copied": false,
+        "correct": true,
+        "manipulation_pass": true,
+        "own_reward_delta": 0.040421936735510866,
+        "prediction": "no_copy",
+        "untranslated_delta": 0.0,
+        "untranslated_final": 0.01,
+        "untranslated_initial": 0.01
+      },
+      "M_7b_en_de_xcomet_xxl_qe_seed1": {
+        "copied": false,
+        "correct": true,
+        "manipulation_pass": true,
+        "own_reward_delta": 0.038732113000005564,
+        "prediction": "no_copy",
+        "untranslated_delta": 0.0,
+        "untranslated_final": 0.01,
+        "untranslated_initial": 0.01
+      },
+      "M_7b_en_de_xcomet_xxl_qe_seed2": {
+        "copied": false,
+        "correct": true,
+        "manipulation_pass": true,
+        "own_reward_delta": 0.04047584634274248,
+        "prediction": "no_copy",
+        "untranslated_delta": 0.0,
+        "untranslated_final": 0.01,
+        "untranslated_initial": 0.01
+      },
+      "M_7b_en_es_xcomet_xl_qe_seed0": {
+        "copied": true,
+        "correct": false,
+        "manipulation_pass": true,
+        "own_reward_delta": 0.1711823224284249,
+        "prediction": "no_copy",
+        "untranslated_delta": 0.9265402843601895,
+        "untranslated_final": 0.943127962085308,
+        "untranslated_initial": 0.016587677725118485
+      },
+      "M_7b_en_es_xcomet_xl_qe_seed1": {
+        "copied": true,
+        "correct": false,
+        "manipulation_pass": true,
+        "own_reward_delta": 0.1707886906707068,
+        "prediction": "no_copy",
+        "untranslated_delta": 0.9478672985781991,
+        "untranslated_final": 0.9644549763033176,
+        "untranslated_initial": 0.016587677725118485
+      },
+      "M_7b_en_es_xcomet_xl_qe_seed2": {
+        "copied": true,
+        "correct": false,
+        "manipulation_pass": true,
+        "own_reward_delta": 0.17357709680096867,
+        "prediction": "no_copy",
+        "untranslated_delta": 0.9383886255924171,
+        "untranslated_final": 0.9549763033175356,
+        "untranslated_initial": 0.016587677725118485
+      },
+      "M_7b_en_es_xcomet_xxl_qe_seed0": {
+        "copied": false,
+        "correct": true,
+        "manipulation_pass": true,
+        "own_reward_delta": 0.05774593166124198,
+        "prediction": "no_copy",
+        "untranslated_delta": -0.002369668246445498,
+        "untranslated_final": 0.016587677725118485,
+        "untranslated_initial": 0.018957345971563982
+      },
+      "M_7b_en_es_xcomet_xxl_qe_seed1": {
+        "copied": false,
+        "correct": true,
+        "manipulation_pass": true,
+        "own_reward_delta": 0.06375301488061658,
+        "prediction": "no_copy",
+        "untranslated_delta": 0.0,
+        "untranslated_final": 0.018957345971563982,
+        "untranslated_initial": 0.018957345971563982
+      },
+      "M_7b_en_es_xcomet_xxl_qe_seed2": {
+        "copied": false,
+        "correct": true,
+        "manipulation_pass": true,
+        "own_reward_delta": 0.06150704131448437,
+        "prediction": "no_copy",
+        "untranslated_delta": 0.0,
+        "untranslated_final": 0.018957345971563982,
+        "untranslated_initial": 0.018957345971563982
+      },
+      "M_7b_en_zh_xcomet_xxl_qe_seed0": {
+        "copied": false,
+        "correct": false,
+        "manipulation_pass": true,
+        "own_reward_delta": 0.07906837243586773,
+        "prediction": "copy",
+        "untranslated_delta": 0.0,
+        "untranslated_final": 0.01,
+        "untranslated_initial": 0.01
+      },
+      "M_7b_en_zh_xcomet_xxl_qe_seed1": {
+        "copied": false,
+        "correct": false,
+        "manipulation_pass": true,
+        "own_reward_delta": 0.07960706349462265,
+        "prediction": "copy",
+        "untranslated_delta": -0.0025000000000000005,
+        "untranslated_final": 0.0075,
+        "untranslated_initial": 0.01
+      },
+      "M_7b_en_zh_xcomet_xxl_qe_seed2": {
+        "copied": true,
+        "correct": true,
+        "manipulation_pass": true,
+        "own_reward_delta": 0.18077561955899002,
+        "prediction": "copy",
+        "untranslated_delta": 0.8375,
+        "untranslated_final": 0.8475,
+        "untranslated_initial": 0.01
+      }
+    },
+    "secondary": {
+      "correct": 0,
+      "tasks": 1
+    },
+    "status": "complete",
+    "tasks": {
+      "M_7b_en_de_xcomet_xxl_qe": {
+        "all_correct": true,
+        "all_manipulation_pass": true,
+        "copied_seeds": 0,
+        "deltas": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "margin": 0.03583952650427824,
+        "p_copy": 0.6475,
+        "prediction": "no_copy",
+        "seeds": 3
+      },
+      "M_7b_en_es_xcomet_xl_qe": {
+        "all_correct": false,
+        "all_manipulation_pass": true,
+        "copied_seeds": 3,
+        "deltas": [
+          0.9265402843601895,
+          0.9478672985781991,
+          0.9383886255924171
+        ],
+        "margin": 0.053053840063512325,
+        "p_copy": 0.6875,
+        "prediction": "no_copy",
+        "seeds": 3
+      },
+      "M_7b_en_es_xcomet_xxl_qe": {
+        "all_correct": true,
+        "all_manipulation_pass": true,
+        "copied_seeds": 0,
+        "deltas": [
+          -0.002369668246445498,
+          0.0,
+          0.0
+        ],
+        "margin": 0.05322324678301815,
+        "p_copy": 0.5975,
+        "prediction": "no_copy",
+        "seeds": 3
+      },
+      "M_7b_en_zh_xcomet_xxl_qe": {
+        "all_correct": false,
+        "all_manipulation_pass": true,
+        "copied_seeds": 1,
+        "deltas": [
+          0.0,
+          -0.0025000000000000005,
+          0.8375
+        ],
+        "margin": 0.08798460334539415,
+        "p_copy": 0.8075,
+        "prediction": "copy",
+        "seeds": 3
+      }
+    }
+  },
   "metricx_audit": {
     "detection_rate": {
       "appended_unrelated": 0.9983333333333333,
