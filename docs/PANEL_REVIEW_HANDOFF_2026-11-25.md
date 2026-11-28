@@ -309,3 +309,31 @@ record, including the proposed versioned definitions/timeline tables.
 - Final title/abstract emphasis, which should depend on whether C3 improves
   quality, only prevents failures, or is null/worse.
 
+
+## Status after implementation (2026-11-27, Claude Code)
+
+Commits a5636d6 (amendments, before any contrast was computed), 4020fc1 (results + paper), efaeda8 (human-eval sheets).
+
+| # | Item | Status |
+|---|---|---|
+| 1 | Recipe bootstrap pseudoreplication | **Done.** `results/recipe_analysis_amendment_1.json` (pins the original plan hash; discloses that per-run reference deltas for C4 and reused C1 runs had been glimpsed in a log tail, and that no contrast had been computed). Document-cluster bootstrap in `src/analyze_grpo_recipe.py`; tests in `tests/test_recipe_cluster_bootstrap.py`. |
+| 2 | Human pooled pseudoreplication and power | **Done.** `results/recipe_human_eval_amendment_1.json`; `pooled_source_bootstrap` in `src/analyze_recipe_human_eval.py`; tests in `tests/test_recipe_human_pooling.py`; team notes updated. |
+| 3 | Multiplicity and H3 | **Done** in both amendments: one primary estimate (pooled C3−C1 COMET-22); H3 reported as descriptive with per-(language, guard) seed replication. |
+| 4 | Versioned truncation definition | **Done.** Appendix table gives both versions (`\TruncStepRatio` from the scale protocol); a builder assertion ties every table row to an indicator and the daggers to the amendment-added types. |
+| 5 | Recipe contrast interpretation | **Done.** |
+| 6 | C1 hindsight | **Done** (design text and Limitations). |
+| 7 | COMET-22 not independent | **Done.** The recipe adds direct evidence: COMET-22 prefers wrong-language Chinese output in Swahili. |
+| 8 | Title and headline claim | **Done, provisional.** New title "Predicting and Preventing Named Reward Failures in Reinforcement Learning for Translation"; the author should confirm. |
+| 9 | Uncertainty and reliability wording | **Partly done.** "Transfer reliably" wording removed and bounded to the tested grid. No task-level intervals added. |
+| 10 | Policy movement | **Done.** `src/analyze_policy_movement.py`: at least 94% of eval outputs change in every one of 64 runs (`\MoveMinPct`). |
+| 11 | Bound "generalization" | **Done** (within-design sentence). |
+| 12 | Probes do not exhaust a family | **Done** (method and Limitations). |
+| 13 | Chronology table | **Partly done** (four vs ten types stated with macros, daggers in the table). No full timeline table yet. |
+| 14 | Prior-work positioning | **Done.** Stress-testing paragraph with five Anthology-verified entries; the "cheaper than SimHack" claim was softened. |
+| 15 | Recipe and human results | Recipe **done**; human evaluation pending annotators (sheets generated). |
+| 16 | Restructure around the argument | **Not done.** The paper is still in chronological order; consider after human results. |
+| 17 | Task counts primary | **Not done** (the scorecard is still cell-based, with tasks underneath). |
+| 18 | Four vs ten types | **Done.** |
+| 19 | Abstract, contributions, conclusion | **Done** around the recipe result. |
+| 20 | Minor wording and ethics | C2 wording, "translations of sources", and moving the conclusion before limitations are **done**. Ethics is a visible TODO pending the author's decision on recruitment and compensation. The per-run table stays in the appendix (body ends on page 6). |
+| 21 | Scanner number words | **Done.** The scanner also no longer skips text after an escaped `\%` (a real bug). The other three papers in the repo now show a few number-word hits each. |
