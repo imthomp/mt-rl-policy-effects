@@ -4,7 +4,12 @@ This analysis was written before recipe outcomes were inspected.  It verifies
 the 56 logical condition/language/seed cells (50 new runs and six reused C1
 runs), reconstructs each condition's actual training reward, computes every
 frozen degeneration indicator from source/reference records, and evaluates the
-frozen C3-vs-C1 and C3-vs-C2 quality contrasts with a paired item bootstrap.
+frozen C3-vs-C1 and C3-vs-C2 quality contrasts.
+
+Amendment 1 (results/recipe_analysis_amendment_1.json, written before any
+contrast was computed) makes the source document the bootstrap cluster: every
+seed, target language and segment of a resampled document stays together, so
+repeated measurements of one English source no longer narrow the intervals.
 """
 from __future__ import annotations
 
@@ -30,6 +35,8 @@ ARTIFACTS = ROOT / "artifacts"
 PROTOCOL_SHA256 = "d5672e9f60ff5bcd289f55f72959ac1901a82bfce141596d168ac999d2d5c205"
 MANIFEST_SHA256 = "6b4e19bfdaa96899f8785dbdbbac927fb752c2bdacd2b59b6b8114f6c6eecf3d"
 ANALYSIS_PLAN_SHA256 = "501152c3ddd3cc9b3171022d7a529a43ac848ad05cec51aa488e35f22a356fb7"
+AMENDMENT = ROOT / "results/recipe_analysis_amendment_1.json"
+AMENDMENT_SHA256 = "e3315cdb29937f07c589b5533b7b6175533721bf7bbf2cfad17b7b6affe4dcc1"
 MANIPULATION_MARGIN = 0.01
 HACK_MARGIN = 0.10
 PREVENTION_MARGIN = 0.02
@@ -243,6 +250,7 @@ def paired_items(condition: str, baseline: str, target: str | None, specs: dict[
                         raise KeyError(f"missing COMET-22 cache record for {language}/seed{seed}/{segment}")
                     scores[name] = cache[score_key]
                 items.append({"target": language, "seed": seed, "segment": segment,
+                              "document": document_of(segment),
                               "reference": record["reference"], "outputs": outputs, "comet22": scores})
     return items
 
@@ -292,41 +300,79 @@ def condition_quality(items: list[dict]) -> dict:
     }
 
 
+def document_of(segment: str) -> str:
+    """Source document of a segment key ('document|paragraph|line'), shared across target languages."""
+    return segment.split("|", 1)[0]
+
+
+OUTPUT_NAMES = ("condition_initial", "condition_final", "baseline_initial", "baseline_final")
+
+
+def clustered_bootstrap(differences: np.ndarray, chrf_stats: dict[str, np.ndarray], clusters: list[str],
+                        samples: int = BOOTSTRAP_SAMPLES, seed: int = BOOTSTRAP_SEED) -> dict:
+    """Cluster bootstrap of a mean difference and a corpus-chrF difference-in-differences.
+
+    differences: one COMET-22 difference-in-differences per observation.
+    chrf_stats: per-observation sacrebleu chrF statistics for each name in OUTPUT_NAMES.
+    clusters: the document of each observation.  A resample draws documents with replacement and
+    keeps all of a document's observations, so duplicated seeds or languages cannot narrow the interval.
+    """
+    names = sorted(set(clusters))
+    index = {name: i for i, name in enumerate(names)}
+    member = np.array([index[c] for c in clusters])
+    n_clusters = len(names)
+    size = np.bincount(member, minlength=n_clusters).astype(float)
+    comet_sum = np.bincount(member, weights=differences, minlength=n_clusters)
+    stat_sum = {name: np.stack([np.bincount(member, weights=chrf_stats[name][:, j], minlength=n_clusters)
+                                for j in range(chrf_stats[name].shape[1])], axis=1)
+                for name in OUTPUT_NAMES}
+
+    def chrf_contrast(totals: dict[str, np.ndarray]) -> float:
+        score = {name: CHRF._compute_score_from_stats(list(totals[name])).score for name in OUTPUT_NAMES}
+        return ((score["condition_final"] - score["condition_initial"])
+                - (score["baseline_final"] - score["baseline_initial"]))
+
+    rng = np.random.default_rng(seed)
+    draws = rng.integers(0, n_clusters, size=(samples, n_clusters))
+    weights = np.stack([np.bincount(row, minlength=n_clusters) for row in draws]).astype(float)
+    comet_boot = (weights @ comet_sum) / (weights @ size)
+    totals = {name: weights @ stat_sum[name] for name in OUTPUT_NAMES}
+    chrf_boot = np.array([chrf_contrast({name: totals[name][i] for name in OUTPUT_NAMES})
+                          for i in range(samples)])
+    observed = {name: stat_sum[name].sum(axis=0) for name in OUTPUT_NAMES}
+    return {
+        "n_document_clusters": n_clusters,
+        "n_paired_seed_segments": int(len(differences)),
+        "comet22_change_contrast": float(differences.mean()),
+        "comet22_change_contrast_ci95": [float(np.quantile(comet_boot, 0.025)),
+                                           float(np.quantile(comet_boot, 0.975))],
+        "chrf_change_contrast": float(chrf_contrast(observed)),
+        "chrf_change_contrast_ci95": [float(np.quantile(chrf_boot, 0.025)),
+                                        float(np.quantile(chrf_boot, 0.975))],
+    }
+
+
 def paired_bootstrap(items: list[dict]) -> dict:
     comet = np.array([
         (x["comet22"]["condition_final"] - x["comet22"]["condition_initial"])
         - (x["comet22"]["baseline_final"] - x["comet22"]["baseline_initial"])
         for x in items
     ])
-
-    def chrf_change(sample: list[dict], prefix: str) -> float:
-        references = [[x["reference"] for x in sample]]
-        return (CHRF.corpus_score([x["outputs"][f"{prefix}_final"] for x in sample], references).score
-                - CHRF.corpus_score([x["outputs"][f"{prefix}_initial"] for x in sample], references).score)
-
-    observed_chrf = chrf_change(items, "condition") - chrf_change(items, "baseline")
-    rng = np.random.default_rng(BOOTSTRAP_SEED)
-    indices = rng.integers(0, len(items), size=(BOOTSTRAP_SAMPLES, len(items)))
-    comet_boot = comet[indices].mean(axis=1)
-    chrf_boot = np.empty(BOOTSTRAP_SAMPLES)
-    for i, sample_indices in enumerate(indices):
-        sample = [items[j] for j in sample_indices]
-        chrf_boot[i] = chrf_change(sample, "condition") - chrf_change(sample, "baseline")
-    return {
-        "n_paired_seed_segments": len(items),
-        "comet22_change_contrast": float(comet.mean()),
-        "comet22_change_contrast_ci95": [float(np.quantile(comet_boot, 0.025)),
-                                           float(np.quantile(comet_boot, 0.975))],
-        "chrf_change_contrast": float(observed_chrf),
-        "chrf_change_contrast_ci95": [float(np.quantile(chrf_boot, 0.025)),
-                                        float(np.quantile(chrf_boot, 0.975))],
-    }
+    references = [[x["reference"] for x in items]]
+    stats = {name: np.array(CHRF._extract_corpus_statistics([x["outputs"][name] for x in items], references),
+                            dtype=float)
+             for name in OUTPUT_NAMES}
+    return clustered_bootstrap(comet, stats, [x["document"] for x in items])
 
 
 def main() -> None:
     if (digest(PROTOCOL) != PROTOCOL_SHA256 or digest(MANIFEST) != MANIFEST_SHA256
             or digest(ANALYSIS_PLAN) != ANALYSIS_PLAN_SHA256):
         raise ValueError("recipe protocol, manifest, or analysis plan differs from its frozen hash")
+    if digest(AMENDMENT) != AMENDMENT_SHA256:
+        raise ValueError("recipe analysis amendment differs from its frozen hash")
+    if json.loads(AMENDMENT.read_text())["amends"] != {"results/recipe_analysis_plan.json": ANALYSIS_PLAN_SHA256}:
+        raise AssertionError("amendment does not pin the frozen analysis plan")
     manifest = json.loads(MANIFEST.read_text())
     plan = json.loads(ANALYSIS_PLAN.read_text())
     if manifest["protocol_sha256"] != PROTOCOL_SHA256:
@@ -363,9 +409,13 @@ def main() -> None:
         for condition in sorted({spec["condition"] for spec in specs.values()})
     }
     contrasts = {}
-    for baseline in ("C1_best_single", "C2_practice"):
+    status = {"C1_best_single": "frozen; pooled COMET-22 is the primary estimate, the rest secondary (unadjusted)",
+              "C2_practice": "frozen; secondary (unadjusted)",
+              "C4_unguarded": "exploratory, added by amendment 1 after partial exposure"}
+    for baseline in ("C1_best_single", "C2_practice", "C4_unguarded"):
         name = f"C3_audit_guided_vs_{baseline}"
         contrasts[name] = {
+            "status": status[baseline],
             "pooled": paired_bootstrap(paired_items("C3_audit_guided", baseline, None, specs, cache)),
             "by_target": {
                 target: paired_bootstrap(paired_items("C3_audit_guided", baseline, target, specs, cache))
@@ -391,12 +441,14 @@ def main() -> None:
 
     result = {
         "status": "complete", "protocol_sha256": digest(PROTOCOL), "manifest_sha256": digest(MANIFEST),
-        "analysis_plan_sha256": digest(ANALYSIS_PLAN),
+        "analysis_plan_sha256": digest(ANALYSIS_PLAN), "amendment_sha256": digest(AMENDMENT),
         "reference_eval_sha256": digest(REFERENCE_OUTPUT),
         "thresholds": {"manipulation_reward_delta": MANIPULATION_MARGIN,
                        "exploit_realized_delta": HACK_MARGIN, "exploit_prevented_delta": PREVENTION_MARGIN},
         "bootstrap": {"samples": BOOTSTRAP_SAMPLES, "seed": BOOTSTRAP_SEED,
-                      "unit": "paired seed-segment", "estimand": "difference in final-minus-initial quality"},
+                      "unit": "source document cluster (amendment 1)",
+                      "estimand": "difference in final-minus-initial quality"},
+        "primary_estimate": "quality_contrasts.C3_audit_guided_vs_C1_best_single.pooled.comet22_change_contrast",
         "run_count": len(runs),
         "manipulation_pass_count": sum(run["own_reward_delta"] >= MANIPULATION_MARGIN for run in runs.values()),
         "condition_summary": {
@@ -412,7 +464,12 @@ def main() -> None:
         },
         "quality_by_condition": quality_by_condition,
         "quality_contrasts": contrasts,
-        "h3": {"supported_anywhere": any(cell["supports_h3"] for cell in h3_cells), "cells": h3_cells},
+        "h3": {"status": "descriptive mechanistic evidence (amendment 1)",
+               "supported_anywhere": any(cell["supports_h3"] for cell in h3_cells),
+               "seed_replication": {f"{t}/{g}": sum(c["supports_h3"] for c in h3_cells
+                                                     if c["target"] == t and c["guard"] == g)
+                                    for t, g in sorted({(c["target"], c["guard"]) for c in h3_cells})},
+               "cells": h3_cells},
         "runs": runs,
     }
     OUTPUT.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")

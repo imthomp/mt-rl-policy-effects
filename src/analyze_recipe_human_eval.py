@@ -12,6 +12,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = ROOT / "results/recipe_human_eval_plan.json"
 PLAN_SHA256 = "30c0d1607d93065cc20646190c00acc2d4ce49d71435c28c2e6deef19ef27950"
+# Amendment 1 (written before any sheet or rating existed): the pooled analysis clusters by English source.
+AMENDMENT = ROOT / "results/recipe_human_eval_amendment_1.json"
+AMENDMENT_SHA256 = "ba2f420d2242426a98b6d0af0e59f32e0da5fb306c31eb96d01171eb4daebca5"
 MANIFEST = ROOT / "results/recipe_human_eval_manifest.json"
 OUT = ROOT / "artifacts/human_eval/recipe_aligned"
 RESULT = ROOT / "results/recipe_human_eval_result.json"
@@ -121,6 +124,29 @@ def bootstrap_difference(rows: list[dict], samples: int, seed: int) -> dict:
             "losses": int((values < 0).sum())}
 
 
+def pooled_source_bootstrap(rows: list[dict], samples: int, seed: int) -> dict:
+    """Pooled languages, resampling English sources: a drawn source brings every language's difference."""
+    by_source = defaultdict(list)
+    for row in rows:
+        by_source[row["segment_key"]].append(row["difference"])
+    if not by_source:
+        raise AssertionError("comparison has no paired ratings")
+    sources = sorted(by_source)
+    total = np.array([sum(by_source[s]) for s in sources], dtype=float)
+    count = np.array([len(by_source[s]) for s in sources], dtype=float)
+    values = np.array([row["difference"] for row in rows], dtype=float)
+    rng = np.random.default_rng(seed)
+    draws = rng.integers(0, len(sources), size=(samples, len(sources)))
+    weights = np.stack([np.bincount(d, minlength=len(sources)) for d in draws]).astype(float)
+    means = (weights @ total) / (weights @ count)
+    return {"n_sources": len(sources), "n_language_observations": len(rows),
+            "mean_difference": float(values.mean()),
+            "ci95": [float(np.quantile(means, 0.025)), float(np.quantile(means, 0.975))],
+            "wins": int((values > 0).sum()), "ties": int((values == 0).sum()),
+            "losses": int((values < 0).sum()),
+            "unit": "English source cluster (amendment 1)"}
+
+
 def agreement(annotators: list[dict]) -> dict:
     maps = [rating_maps(annotator)[0] for annotator in annotators]
     common = sorted(set(maps[0]) & set(maps[1]))
@@ -203,6 +229,10 @@ def analyze_language(annotators: list[dict], plan: dict) -> dict:
 def main() -> None:
     if digest(PLAN) != PLAN_SHA256:
         raise ValueError("recipe human-evaluation plan differs from its frozen hash")
+    if digest(AMENDMENT) != AMENDMENT_SHA256:
+        raise ValueError("recipe human-evaluation amendment differs from its frozen hash")
+    if json.loads(AMENDMENT.read_text())["amends"] != {"results/recipe_human_eval_plan.json": PLAN_SHA256}:
+        raise AssertionError("human-evaluation amendment does not pin the frozen plan")
     plan, manifest = json.loads(PLAN.read_text()), json.loads(MANIFEST.read_text())
     if manifest["plan_sha256"] != PLAN_SHA256:
         raise AssertionError("sheet manifest does not pin the frozen plan")
@@ -216,14 +246,15 @@ def main() -> None:
 
     pooled = {}
     for index, name in enumerate(COMPARISONS):
-        rows = [{"difference": row["difference"]} for language in languages.values()
-                for row in language["paired_rows"][name]]
-        pooled[name] = bootstrap_difference(rows, plan["analysis"]["bootstrap_resamples"],
+        rows = [row for language in languages.values() for row in language["paired_rows"][name]]
+        pooled[name] = pooled_source_bootstrap(rows, plan["analysis"]["bootstrap_resamples"],
                                             plan["analysis"]["bootstrap_seed"] + 100 + index)
     for language in languages.values():
         del language["paired_rows"]
     result = {"status": "complete", "plan_sha256": digest(PLAN),
               "manifest_sha256": digest(MANIFEST), "languages": languages,
+              "amendment_sha256": digest(AMENDMENT),
+              "contrast_roles": json.loads(AMENDMENT.read_text())["changes"]["multiplicity"],
               "pooled_supplementary": pooled}
     RESULT.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     ssot = json.loads(SSOT.read_text())

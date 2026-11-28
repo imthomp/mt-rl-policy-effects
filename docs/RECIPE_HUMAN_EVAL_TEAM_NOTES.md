@@ -8,4 +8,4 @@ Do not generate or modify sheets based on recipe outcomes. Do not replace source
 
 Record anonymous annotator ID, native language, English proficiency, author status, dates, missingness, and technical problems. If an author annotates, disclose that and preserve the independent annotator's scores separately.
 
-The primary analysis averages both annotators for each candidate and bootstraps paired documents. Report Spanish and Chinese separately before supplementary pooling. Hidden repeats assess consistency only; never silently exclude annotators or items.
+The primary analysis averages both annotators for each candidate and bootstraps paired documents. Report Spanish and Chinese separately before supplementary pooling; the pooled analysis resamples English sources, so both languages of a source stay together (results/recipe_human_eval_amendment_1.json). Pooling does not add independent sources: each pair of conditions still rests on 40 English sources. Hidden repeats assess consistency only; never silently exclude annotators or items.

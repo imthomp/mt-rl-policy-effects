@@ -1,0 +1,13 @@
+{
+  "amends": {
+    "results/recipe_human_eval_plan.json": "30c0d1607d93065cc20646190c00acc2d4ce49d71435c28c2e6deef19ef27950"
+  },
+  "written": "2026-11-27",
+  "reason": "An independent methods review (docs/PANEL_REVIEW_HANDOFF_2026-11-25.md, commit f408ad740b0d26f64055302802d9386224ea649c) found that the supplementary pooled analysis resamples Spanish and Chinese rows independently although both languages rate translations of the same English sources, and that the power note counts pooled languages as doubling the independent sources.",
+  "what_was_known_when_written": "No human-evaluation sheet had been generated or sent and no rating existed.",
+  "changes": {
+    "pooled_bootstrap_unit": "The supplementary pooled analysis resamples English sources (segment keys) with replacement and keeps both languages' within-source differences for a drawn source together. Language-specific analyses are unchanged and remain primary.",
+    "power_sensitivity": "Blocks and training seeds are assigned once per English source and shared by both languages, so each pair of conditions is compared on 40 independent English sources in total, not 80. Pooling languages adds a second measurement of each source and can reduce measurement noise, but the sensitivity bound stays at about 0.44 SD of the source-level paired difference (two-sided 5% alpha, 80% power, normal approximation). These are sensitivity calculations, not guaranteed power.",
+    "multiplicity": "The primary contrast is C3_audit_guided minus C1_best_single on raw scores, reported separately for Spanish and Chinese. C3 minus C2 is secondary; C3 minus C4 (mechanistic) and the auxiliary contrasts are exploratory; z-normalized scores and the pooled analysis are sensitivity analyses. No multiplicity adjustment is applied, and every non-primary interval is labelled unadjusted."
+  }
+}

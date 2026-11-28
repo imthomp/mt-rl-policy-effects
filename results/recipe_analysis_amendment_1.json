@@ -1,0 +1,22 @@
+{
+  "amends": {
+    "results/recipe_analysis_plan.json": "501152c3ddd3cc9b3171022d7a529a43ac848ad05cec51aa488e35f22a356fb7"
+  },
+  "written": "2026-11-27",
+  "reason": "An independent methods review (three reviewer agents plus verification) found that the frozen bootstrap unit, a (seed, segment) record, treats repeated measurements of the same English source as independent: both seeds translate the same sources, and the pooled estimate repeats the same source documents across target languages. Intervals would be too narrow. The review is recorded in docs/PANEL_REVIEW_HANDOFF_2026-11-25.md, committed as f408ad740b0d26f64055302802d9386224ea649c at 2026-11-25T18:18:12-07:00, before any recipe outcome was scored.",
+  "what_was_known_when_written": {
+    "frozen_contrasts": "Never computed. The frozen analysis job (15721318) timed out inside the chrF bootstrap before writing results/grpo_recipe_result.json, so no C3-vs-C1 or C3-vs-C2 contrast, no indicator rate and no H3 cell had been computed or seen.",
+    "per_run_reference_scores": "eval_grpo_reference.py had finished (2026-11-26 02:40) and printed per-run final-minus-step-0 COMET-22 and chrF to artifacts/logs/RL_recipe_eval_15721318.out. Before writing this amendment, the agent writing it read the last 14 such lines: C4_unguarded for en-sw, en-zh, en-zu and en-es (both seeds), and reused C1 runs for en-zh, en-de, en-ja and en-ru. No C3 per-run line was read.",
+    "consequence": "The resampling-unit change was specified in the pre-outcome review and does not depend on these lines; it changes interval width only. The primary-endpoint designation below picks the estimate the frozen plan already lists first (pooled, COMET-22); it is disclosed as written after the partial exposure above."
+  },
+  "changes": {
+    "bootstrap_unit": "Source document cluster. The document is the first '|' field of segment_key, which names the same English document in every target language. Each resample draws documents with replacement (as many as there are distinct documents in the estimate) and keeps every seed, target language and segment of a drawn document together. Language-specific estimates resample the documents of that language; the pooled estimate resamples documents across languages.",
+    "unchanged": "Estimands, point estimates, 2000 resamples, seed 20261125, percentile 95% intervals, thresholds, manipulation check and run accounting are unchanged.",
+    "reporting": "Every contrast reports the number of document clusters and the number of seed-segment observations.",
+    "primary_endpoint": "The single primary estimate is the pooled C3_audit_guided-vs-C1_best_single difference in final-minus-initial COMET-22. Its chrF counterpart, every language-specific estimate, and all C3-vs-C2 estimates are secondary. No multiplicity adjustment is applied; secondary intervals are labelled unadjusted.",
+    "h3": "The frozen H3 rule is evaluated exactly as written, but it is reported as descriptive mechanistic evidence, because it succeeds if any one of many language-seed-guard cells passes. Alongside it, the scorer reports for each (language, guard) how many of the two seeds pass, also descriptively.",
+    "c1_disclosure": "C1 (MetricX-24) was chosen as the completed safe-called reward with the largest observed COMET-22 gain, and six of its cells reuse earlier runs (results/recipe_protocol.json). The C3-vs-C1 contrast is therefore an efficacy comparison against an outcome-informed baseline; C3-vs-C2 and the H3 comparison of C3 with C4 are the fully prospective comparisons.",
+    "exploratory_c3_vs_c4_quality": "A C3_audit_guided-vs-C4_unguarded quality contrast (the total effect of the guard package on quality), computed exactly like the frozen contrasts. It was not in the frozen plan and is added after the partial exposure disclosed above, so it is labelled exploratory."
+  },
+  "implementation_note": "The chrF bootstrap now sums per-sentence chrF statistics (sacrebleu CHRF._extract_corpus_statistics) over the resampled items, which equals sacrebleu corpus chrF exactly and replaces a per-resample recomputation that did not finish within six hours."
+}
