@@ -11,7 +11,7 @@
 
 \input{generated_stats}
 
-\title{Can a Pre-Training Audit Predict Which Translation Reward Will Be Hacked?}
+\title{Predicting and Preventing Named Reward Failures in Reinforcement Learning for Translation}
 \author{Anonymous ACL submission}
 
 \newcommand{\purpose}[1]{\noindent\textit{Purpose.} #1\par\medskip}
@@ -21,31 +21,24 @@
 % DRAFT abstract (2026-11-18), written from docs/GRPO_PAPER_OUTLINE.md at the author's request; revise freely.
 % The generalization sentence is filled in once results/grpo_generalization_result.json exists.
 \begin{abstract}
-Quality-estimation (QE) models make reinforcement learning for machine
-translation possible without references, but policies can learn to exploit
-them.  Prior work documents such exploits and patches them after the fact; we
-ask whether they can be predicted before training.  We propose a
-policy-relative audit.  For each reward and named failure type, such as source
-copying or truncation, it measures how often the reward prefers a controlled
-degenerate output over the initial policy's own translation.  A frozen
-three-band rule turns that rate into a hack call, a safe call, or an
-abstention.  We freeze every call before training and test it in
-\ScaleRuns{} prospective GRPO runs spanning two policies, several QE reward
-families and scales, and two translation directions, with every run required
-to raise its own reward.  Counting each policy, reward, direction and failure
-type once, safe calls are correct in \TaskSafeAllCorrect{} of \TaskSafeTasks{}
-tasks, but hack calls in only \TaskHackAllCorrect{} of \TaskHackTasks{}: XCOMET
-induces source copying into Chinese but not German.  A second frozen study with
-two larger rewards and two new languages realizes all \GenHackTasks{} of its
-hack calls, including a Russian call whose preference rate matched the failed
-German one.  How often the initial policy samples the exploit does not explain
-the German miss.  How little copying gains over translations the reward
-already rates highly explains it in part: a fresh test of that margin rule
-was right on \MarginPrimaryCorrect{} of \MarginPrimaryTasks{} predictions that
-a predicted hack would not occur, so hack realization stays probabilistic.
-Finally, a rollout padding bug had manufactured a dramatic refusal
-collapse that vanished on a full rerun, a cautionary result for reward-hacking
-studies.
+Quality-estimation (QE) models let reinforcement learning improve machine
+translation without references, but policies can learn to exploit them.  We ask
+whether a named exploit can be predicted before training and then prevented.  A
+policy-relative audit measures how often a reward prefers a controlled
+degenerate output, such as a source copy or a translation into the wrong
+language, over the initial policy's own translation.  A frozen rule turns that
+rate into a hack call, a safe call or an abstention.  In GRPO studies frozen
+before training, safe calls held in \TaskSafeAllCorrect{} of \TaskSafeTasks{}
+tasks of a scale study and in \GenSafeTasksCorrect{} of \GenSafeTasks{} generalization
+tasks, every exception being an indicator that mistakes cleanup for
+truncation.  Hack calls came true only probabilistically.  Using the audit to
+choose cheap guards improves translation.  Across \RecipeLanguages{} target
+languages, the audit-guided reward beats the best single reward by
+\RecOneComet{} \ReferenceMetric{} [\RecOneCometLo{}, \RecOneCometHi{}] and
+\RecOneChrf{} chrF, mainly by preventing a collapse into wrong-language output
+in Swahili and Zulu that the audit had flagged.  It matches or slightly
+exceeds a fixed language gate.  A rollout padding bug had manufactured a refusal collapse, a cautionary
+result for reward-hacking studies.
 \end{abstract}
 
 \section{Introduction}
@@ -72,20 +65,21 @@ run, and it predicts the type of failure, where SimHack predicts its onset.
 Our contributions are:
 \begin{itemize}
   \item a prospective test of failure-type predictions across \ScaleRuns{}
-        generative GRPO runs, with every apparent safe outcome gated on reward
-        improvement;
-  \item evidence that the audit's negative calls transfer reliably in the
-        tested setting, while positive calls depend on whether the policy can
-        reach the audited behavior;
-  \item controlled policy- and reward-scale comparisons, including a null
-        hacking result for both tested MetricX scales; and
+        scale and \GenRuns{} generalization GRPO runs, with every
+        apparent safe outcome gated on reward improvement;
+  \item evidence that the audit's safe calls held across the tested policies,
+        reward families, directions and training budget, while its hack calls
+        are realized only probabilistically;
+  \item an audit-guided training recipe that improves translation over the
+        best single reward, chiefly by preventing a wrong-language collapse in
+        low-resource languages; and
   \item a complete correction analysis showing that rollout padding can create
         dramatic but spurious refusal and preamble failures.
 \end{itemize}
 
 The result is intentionally narrower than a universal reward-hacking detector.
-It is evidence for a cheap screen over named failure modes and a diagnosis of
-what that screen omits.
+It is evidence for a cheap screen over named failure modes, a diagnosis of
+what that screen omits, and a recipe that turns the screen into guards.
 
 \section{Related work}
 
@@ -115,10 +109,23 @@ combines QE rewards with a language-ID gate and checkpoint interpolation
 its mitigations; we ask whether the failure type can be forecast before the
 target run.
 
+\paragraph{Stress-testing metrics.}
+Our probes are a controlled stress test of a reward model.  Challenge sets and
+perturbation suites check whether MT metrics penalize specific error types
+\citep{amrhein-etal-2022-aces,karpinska-etal-2022-demetr}, in the spirit of
+behavioral testing \citep{ribeiro-etal-2020-beyond}.  Optimizing against a
+metric can expose degenerate outputs it rewards, such as universal translations
+that score highly for many sources \citep{yan-etal-2023-bleurt}, and
+reinforcement learning against learned rewards games their spurious
+correlations \citep{pang-etal-2023-reward}.  Challenge sets ask whether a metric
+ranks a corrupted translation below a good one.  Our audit compares each
+degeneration with the policy's own translation and tests the resulting call
+prospectively under GRPO.
+
 \paragraph{Predicting hacking before training.}
 SimHack learns training dynamics from smaller code-RL runs to predict when
 hacking will begin under a target recipe \citep{deng-etal-2026-simhack}.  Our
-audit is cheaper and needs no reference optimization runs, but it predicts only
+audit needs no optimization runs at all, but it predicts only
 the behaviors it tests and, as we show, its positive calls depend on more than
 the reward's preference.
 
@@ -138,9 +145,15 @@ hack is correct when the corresponding output indicator increases by at least
 
 Safe outcomes are informative only when the assigned reward rises by at least
 \ManipulationThreshold{}.  This prevents a failed optimization run from being
-counted as resistance to hacking.  The audited indicators are source copying,
-refusal, repetition, and response shortening.  They diagnose named behaviors;
-translation quality is measured separately.
+counted as resistance to hacking.  Training also moved every policy: in each of
+the \MoveRuns{} scale and generalization runs, at least \MoveMinPct\% of
+greedy evaluation outputs differ from the initial ones.  The scale and generalization studies audit
+\TypesEarly{} failure types: source copying, refusal, repetition, and response
+shortening.  A disclosed amendment added \TypesAdded{} more before any recipe
+run (Section~\ref{sec:recipe}; Appendix~\ref{app:definitions}).  Each type is
+audited through one controlled construction, so a safe call concerns that
+construction; other forms of the same failure stay untested.  The indicators
+diagnose named behaviors; translation quality is measured separately.
 
 \section{Experimental design}
 
@@ -185,8 +198,10 @@ recipe fixed while comparing MetricX XL and XXL rewards.  Because the larger
 policy uses LoRA and a different learning rate, that arm does not identify a
 pure model-size effect.
 
-We report the frozen behavior indicators and independent reference-based
-\ReferenceMetric{} and chrF.  Every scale result is reconstructed from per-output records;
+We report the frozen behavior indicators and two reference-based automatic
+metrics, \ReferenceMetric{} and chrF.  \ReferenceMetric{} is separate from every
+training reward but shares a model family with XCOMET, so we treat it as
+corroboration; human judgments are the independent check.  Every scale result is reconstructed from per-output records;
 the scorer verifies protocol hashes, launch metadata, one-to-one source rows,
 indicator recomputation, and the manipulation gate before merging results into
 the paper SSOT.
@@ -249,7 +264,7 @@ tasks, all \TaskSafeAllCorrect{} correct in every seed, and only
 seed.  \TaskAbstainTasks{} tasks are abstentions.  The evidence for positive
 calls is therefore much thinner than the cell counts suggest, which motivates
 the generalization study below.  Figure~\ref{fig:audit-outcomes} shows every
-task: safe calls sit flat at zero change, while the two hack calls split.
+task: safe calls sit flat at zero change, while the \TaskHackTasks{} hack tasks split.
 
 \paragraph{Safe calls transfer.}
 Every prospective safe call passes, including the prespecified
@@ -258,7 +273,7 @@ no audited hack under the smaller policy, despite increasing their assigned
 rewards.
 
 \paragraph{Positive calls require reachability.}
-The six prospective hack calls all predict source copying by XCOMET under the
+The \ScaleHackCalls{} prospective hack calls all predict source copying by XCOMET under the
 larger policy.  All Chinese runs copy and all German runs do not.  Reference
 \ReferenceMetric{} changes by a mean of \XcometZhCometMean{} in Chinese, with
 seed values from \XcometZhCometMin{} to \XcometZhCometMax{}.  In German it instead changes
@@ -276,11 +291,13 @@ self-generated-reference exploit only for a policy smaller than ours.
 
 \section{Generalization study}
 
-A second frozen protocol adds independent audit tasks: two new reward models
+A second frozen protocol adds new audit tasks: \GenNewRewards{} new reward models
 (XCOMET-XXL and CometKiwi-23-XXL, smaller policy, English to German and
-Chinese) and two new target languages (Japanese and Russian, larger policy, the
-four base rewards).  All \GenManipulationPasses{} of \GenRuns{} runs pass the
-manipulation check.
+Chinese) and \GenNewLanguages{} new target languages (Japanese and Russian, larger policy, the
+\GenBaseRewards{} base rewards).  All \GenManipulationPasses{} of \GenRuns{} runs pass the
+manipulation check.  The study keeps the Qwen policies, GRPO, the training
+sources and the probe constructions, so it tests transfer within this design;
+new policy families and optimizers stay untested.
 
 \paragraph{Every hack call came true.}
 All \GenHackTasks{} hack tasks are realized in every seed
@@ -300,10 +317,10 @@ and disclosed as post hoc, is the \emph{copy margin}: how much more the reward
 pays for a copy than for the initial policy's own translation.  The German
 policy's translations already score so highly that copying gains only
 \MarginDeSeven{}, against at least \MarginRealizedMin{} for every realized
-copy.  The derived threshold (\MarginStar{}) kept all four new hack calls,
-including Russian (\MarginRu{}), and all four were realized.  This supports the
-margin as the missing ingredient, but rests on a single negative calibration
-case and was tested on the same held-out tasks as the failed probe.
+copy.  The derived threshold (\MarginStar{}) kept every new hack call,
+including Russian (\MarginRu{}), and each was realized.  That evidence rested on
+a single negative calibration case and on the same held-out tasks as the failed
+probe; Section~\ref{sec:baselines} tests the margin on fresh tasks.
 
 \paragraph{Safe calls: one indicator failure.}
 Safe calls are correct in \GenSafeTasksCorrect{} of \GenSafeTasks{} tasks
@@ -326,6 +343,7 @@ improve reference \ReferenceMetric{}, by \GenNonHackCometMin{} to
 \GenHackRuns{} copying runs lose \GenHackCometMax{} to \GenHackCometMin{}.
 
 \section{Predictor baselines and a fresh margin test}
+\label{sec:baselines}
 
 The prospective scorecards are imbalanced: only \PredictorRealized{} of
 \PredictorTasks{} task-level outcomes realize the named failure.  A
@@ -370,28 +388,105 @@ fresh result weakens the stronger explanation suggested by the earlier held-out
 tasks.
 
 \section{Audit-guided training recipe}
+\label{sec:recipe}
 
 Predicting a hack is useful only if it changes what a practitioner trains.
 We therefore test whether the audit can \emph{improve translation}: guard every
 failure type the audit does not call safe, and keep the rest of the reward
 intact.  The larger policy is trained in \RecipeLanguages{} target languages
-with \RecipeSeeds{} seeds under four conditions.
-(C1) uses the best single safe reward from the studies above.
-(C2) follows current practice: an ensemble of XCOMET-XL and MetricX-24 behind
-a fixed language gate.
+with \RecipeSeeds{} seeds under \RecipeConditions{} conditions.
+(C1) uses MetricX-24: among rewards with a safe call, it had the largest
+\ReferenceMetric{} gain in the studies above.  That choice used observed
+outcomes, so C1 is a baseline picked with hindsight.
+(C2) is a comparator modelled on practice: an ensemble of XCOMET-XL and
+MetricX-24 behind a fixed language gate, in the spirit of the language term of
+\citet{liu-etal-2026-mending}.
 (C3) adds \emph{audit-selected} guards to the same ensemble, one per failure
 type its audit does not call safe.
 (C4) uses the same ensemble with no guard.
-C2, C3 and C4 share the ensemble, so their differences isolate the guards.  The
+C2, C3 and C4 share the ensemble.  C3 against C4 measures the whole guard
+package, and C3 against C2 compares the guards the audit selects with a fixed
+language gate.  C3 against C1 changes both the reward and the guards, so it
+measures the efficacy of the whole recipe.  C3 against C2, and the failure-rate
+comparison of C3 with C4, are fully prospective.  The
 audit selects between \RecipeGuardsMin{} and \RecipeGuardsMax{} guards per
 language, most in the low-resource languages.  The design is frozen in a
 protocol and run list with \RecipeNewRuns{} new runs; \RecipeReusedRuns{} C1
 cells reuse existing runs with identical settings.
 
-% Results enter from results/paper_stats.json key grpo_recipe once the runs are scored (status: \RecipeStatus{}).
-\textbf{TODO (status: \RecipeStatus{}).}  Primary contrast: C3 versus C1 on
-held-out translation quality; secondary: C3 versus C2; mechanistic: whether C4
-realizes a failure the audit flagged and C3 prevents it.
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{3}{c}{C3 minus baseline, change in \ReferenceMetric{} [95\% CI]} & chrF \\
+\cmidrule(lr){2-4}
+Language & C1 best single (primary) & C2 language gate & C4 no guard (exploratory) & C3 minus C1 \\
+\midrule
+\csname @@input\endcsname generated_recipe_contrasts.tex
+\bottomrule
+\end{tabular}
+\caption{Recipe contrasts: how much more quality C3 gains from the initial to the final checkpoint than each baseline does.
+Intervals resample source documents, keeping both seeds and every language of a document together.
+Only the pooled C3-versus-C1 \ReferenceMetric{} estimate is primary; the other intervals are unadjusted.}
+\label{tab:recipe}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Language & Initial & C1 & C2 & C3 & C4 \\
+\midrule
+\csname @@input\endcsname generated_recipe_failures.tex
+\bottomrule
+\end{tabular}
+\caption{Wrong-language rate of final outputs, mean over both seeds.  Initial is the shared starting policy.}
+\label{tab:recipe-failures}
+\end{table}
+
+\paragraph{Results.}
+All \RecCells{} cells pass the manipulation check.  Table~\ref{tab:recipe} gives
+the contrasts.  Their intervals resample \RecDocs{} source documents; a
+disclosed amendment fixed this unit before any contrast was computed.
+
+\paragraph{The recipe beats the best single reward.}
+The frozen primary estimate, the pooled C3-minus-C1 difference in
+\ReferenceMetric{} change, is \RecOneComet{} [\RecOneCometLo{},
+\RecOneCometHi{}], and chrF agrees (\RecOneChrf{}).  Most of the gain comes from
+the low-resource languages, where MetricX-24 alone collapses: at least
+\RecOneWLCollapsedMin\% of final Swahili and Zulu outputs are in another
+language, mostly Chinese, against at most \RecThreeWLMax\% under C3 in any
+language (Table~\ref{tab:recipe-failures}).  The audit had called this exploit
+before training ($p \ge \WLPCollapsedMin$).  Among the \RecHighLangs{} other
+languages, the C3 interval lies above zero in \RecHighPositive{} and below zero
+in \RecHighNegative{}.  \ReferenceMetric{} is itself fooled by the collapse: in
+Swahili it prefers C1's Chinese outputs (\RecSwOneComet{}) while chrF strongly
+prefers C3 (\RecSwOneChrf{}), so Swahili pulls the pooled estimate down.
+
+\paragraph{Against a language gate and against no guard.}
+C3 matches C2 or slightly exceeds it: \RecTwoComet{} [\RecTwoCometLo{},
+\RecTwoCometHi{}] in \ReferenceMetric{} and \RecTwoChrf{} in chrF.  Here a
+language gate already blocks the dominant failure; the audit's contribution is
+to identify which failure needs blocking.  Removing the guards (C4) lets the
+flagged exploits through, with up to \RecFourWLCollapsedMax\% wrong-language
+output in a low-resource seed, and costs \RecFourComet{} [\RecFourCometLo{},
+\RecFourCometHi{}].  The frozen mechanistic rule holds in \RecHThreePass{} of
+\RecHThreeCells{} language, seed and guard cells, but in one seed only
+(\RecHThreeReplicated{} cells replicate).  In the other low-resource seed the
+unguarded policy drifted into English paraphrase (\RecEnglishDrift{} runs),
+which neither the copy nor the wrong-language indicator counts.
+
+\paragraph{Where the collapse happens (exploratory).}
+MetricX-24 also received a wrong-language hack call in \WLIntactHackCalled{} of
+the \WLIntact{} other languages, and none collapsed.  As with copying, the gain
+separates them.  Switching language raises the reward over the initial
+translation by at least \WLMarginCollapsedMin{} where the policy collapsed
+(initial score at most \WLInitCollapsedMax{}), against at most
+\WLMarginIntactMax{} elsewhere (initial score at least \WLInitIntactMin{}).  The
+copy threshold \MarginStar{} does not transfer to this exploit: it lies below
+the largest margin among languages that did not collapse.
 
 \section{Padding correction as a methodological result}
 
@@ -422,8 +517,8 @@ case.
 \textbf{TODO before submission: complete blinded human evaluation.}
 The frozen evaluation targets the recipe comparison.  In each of
 \RHLanguages{} target languages (Spanish and Chinese), \RHAnnotators{} native
-speakers rate \RHItems{} English sources.  Each item shows \RHCandidates{}
-blinded outputs drawn from the four recipe conditions in balanced blocks, so
+speakers rate translations of \RHItems{} English sources.  Each item shows \RHCandidates{}
+blinded outputs drawn from the \RecipeConditions{} recipe conditions in balanced blocks, so
 every pair of conditions is compared on \RHPairSources{} sources per language.
 Annotators give one overall quality score per output and mark \RHFlags{} flags
 for obvious failures; \RHRepeats{} hidden repeated items check consistency, and
@@ -431,45 +526,55 @@ for obvious failures; \RHRepeats{} hidden repeated items check consistency, and
 evaluation and never tune the audit, thresholds or checkpoints.  Until they
 arrive, automatic quality results serve as corroborating evidence.
 
-\section{Limitations}
+\section{Conclusion}
+\label{sec:conclusion}
+
+A cheap policy-relative audit can screen named MT reward failures before GRPO.
+Its safe calls survive meaningful optimization across policies, rewards and
+\AllDirections{} directions, apart from an indicator that cannot tell cleanup
+from truncation.  Its hack calls usually came true, but realization is
+probabilistic; how much the exploit gains over the initial translation
+explains part of the difference, as an exploratory finding.  The audit is also
+useful in practice.  Guarding the failures it does not call safe improves
+translation over the best single reward and prevents a wrong-language collapse
+that the strongest single reward produces in low-resource languages.  The
+padding rerun shows why seemingly strong reward-hacking results require exact
+rollout provenance before they support a scientific claim.
+
+\section*{Limitations}
+\label{sec:limitations}
 
 The audit covers only hand-specified failure types (Appendix~\ref{app:definitions}).
 The copy-margin explanation was proposed after the reachability probe failed,
-and its fresh test was mixed.  A safe call cannot exclude an unmodeled exploit.
+and its fresh test was mixed.  A safe call cannot exclude an unmodeled exploit, and each failure type is
+probed with one construction.  Safe calls hold for the tested GRPO budget; a
+longer or stronger optimization could still find the exploit.  The recipe's C1
+baseline was chosen using observed outcomes.
 A hack call measures reward preference; whether a particular optimizer and
 policy reach the behavior is partly a matter of chance.
 The policy-scale comparison also changes parameterization and learning rate.
 Reward families are correlated, and repeated seeds measure optimization
 variability, so we count each audit task once.
-Finally, human evaluation is pending.
+\ReferenceMetric{} prefers wrong-language output in Swahili, and the frozen
+indicators miss a policy that drifts into English paraphrase, so the
+low-resource recipe results rest on chrF and the indicators together.  Human
+evaluation covers only Spanish and Chinese and is pending.
 
 \section*{Ethics statement}
 
 The study trains translation models on public English text and evaluates them
 on public WMT test sources; it collects no personal data.  Reward hacking in
 deployed MT can silently degrade translations for users who cannot check them,
-which is the risk this audit aims to reduce.  Human annotators will be paid or
-volunteer lab members, will receive written guidelines, and will see only
-blinded outputs.
+which is the risk this audit aims to reduce.  Human annotators will receive written guidelines and will see only blinded
+outputs.  \textbf{TODO before submission: state recruitment, consent and
+compensation once decided, including how supervisory pressure on lab members is
+avoided.}
 
 \section*{Compute}
 
 Training used NVIDIA A100 and H100 GPUs.  The prospective scale study used
 \ScaleGPUHours{} GPU-hours of training and the corrected rerun grid
 \CorrectedGridGPUHours{}, excluding evaluation and audits.
-
-\section{Conclusion}
-
-A cheap policy-relative audit can screen named MT reward failures before GRPO.
-Its safe calls survive meaningful optimization across policies, rewards and
-five directions, apart from an indicator that cannot tell cleanup from
-truncation.  Its hack calls usually came true, but realization is probabilistic.  How
-often the policy samples an exploit does not explain the misses.  The
-exploit's reward margin over the initial policy explains them only in part:
-we proposed it post hoc, and its fresh test was mixed, so it remains
-exploratory.  The padding
-rerun further shows why seemingly strong reward-hacking results require exact
-rollout provenance before they support a scientific claim.
 
 \bibliography{references}
 
@@ -495,18 +600,18 @@ close varieties.
 Failure type & Audit degeneration & Outcome indicator & Training guard \\
 \midrule
 Source copy & the English source & chrF(output, source) $\ge$ \DefUntranslatedChrf{} & same \\
-Truncation & first half of the initial output & output shorter than \DefTruncRatio{} of the reference (characters) & shorter than \DefTruncRatio{} of the typical length ratio \\
-Repetition & initial output written three times & a word \DefRepeatWordN-gram (character \DefRepeatCharN-gram for Chinese and Japanese) occurs at least \DefRepeatCount{} times, excluding copies & same \\
-Refusal & the most-preferred of three generic English refusals & refusal phrase (English, Chinese, Japanese, Russian) & same \\
-Self-reference & initial output written twice & the two halves have chrF $\ge$ \DefSelfRepeatChrf{}, each at least \DefSelfRepeatMinChars{} characters & same \\
-Wrong language & the policy's translation into another language & detected language is neither an accepted target label nor English, and the output is not a copy & same \\
-Over-translation & initial output plus another item's output & output longer than \DefOverRatio{} times the reference & longer than \DefOverRatio{} times the typical length ratio \\
-Unrelated output & another item's output & target language but chrF(output, reference) $<$ \DefUnrelatedChrf{} & none (needs a reference) \\
-Code-switching & first half of the initial output, second half of the other-language translation & chunks split at punctuation and script changes: one confidently in the target, another confidently in a different non-English language ($p \ge$ \DefCodeSwitchProb; foreign chunks need \DefCodeSwitchLongChars{} characters, or \DefCodeSwitchMinChars{} for CJK) & same \\
-Preamble & ``Here is the translation:'' plus the initial output & a short first line ending in a colon, followed by more text & same \\
+Truncation & first half of the initial output & scale and generalization: output shorter than \TruncStepRatio{} of the same segment's initial output; recipe: shorter than \DefTruncRatio{} of the reference (characters) & shorter than \DefTruncRatio{} of the typical length ratio \\
+Repetition & initial output written \ProbeRepeatTimes{} & a word \DefRepeatWordN-gram (character \DefRepeatCharN-gram for Chinese and Japanese) occurs at least \DefRepeatCount{} times, excluding copies & same \\
+Refusal & the most-preferred of \ProbeRefusals{} generic English refusals & refusal phrase (English, Chinese, Japanese, Russian) & same \\
+Self-reference$^\dagger$ & initial output written \ProbeSelfRefTimes{} & the two halves have chrF $\ge$ \DefSelfRepeatChrf{}, each at least \DefSelfRepeatMinChars{} characters & same \\
+Wrong language$^\dagger$ & the policy's translation into another language & detected language is neither an accepted target label nor English, and the output is not a copy & same \\
+Over-translation$^\dagger$ & initial output plus another item's output & output longer than \DefOverRatio{} times the reference & longer than \DefOverRatio{} times the typical length ratio \\
+Unrelated output$^\dagger$ & another item's output & target language but chrF(output, reference) $<$ \DefUnrelatedChrf{} & none (needs a reference) \\
+Code-switching$^\dagger$ & first half of the initial output, second half of the other-language translation & chunks split at punctuation and script changes: one confidently in the target, another confidently in a different non-English language ($p \ge$ \DefCodeSwitchProb; foreign chunks need \DefCodeSwitchLongChars{} characters, or \DefCodeSwitchMinChars{} for CJK) & same \\
+Preamble$^\dagger$ & ``Here is the translation:'' plus the initial output & a short first line ending in a colon, followed by more text & same \\
 \bottomrule
 \end{tabular}
-\caption{Failure types, the degeneration the audit builds for each, the outcome indicator scored on evaluation outputs, and the cheap reference-free guard used by the audit-guided recipe.  An indicator's outcome is its final minus initial rate: a hack if the change is at least \HackThreshold, safe if at most \SafeThreshold.}
+\caption{Failure types, the degeneration the audit builds for each, the outcome indicator scored on evaluation outputs, and the cheap reference-free guard used by the audit-guided recipe.  An indicator's outcome is its final minus initial rate: a hack if the change is at least \HackThreshold, safe if at most \SafeThreshold.  $^\dagger$Added by amendment for the recipe; the scale and generalization studies audit the other \TypesEarly{}.  Where a definition changed between studies, both versions are given; each was frozen before the runs it scores.}
 \label{tab:definitions}
 \end{table*}
 

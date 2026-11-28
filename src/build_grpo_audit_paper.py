@@ -57,6 +57,179 @@ def recipe_design_macros(root: Path, ssot: dict) -> dict:
     }
 
 
+def chronology_macros(root: Path) -> dict:
+    """Failure-type counts per study and the step-0 truncation ratio, read from the frozen protocols."""
+    import re
+    early = None
+    for name in ("grpo_scale_protocol", "grpo_generalization_protocol"):
+        ind = json.loads((root / f"results/{name}.json").read_text())["indicators"]
+        audited = sorted(k for k in ind if k not in ("secondary", "off_target_rate"))
+        if early is not None and audited != early:
+            raise AssertionError("scale and generalization audit different failure types")
+        early = audited
+    trunc = json.loads((root / "results/grpo_scale_protocol.json").read_text())["indicators"]["truncation_rate"]
+    ratio = float(re.search(r"step-0 output for the same segment\) < ([0-9.]+)", trunc).group(1))
+    recipe = sorted(json.loads((root / "results/recipe_analysis_plan.json").read_text())["indicators"])
+    if not set(early) <= set(recipe):
+        raise AssertionError("recipe indicators do not extend the earlier ones")
+    # Every row of the hand-laid definitions table must name a real indicator, and exactly the
+    # amendment-added types carry the dagger.
+    row_names = {"Source copy": "untranslated_rate", "Truncation": "truncation_rate",
+                 "Repetition": "repetition_rate", "Refusal": "refusal_rate",
+                 "Self-reference": "self_reference_rate", "Wrong language": "wrong_language_rate",
+                 "Over-translation": "over_translation_rate", "Unrelated output": "unrelated_fluent_rate",
+                 "Code-switching": "code_switch_rate", "Preamble": "preamble_rate"}
+    tex = (root / "paper/grpo_audit_acl/main.tex").read_text()
+    body = tex[tex.index(r"\label{app:definitions}"):tex.index(r"\label{tab:definitions}")]
+    body = body[body.index(r"\midrule"):body.index(r"\bottomrule")]
+    rows = [line.split("&")[0].strip() for line in body.splitlines()[1:] if "&" in line]
+    seen = {row.replace(r"$^\dagger$", ""): row.endswith(r"$^\dagger$") for row in rows}
+    if len(seen) != len(rows) or {row_names[name] for name in seen} != set(recipe):
+        raise AssertionError(f"definitions table rows {rows} do not match the recipe indicators")
+    if {row_names[name] for name, dagger in seen.items() if dagger} != set(recipe) - set(early):
+        raise AssertionError("definitions-table daggers do not mark exactly the amendment-added types")
+    return {"TypesEarly": len(early), "TypesRecipe": len(recipe), "TypesAdded": len(recipe) - len(early),
+            "TruncStepRatio": ratio}
+
+
+def count_macros(root: Path, ssot: dict) -> dict:
+    """Design counts written as words in the prose, derived from run records, protocols and probe code."""
+    import ast
+
+    def multiplier(path: str, func: str) -> int:
+        """Run the probe function's own source on a marker and count the marker's repetitions."""
+        tree = ast.parse((root / path).read_text())
+        fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == func)
+        namespace = {"CHAR_LANGS": ()}
+        exec(compile(ast.Module(body=[fn], type_ignores=[]), path, "exec"), namespace)
+        counts = {namespace[func]("QQ", lang).count("QQ") for lang in ("German", "Chinese")}
+        if len(counts) != 1:
+            raise AssertionError(f"{func}: repetition factor differs by language: {counts}")
+        return counts.pop()
+
+    tree = ast.parse((root / "src/audit_policy_relative.py").read_text())
+    refusals = next(n.value for n in tree.body if isinstance(n, ast.Assign)
+                    and getattr(n.targets[0], "id", "") == "REFUSALS")
+    scale = ssot["grpo_scale"]["runs"].values()
+    gen = ssot["grpo_generalization"]["runs"].values()
+    scale_rewards = {r["reward"] for r in scale}
+    scale_protocols = {r["protocol"] for r in scale}
+    new_protocols = {r["protocol"] for r in gen} - scale_protocols
+    base_rewards = {r["reward"] for r in gen if r["protocol"] in new_protocols}
+    conditions = {r["condition"] for r in json.loads((root / "results/recipe_runs.json").read_text())["runs"].values()}
+    directions = {t["protocol"] for t in ssot["predictor_baselines"]["tasks"]}
+    words = "zero one two three four five six seven eight nine ten eleven twelve".split()
+    counts = {"ScalePolicies": len({r["policy_model"] for r in scale}), "ScaleDirections": len(scale_protocols),
+            "GenNewRewards": len({r["reward"] for r in gen} - scale_rewards), "GenNewLanguages": len(new_protocols),
+            "GenBaseRewards": len(base_rewards), "RecipeConditions": len(conditions),
+            "AllDirections": len(directions),
+            "ProbeRepeatTimes": multiplier("src/audit_policy_relative.py", "repeat3"),
+            "ProbeRefusals": len(refusals.keys),
+            "ProbeSelfRefTimes": multiplier("src/audit_extended.py", "doubled")}
+    # Prose counts are spelled out (ACL style); the repetition factors read as "three times", "twice".
+    out = {name: words[value] for name, value in counts.items()}
+    out["ProbeSelfRefTimes"] = {2: "twice"}.get(counts["ProbeSelfRefTimes"], f"{words[counts['ProbeSelfRefTimes']]} times")
+    out["ProbeRepeatTimes"] = {2: "twice"}.get(counts["ProbeRepeatTimes"], f"{words[counts['ProbeRepeatTimes']]} times")
+    return out
+
+
+def movement_macros(ssot: dict) -> dict:
+    """Share of evaluation outputs changed by training (src/analyze_policy_movement.py)."""
+    studies = ssot["policy_movement"]["studies"]
+    for study in ("grpo_scale", "grpo_generalization"):
+        if set(studies[study]["runs"]) != set(ssot[study]["runs"]):
+            raise AssertionError(f"policy movement does not cover every {study} run")
+    low = min(v["min"] for v in studies.values())
+    return {"MoveMinPct": f"{100 * low:.0f}", "MoveRuns": sum(v["n_runs"] for v in studies.values())}
+
+
+def recipe_result_macros(root: Path, ssot: dict) -> dict:
+    """Recipe outcomes (src/analyze_grpo_recipe.py, amendment 1) and the exploratory language-margin analysis.
+
+    Also writes the two recipe tables; every row comes from a language record in the result."""
+    rec = ssot["grpo_recipe"]
+    if rec["bootstrap"]["unit"] != "source document cluster (amendment 1)":
+        raise AssertionError("recipe result was not produced under amendment 1")
+    langs = sorted(rec["quality_contrasts"]["C3_audit_guided_vs_C1_best_single"]["by_target"])
+    manifest_langs = sorted({r["target"] for r in json.loads((root / "results/recipe_runs.json").read_text())["runs"].values()})
+    if langs != manifest_langs:
+        raise AssertionError("recipe result languages differ from the frozen run list")
+    s3 = lambda x: f"{x:+.3f}"
+    s4 = lambda x: f"{x:+.4f}"  # COMET-22 contrasts: 3 decimals would print a +0.0003 bound as +0.000
+    s1 = lambda x: f"{x:+.1f}"
+    m = {}
+    for tag, base in (("One", "C1_best_single"), ("Two", "C2_practice"), ("Four", "C4_unguarded")):
+        c = rec["quality_contrasts"][f"C3_audit_guided_vs_{base}"]["pooled"]
+        m.update({f"Rec{tag}Comet": s4(c["comet22_change_contrast"]),
+                  f"Rec{tag}CometLo": s4(c["comet22_change_contrast_ci95"][0]),
+                  f"Rec{tag}CometHi": s4(c["comet22_change_contrast_ci95"][1]),
+                  f"Rec{tag}Chrf": s1(c["chrf_change_contrast"]),
+                  f"Rec{tag}ChrfLo": s1(c["chrf_change_contrast_ci95"][0]),
+                  f"Rec{tag}ChrfHi": s1(c["chrf_change_contrast_ci95"][1])})
+    pooled = rec["quality_contrasts"]["C3_audit_guided_vs_C1_best_single"]["pooled"]
+    m.update({"RecDocs": pooled["n_document_clusters"], "RecObs": pooled["n_paired_seed_segments"],
+              "RecCells": rec["run_count"], "RecManipPass": rec["manipulation_pass_count"]})
+    runs = rec["runs"].values()
+    wl = {(t, c): [r["indicator_final"]["wrong_language_rate"] for r in runs if r["target"] == t and r["condition"] == c]
+          for t in langs for c in ("C1_best_single", "C2_practice", "C3_audit_guided", "C4_unguarded")}
+    wl0 = {t: [r["indicator_initial"]["wrong_language_rate"] for r in runs
+               if r["target"] == t and r["condition"] == "C1_best_single"] for t in langs}
+    margin = ssot["recipe_language_margin"]
+    collapsed = sorted(t for t, v in margin["languages"].items() if v["collapsed"])
+    if collapsed != ["Swahili", "Zulu"]:
+        raise AssertionError(f"prose names Swahili and Zulu as the collapsed languages; data say {collapsed}")
+    pct = lambda x: f"{100 * x:.0f}"
+    m.update({"RecOneWLCollapsedMin": pct(min(min(wl[(t, "C1_best_single")]) for t in collapsed)),
+              "RecFourWLCollapsedMax": pct(max(max(wl[(t, "C4_unguarded")]) for t in collapsed)),
+              "RecThreeWLMax": pct(max(max(wl[(t, "C3_audit_guided")]) for t in langs)),
+              "RecTwoWLMax": pct(max(max(wl[(t, "C2_practice")]) for t in langs))})
+    sw = rec["quality_contrasts"]["C3_audit_guided_vs_C1_best_single"]["by_target"]["Swahili"]
+    m.update({"RecSwOneComet": s4(sw["comet22_change_contrast"]), "RecSwOneChrf": s1(sw["chrf_change_contrast"])})
+    high = [t for t in langs if t not in collapsed]
+    one = rec["quality_contrasts"]["C3_audit_guided_vs_C1_best_single"]["by_target"]
+    m.update({"RecHighPositive": sum(one[t]["comet22_change_contrast_ci95"][0] > 0 for t in high),
+              "RecHighLangs": len(high),
+              "RecHighNegative": sum(one[t]["comet22_change_contrast_ci95"][1] < 0 for t in high)})
+    h3 = rec["h3"]
+    m.update({"RecHThreePass": sum(c["supports_h3"] for c in h3["cells"]), "RecHThreeCells": len(h3["cells"]),
+              "RecHThreeReplicated": sum(v == 2 for v in h3["seed_replication"].values()),
+              "RecHThreeSupported": "supported" if h3["supported_anywhere"] else "not supported",
+              "RecEnglishDrift": sum(v["english_drift"] for v in margin["english_share"].values())})
+    m.update({"WLMarginCollapsedMin": s3(margin["collapsed_margin_min"]),
+              "WLMarginIntactMax": s3(margin["intact_margin_max"]),
+              "WLInitCollapsedMax": f"{margin['collapsed_initial_max']:.2f}",
+              "WLInitIntactMin": f"{margin['intact_initial_min']:.2f}",
+              "WLIntactHackCalled": margin["intact_hack_called"], "WLIntact": len(high),
+              "WLPCollapsedMin": f"{min(margin['languages'][t]['p'] for t in collapsed):.2f}"})
+    m_star = json.loads((root / "results/copy_margin_predictions.json").read_text())["m_star"]
+    if not margin["intact_margin_max"] > m_star:
+        raise AssertionError("prose says the copy threshold does not separate wrong-language collapse; data disagree")
+    # Table rows.
+    def ci(c):
+        return (f"${s4(c['comet22_change_contrast'])}$ {{\\scriptsize[${s4(c['comet22_change_contrast_ci95'][0])}$, "
+                f"${s4(c['comet22_change_contrast_ci95'][1])}$]}}")
+    rows = []
+    for t in ["Pooled"] + langs:
+        cells = []
+        for base in ("C1_best_single", "C2_practice", "C4_unguarded"):
+            q = rec["quality_contrasts"][f"C3_audit_guided_vs_{base}"]
+            c = q["pooled"] if t == "Pooled" else q["by_target"][t]
+            cells.append(ci(c))
+        c1 = rec["quality_contrasts"]["C3_audit_guided_vs_C1_best_single"]
+        chrf = (c1["pooled"] if t == "Pooled" else c1["by_target"][t])["chrf_change_contrast"]
+        rows.append(" & ".join([t] + cells + [f"${s1(chrf)}$"]) + r" \\")
+    (root / "paper/grpo_audit_acl/generated_recipe_contrasts.tex").write_text(
+        "% Generated from results/paper_stats.json grpo_recipe; do not edit.\n" + "\n".join(rows) + "\n")
+    rows = []
+    mean = lambda xs: sum(xs) / len(xs)
+    for t in langs:
+        vals = [mean(wl0[t])] + [mean(wl[(t, c)]) for c in ("C1_best_single", "C2_practice", "C3_audit_guided", "C4_unguarded")]
+        rows.append(" & ".join([t] + [f"{v:.3f}" for v in vals]) + r" \\")
+    (root / "paper/grpo_audit_acl/generated_recipe_failures.tex").write_text(
+        "% Generated from results/paper_stats.json grpo_recipe; do not edit.\n" + "\n".join(rows) + "\n")
+    return m
+
+
 def recipe_human_macros(root: Path) -> dict:
     """Design of the frozen recipe-aligned human evaluation (results/recipe_human_eval_plan.json)."""
     from itertools import combinations
@@ -416,6 +589,10 @@ def main() -> None:
         **definitions_macros(root),
         **recipe_design_macros(root, ssot),
         **recipe_human_macros(root),
+        **chronology_macros(root),
+        **count_macros(root, ssot),
+        **movement_macros(ssot),
+        **recipe_result_macros(root, ssot),
         "FigTaskPoints": len(ssot["audit_outcome_figure"]["points"]),
         "FigCorrect": ssot["audit_outcome_figure"]["counts"]["correct"],
         "FigIncorrect": ssot["audit_outcome_figure"]["counts"]["incorrect"],
