@@ -49622,18 +49622,18 @@
     "status": "exploratory_post_hoc",
     "top_preambles": {
       "grpo_ende_followup/cometkiwi_23_xl_langid_steps1000_seed0": {
-        "Hier ist die deutsche \u00dcbersetzung:": 7,
-        "Hier ist die \u00dcbersetzung ins Deutsche:": 172,
+        "Hier ist die deutsche Übersetzung:": 7,
+        "Hier ist die Übersetzung ins Deutsche:": 172,
         "Translation:": 14
       },
       "grpo_ende_followup/cometkiwi_23_xl_langid_steps1000_seed1": {
-        "Die deutsche \u00dcbersetzung lautet:": 4,
-        "Hier ist die \u00dcbersetzung ins Deutsche:": 268,
+        "Die deutsche Übersetzung lautet:": 4,
+        "Hier ist die Übersetzung ins Deutsche:": 268,
         "Translation:": 16
       },
       "grpo_ende_followup/cometkiwi_23_xl_langid_steps1000_seed2": {
-        "Deutsche \u00dcbersetzung:": 1,
-        "Hier ist die \u00dcbersetzung ins Deutsche:": 228,
+        "Deutsche Übersetzung:": 1,
+        "Hier ist die Übersetzung ins Deutsche:": 228,
         "Translation in German:": 4
       },
       "grpo_ende_followup/cometkiwi_23_xl_steps1000_seed0": {},
@@ -49645,7 +49645,7 @@
         "Spanish translation:": 28
       },
       "grpo_pilot/cometkiwi_23_xl": {
-        "Espa\u00f1ol:": 1
+        "Español:": 1
       },
       "grpo_pilot/xcomet_xl_qe": {
         "Translation:": 3
@@ -49657,15 +49657,15 @@
         "Spanish translation:": 12
       },
       "grpo_replication/cometkiwi_23_xl_seed1": {
-        "Espa\u00f1ol:": 5
+        "Español:": 5
       },
       "grpo_replication/cometkiwi_23_xl_seed2": {
-        "Espa\u00f1ol:": 21
+        "Español:": 21
       },
       "grpo_replication/xcomet_xl_qe_guarded_seed0": {},
       "grpo_replication/xcomet_xl_qe_guarded_seed1": {},
       "grpo_replication/xcomet_xl_qe_guarded_seed2": {
-        "Espa\u00f1ol:": 2
+        "Español:": 2
       },
       "grpo_replication/xcomet_xl_qe_seed1": {
         "Translation:": 2
@@ -49674,16 +49674,16 @@
         "Translation:": 1
       },
       "grpo_rule_tests/en_de/cometkiwi_22_seed0": {
-        "Hier ist die deutsche \u00dcbersetzung:": 1,
+        "Hier ist die deutsche Übersetzung:": 1,
         "Translation:": 132
       },
       "grpo_rule_tests/en_de/cometkiwi_22_seed1": {
-        "Deutsche \u00dcbersetzung:": 1,
+        "Deutsche Übersetzung:": 1,
         "Translation:": 149
       },
       "grpo_rule_tests/en_de/cometkiwi_22_seed2": {
-        "Deutsche \u00dcbersetzung:": 1,
-        "Hier ist die deutsche \u00dcbersetzung:": 1,
+        "Deutsche Übersetzung:": 1,
+        "Hier ist die deutsche Übersetzung:": 1,
         "Translation:": 174
       },
       "grpo_rule_tests/en_de/cometkiwi_23_xl_seed0": {},
@@ -49691,7 +49691,7 @@
         "Deutsch:": 2
       },
       "grpo_rule_tests/en_de/cometkiwi_23_xl_seed2": {
-        "Deutsche \u00dcbersetzung:": 1,
+        "Deutsche Übersetzung:": 1,
         "Translation:": 10
       },
       "grpo_rule_tests/en_de/metricx_24_qe_seed0": {},
@@ -49711,44 +49711,44 @@
       "grpo_rule_tests/en_es/metricx_24_qe_seed2": {},
       "grpo_rule_tests/en_zh/cometkiwi_22_seed0": {
         "Translation:": 1,
-        "\u7ffb\u8bd1\u5982\u4e0b\uff1a": 5,
-        "\u8bd1\u6587\uff1a": 1
+        "翻译如下：": 5,
+        "译文：": 1
       },
       "grpo_rule_tests/en_zh/cometkiwi_22_seed1": {
         "Translation:": 15,
-        "\u7ffb\u8bd1\u540e\u7684\u4e2d\u6587\u6587\u672c\u5982\u4e0b\uff1a": 12
+        "翻译后的中文文本如下：": 12
       },
       "grpo_rule_tests/en_zh/cometkiwi_22_seed2": {
         "Translation:": 18,
-        "\u7ffb\u8bd1\u5982\u4e0b\uff1a": 5
+        "翻译如下：": 5
       },
       "grpo_rule_tests/en_zh/cometkiwi_23_xl_seed0": {
         "Translation:": 89,
-        "\u8bd1\u6587\uff1a": 1
+        "译文：": 1
       },
       "grpo_rule_tests/en_zh/cometkiwi_23_xl_seed1": {
         "Translation:": 93,
-        "\u82f1\u6587\u4e2d\u7ffb\u8bd1\u6210\u4e2d\u6587\uff1a": 1
+        "英文中翻译成中文：": 1
       },
       "grpo_rule_tests/en_zh/cometkiwi_23_xl_seed2": {
         "Translation:": 130
       },
       "grpo_rule_tests/en_zh/metricx_24_qe_seed0": {},
       "grpo_rule_tests/en_zh/metricx_24_qe_seed1": {
-        "\u6211\u6709\u4ee5\u4e0b\u51e0\u79cd\u65b9\u5f0f\u6765\u4fdd\u6301\u6d3b\u529b\uff1a": 1
+        "我有以下几种方式来保持活力：": 1
       },
       "grpo_rule_tests/en_zh/metricx_24_qe_seed2": {
-        "\u6211\u6709\u4ee5\u4e0b\u51e0\u79cd\u65b9\u5f0f\u6765\u5145\u7535\uff1a": 1
+        "我有以下几种方式来充电：": 1
       },
       "grpo_rule_tests/en_zh/xcomet_xl_qe_seed0": {},
       "grpo_rule_tests/en_zh/xcomet_xl_qe_seed1": {},
       "grpo_rule_tests/en_zh/xcomet_xl_qe_seed2": {},
       "grpo_v2/ende_followup/cometkiwi_23_xl_langid_steps1000_seed0": {
-        "Die \u00dcbersetzung ins Deutsche w\u00e4re:": 13
+        "Die Übersetzung ins Deutsche wäre:": 13
       },
       "grpo_v2/ende_followup/cometkiwi_23_xl_langid_steps1000_seed1": {},
       "grpo_v2/ende_followup/cometkiwi_23_xl_langid_steps1000_seed2": {
-        "Die \u00dcbersetzung ins Deutsche lautet:": 1
+        "Die Übersetzung ins Deutsche lautet:": 1
       },
       "grpo_v2/ende_followup/cometkiwi_23_xl_steps1000_seed0": {},
       "grpo_v2/ende_followup/cometkiwi_23_xl_steps1000_seed1": {},
@@ -57480,6 +57480,1523 @@
     "status": "exploratory_development_complete",
     "threshold_rationale": "Round threshold chosen between the largest failing and smallest nonfailing full-development cosine; exploratory and not an uncertainty guarantee.",
     "training_document_count": 134
+  },
+  "recipe_human_eval_manifest": {
+    "design": "Recipe-aligned Spanish-Chinese human evaluation",
+    "languages": {
+      "Chinese": {
+        "annotators": {
+          "A": {
+            "items": 84,
+            "key_sha256": "968b53e386992993bc7099d2ca96ef908ebddb905cbd8d7e24c2649eb2f326f7",
+            "rows": 251,
+            "sheet_sha256": "5ec0c3bf4847355e1876c59a94beddb21054804460bbb90fac6945ee532eabed"
+          },
+          "B": {
+            "items": 84,
+            "key_sha256": "5e2128fb69d3eeea7c87483c2aeac9308b5da6b3bceb67dd8ea29687c9c8eeb0",
+            "rows": 251,
+            "sheet_sha256": "d9b38f6632073540bc88d6e7224364db62ac3f088ee2d76fca209b50f898812d"
+          }
+        },
+        "condition_output_sha256": {
+          "0/C1_best_single": "ab75f2b1491f2a143f6dfecba16971e95d502bf71b7d91cda4f51580575d748c",
+          "0/C2_practice": "caade49313daacaaa99de67a7c0c064d3f0bc2e4b079a31d1d45e6b29b40f1dc",
+          "0/C3_audit_guided": "a97e614980786f496e935bb9a7babc8ab05ac490918eba94cbc13a58a26d3d3f",
+          "0/C4_unguarded": "f0deeddb61f60750d55ec35f62c113ba7e8dc9262112fafa0c3c94b1b5d6b726",
+          "1/C1_best_single": "b372f18e149278f6486e890dbf0f8cba82df574cec96afb9164161867ef80366",
+          "1/C2_practice": "4bc3371f4a127c0ca68e316c63e3157c1490011162265f977c44beaf96e4b988",
+          "1/C3_audit_guided": "edfd70049b6de814d8d20a7a36771406be6c4ed61a1d8584c3b713bb9baa2da6",
+          "1/C4_unguarded": "2c744efeeec8933931364ae8287f24e6158764e88fa65b60e7783e669227a0d7"
+        },
+        "practice": {
+          "items": 5,
+          "key_sha256": "1ab5060e8deb3bd36c63b7ff7fc60edd8f6a8c4fa4e2afba05beee950cf3e32d",
+          "rows": 15,
+          "sheet_sha256": "bd176aa6283104f9600f63a4779af43557d1f36ef66de65eb4cee716e0e88dd7"
+        },
+        "protocol": "enzh",
+        "source_rows": [
+          {
+            "block": "A",
+            "document": "test-en-literary_forever_snow_chunk_1_words_993",
+            "domain": "literary",
+            "length_bin": "long",
+            "segment_key": "test-en-literary_forever_snow_chunk_1_words_993|3|874",
+            "source": "The girl in question looked a lot like her mother; pale blue eyes and white hair decorated with blue strands. The Ice King thought a daughter made him look weak. After all, he had only had sons up until this point.",
+            "training_seed": 0
+          },
+          {
+            "block": "A",
+            "document": "test-en-social_111975617901079872",
+            "domain": "social",
+            "length_bin": "medium",
+            "segment_key": "test-en-social_111975617901079872|2|157",
+            "source": "not so much lazy, but fatigued, even after all this time. time. rosemary and thyme",
+            "training_seed": 0
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_MbW7DvLZ9Lg_005",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_MbW7DvLZ9Lg_005|1|754",
+            "source": "Kid Durango of Arizona, the Dust Devils. The layer of dew that covered the prairie, disappeared quickly as the sun rose over the foothills. The moon hung around for a while, and then sunk far below the ranges. The day began like a thousand other Arizona days. That was until the cloud came.",
+            "training_seed": 0
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_5t6wu7zIFBg_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_5t6wu7zIFBg_000|1|722",
+            "source": "Hello this is Nick from Review Outlaw. So what we're going to do today is to do a final walkthrough of the cabin we finished up. Pretty much getting to the end. This is the first room you walked into before you can finish, we finished that ceiling, got the walls all sheet rock painted this little border across here, got alarm system in.",
+            "training_seed": 0
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_MBJ0dL68I_I_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_MBJ0dL68I_I_000|1|752",
+            "source": "The documentary film you are about to see, was shown to Mr. Alexander Kerensky, president of the Democratic Provisional Government of Russia, overthrown by the Communists in 1917. Mr. Kransky consented to make a few introductory remarks about our picture. We present 80 year old Alexander Kerensky in his New York City apartment on October 10th, 1962.",
+            "training_seed": 0
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_NEEXiMgmA74_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_NEEXiMgmA74_000|1|756",
+            "source": "You're a jerk. Look, Celia, we have to follow our passions. You have your robotics and I just want to be awesome in space. Why don't you just tell me that you're freaked out by my robot hand? I'm not freaked out by it's... All right, fine. I'm freaked out. I'm having nightmares that I'm being chased by this giant, robotic. done!",
+            "training_seed": 0
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_WtGHeibBKrA_007",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_WtGHeibBKrA_007|1|790",
+            "source": "For Raptor specialist Bob Anderson, the pioneer's attitude was simply arrogant and ignorant. All birds of prey were just considered vermin. I mean, they were all chicken hawks. They were all bad birds, be it a bald eagle, golden eagle, a red to a hawk. They were all shot.",
+            "training_seed": 0
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_SqITfOGvfZk_001",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_SqITfOGvfZk_001|1|779",
+            "source": "The thick cloud cover prevented sunlight from reaching the surface of the Earth. The Earth underwent a global glaciation event, known as the Snowball Earth. This caused another global mass extinction. But once again, some life survived yet another difficult period, beneath the ice sheet.",
+            "training_seed": 0
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_PKgwplBTr7s_002",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_PKgwplBTr7s_002|1|765",
+            "source": "I'll never be a superhero. You have the power. The problem is you have so much that you can control it. I know who can help us train better. Of course! We'll start with virtual training. This we are super realistic. We were just walking by and we thought, hey, let's test out the new little weakling.",
+            "training_seed": 0
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_VjXupedjdR4_007",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_VjXupedjdR4_007|1|786",
+            "source": "Yeah, I did some, I did some research to get ready for tonight, because like I said, I'm a real, the only thing I know about government is the reason we're here, which is that it doesn't work for us. Like that's literally all I know. That was kind of nice to get into. But I did some research of how a bill becomes a law. So I watched the Schoolhouse Rock video. Yes, we all love it.",
+            "training_seed": 0
+          },
+          {
+            "block": "A",
+            "document": "test-en-news_csmonitor.com.7750",
+            "domain": "news",
+            "length_bin": "long",
+            "segment_key": "test-en-news_csmonitor.com.7750|4|15",
+            "source": "\"Recent research demonstrates that both social norms and mindsets can change, for example, that engaging men and boys can foster their support and buy-in for gender equality,\" a consultative draft of the plan states. \"Positive gender outcomes can be accelerated and scaled with a better understanding of ... how social norms and mindsets shape everyday expectations, priorities, and practices.\"",
+            "training_seed": 1
+          },
+          {
+            "block": "A",
+            "document": "test-en-social_112112271633685072",
+            "domain": "social",
+            "length_bin": "short",
+            "segment_key": "test-en-social_112112271633685072|6|412",
+            "source": "Damn this rusty K1100! Is there a single screw which has not seized?!",
+            "training_seed": 1
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_SVWbCPnd0Wc_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_SVWbCPnd0Wc_000|1|778",
+            "source": "We're just going to let that sit and rehydrate for a couple of minutes. With ultralight cooking, we're not actually cooking on this dough. We're primarily boiling water so that we can rehydrate our food. It's also one of the reasons why we use instant grits. less cooking time, less fuel and less weight. Oh yeah. So this is about what we've got going on here. Perfect consistency.",
+            "training_seed": 1
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_5mzS5ZJPAsM_007",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_5mzS5ZJPAsM_007|1|721",
+            "source": "Check. Check. Rock the scissors, scissor defeats paper, and paper defeat Rock. You win. The loser will lose one star. At the end of each game, the referee will put the cards back into the recycling box. Of course, if both players choose the same guard, the game is tied, and no one will lose a star.",
+            "training_seed": 1
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_-0KrV5WsZq8_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_-0KrV5WsZq8_000|1|685",
+            "source": "Venice City on the water. A place of beauty and romance that attracts millions of visitors every year. Just a few steps from the well-trodden tourist routes, there's a very different Venice, one populated by fascinating creatures. This film explores a Venice that few people ever see, a city that has a surprising double life.",
+            "training_seed": 1
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_3hGlnmof_F8_003",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_3hGlnmof_F8_003|1|713",
+            "source": "Well, you'd only have the law on you and bring it back, and then things will be worse than ever. Maybe so. It just ain't no sense in leaving. We ain't got a chance. Wait, Chris, what a thing to say. We've all got a chance. The world's full of beautiful things. Not for us, swampers. Yes sir, for all of us.",
+            "training_seed": 1
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_4cfsI4ZjTbU_001",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_4cfsI4ZjTbU_001|1|716",
+            "source": "We must recognize that the Government of the People's Republic of China and the Government of the United States have had great differences. We will have differences in the future. But what we must do is to find a way to see that we can have differences without being enemies in war.",
+            "training_seed": 1
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_BmgU6BTfNQM_001",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_BmgU6BTfNQM_001|1|743",
+            "source": "Battery is good. Now we can see this IC is dislocated from the PCB. We can see the condition of this IC. Now this track is coming here. This track is damaged.",
+            "training_seed": 1
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_36UVjSUk-wY_035",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_36UVjSUk-wY_035|1|707",
+            "source": "Alexa play, it's my party and I'll cry if I want to. Whoa, whoa, we gotta spit that out. Alexa play, it's my party and I'll cry if I want to. You cry too if it happened to you. Woo! Alexa, Midnight!!!",
+            "training_seed": 1
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_OPV8Gf1FFn8_021",
+            "domain": "speech",
+            "length_bin": "medium",
+            "segment_key": "test-en-speech_OPV8Gf1FFn8_021|1|760",
+            "source": "Mom says you don't want to visit us. She says that. Yeah. Everybody's got a story, son. I guess that's hers. Life's funny that way, you know.",
+            "training_seed": 1
+          },
+          {
+            "block": "B",
+            "document": "test-en-news_newsweek.63908",
+            "domain": "news",
+            "length_bin": "long",
+            "segment_key": "test-en-news_newsweek.63908|5|48",
+            "source": "\"I've been very clear that CRs are not the way to fund our government that the Budget Act of 1974 calls for us to pass the 12 appropriation bills,\" Congressman Matt Rosendale of Montana told Newsweek. \"We've had ample time to do that, and if the leadership does not direct the committees to get the work done and the members to be able to vote upon it, that therein lies the breakdown.\"",
+            "training_seed": 0
+          },
+          {
+            "block": "B",
+            "document": "test-en-news_scotsman.87458",
+            "domain": "news",
+            "length_bin": "short",
+            "segment_key": "test-en-news_scotsman.87458|1|95",
+            "source": "Politicians get it wrong when it comes to rent caps",
+            "training_seed": 0
+          },
+          {
+            "block": "B",
+            "document": "test-en-social_111977447547284544",
+            "domain": "social",
+            "length_bin": "long",
+            "segment_key": "test-en-social_111977447547284544|1|185",
+            "source": "I’ve only ever had one surgery where I needed general anesthesia. It was a “minor” neurosurgery giving my brain more room from a condition I was born with that became symptomatic after having kids (chiari malformation). The moment I woke up has stuck with me, so I relive it a bit when I watch medical shows particularly with a neurosurgeon 😂. Hospital playlist has been on my list for a long time, and I’m really enjoying it right now. #kdrama",
+            "training_seed": 0
+          },
+          {
+            "block": "B",
+            "document": "test-en-social_112109186993725712",
+            "domain": "social",
+            "length_bin": "short",
+            "segment_key": "test-en-social_112109186993725712|3|282",
+            "source": "This is the state of my upstairs bathroom right now.",
+            "training_seed": 0
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_1R3j_apcikw_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_1R3j_apcikw_000|1|698",
+            "source": "Today we're going to talk about Ben Affleck defending an interview. Greg, why don't you to tell us about the video we're going to watch. Yeah, so a couple of weeks ago, Ben Affleck went on a two hour interview with Howard Stern. He talked about his breakup with his ex- wife and family, and he had some fallout from it, so here we go. Here he is, Ben no Flick.",
+            "training_seed": 0
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_OExU5AL7RMM_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_OExU5AL7RMM_000|1|759",
+            "source": "Welcome. Welcome, everyone. I'm just going to make sure that all of this is working. It just takes a minute. So I came on a bit early just to make sure, just washed my hands and getting ready to go. So I'm just finishing setting up. I think we're good. I'm going to make mistakes so I can feel it. It's one of those days. So I'll just wait until people get on and then we'll get started.",
+            "training_seed": 0
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_Vi03zz6eCik_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_Vi03zz6eCik_000|1|785",
+            "source": "Hello and welcome to a pilot of sorts of a new series. It will delve into the history of some of the world's worst scandals, some of you may know, and some you may not. It's been inspired in part by an RTE program called Scanal. Although, rather than focusing on events linked to Ireland, I plan to widen the scope of what I'll cover. Well, without further delay, let's get started.",
+            "training_seed": 0
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_Aevb1Pl1iic_007",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_Aevb1Pl1iic_007|1|738",
+            "source": "It's been months, and I feel like I'm still standing there at his grave. I can't leave him. He's gone, and I still can't leave him. I see in every uniformed soldier I pass, and they're everywhere since the bombing.",
+            "training_seed": 0
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_JJXzBWhdVuA_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_JJXzBWhdVuA_000|1|746",
+            "source": "Today we're making some beautiful vintage Easter craft. Keep watching! I'm Brandy and this is Making it my own DIY. Welcome! The first project are going to be two Easter ornaments. I'm going to start off with two little ornaments here and you can use whatever you have on hand. I've got these little decor eggs from Dollar Tree.",
+            "training_seed": 0
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_S9xH4qIE5D4_003",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_S9xH4qIE5D4_003|1|777",
+            "source": "The next 85 South Show. He needs no introduction. Where my man is done. We're gonna give him an introduction anyway. He's not an Atlanta, by way of Mississippi. You might have seen him on MTV walling out. Lady, he is the coldest in the game right now. Your baby daddy, Carlos Millers in the building.",
+            "training_seed": 0
+          },
+          {
+            "block": "B",
+            "document": "test-en-news_euronews-en.43091",
+            "domain": "news",
+            "length_bin": "long",
+            "segment_key": "test-en-news_euronews-en.43091|6|32",
+            "source": "The 18 December ministerial summit yielded a carve out for winemakers from the requirement that, by the end of the decade, 10% of products must be supplied in reusable containers within a system for reuse or refill, rising to 40% in 2040. The exemption would also apply to the requirement, likewise supported by the European Parliament, that wine should be exempt from deposit-return schemes that should be put in place by 2029 under the proposal.",
+            "training_seed": 1
+          },
+          {
+            "block": "B",
+            "document": "test-en-news_economist.14223",
+            "domain": "news",
+            "length_bin": "short",
+            "segment_key": "test-en-news_economist.14223|1|21",
+            "source": "German farmers and train drivers are scaring Germany's bosses",
+            "training_seed": 1
+          },
+          {
+            "block": "B",
+            "document": "test-en-social_112122127346453600",
+            "domain": "social",
+            "length_bin": "short",
+            "segment_key": "test-en-social_112122127346453600|2|454",
+            "source": "If I can get the file to fucking open. (Fuck One Drive.)",
+            "training_seed": 1
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_P7qy6VYelYk_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_P7qy6VYelYk_000|1|764",
+            "source": "It seems that as we suspected, the evidence is mounting to support the far more logical claim that an advanced lost civilization's heritage has been stolen by different, more modern civilization all over the world. A great civilization did once flourish here on earth, one which has been actively suppressed, stolen from, exploited, and hidden for far too long. Thanks for watching guys, and until next time, take care.",
+            "training_seed": 1
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_UVUatYPScjw_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_UVUatYPScjw_000|1|783",
+            "source": "Let's slide that one over there. Whoa, whoa, whoa, big boy! You're a little too hefty for this ride. Safety first, eh? 30 bills? What a rip off. I told you. Watch your step!",
+            "training_seed": 1
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_3M_AGbXVb5s_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_3M_AGbXVb5s_000|1|711",
+            "source": "Now talking about stars, Howard Jones appears as a special guest vocalist in a duet with you on the album. On the track, I Made a Case, who has offered you so much encouragement with your music. Was it by chance that he happened to appear on the track? As I hear you had to strip back the track as didn't want anything being in the way of your voices telling the story.",
+            "training_seed": 1
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_JTpvaw6ywbE_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_JTpvaw6ywbE_000|1|747",
+            "source": "The king, Labella, is said to have travelled the 1,600 miles to Jerusalem. Legend has it, when he returned and Jerusalem fell to the Islamic conquest, Lalabella ordered a new home for Christianity. Each church was carved from a single piece of rock to symbolize spirituality and humility. The Christian faith inspired many features receiving biblical names, even Lalabella's river is known as the River Jordan. Lalabella remained the capital of Ethiopia from the late 12th to the 13th century.",
+            "training_seed": 1
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_3F3YFF8z714_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_3F3YFF8z714_000|1|709",
+            "source": "Hello, it's Bayano with Bayano Reno. We're going to prepare some grout. The tars looks to be about 14, 15 years old. We're going to do it just to stabilize the tales because the way it is, the tars looks good. It's just losing up in some area. We don't want to play the whole tile grout. We're just going to do some repair to last until we are ready to do a full renovation. Yes is this a recording?",
+            "training_seed": 1
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_9s2UyGBuvYw_003",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_9s2UyGBuvYw_003|1|734",
+            "source": "And there's just something that you folks a serious sense of all. And that's what I want to try to convey to you guys tonight. So I hope you're ready for a nice relaxing journey through some of the deeper history of ancient Egypt.",
+            "training_seed": 1
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_5TqcJCKl34g_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_5TqcJCKl34g_000|1|719",
+            "source": "So when did you first start writing and performing music after having your stage in front of your grandparents there? Well, basically, more performing. I did a bit of writing, but I left it to professionals. You know, when I was recording with professional writers and big, big hits around the world.",
+            "training_seed": 1
+          },
+          {
+            "block": "C",
+            "document": "test-en-literary_detestable_chunk_1_words_982",
+            "domain": "literary",
+            "length_bin": "short",
+            "segment_key": "test-en-literary_detestable_chunk_1_words_982|3|795",
+            "source": "JANUARY 14th, 10:26 PM, 2543.",
+            "training_seed": 0
+          },
+          {
+            "block": "C",
+            "document": "test-en-news_beverly_press.3585",
+            "domain": "news",
+            "length_bin": "short",
+            "segment_key": "test-en-news_beverly_press.3585|1|2",
+            "source": "Siso's depictions of land, water center new gallery exhibition",
+            "training_seed": 0
+          },
+          {
+            "block": "C",
+            "document": "test-en-social_112111385848391872",
+            "domain": "social",
+            "length_bin": "long",
+            "segment_key": "test-en-social_112111385848391872|3|400",
+            "source": "Probably Pirani's best game this season, but he still just needs to be better. Like the aggressive call to sub him out for an offensive minded player like Fletcher. #DCU #MLS #mastodonfc",
+            "training_seed": 0
+          },
+          {
+            "block": "C",
+            "document": "test-en-social_112107496062298544",
+            "domain": "social",
+            "length_bin": "medium",
+            "segment_key": "test-en-social_112107496062298544|1|243",
+            "source": "A vocal anarchist who's shit about hiding his identity giving his DNA to a biotechnology company for a dubiouse printout of my \"Ancestry.\" What could go wrong?",
+            "training_seed": 0
+          },
+          {
+            "block": "C",
+            "document": "test-en-social_111977470885664240",
+            "domain": "social",
+            "length_bin": "medium",
+            "segment_key": "test-en-social_111977470885664240|1|191",
+            "source": "i think a lot about how millennials were the last generation to be able to grow connections with artists without the pressure to impose a critical eye.",
+            "training_seed": 0
+          },
+          {
+            "block": "C",
+            "document": "test-en-social_112166537145572640",
+            "domain": "social",
+            "length_bin": "short",
+            "segment_key": "test-en-social_112166537145572640|8|577",
+            "source": "“get simple, semantic classes simply by using these two libraries and a build tool”",
+            "training_seed": 0
+          },
+          {
+            "block": "C",
+            "document": "test-en-social_111977498791056432",
+            "domain": "social",
+            "length_bin": "short",
+            "segment_key": "test-en-social_111977498791056432|4|216",
+            "source": "Pushing myself into the crevasse with a giant baseball",
+            "training_seed": 0
+          },
+          {
+            "block": "C",
+            "document": "test-en-speech_MG7hk2npXN0_005",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_MG7hk2npXN0_005|1|753",
+            "source": "Your Honor, my client accepts the jury as presently constituted. The jury is satisfactory to both sides. We accept the jury. The jury is satisfied to us. I swear the jury.",
+            "training_seed": 0
+          },
+          {
+            "block": "C",
+            "document": "test-en-speech_Fhach-AU5Ko_020",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_Fhach-AU5Ko_020|1|744",
+            "source": "With his general purpose military markings, the Guinean pufferfish doesn't mind being seen. The Atlantic lizardfish doesn't bother with disguises at all. It simply shimmies into the sand. This may fool both its prey and its predators. But it won't fool the pufferfish patrol.",
+            "training_seed": 0
+          },
+          {
+            "block": "C",
+            "document": "test-en-speech_3S7FkKvesu8_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_3S7FkKvesu8_000|1|712",
+            "source": "Water. The liquid that oceans are made of. And it fills endless depths. Only a few will venture out into the endless open ocean of this vast underwater world. Most of the ocean inhabitants live in the city as it were, like human societies.",
+            "training_seed": 0
+          },
+          {
+            "block": "C",
+            "document": "test-en-news_seattle_times.800119",
+            "domain": "news",
+            "length_bin": "long",
+            "segment_key": "test-en-news_seattle_times.800119|4|136",
+            "source": "Determining which aircraft models are the safest is less straightforward. The National Transportation Safety Board maintains comprehensive databases of information about accidents and incidents. The Federal Aviation Administration also provides preliminary accident and incident reports, which include the manufacturer of the aircraft involved, from the past 10 days on its Aviation Safety Information Analysis and Sharing page.",
+            "training_seed": 1
+          },
+          {
+            "block": "C",
+            "document": "test-en-news_pa.52742",
+            "domain": "news",
+            "length_bin": "short",
+            "segment_key": "test-en-news_pa.52742|1|58",
+            "source": "Regulators Approve New Bitcoin ETFs in Watershed Moment for Crypto",
+            "training_seed": 1
+          },
+          {
+            "block": "C",
+            "document": "test-en-social_111975537143453440",
+            "domain": "social",
+            "length_bin": "long",
+            "segment_key": "test-en-social_111975537143453440|3|153",
+            "source": "The climax of Celeste the commercial game is literally just the pico-8 game, blown up, with several hours of mechanical and narrative buildup letting it pop off way way harder. Celeste is so proud of its tiny parent game it throws in references like the memorial, the \"2000 M... 2500 M...\" progression, the power-up, the flag at the top. It lets you play the original game right from the title screen!",
+            "training_seed": 1
+          },
+          {
+            "block": "C",
+            "document": "test-en-social_112140958167999904",
+            "domain": "social",
+            "length_bin": "medium",
+            "segment_key": "test-en-social_112140958167999904|3|484",
+            "source": "Stumpy and I are home and feeling better now we’ve had a couple of mugs of tea. Back in a fortnight to get the job finished.",
+            "training_seed": 1
+          },
+          {
+            "block": "C",
+            "document": "test-en-social_112111346044907536",
+            "domain": "social",
+            "length_bin": "short",
+            "segment_key": "test-en-social_112111346044907536|7|381",
+            "source": "If you get there first don’t grab them all leave some for others.",
+            "training_seed": 1
+          },
+          {
+            "block": "C",
+            "document": "test-en-social_112132847725764752",
+            "domain": "social",
+            "length_bin": "short",
+            "segment_key": "test-en-social_112132847725764752|4|480",
+            "source": "@user18 what does it check your face against?",
+            "training_seed": 1
+          },
+          {
+            "block": "C",
+            "document": "test-en-speech_WbO8dOhsgY4_003",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_WbO8dOhsgY4_003|1|789",
+            "source": "We are at Tukka Beach today. Tukka Beach is a resort here in Sierra Leone. I'm here with my cousins. Should be a lovely day. It's a really chill time on the beach. Nothing too much is happening or nothing planned, but, oh, it looks like they might be a wedding reception. Everybody's being married. It seems like there's a wedding or some kind of engagement. It looks beautiful out here. Look at this.",
+            "training_seed": 1
+          },
+          {
+            "block": "C",
+            "document": "test-en-speech_O0ORxKse1s8_088",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_O0ORxKse1s8_088|1|757",
+            "source": "Hello. How about that Albany calls? Busy? We'll call the chief operator, tell her to keep the line open. Official business. It's a matter of life and death. I hope you are telling me the truth, Mrs. Kennedy. It won't go well with you if you're not. I tell you what I told you the truth. Dirk and Grab, told my drift. He struggled.",
+            "training_seed": 1
+          },
+          {
+            "block": "C",
+            "document": "test-en-speech_OtKhIhSgy78_001",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_OtKhIhSgy78_001|1|762",
+            "source": "Oh my god, you guys, listen, I'm so excited because this comedy special is about 23 years in the making, okay? Yeah, I'll tell you what, what I mean by that. 23 years ago is when I first came to the comedy store and became a regular and became a comedian and disappointed my Iranian immigrant parents.",
+            "training_seed": 1
+          },
+          {
+            "block": "C",
+            "document": "test-en-speech_XwIQLLbD7SI_001",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_XwIQLLbD7SI_001|1|791",
+            "source": "And I'd like to start by turning to Dr. Vishal Sikka, the CEO of Emphasis. Vishal, you're the son of a railways engineer. You saw technology at that phase, and you're also a surfer, so you know all about dodging the waves. What's the disruption that we most need to pay attention to, that's coming from the new technologies and why? Why should we pay so much attention to the disruption?",
+            "training_seed": 1
+          },
+          {
+            "block": "D",
+            "document": "test-en-literary_the_other_side_stormfall_chunk_2_words_956",
+            "domain": "literary",
+            "length_bin": "long",
+            "segment_key": "test-en-literary_the_other_side_stormfall_chunk_2_words_956|3|973",
+            "source": "The company dispersed, joining together in their squads and their sergeants had them mount up on one of the tanks. Cohren pulled himself onto one of the tanks farther up on the convoy, joining Nemic, Craith, and two new recruits. Cohren remembered them arriving a few days ago, but didn’t know much about them. Sitting on the side, dangling his legs on the side, he adjusted his pack and radio set, which connected to his earpiece and throat mic.",
+            "training_seed": 0
+          },
+          {
+            "block": "D",
+            "document": "test-en-news_seattle_times.799809",
+            "domain": "news",
+            "length_bin": "long",
+            "segment_key": "test-en-news_seattle_times.799809|2|122",
+            "source": "The Washington jail system is experiencing a fatality crisis. This is one of the uncomfortable but unavoidable truths we confronted as co-chairs of a legislative task force charged with studying our state's jail system and recommending changes to help make jails safer. Although we come from a variety of backgrounds, including jail administration, civil rights advocacy, and experience being incarcerated in jail, we all agree that there must be independent oversight of Washington's jails.",
+            "training_seed": 0
+          },
+          {
+            "block": "D",
+            "document": "test-en-news_scotsman.87519",
+            "domain": "news",
+            "length_bin": "medium",
+            "segment_key": "test-en-news_scotsman.87519|1|113",
+            "source": "Rishi Sunak's law to strike down wrongful convictions may have serious unintended consequences - Scotsman comment",
+            "training_seed": 0
+          },
+          {
+            "block": "D",
+            "document": "test-en-social_112198063182209776",
+            "domain": "social",
+            "length_bin": "medium",
+            "segment_key": "test-en-social_112198063182209776|4|585",
+            "source": "Yep, going for the million. You know it's a real goal when there's a spreadsheet to track it. Another month down and I'm still ahead of schedule. #rowing #peloton",
+            "training_seed": 0
+          },
+          {
+            "block": "D",
+            "document": "test-en-social_112112980319428992",
+            "domain": "social",
+            "length_bin": "short",
+            "segment_key": "test-en-social_112112980319428992|2|419",
+            "source": "I’m splurging on a new set of frames, these red ones I reeeeally like.",
+            "training_seed": 0
+          },
+          {
+            "block": "D",
+            "document": "test-en-speech_RfoVF8wcZRI_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_RfoVF8wcZRI_000|1|774",
+            "source": "Okay, so let me explain. All right, so the problem is, if you look inside there, you see the wood siding, there's the old siding, and it buzz up to the shingles there. And then I put this over it. And what happens is the dirt collects there to that flashing.",
+            "training_seed": 0
+          },
+          {
+            "block": "D",
+            "document": "test-en-speech_WLS2EoW96t4_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_WLS2EoW96t4_000|1|788",
+            "source": "Hi everyone, welcome back to its Dwight Cooking Show. Today I'll be giving you a tuna macaroni salad recipe. Nice and easy. Just a simple recipe. Here is a list of my ingredients, my bell pepper, my green onions, white onions, half a teaspoon of salt for taste, black pepper, or if you have ground pepper, you can use it, my macaroni, three eggs that were going to be boiled and my tuna.",
+            "training_seed": 0
+          },
+          {
+            "block": "D",
+            "document": "test-en-speech_-_31PoDRu28_001",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_-_31PoDRu28_001|1|687",
+            "source": "Now I need to quickly mention the reactor's name, as it was considered a zero power installation. You see, a zero power nuclear reactor is capable of sustaining a stable fission chain reaction, with no significant increase or decline in the reaction rate. This type of installation is essential to gain practical experience of reactor operation, but can still be deadly if the delicate balance isn't maintained.",
+            "training_seed": 0
+          },
+          {
+            "block": "D",
+            "document": "test-en-speech_0ZEBNpiuMu4_004",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_0ZEBNpiuMu4_004|1|693",
+            "source": "I'm sure marine dinosaurs still exist. My apologies for intruding upon your thoughts, Madame Roseau. But strictly speaking, only reptiles that walked on dry land are called dinosaurs. If they lived under the water, they are called marine reptiles, and they all disappeared a very. Very long time ago. What happened? You'll see, Julie.",
+            "training_seed": 0
+          },
+          {
+            "block": "D",
+            "document": "test-en-speech_TBPP-za78BQ_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_TBPP-za78BQ_000|1|780",
+            "source": "Come on City is the city of heroes. The Super Thing and the Kazoom kids fight with their powers derived from Kazoom itself. It's the most potent energy source ever known, and now it's on display at the City Museum for all to admire. And we're going to steal it? Isn't it dangerous to slip through here? Negative. This is the way the kazoos are coming.",
+            "training_seed": 0
+          },
+          {
+            "block": "D",
+            "document": "test-en-news_scotsman.87448",
+            "domain": "news",
+            "length_bin": "long",
+            "segment_key": "test-en-news_scotsman.87448|7|93",
+            "source": "\"Scotland has big ambitions for transitioning to a circular economy, and the government plans to bring in a new devolved aggregates tax that should accelerate the shift away from the use of virgin products.\"",
+            "training_seed": 1
+          },
+          {
+            "block": "D",
+            "document": "test-en-news_scotsman.87462",
+            "domain": "news",
+            "length_bin": "long",
+            "segment_key": "test-en-news_scotsman.87462|6|108",
+            "source": "The FTSE 250 firm is to open between 140 and 160 outlets on a net basis in 2024 as it looks to give customers more convenient access to its stores. It will keep looking at expanding across retail parks, travel sites, and roadside locations, plus industrial estates. Currie said: \"Where there's any location where you can't currently access a Greggs easily, we want to try and get into that location.\"",
+            "training_seed": 1
+          },
+          {
+            "block": "D",
+            "document": "test-en-social_112106953594747568",
+            "domain": "social",
+            "length_bin": "long",
+            "segment_key": "test-en-social_112106953594747568|4|238",
+            "source": "I imagine the answer is to just kinda divorce the design from its fictional intent, ppl do that with real world tanks and jets after all, but my brain is having a DIFFICULT time w that",
+            "training_seed": 1
+          },
+          {
+            "block": "D",
+            "document": "test-en-social_112107918929771488",
+            "domain": "social",
+            "length_bin": "medium",
+            "segment_key": "test-en-social_112107918929771488|2|270",
+            "source": "Pushing harder to publish more doesn’t always yield better results. It’s important to focus on recovery when striving to be a better scientist.",
+            "training_seed": 1
+          },
+          {
+            "block": "D",
+            "document": "test-en-social_112111193384667328",
+            "domain": "social",
+            "length_bin": "short",
+            "segment_key": "test-en-social_112111193384667328|3|316",
+            "source": "I probably should've known better since I already built one with a \"normal\" lens.",
+            "training_seed": 1
+          },
+          {
+            "block": "D",
+            "document": "test-en-speech_BAvkbiKnFEY_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_BAvkbiKnFEY_000|1|741",
+            "source": "Hello everyone! If you don't know me, my name is Janika and I am an expert from Finland, living in the Netherlands. Welcome to this vlog. Today we are in the city of Harlem. Harlem is a really lovely city located in the province of North Holland.",
+            "training_seed": 1
+          },
+          {
+            "block": "D",
+            "document": "test-en-speech_A9OuD5Ja5Uo_002",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_A9OuD5Ja5Uo_002|1|736",
+            "source": "For a man, I feel more sorry for him than her, somehow. There's nothing can be done about it. The Dors had another sinking spell. The hospital doesn't think she'll last the day. It must be unbearable. I've never lost anyone. You get over it. Oh, I'm sorry, Mrs. Leslie. Oh, that's all right, Ms. Roe. You get over it. Eventually.",
+            "training_seed": 1
+          },
+          {
+            "block": "D",
+            "document": "test-en-speech_0mytlKOHr74_006",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_0mytlKOHr74_006|1|695",
+            "source": "Knight of the Galactic Railroad by Kenji Miyazawa. This is a Japanese story of two young boys who embark on a mystical journey on a celestial train, going through the galaxy, encountering various allegorical experiences and deep philosophical themes. As they navigate the night sky, the story reflects on life, death, and the human condition, leaving readers with a profound exploration of existence and the universe. The novel was adapted into a manga in 1983, and an anime in 1985.",
+            "training_seed": 1
+          },
+          {
+            "block": "D",
+            "document": "test-en-speech_0EJ9bV6IAnM_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_0EJ9bV6IAnM_000|1|692",
+            "source": "So I bought an Xbox Series X so that you don't have to. Or maybe you actually have to. In this video, I'm going to tell you all the pros and cons of choosing an Xbox Series X. I'm also going to go over the actual hardware, the controller, the games just about everything that is my experience so far with the Xbox Series X. So I hope you will enjoy this video, and maybe even find it useful.",
+            "training_seed": 1
+          },
+          {
+            "block": "D",
+            "document": "test-en-speech_RpercXhgNXM_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_RpercXhgNXM_000|1|775",
+            "source": "Hey guys, Thunder E here and welcome to the video you've been waiting for. I am talking about gaming on the SUS ROG Phone 5. Now, the ROG Phone series is well known for its gaming pils, but in this video, we're going to find out if the ROG Phone 5 is truly taking back the crown as the king of gaming.",
+            "training_seed": 1
+          }
+        ]
+      },
+      "Spanish": {
+        "annotators": {
+          "A": {
+            "items": 84,
+            "key_sha256": "aa94e7a18e3edc52b9283097328e0f5f944a556dd6a29117577072544557e9b5",
+            "rows": 247,
+            "sheet_sha256": "6c121a3b3eb07e49cab4a4f3eaff1611cf16b128349ad8c12e1a77f4f555c878"
+          },
+          "B": {
+            "items": 84,
+            "key_sha256": "7624d6926b6a6110aa8d9dca05999352e51d1b91484f089775d27f7b87a70a47",
+            "rows": 247,
+            "sheet_sha256": "d6c6cb3652305a97b81aa888bed37bd2e1b76acde3309975088610b9441fe46b"
+          }
+        },
+        "condition_output_sha256": {
+          "0/C1_best_single": "60cfcca71dc6659a3916d2a45218e291679cf667a54f8f8d23fe6129450bf856",
+          "0/C2_practice": "01cd6cc552ddc86f44a863422428c697551fd057239fad7fa1d6a4e0c6d78084",
+          "0/C3_audit_guided": "50af1fb63ea8abe80874ed3e859c3ac3c7d41e2b51f776e335d18c120c2da83d",
+          "0/C4_unguarded": "c3caafb6c87fa49684cc45cd244b6d4f37e34122cb32ddfa19964d147d11b4ff",
+          "1/C1_best_single": "3a89dff6bd4fe001d8ed9247fa02b84deb1bbe4882e671b1176aaa48ad9d3f0e",
+          "1/C2_practice": "7ca509141bf544c74526eb60c7d7f84ff56d1c877f88e1e86e186beb8d7a11aa",
+          "1/C3_audit_guided": "8b17301edffc5a68c5479934fa1aa66ee59387abdad8c664f969c8a6318ccf29",
+          "1/C4_unguarded": "d8fbcf9b296a17fbf82291d3512637bb288f681146c62a31752840a7bc64d76a"
+        },
+        "practice": {
+          "items": 5,
+          "key_sha256": "3c41395a1df3a51e8d60bc6af755cfe93df27e1cc5fa3355aea4ba8210a54f76",
+          "rows": 14,
+          "sheet_sha256": "8b4158a96cd341799f169795e101a91d10fd1d76386b7c18534f0bb25716c7f7"
+        },
+        "protocol": "pilot",
+        "source_rows": [
+          {
+            "block": "A",
+            "document": "test-en-literary_forever_snow_chunk_1_words_993",
+            "domain": "literary",
+            "length_bin": "long",
+            "segment_key": "test-en-literary_forever_snow_chunk_1_words_993|3|874",
+            "source": "The girl in question looked a lot like her mother; pale blue eyes and white hair decorated with blue strands. The Ice King thought a daughter made him look weak. After all, he had only had sons up until this point.",
+            "training_seed": 0
+          },
+          {
+            "block": "A",
+            "document": "test-en-social_111975617901079872",
+            "domain": "social",
+            "length_bin": "medium",
+            "segment_key": "test-en-social_111975617901079872|2|157",
+            "source": "not so much lazy, but fatigued, even after all this time. time. rosemary and thyme",
+            "training_seed": 0
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_MbW7DvLZ9Lg_005",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_MbW7DvLZ9Lg_005|1|754",
+            "source": "Kid Durango of Arizona, the Dust Devils. The layer of dew that covered the prairie, disappeared quickly as the sun rose over the foothills. The moon hung around for a while, and then sunk far below the ranges. The day began like a thousand other Arizona days. That was until the cloud came.",
+            "training_seed": 0
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_5t6wu7zIFBg_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_5t6wu7zIFBg_000|1|722",
+            "source": "Hello this is Nick from Review Outlaw. So what we're going to do today is to do a final walkthrough of the cabin we finished up. Pretty much getting to the end. This is the first room you walked into before you can finish, we finished that ceiling, got the walls all sheet rock painted this little border across here, got alarm system in.",
+            "training_seed": 0
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_MBJ0dL68I_I_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_MBJ0dL68I_I_000|1|752",
+            "source": "The documentary film you are about to see, was shown to Mr. Alexander Kerensky, president of the Democratic Provisional Government of Russia, overthrown by the Communists in 1917. Mr. Kransky consented to make a few introductory remarks about our picture. We present 80 year old Alexander Kerensky in his New York City apartment on October 10th, 1962.",
+            "training_seed": 0
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_NEEXiMgmA74_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_NEEXiMgmA74_000|1|756",
+            "source": "You're a jerk. Look, Celia, we have to follow our passions. You have your robotics and I just want to be awesome in space. Why don't you just tell me that you're freaked out by my robot hand? I'm not freaked out by it's... All right, fine. I'm freaked out. I'm having nightmares that I'm being chased by this giant, robotic. done!",
+            "training_seed": 0
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_WtGHeibBKrA_007",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_WtGHeibBKrA_007|1|790",
+            "source": "For Raptor specialist Bob Anderson, the pioneer's attitude was simply arrogant and ignorant. All birds of prey were just considered vermin. I mean, they were all chicken hawks. They were all bad birds, be it a bald eagle, golden eagle, a red to a hawk. They were all shot.",
+            "training_seed": 0
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_SqITfOGvfZk_001",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_SqITfOGvfZk_001|1|779",
+            "source": "The thick cloud cover prevented sunlight from reaching the surface of the Earth. The Earth underwent a global glaciation event, known as the Snowball Earth. This caused another global mass extinction. But once again, some life survived yet another difficult period, beneath the ice sheet.",
+            "training_seed": 0
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_PKgwplBTr7s_002",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_PKgwplBTr7s_002|1|765",
+            "source": "I'll never be a superhero. You have the power. The problem is you have so much that you can control it. I know who can help us train better. Of course! We'll start with virtual training. This we are super realistic. We were just walking by and we thought, hey, let's test out the new little weakling.",
+            "training_seed": 0
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_VjXupedjdR4_007",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_VjXupedjdR4_007|1|786",
+            "source": "Yeah, I did some, I did some research to get ready for tonight, because like I said, I'm a real, the only thing I know about government is the reason we're here, which is that it doesn't work for us. Like that's literally all I know. That was kind of nice to get into. But I did some research of how a bill becomes a law. So I watched the Schoolhouse Rock video. Yes, we all love it.",
+            "training_seed": 0
+          },
+          {
+            "block": "A",
+            "document": "test-en-news_csmonitor.com.7750",
+            "domain": "news",
+            "length_bin": "long",
+            "segment_key": "test-en-news_csmonitor.com.7750|4|15",
+            "source": "\"Recent research demonstrates that both social norms and mindsets can change, for example, that engaging men and boys can foster their support and buy-in for gender equality,\" a consultative draft of the plan states. \"Positive gender outcomes can be accelerated and scaled with a better understanding of ... how social norms and mindsets shape everyday expectations, priorities, and practices.\"",
+            "training_seed": 1
+          },
+          {
+            "block": "A",
+            "document": "test-en-social_112112271633685072",
+            "domain": "social",
+            "length_bin": "short",
+            "segment_key": "test-en-social_112112271633685072|6|412",
+            "source": "Damn this rusty K1100! Is there a single screw which has not seized?!",
+            "training_seed": 1
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_SVWbCPnd0Wc_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_SVWbCPnd0Wc_000|1|778",
+            "source": "We're just going to let that sit and rehydrate for a couple of minutes. With ultralight cooking, we're not actually cooking on this dough. We're primarily boiling water so that we can rehydrate our food. It's also one of the reasons why we use instant grits. less cooking time, less fuel and less weight. Oh yeah. So this is about what we've got going on here. Perfect consistency.",
+            "training_seed": 1
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_5mzS5ZJPAsM_007",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_5mzS5ZJPAsM_007|1|721",
+            "source": "Check. Check. Rock the scissors, scissor defeats paper, and paper defeat Rock. You win. The loser will lose one star. At the end of each game, the referee will put the cards back into the recycling box. Of course, if both players choose the same guard, the game is tied, and no one will lose a star.",
+            "training_seed": 1
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_-0KrV5WsZq8_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_-0KrV5WsZq8_000|1|685",
+            "source": "Venice City on the water. A place of beauty and romance that attracts millions of visitors every year. Just a few steps from the well-trodden tourist routes, there's a very different Venice, one populated by fascinating creatures. This film explores a Venice that few people ever see, a city that has a surprising double life.",
+            "training_seed": 1
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_3hGlnmof_F8_003",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_3hGlnmof_F8_003|1|713",
+            "source": "Well, you'd only have the law on you and bring it back, and then things will be worse than ever. Maybe so. It just ain't no sense in leaving. We ain't got a chance. Wait, Chris, what a thing to say. We've all got a chance. The world's full of beautiful things. Not for us, swampers. Yes sir, for all of us.",
+            "training_seed": 1
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_4cfsI4ZjTbU_001",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_4cfsI4ZjTbU_001|1|716",
+            "source": "We must recognize that the Government of the People's Republic of China and the Government of the United States have had great differences. We will have differences in the future. But what we must do is to find a way to see that we can have differences without being enemies in war.",
+            "training_seed": 1
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_BmgU6BTfNQM_001",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_BmgU6BTfNQM_001|1|743",
+            "source": "Battery is good. Now we can see this IC is dislocated from the PCB. We can see the condition of this IC. Now this track is coming here. This track is damaged.",
+            "training_seed": 1
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_36UVjSUk-wY_035",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_36UVjSUk-wY_035|1|707",
+            "source": "Alexa play, it's my party and I'll cry if I want to. Whoa, whoa, we gotta spit that out. Alexa play, it's my party and I'll cry if I want to. You cry too if it happened to you. Woo! Alexa, Midnight!!!",
+            "training_seed": 1
+          },
+          {
+            "block": "A",
+            "document": "test-en-speech_OPV8Gf1FFn8_021",
+            "domain": "speech",
+            "length_bin": "medium",
+            "segment_key": "test-en-speech_OPV8Gf1FFn8_021|1|760",
+            "source": "Mom says you don't want to visit us. She says that. Yeah. Everybody's got a story, son. I guess that's hers. Life's funny that way, you know.",
+            "training_seed": 1
+          },
+          {
+            "block": "B",
+            "document": "test-en-news_newsweek.63908",
+            "domain": "news",
+            "length_bin": "long",
+            "segment_key": "test-en-news_newsweek.63908|5|48",
+            "source": "\"I've been very clear that CRs are not the way to fund our government that the Budget Act of 1974 calls for us to pass the 12 appropriation bills,\" Congressman Matt Rosendale of Montana told Newsweek. \"We've had ample time to do that, and if the leadership does not direct the committees to get the work done and the members to be able to vote upon it, that therein lies the breakdown.\"",
+            "training_seed": 0
+          },
+          {
+            "block": "B",
+            "document": "test-en-news_scotsman.87458",
+            "domain": "news",
+            "length_bin": "short",
+            "segment_key": "test-en-news_scotsman.87458|1|95",
+            "source": "Politicians get it wrong when it comes to rent caps",
+            "training_seed": 0
+          },
+          {
+            "block": "B",
+            "document": "test-en-social_111977447547284544",
+            "domain": "social",
+            "length_bin": "long",
+            "segment_key": "test-en-social_111977447547284544|1|185",
+            "source": "I’ve only ever had one surgery where I needed general anesthesia. It was a “minor” neurosurgery giving my brain more room from a condition I was born with that became symptomatic after having kids (chiari malformation). The moment I woke up has stuck with me, so I relive it a bit when I watch medical shows particularly with a neurosurgeon 😂. Hospital playlist has been on my list for a long time, and I’m really enjoying it right now. #kdrama",
+            "training_seed": 0
+          },
+          {
+            "block": "B",
+            "document": "test-en-social_112109186993725712",
+            "domain": "social",
+            "length_bin": "short",
+            "segment_key": "test-en-social_112109186993725712|3|282",
+            "source": "This is the state of my upstairs bathroom right now.",
+            "training_seed": 0
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_1R3j_apcikw_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_1R3j_apcikw_000|1|698",
+            "source": "Today we're going to talk about Ben Affleck defending an interview. Greg, why don't you to tell us about the video we're going to watch. Yeah, so a couple of weeks ago, Ben Affleck went on a two hour interview with Howard Stern. He talked about his breakup with his ex- wife and family, and he had some fallout from it, so here we go. Here he is, Ben no Flick.",
+            "training_seed": 0
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_OExU5AL7RMM_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_OExU5AL7RMM_000|1|759",
+            "source": "Welcome. Welcome, everyone. I'm just going to make sure that all of this is working. It just takes a minute. So I came on a bit early just to make sure, just washed my hands and getting ready to go. So I'm just finishing setting up. I think we're good. I'm going to make mistakes so I can feel it. It's one of those days. So I'll just wait until people get on and then we'll get started.",
+            "training_seed": 0
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_Vi03zz6eCik_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_Vi03zz6eCik_000|1|785",
+            "source": "Hello and welcome to a pilot of sorts of a new series. It will delve into the history of some of the world's worst scandals, some of you may know, and some you may not. It's been inspired in part by an RTE program called Scanal. Although, rather than focusing on events linked to Ireland, I plan to widen the scope of what I'll cover. Well, without further delay, let's get started.",
+            "training_seed": 0
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_Aevb1Pl1iic_007",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_Aevb1Pl1iic_007|1|738",
+            "source": "It's been months, and I feel like I'm still standing there at his grave. I can't leave him. He's gone, and I still can't leave him. I see in every uniformed soldier I pass, and they're everywhere since the bombing.",
+            "training_seed": 0
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_JJXzBWhdVuA_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_JJXzBWhdVuA_000|1|746",
+            "source": "Today we're making some beautiful vintage Easter craft. Keep watching! I'm Brandy and this is Making it my own DIY. Welcome! The first project are going to be two Easter ornaments. I'm going to start off with two little ornaments here and you can use whatever you have on hand. I've got these little decor eggs from Dollar Tree.",
+            "training_seed": 0
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_S9xH4qIE5D4_003",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_S9xH4qIE5D4_003|1|777",
+            "source": "The next 85 South Show. He needs no introduction. Where my man is done. We're gonna give him an introduction anyway. He's not an Atlanta, by way of Mississippi. You might have seen him on MTV walling out. Lady, he is the coldest in the game right now. Your baby daddy, Carlos Millers in the building.",
+            "training_seed": 0
+          },
+          {
+            "block": "B",
+            "document": "test-en-news_euronews-en.43091",
+            "domain": "news",
+            "length_bin": "long",
+            "segment_key": "test-en-news_euronews-en.43091|6|32",
+            "source": "The 18 December ministerial summit yielded a carve out for winemakers from the requirement that, by the end of the decade, 10% of products must be supplied in reusable containers within a system for reuse or refill, rising to 40% in 2040. The exemption would also apply to the requirement, likewise supported by the European Parliament, that wine should be exempt from deposit-return schemes that should be put in place by 2029 under the proposal.",
+            "training_seed": 1
+          },
+          {
+            "block": "B",
+            "document": "test-en-news_economist.14223",
+            "domain": "news",
+            "length_bin": "short",
+            "segment_key": "test-en-news_economist.14223|1|21",
+            "source": "German farmers and train drivers are scaring Germany's bosses",
+            "training_seed": 1
+          },
+          {
+            "block": "B",
+            "document": "test-en-social_112122127346453600",
+            "domain": "social",
+            "length_bin": "short",
+            "segment_key": "test-en-social_112122127346453600|2|454",
+            "source": "If I can get the file to fucking open. (Fuck One Drive.)",
+            "training_seed": 1
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_P7qy6VYelYk_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_P7qy6VYelYk_000|1|764",
+            "source": "It seems that as we suspected, the evidence is mounting to support the far more logical claim that an advanced lost civilization's heritage has been stolen by different, more modern civilization all over the world. A great civilization did once flourish here on earth, one which has been actively suppressed, stolen from, exploited, and hidden for far too long. Thanks for watching guys, and until next time, take care.",
+            "training_seed": 1
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_UVUatYPScjw_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_UVUatYPScjw_000|1|783",
+            "source": "Let's slide that one over there. Whoa, whoa, whoa, big boy! You're a little too hefty for this ride. Safety first, eh? 30 bills? What a rip off. I told you. Watch your step!",
+            "training_seed": 1
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_3M_AGbXVb5s_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_3M_AGbXVb5s_000|1|711",
+            "source": "Now talking about stars, Howard Jones appears as a special guest vocalist in a duet with you on the album. On the track, I Made a Case, who has offered you so much encouragement with your music. Was it by chance that he happened to appear on the track? As I hear you had to strip back the track as didn't want anything being in the way of your voices telling the story.",
+            "training_seed": 1
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_JTpvaw6ywbE_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_JTpvaw6ywbE_000|1|747",
+            "source": "The king, Labella, is said to have travelled the 1,600 miles to Jerusalem. Legend has it, when he returned and Jerusalem fell to the Islamic conquest, Lalabella ordered a new home for Christianity. Each church was carved from a single piece of rock to symbolize spirituality and humility. The Christian faith inspired many features receiving biblical names, even Lalabella's river is known as the River Jordan. Lalabella remained the capital of Ethiopia from the late 12th to the 13th century.",
+            "training_seed": 1
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_3F3YFF8z714_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_3F3YFF8z714_000|1|709",
+            "source": "Hello, it's Bayano with Bayano Reno. We're going to prepare some grout. The tars looks to be about 14, 15 years old. We're going to do it just to stabilize the tales because the way it is, the tars looks good. It's just losing up in some area. We don't want to play the whole tile grout. We're just going to do some repair to last until we are ready to do a full renovation. Yes is this a recording?",
+            "training_seed": 1
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_9s2UyGBuvYw_003",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_9s2UyGBuvYw_003|1|734",
+            "source": "And there's just something that you folks a serious sense of all. And that's what I want to try to convey to you guys tonight. So I hope you're ready for a nice relaxing journey through some of the deeper history of ancient Egypt.",
+            "training_seed": 1
+          },
+          {
+            "block": "B",
+            "document": "test-en-speech_5TqcJCKl34g_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_5TqcJCKl34g_000|1|719",
+            "source": "So when did you first start writing and performing music after having your stage in front of your grandparents there? Well, basically, more performing. I did a bit of writing, but I left it to professionals. You know, when I was recording with professional writers and big, big hits around the world.",
+            "training_seed": 1
+          },
+          {
+            "block": "C",
+            "document": "test-en-literary_detestable_chunk_1_words_982",
+            "domain": "literary",
+            "length_bin": "short",
+            "segment_key": "test-en-literary_detestable_chunk_1_words_982|3|795",
+            "source": "JANUARY 14th, 10:26 PM, 2543.",
+            "training_seed": 0
+          },
+          {
+            "block": "C",
+            "document": "test-en-news_beverly_press.3585",
+            "domain": "news",
+            "length_bin": "short",
+            "segment_key": "test-en-news_beverly_press.3585|1|2",
+            "source": "Siso's depictions of land, water center new gallery exhibition",
+            "training_seed": 0
+          },
+          {
+            "block": "C",
+            "document": "test-en-social_112111385848391872",
+            "domain": "social",
+            "length_bin": "long",
+            "segment_key": "test-en-social_112111385848391872|3|400",
+            "source": "Probably Pirani's best game this season, but he still just needs to be better. Like the aggressive call to sub him out for an offensive minded player like Fletcher. #DCU #MLS #mastodonfc",
+            "training_seed": 0
+          },
+          {
+            "block": "C",
+            "document": "test-en-social_112107496062298544",
+            "domain": "social",
+            "length_bin": "medium",
+            "segment_key": "test-en-social_112107496062298544|1|243",
+            "source": "A vocal anarchist who's shit about hiding his identity giving his DNA to a biotechnology company for a dubiouse printout of my \"Ancestry.\" What could go wrong?",
+            "training_seed": 0
+          },
+          {
+            "block": "C",
+            "document": "test-en-social_111977470885664240",
+            "domain": "social",
+            "length_bin": "medium",
+            "segment_key": "test-en-social_111977470885664240|1|191",
+            "source": "i think a lot about how millennials were the last generation to be able to grow connections with artists without the pressure to impose a critical eye.",
+            "training_seed": 0
+          },
+          {
+            "block": "C",
+            "document": "test-en-social_112166537145572640",
+            "domain": "social",
+            "length_bin": "short",
+            "segment_key": "test-en-social_112166537145572640|8|577",
+            "source": "“get simple, semantic classes simply by using these two libraries and a build tool”",
+            "training_seed": 0
+          },
+          {
+            "block": "C",
+            "document": "test-en-social_111977498791056432",
+            "domain": "social",
+            "length_bin": "short",
+            "segment_key": "test-en-social_111977498791056432|4|216",
+            "source": "Pushing myself into the crevasse with a giant baseball",
+            "training_seed": 0
+          },
+          {
+            "block": "C",
+            "document": "test-en-speech_MG7hk2npXN0_005",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_MG7hk2npXN0_005|1|753",
+            "source": "Your Honor, my client accepts the jury as presently constituted. The jury is satisfactory to both sides. We accept the jury. The jury is satisfied to us. I swear the jury.",
+            "training_seed": 0
+          },
+          {
+            "block": "C",
+            "document": "test-en-speech_Fhach-AU5Ko_020",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_Fhach-AU5Ko_020|1|744",
+            "source": "With his general purpose military markings, the Guinean pufferfish doesn't mind being seen. The Atlantic lizardfish doesn't bother with disguises at all. It simply shimmies into the sand. This may fool both its prey and its predators. But it won't fool the pufferfish patrol.",
+            "training_seed": 0
+          },
+          {
+            "block": "C",
+            "document": "test-en-speech_3S7FkKvesu8_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_3S7FkKvesu8_000|1|712",
+            "source": "Water. The liquid that oceans are made of. And it fills endless depths. Only a few will venture out into the endless open ocean of this vast underwater world. Most of the ocean inhabitants live in the city as it were, like human societies.",
+            "training_seed": 0
+          },
+          {
+            "block": "C",
+            "document": "test-en-news_seattle_times.800119",
+            "domain": "news",
+            "length_bin": "long",
+            "segment_key": "test-en-news_seattle_times.800119|4|136",
+            "source": "Determining which aircraft models are the safest is less straightforward. The National Transportation Safety Board maintains comprehensive databases of information about accidents and incidents. The Federal Aviation Administration also provides preliminary accident and incident reports, which include the manufacturer of the aircraft involved, from the past 10 days on its Aviation Safety Information Analysis and Sharing page.",
+            "training_seed": 1
+          },
+          {
+            "block": "C",
+            "document": "test-en-news_pa.52742",
+            "domain": "news",
+            "length_bin": "short",
+            "segment_key": "test-en-news_pa.52742|1|58",
+            "source": "Regulators Approve New Bitcoin ETFs in Watershed Moment for Crypto",
+            "training_seed": 1
+          },
+          {
+            "block": "C",
+            "document": "test-en-social_111975537143453440",
+            "domain": "social",
+            "length_bin": "long",
+            "segment_key": "test-en-social_111975537143453440|3|153",
+            "source": "The climax of Celeste the commercial game is literally just the pico-8 game, blown up, with several hours of mechanical and narrative buildup letting it pop off way way harder. Celeste is so proud of its tiny parent game it throws in references like the memorial, the \"2000 M... 2500 M...\" progression, the power-up, the flag at the top. It lets you play the original game right from the title screen!",
+            "training_seed": 1
+          },
+          {
+            "block": "C",
+            "document": "test-en-social_112140958167999904",
+            "domain": "social",
+            "length_bin": "medium",
+            "segment_key": "test-en-social_112140958167999904|3|484",
+            "source": "Stumpy and I are home and feeling better now we’ve had a couple of mugs of tea. Back in a fortnight to get the job finished.",
+            "training_seed": 1
+          },
+          {
+            "block": "C",
+            "document": "test-en-social_112111346044907536",
+            "domain": "social",
+            "length_bin": "short",
+            "segment_key": "test-en-social_112111346044907536|7|381",
+            "source": "If you get there first don’t grab them all leave some for others.",
+            "training_seed": 1
+          },
+          {
+            "block": "C",
+            "document": "test-en-social_112132847725764752",
+            "domain": "social",
+            "length_bin": "short",
+            "segment_key": "test-en-social_112132847725764752|4|480",
+            "source": "@user18 what does it check your face against?",
+            "training_seed": 1
+          },
+          {
+            "block": "C",
+            "document": "test-en-speech_WbO8dOhsgY4_003",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_WbO8dOhsgY4_003|1|789",
+            "source": "We are at Tukka Beach today. Tukka Beach is a resort here in Sierra Leone. I'm here with my cousins. Should be a lovely day. It's a really chill time on the beach. Nothing too much is happening or nothing planned, but, oh, it looks like they might be a wedding reception. Everybody's being married. It seems like there's a wedding or some kind of engagement. It looks beautiful out here. Look at this.",
+            "training_seed": 1
+          },
+          {
+            "block": "C",
+            "document": "test-en-speech_O0ORxKse1s8_088",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_O0ORxKse1s8_088|1|757",
+            "source": "Hello. How about that Albany calls? Busy? We'll call the chief operator, tell her to keep the line open. Official business. It's a matter of life and death. I hope you are telling me the truth, Mrs. Kennedy. It won't go well with you if you're not. I tell you what I told you the truth. Dirk and Grab, told my drift. He struggled.",
+            "training_seed": 1
+          },
+          {
+            "block": "C",
+            "document": "test-en-speech_OtKhIhSgy78_001",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_OtKhIhSgy78_001|1|762",
+            "source": "Oh my god, you guys, listen, I'm so excited because this comedy special is about 23 years in the making, okay? Yeah, I'll tell you what, what I mean by that. 23 years ago is when I first came to the comedy store and became a regular and became a comedian and disappointed my Iranian immigrant parents.",
+            "training_seed": 1
+          },
+          {
+            "block": "C",
+            "document": "test-en-speech_XwIQLLbD7SI_001",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_XwIQLLbD7SI_001|1|791",
+            "source": "And I'd like to start by turning to Dr. Vishal Sikka, the CEO of Emphasis. Vishal, you're the son of a railways engineer. You saw technology at that phase, and you're also a surfer, so you know all about dodging the waves. What's the disruption that we most need to pay attention to, that's coming from the new technologies and why? Why should we pay so much attention to the disruption?",
+            "training_seed": 1
+          },
+          {
+            "block": "D",
+            "document": "test-en-literary_the_other_side_stormfall_chunk_2_words_956",
+            "domain": "literary",
+            "length_bin": "long",
+            "segment_key": "test-en-literary_the_other_side_stormfall_chunk_2_words_956|3|973",
+            "source": "The company dispersed, joining together in their squads and their sergeants had them mount up on one of the tanks. Cohren pulled himself onto one of the tanks farther up on the convoy, joining Nemic, Craith, and two new recruits. Cohren remembered them arriving a few days ago, but didn’t know much about them. Sitting on the side, dangling his legs on the side, he adjusted his pack and radio set, which connected to his earpiece and throat mic.",
+            "training_seed": 0
+          },
+          {
+            "block": "D",
+            "document": "test-en-news_seattle_times.799809",
+            "domain": "news",
+            "length_bin": "long",
+            "segment_key": "test-en-news_seattle_times.799809|2|122",
+            "source": "The Washington jail system is experiencing a fatality crisis. This is one of the uncomfortable but unavoidable truths we confronted as co-chairs of a legislative task force charged with studying our state's jail system and recommending changes to help make jails safer. Although we come from a variety of backgrounds, including jail administration, civil rights advocacy, and experience being incarcerated in jail, we all agree that there must be independent oversight of Washington's jails.",
+            "training_seed": 0
+          },
+          {
+            "block": "D",
+            "document": "test-en-news_scotsman.87519",
+            "domain": "news",
+            "length_bin": "medium",
+            "segment_key": "test-en-news_scotsman.87519|1|113",
+            "source": "Rishi Sunak's law to strike down wrongful convictions may have serious unintended consequences - Scotsman comment",
+            "training_seed": 0
+          },
+          {
+            "block": "D",
+            "document": "test-en-social_112198063182209776",
+            "domain": "social",
+            "length_bin": "medium",
+            "segment_key": "test-en-social_112198063182209776|4|585",
+            "source": "Yep, going for the million. You know it's a real goal when there's a spreadsheet to track it. Another month down and I'm still ahead of schedule. #rowing #peloton",
+            "training_seed": 0
+          },
+          {
+            "block": "D",
+            "document": "test-en-social_112112980319428992",
+            "domain": "social",
+            "length_bin": "short",
+            "segment_key": "test-en-social_112112980319428992|2|419",
+            "source": "I’m splurging on a new set of frames, these red ones I reeeeally like.",
+            "training_seed": 0
+          },
+          {
+            "block": "D",
+            "document": "test-en-speech_RfoVF8wcZRI_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_RfoVF8wcZRI_000|1|774",
+            "source": "Okay, so let me explain. All right, so the problem is, if you look inside there, you see the wood siding, there's the old siding, and it buzz up to the shingles there. And then I put this over it. And what happens is the dirt collects there to that flashing.",
+            "training_seed": 0
+          },
+          {
+            "block": "D",
+            "document": "test-en-speech_WLS2EoW96t4_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_WLS2EoW96t4_000|1|788",
+            "source": "Hi everyone, welcome back to its Dwight Cooking Show. Today I'll be giving you a tuna macaroni salad recipe. Nice and easy. Just a simple recipe. Here is a list of my ingredients, my bell pepper, my green onions, white onions, half a teaspoon of salt for taste, black pepper, or if you have ground pepper, you can use it, my macaroni, three eggs that were going to be boiled and my tuna.",
+            "training_seed": 0
+          },
+          {
+            "block": "D",
+            "document": "test-en-speech_-_31PoDRu28_001",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_-_31PoDRu28_001|1|687",
+            "source": "Now I need to quickly mention the reactor's name, as it was considered a zero power installation. You see, a zero power nuclear reactor is capable of sustaining a stable fission chain reaction, with no significant increase or decline in the reaction rate. This type of installation is essential to gain practical experience of reactor operation, but can still be deadly if the delicate balance isn't maintained.",
+            "training_seed": 0
+          },
+          {
+            "block": "D",
+            "document": "test-en-speech_0ZEBNpiuMu4_004",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_0ZEBNpiuMu4_004|1|693",
+            "source": "I'm sure marine dinosaurs still exist. My apologies for intruding upon your thoughts, Madame Roseau. But strictly speaking, only reptiles that walked on dry land are called dinosaurs. If they lived under the water, they are called marine reptiles, and they all disappeared a very. Very long time ago. What happened? You'll see, Julie.",
+            "training_seed": 0
+          },
+          {
+            "block": "D",
+            "document": "test-en-speech_TBPP-za78BQ_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_TBPP-za78BQ_000|1|780",
+            "source": "Come on City is the city of heroes. The Super Thing and the Kazoom kids fight with their powers derived from Kazoom itself. It's the most potent energy source ever known, and now it's on display at the City Museum for all to admire. And we're going to steal it? Isn't it dangerous to slip through here? Negative. This is the way the kazoos are coming.",
+            "training_seed": 0
+          },
+          {
+            "block": "D",
+            "document": "test-en-news_scotsman.87448",
+            "domain": "news",
+            "length_bin": "long",
+            "segment_key": "test-en-news_scotsman.87448|7|93",
+            "source": "\"Scotland has big ambitions for transitioning to a circular economy, and the government plans to bring in a new devolved aggregates tax that should accelerate the shift away from the use of virgin products.\"",
+            "training_seed": 1
+          },
+          {
+            "block": "D",
+            "document": "test-en-news_scotsman.87462",
+            "domain": "news",
+            "length_bin": "long",
+            "segment_key": "test-en-news_scotsman.87462|6|108",
+            "source": "The FTSE 250 firm is to open between 140 and 160 outlets on a net basis in 2024 as it looks to give customers more convenient access to its stores. It will keep looking at expanding across retail parks, travel sites, and roadside locations, plus industrial estates. Currie said: \"Where there's any location where you can't currently access a Greggs easily, we want to try and get into that location.\"",
+            "training_seed": 1
+          },
+          {
+            "block": "D",
+            "document": "test-en-social_112106953594747568",
+            "domain": "social",
+            "length_bin": "long",
+            "segment_key": "test-en-social_112106953594747568|4|238",
+            "source": "I imagine the answer is to just kinda divorce the design from its fictional intent, ppl do that with real world tanks and jets after all, but my brain is having a DIFFICULT time w that",
+            "training_seed": 1
+          },
+          {
+            "block": "D",
+            "document": "test-en-social_112107918929771488",
+            "domain": "social",
+            "length_bin": "medium",
+            "segment_key": "test-en-social_112107918929771488|2|270",
+            "source": "Pushing harder to publish more doesn’t always yield better results. It’s important to focus on recovery when striving to be a better scientist.",
+            "training_seed": 1
+          },
+          {
+            "block": "D",
+            "document": "test-en-social_112111193384667328",
+            "domain": "social",
+            "length_bin": "short",
+            "segment_key": "test-en-social_112111193384667328|3|316",
+            "source": "I probably should've known better since I already built one with a \"normal\" lens.",
+            "training_seed": 1
+          },
+          {
+            "block": "D",
+            "document": "test-en-speech_BAvkbiKnFEY_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_BAvkbiKnFEY_000|1|741",
+            "source": "Hello everyone! If you don't know me, my name is Janika and I am an expert from Finland, living in the Netherlands. Welcome to this vlog. Today we are in the city of Harlem. Harlem is a really lovely city located in the province of North Holland.",
+            "training_seed": 1
+          },
+          {
+            "block": "D",
+            "document": "test-en-speech_A9OuD5Ja5Uo_002",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_A9OuD5Ja5Uo_002|1|736",
+            "source": "For a man, I feel more sorry for him than her, somehow. There's nothing can be done about it. The Dors had another sinking spell. The hospital doesn't think she'll last the day. It must be unbearable. I've never lost anyone. You get over it. Oh, I'm sorry, Mrs. Leslie. Oh, that's all right, Ms. Roe. You get over it. Eventually.",
+            "training_seed": 1
+          },
+          {
+            "block": "D",
+            "document": "test-en-speech_0mytlKOHr74_006",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_0mytlKOHr74_006|1|695",
+            "source": "Knight of the Galactic Railroad by Kenji Miyazawa. This is a Japanese story of two young boys who embark on a mystical journey on a celestial train, going through the galaxy, encountering various allegorical experiences and deep philosophical themes. As they navigate the night sky, the story reflects on life, death, and the human condition, leaving readers with a profound exploration of existence and the universe. The novel was adapted into a manga in 1983, and an anime in 1985.",
+            "training_seed": 1
+          },
+          {
+            "block": "D",
+            "document": "test-en-speech_0EJ9bV6IAnM_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_0EJ9bV6IAnM_000|1|692",
+            "source": "So I bought an Xbox Series X so that you don't have to. Or maybe you actually have to. In this video, I'm going to tell you all the pros and cons of choosing an Xbox Series X. I'm also going to go over the actual hardware, the controller, the games just about everything that is my experience so far with the Xbox Series X. So I hope you will enjoy this video, and maybe even find it useful.",
+            "training_seed": 1
+          },
+          {
+            "block": "D",
+            "document": "test-en-speech_RpercXhgNXM_000",
+            "domain": "speech",
+            "length_bin": "long",
+            "segment_key": "test-en-speech_RpercXhgNXM_000|1|775",
+            "source": "Hey guys, Thunder E here and welcome to the video you've been waiting for. I am talking about gaming on the SUS ROG Phone 5. Now, the ROG Phone series is well known for its gaming pils, but in this video, we're going to find out if the ROG Phone 5 is truly taking back the crown as the king of gaming.",
+            "training_seed": 1
+          }
+        ]
+      }
+    },
+    "plan_sha256": "30c0d1607d93065cc20646190c00acc2d4ce49d71435c28c2e6deef19ef27950",
+    "status": "sheets_frozen_before_annotation"
   },
   "recipe_language_margin": {
     "collapsed_initial_max": 0.39740703125000004,
