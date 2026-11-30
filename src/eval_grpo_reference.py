@@ -36,7 +36,7 @@ GROUPS = {"grpo_pilot": "en_es", "grpo_replication": "en_es", "grpo_rule_tests/e
           "grpo_v2/rule_test_en_zh": "en_zh", "grpo_v2/ende_followup": "en_de"}
 PROTOCOL_TO_LP = {
     "pilot": "en_es", "ende": "en_de", "enzh": "en_zh", "enja": "en_ja",
-    "enru": "en_ru", "ensw": "en_sw", "enzu": "en_zu",
+    "enru": "en_ru", "ensw": "en_sw", "enzu": "en_zu", "engu": "en_gu", "enis": "en_is",
 }
 
 
@@ -66,7 +66,7 @@ def reference_data(protocol_name: str) -> tuple[str, dict[str, dict]]:
     segments, sources = eval_sources(protocol)
     lp = PROTOCOL_TO_LP[protocol_name]
     spec = protocol["eval_set"]
-    if protocol_name in ("ensw", "enzu"):
+    if "references" in spec:  # frozen inline WMT24++ references (en-sw, en-zu, en-gu, en-is)
         references = spec["references"]
         if not (len(segments) == len(sources) == len(references) == spec["count"]):
             raise AssertionError(f"{protocol_name}: inline source/reference lengths differ")
