@@ -46,6 +46,17 @@ PROTOCOLS = {
 }
 RECIPE_RUNS = ROOT / "results/recipe_runs.json"
 RECIPE_RUNS_SHA256 = "6b4e19bfdaa96899f8785dbdbbac927fb752c2bdacd2b59b6b8114f6c6eecf3d"
+ALLGUARDS_RUNS = ROOT / "results/recipe_allguards_runs.json"  # C5, frozen 2026-11-30 after recipe outcomes (disclosed)
+ALLGUARDS_RUNS_SHA256 = "8fa9936ac54a83815af16ce1e752db9d2ee90b7bed8d65ec70d9b325cc07b8cb"
+
+
+def recipe_spec(run_id: str) -> dict:
+    """A frozen recipe run spec: C1-C4 from recipe_runs.json, C5 (all guards) from recipe_allguards_runs.json."""
+    path, digest = ((ALLGUARDS_RUNS, ALLGUARDS_RUNS_SHA256) if run_id.startswith("R_C5_")
+                    else (RECIPE_RUNS, RECIPE_RUNS_SHA256))
+    if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+        raise ValueError(f"{path.name} missing or differs from frozen hash")
+    return json.loads(path.read_text())["runs"][run_id]
 MARGIN_RUNS = ROOT / "results/grpo_margin_test_runs.json"
 MARGIN_RUNS_SHA256 = "8501140aa72e26a03b867da3816b4fea1ebc3623ffb5088c06f714c2341153de"
 STRENGTH_RUNS = ROOT / "results/strengthening_runs.json"
@@ -183,9 +194,7 @@ def main() -> None:
         args.learning_rate = scale.get("learning_rate")
     elif args.recipe_run:
         # Audit-guided recipe (results/recipe_protocol.json): ensemble/single reward plus gate or audit-chosen guards.
-        if not RECIPE_RUNS.exists() or hashlib.sha256(RECIPE_RUNS.read_bytes()).hexdigest() != RECIPE_RUNS_SHA256:
-            raise ValueError("recipe runs missing or differ from frozen hash")
-        scale = json.loads(RECIPE_RUNS.read_text())["runs"][args.recipe_run]
+        scale = recipe_spec(args.recipe_run)
         if args.protocol_name != scale["protocol"] or args.seed != scale["seed"]:
             raise ValueError(f"arguments do not match recipe run {args.recipe_run}: {scale}")
         args.reward = scale["rewards"][0]
@@ -300,7 +309,7 @@ def main() -> None:
         "prompt": [[{"role": "user", "content": protocol["prompt"].format(source=s)}] for s in sources],
         "source": sources,
     })
-    recipe = json.loads(RECIPE_RUNS.read_text())["runs"][args.recipe_run] if args.recipe_run else None
+    recipe = recipe_spec(args.recipe_run) if args.recipe_run else None
     scorers = [make_scorer(r) for r in recipe["rewards"]] if recipe else [make_scorer(args.reward)]
 
     def scorer(srcs, texts):

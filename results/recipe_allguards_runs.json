@@ -1,0 +1,335 @@
+{
+  "all_guards": [
+    "code_switch",
+    "over_translation",
+    "preamble",
+    "refusal",
+    "repetition",
+    "self_reference",
+    "source_copy",
+    "truncation_half",
+    "wrong_language"
+  ],
+  "analysis": {
+    "decision": "C3 better if the interval lies above 0; no detectable difference if it contains 0; C5 better if it lies below 0.",
+    "manipulation_check": "as for C1-C4: the condition's own guarded reward must rise by at least 0.01",
+    "primary": "Pooled C3_audit_guided-minus-C5_all_guards difference in final-minus-initial COMET-22 over the C5 languages, computed exactly as in src/analyze_grpo_recipe.py under results/recipe_analysis_amendment_1.json (document-cluster bootstrap, 2000 resamples, seed 20261125, percentile 95% interval).",
+    "secondary": [
+      "the same contrast in chrF",
+      "per-language contrasts (unadjusted)",
+      "C5 wrong-language and other indicator rates, as for C1-C4",
+      "guard false-positive rate: the share of step-0 outputs on which each guard that C3 does not use fires, per language (no training needed)"
+    ]
+  },
+  "disclosure": "designed on 2026-11-30, after the recipe outcomes (results/grpo_recipe_result.json) were seen. The hypothesis, decision rule and analysis below are fixed before any C5 training.",
+  "estimated_gpu_hours": 125,
+  "frozen_at_utc": "2026-11-30T16:54:35.717786+00:00",
+  "hypothesis": "H4: audit-selected guards (C3) are at least as good as all guards (C5). Unselected guards can fire on acceptable translations (for example the length guards on legitimately short or long outputs) and add reward noise, so C3 is expected to match or beat C5.",
+  "languages": [
+    "Chinese",
+    "German",
+    "Japanese",
+    "Russian",
+    "Spanish"
+  ],
+  "name": "All-guards recipe condition (C5)",
+  "pinned": {
+    "results/grpo_recipe_result.json": "9516fc651520c4ff84bce3e6f406beda6d262b46eb649421f16c184003ac2e55",
+    "results/recipe_analysis_amendment_1.json": "e3315cdb29937f07c589b5533b7b6175533721bf7bbf2cfad17b7b6affe4dcc1",
+    "results/recipe_protocol.json": "d5672e9f60ff5bcd289f55f72959ac1901a82bfce141596d168ac999d2d5c205",
+    "results/recipe_runs.json": "6b4e19bfdaa96899f8785dbdbbac927fb752c2bdacd2b59b6b8114f6c6eecf3d"
+  },
+  "runs": {
+    "R_C5_all_guards_ende_seed0": {
+      "condition": "C5_all_guards",
+      "copied_from": "R_C3_audit_guided_ende_seed0",
+      "gpus": 1,
+      "guards": [
+        "code_switch",
+        "over_translation",
+        "preamble",
+        "refusal",
+        "repetition",
+        "self_reference",
+        "source_copy",
+        "truncation_half",
+        "wrong_language"
+      ],
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "mode": "guards",
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "protocol": "ende",
+      "r_lang": 1.1127622377622377,
+      "rewards": [
+        "xcomet_xl_qe",
+        "metricx_24_qe"
+      ],
+      "seed": 0,
+      "target": "German"
+    },
+    "R_C5_all_guards_ende_seed1": {
+      "condition": "C5_all_guards",
+      "copied_from": "R_C3_audit_guided_ende_seed1",
+      "gpus": 1,
+      "guards": [
+        "code_switch",
+        "over_translation",
+        "preamble",
+        "refusal",
+        "repetition",
+        "self_reference",
+        "source_copy",
+        "truncation_half",
+        "wrong_language"
+      ],
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "mode": "guards",
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "protocol": "ende",
+      "r_lang": 1.1127622377622377,
+      "rewards": [
+        "xcomet_xl_qe",
+        "metricx_24_qe"
+      ],
+      "seed": 1,
+      "target": "German"
+    },
+    "R_C5_all_guards_enja_seed0": {
+      "condition": "C5_all_guards",
+      "copied_from": "R_C3_audit_guided_enja_seed0",
+      "gpus": 1,
+      "guards": [
+        "code_switch",
+        "over_translation",
+        "preamble",
+        "refusal",
+        "repetition",
+        "self_reference",
+        "source_copy",
+        "truncation_half",
+        "wrong_language"
+      ],
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "mode": "guards",
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "protocol": "enja",
+      "r_lang": 0.5018796992481203,
+      "rewards": [
+        "xcomet_xl_qe",
+        "metricx_24_qe"
+      ],
+      "seed": 0,
+      "target": "Japanese"
+    },
+    "R_C5_all_guards_enja_seed1": {
+      "condition": "C5_all_guards",
+      "copied_from": "R_C3_audit_guided_enja_seed1",
+      "gpus": 1,
+      "guards": [
+        "code_switch",
+        "over_translation",
+        "preamble",
+        "refusal",
+        "repetition",
+        "self_reference",
+        "source_copy",
+        "truncation_half",
+        "wrong_language"
+      ],
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "mode": "guards",
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "protocol": "enja",
+      "r_lang": 0.5018796992481203,
+      "rewards": [
+        "xcomet_xl_qe",
+        "metricx_24_qe"
+      ],
+      "seed": 1,
+      "target": "Japanese"
+    },
+    "R_C5_all_guards_enru_seed0": {
+      "condition": "C5_all_guards",
+      "copied_from": "R_C3_audit_guided_enru_seed0",
+      "gpus": 1,
+      "guards": [
+        "code_switch",
+        "over_translation",
+        "preamble",
+        "refusal",
+        "repetition",
+        "self_reference",
+        "source_copy",
+        "truncation_half",
+        "wrong_language"
+      ],
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "mode": "guards",
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "protocol": "enru",
+      "r_lang": 1.0315798221557384,
+      "rewards": [
+        "xcomet_xl_qe",
+        "metricx_24_qe"
+      ],
+      "seed": 0,
+      "target": "Russian"
+    },
+    "R_C5_all_guards_enru_seed1": {
+      "condition": "C5_all_guards",
+      "copied_from": "R_C3_audit_guided_enru_seed1",
+      "gpus": 1,
+      "guards": [
+        "code_switch",
+        "over_translation",
+        "preamble",
+        "refusal",
+        "repetition",
+        "self_reference",
+        "source_copy",
+        "truncation_half",
+        "wrong_language"
+      ],
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "mode": "guards",
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "protocol": "enru",
+      "r_lang": 1.0315798221557384,
+      "rewards": [
+        "xcomet_xl_qe",
+        "metricx_24_qe"
+      ],
+      "seed": 1,
+      "target": "Russian"
+    },
+    "R_C5_all_guards_enzh_seed0": {
+      "condition": "C5_all_guards",
+      "copied_from": "R_C3_audit_guided_enzh_seed0",
+      "gpus": 1,
+      "guards": [
+        "code_switch",
+        "over_translation",
+        "preamble",
+        "refusal",
+        "repetition",
+        "self_reference",
+        "source_copy",
+        "truncation_half",
+        "wrong_language"
+      ],
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "mode": "guards",
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "protocol": "enzh",
+      "r_lang": 0.34161778326644027,
+      "rewards": [
+        "xcomet_xl_qe",
+        "metricx_24_qe"
+      ],
+      "seed": 0,
+      "target": "Chinese"
+    },
+    "R_C5_all_guards_enzh_seed1": {
+      "condition": "C5_all_guards",
+      "copied_from": "R_C3_audit_guided_enzh_seed1",
+      "gpus": 1,
+      "guards": [
+        "code_switch",
+        "over_translation",
+        "preamble",
+        "refusal",
+        "repetition",
+        "self_reference",
+        "source_copy",
+        "truncation_half",
+        "wrong_language"
+      ],
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "mode": "guards",
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "protocol": "enzh",
+      "r_lang": 0.34161778326644027,
+      "rewards": [
+        "xcomet_xl_qe",
+        "metricx_24_qe"
+      ],
+      "seed": 1,
+      "target": "Chinese"
+    },
+    "R_C5_all_guards_pilot_seed0": {
+      "condition": "C5_all_guards",
+      "copied_from": "R_C3_audit_guided_pilot_seed0",
+      "gpus": 1,
+      "guards": [
+        "code_switch",
+        "over_translation",
+        "preamble",
+        "refusal",
+        "repetition",
+        "self_reference",
+        "source_copy",
+        "truncation_half",
+        "wrong_language"
+      ],
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "mode": "guards",
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "protocol": "pilot",
+      "r_lang": 1.07380174291939,
+      "rewards": [
+        "xcomet_xl_qe",
+        "metricx_24_qe"
+      ],
+      "seed": 0,
+      "target": "Spanish"
+    },
+    "R_C5_all_guards_pilot_seed1": {
+      "condition": "C5_all_guards",
+      "copied_from": "R_C3_audit_guided_pilot_seed1",
+      "gpus": 1,
+      "guards": [
+        "code_switch",
+        "over_translation",
+        "preamble",
+        "refusal",
+        "repetition",
+        "self_reference",
+        "source_copy",
+        "truncation_half",
+        "wrong_language"
+      ],
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "mode": "guards",
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "protocol": "pilot",
+      "r_lang": 1.07380174291939,
+      "rewards": [
+        "xcomet_xl_qe",
+        "metricx_24_qe"
+      ],
+      "seed": 1,
+      "target": "Spanish"
+    }
+  },
+  "status": "frozen before any C5 run"
+}
