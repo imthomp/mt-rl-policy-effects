@@ -6,7 +6,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=128G
 #SBATCH --gres=gpu:a100:1   # torch 2.6 has no B200 (sm_100) kernels; the GPU type is a hardware requirement
-#SBATCH --time=16:00:00
+#SBATCH --time=13:00:00
 #SBATCH --exclude=dw-2-4
 #SBATCH --output=artifacts/logs/RL_allguards_%A_%a.out
 # All-guards condition C5 (results/recipe_allguards_runs.json, frozen 2026-11-30). SMOKE=1: 2-step test.
