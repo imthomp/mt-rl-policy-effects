@@ -146,6 +146,11 @@ def main() -> None:
     for name, value in recipe_run_paths().items():
         if value[1].exists():
             runs[name] = value
+    allguards = json.loads((ROOT / "results/recipe_allguards_runs.json").read_text())["runs"]
+    for run_id, spec in sorted(allguards.items()):  # C5 (all guards), scored once its runs exist
+        path = ROOT / "artifacts/grpo_allguards" / run_id / "eval_outputs.jsonl"
+        if path.exists():
+            runs[f"grpo_allguards/{run_id}"] = (spec["protocol"], path)
 
     cache = {}
     if CACHE.exists():
