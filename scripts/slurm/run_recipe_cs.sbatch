@@ -5,7 +5,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=128G
-#SBATCH --gres=gpu:1
+#SBATCH --gres=gpu:a100:1   # torch 2.6 has no B200 (sm_100) kernels; the GPU type is a hardware requirement
 #SBATCH --time=16:00:00
 #SBATCH --output=artifacts/logs/RL_recipe_%A_%a.out
 # Audit-guided recipe test (results/recipe_protocol.json; runs in results/recipe_runs.json; amendments 1-3).

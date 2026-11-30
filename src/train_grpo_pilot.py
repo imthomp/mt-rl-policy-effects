@@ -103,13 +103,14 @@ def make_scorer(reward: str):
     # which do not fit beside policy training on one 80 GB GPU). Scoring itself is unchanged.
     import os
     dev = os.environ.get("REWARD_DEVICE")
+    bs = int(os.environ.get("SCORER_BATCH_SIZE", "32"))  # robustness checks only; every run used 32
     if reward.startswith("metricx_24"):
         from metricx_qe import MetricXQE
 
         kw = {"device": f"cuda:{dev}"} if dev else {}
         model = (MetricXQE(**kw) if reward == "metricx_24_qe"
                  else MetricXQE(model=NEW_REWARDS[reward], cache_dir=EXTRA_CACHE, **kw))
-        return lambda sources, texts: model.reward(sources, texts)
+        return lambda sources, texts: model.reward(sources, texts, batch_size=bs)
     comet = load_comet(ALL_REWARDS[reward])
     devices = {"devices": [int(dev)]} if dev else {}
 
@@ -118,7 +119,7 @@ def make_scorer(reward: str):
         current = torch.cuda.current_device() if torch.cuda.is_available() else None
         out = [float(x) for x in comet.predict(
             [{"src": s, "mt": t} for s, t in zip(sources, texts)],
-            batch_size=32, gpus=1, progress_bar=False, **devices).scores]
+            batch_size=bs, gpus=1, progress_bar=False, **devices).scores]
         if current is not None:
             torch.cuda.set_device(current)  # Lightning leaves the current device on the reward GPU
         return out
