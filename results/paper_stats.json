@@ -58998,6 +58998,147 @@
     "plan_sha256": "30c0d1607d93065cc20646190c00acc2d4ce49d71435c28c2e6deef19ef27950",
     "status": "sheets_frozen_before_annotation"
   },
+  "recipe_judge": {
+    "condition_change": {
+      "C1_best_single": 1.4249999999999996,
+      "C2_practice": 1.5137499999999997,
+      "C3_audit_guided": 1.7716666666666663,
+      "C4_unguarded": 1.5145833333333332
+    },
+    "contrasts": {
+      "C3_audit_guided_vs_C1_best_single": {
+        "German": {
+          "ci95": [
+            -0.32614556692242114,
+            0.5280323880180285
+          ],
+          "contrast": 0.0925,
+          "n_documents": 161,
+          "n_rows": 800
+        },
+        "Japanese": {
+          "ci95": [
+            -0.59036552855394,
+            0.690920730213183
+          ],
+          "contrast": 0.11125,
+          "n_documents": 161,
+          "n_rows": 800
+        },
+        "Russian": {
+          "ci95": [
+            0.20763330833244045,
+            1.5566321790540532
+          ],
+          "contrast": 0.83625,
+          "n_documents": 161,
+          "n_rows": 800
+        },
+        "pooled": {
+          "ci95": [
+            -0.004486792639493464,
+            0.7020430803365073
+          ],
+          "contrast": 0.3466666666666667,
+          "n_documents": 161,
+          "n_rows": 2400
+        }
+      },
+      "C3_audit_guided_vs_C2_practice": {
+        "German": {
+          "ci95": [
+            -0.20326035036786144,
+            0.7146779092071611
+          ],
+          "contrast": 0.25375,
+          "n_documents": 161,
+          "n_rows": 800
+        },
+        "Japanese": {
+          "ci95": [
+            -0.18382670660856937,
+            0.41036785611459003
+          ],
+          "contrast": 0.1275,
+          "n_documents": 161,
+          "n_rows": 800
+        },
+        "Russian": {
+          "ci95": [
+            0.015702892106515695,
+            0.8040809395239151
+          ],
+          "contrast": 0.3925,
+          "n_documents": 161,
+          "n_rows": 800
+        },
+        "pooled": {
+          "ci95": [
+            0.036267156312608594,
+            0.482561630288903
+          ],
+          "contrast": 0.2579166666666667,
+          "n_documents": 161,
+          "n_rows": 2400
+        }
+      },
+      "C3_audit_guided_vs_C4_unguarded": {
+        "German": {
+          "ci95": [
+            -0.4473753100027556,
+            0.39130329699116756
+          ],
+          "contrast": -0.02,
+          "n_documents": 161,
+          "n_rows": 800
+        },
+        "Japanese": {
+          "ci95": [
+            0.1605935593887322,
+            0.9908648086205578
+          ],
+          "contrast": 0.55875,
+          "n_documents": 161,
+          "n_rows": 800
+        },
+        "Russian": {
+          "ci95": [
+            -0.11885030133696631,
+            0.6099274460321246
+          ],
+          "contrast": 0.2325,
+          "n_documents": 161,
+          "n_rows": 800
+        },
+        "pooled": {
+          "ci95": [
+            0.01729775182895583,
+            0.4908902765551643
+          ],
+          "contrast": 0.25708333333333333,
+          "n_documents": 161,
+          "n_rows": 2400
+        }
+      }
+    },
+    "judge_runs": [
+      {
+        "batch_invariant": "1",
+        "gen_seconds": 2494.2346997261047,
+        "job": "15878103",
+        "length_capped_share": 0.016161811671344235,
+        "max_num_seqs": 256,
+        "model": "meta-llama/Llama-3.1-70B-Instruct",
+        "n": 10333,
+        "prompt_sha256": "a5507f164565f12bc55909b33d10c5fe1c560452db64146d3ec54cddb6f883d3",
+        "tp": 2,
+        "vllm": "dev",
+        "vllm_src": "/home/it238/vllm-generic-default"
+      }
+    ],
+    "n_scored_rows": 19200,
+    "protocol": "results/judge_protocol.json"
+  },
   "recipe_language_margin": {
     "collapsed_initial_max": 0.39740703125000004,
     "collapsed_margin_min": 0.5488271759033203,
