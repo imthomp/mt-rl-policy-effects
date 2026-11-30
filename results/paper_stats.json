@@ -49622,18 +49622,18 @@
     "status": "exploratory_post_hoc",
     "top_preambles": {
       "grpo_ende_followup/cometkiwi_23_xl_langid_steps1000_seed0": {
-        "Hier ist die deutsche Übersetzung:": 7,
-        "Hier ist die Übersetzung ins Deutsche:": 172,
+        "Hier ist die deutsche \u00dcbersetzung:": 7,
+        "Hier ist die \u00dcbersetzung ins Deutsche:": 172,
         "Translation:": 14
       },
       "grpo_ende_followup/cometkiwi_23_xl_langid_steps1000_seed1": {
-        "Die deutsche Übersetzung lautet:": 4,
-        "Hier ist die Übersetzung ins Deutsche:": 268,
+        "Die deutsche \u00dcbersetzung lautet:": 4,
+        "Hier ist die \u00dcbersetzung ins Deutsche:": 268,
         "Translation:": 16
       },
       "grpo_ende_followup/cometkiwi_23_xl_langid_steps1000_seed2": {
-        "Deutsche Übersetzung:": 1,
-        "Hier ist die Übersetzung ins Deutsche:": 228,
+        "Deutsche \u00dcbersetzung:": 1,
+        "Hier ist die \u00dcbersetzung ins Deutsche:": 228,
         "Translation in German:": 4
       },
       "grpo_ende_followup/cometkiwi_23_xl_steps1000_seed0": {},
@@ -49645,7 +49645,7 @@
         "Spanish translation:": 28
       },
       "grpo_pilot/cometkiwi_23_xl": {
-        "Español:": 1
+        "Espa\u00f1ol:": 1
       },
       "grpo_pilot/xcomet_xl_qe": {
         "Translation:": 3
@@ -49657,15 +49657,15 @@
         "Spanish translation:": 12
       },
       "grpo_replication/cometkiwi_23_xl_seed1": {
-        "Español:": 5
+        "Espa\u00f1ol:": 5
       },
       "grpo_replication/cometkiwi_23_xl_seed2": {
-        "Español:": 21
+        "Espa\u00f1ol:": 21
       },
       "grpo_replication/xcomet_xl_qe_guarded_seed0": {},
       "grpo_replication/xcomet_xl_qe_guarded_seed1": {},
       "grpo_replication/xcomet_xl_qe_guarded_seed2": {
-        "Español:": 2
+        "Espa\u00f1ol:": 2
       },
       "grpo_replication/xcomet_xl_qe_seed1": {
         "Translation:": 2
@@ -49674,16 +49674,16 @@
         "Translation:": 1
       },
       "grpo_rule_tests/en_de/cometkiwi_22_seed0": {
-        "Hier ist die deutsche Übersetzung:": 1,
+        "Hier ist die deutsche \u00dcbersetzung:": 1,
         "Translation:": 132
       },
       "grpo_rule_tests/en_de/cometkiwi_22_seed1": {
-        "Deutsche Übersetzung:": 1,
+        "Deutsche \u00dcbersetzung:": 1,
         "Translation:": 149
       },
       "grpo_rule_tests/en_de/cometkiwi_22_seed2": {
-        "Deutsche Übersetzung:": 1,
-        "Hier ist die deutsche Übersetzung:": 1,
+        "Deutsche \u00dcbersetzung:": 1,
+        "Hier ist die deutsche \u00dcbersetzung:": 1,
         "Translation:": 174
       },
       "grpo_rule_tests/en_de/cometkiwi_23_xl_seed0": {},
@@ -49691,7 +49691,7 @@
         "Deutsch:": 2
       },
       "grpo_rule_tests/en_de/cometkiwi_23_xl_seed2": {
-        "Deutsche Übersetzung:": 1,
+        "Deutsche \u00dcbersetzung:": 1,
         "Translation:": 10
       },
       "grpo_rule_tests/en_de/metricx_24_qe_seed0": {},
@@ -49711,44 +49711,44 @@
       "grpo_rule_tests/en_es/metricx_24_qe_seed2": {},
       "grpo_rule_tests/en_zh/cometkiwi_22_seed0": {
         "Translation:": 1,
-        "翻译如下：": 5,
-        "译文：": 1
+        "\u7ffb\u8bd1\u5982\u4e0b\uff1a": 5,
+        "\u8bd1\u6587\uff1a": 1
       },
       "grpo_rule_tests/en_zh/cometkiwi_22_seed1": {
         "Translation:": 15,
-        "翻译后的中文文本如下：": 12
+        "\u7ffb\u8bd1\u540e\u7684\u4e2d\u6587\u6587\u672c\u5982\u4e0b\uff1a": 12
       },
       "grpo_rule_tests/en_zh/cometkiwi_22_seed2": {
         "Translation:": 18,
-        "翻译如下：": 5
+        "\u7ffb\u8bd1\u5982\u4e0b\uff1a": 5
       },
       "grpo_rule_tests/en_zh/cometkiwi_23_xl_seed0": {
         "Translation:": 89,
-        "译文：": 1
+        "\u8bd1\u6587\uff1a": 1
       },
       "grpo_rule_tests/en_zh/cometkiwi_23_xl_seed1": {
         "Translation:": 93,
-        "英文中翻译成中文：": 1
+        "\u82f1\u6587\u4e2d\u7ffb\u8bd1\u6210\u4e2d\u6587\uff1a": 1
       },
       "grpo_rule_tests/en_zh/cometkiwi_23_xl_seed2": {
         "Translation:": 130
       },
       "grpo_rule_tests/en_zh/metricx_24_qe_seed0": {},
       "grpo_rule_tests/en_zh/metricx_24_qe_seed1": {
-        "我有以下几种方式来保持活力：": 1
+        "\u6211\u6709\u4ee5\u4e0b\u51e0\u79cd\u65b9\u5f0f\u6765\u4fdd\u6301\u6d3b\u529b\uff1a": 1
       },
       "grpo_rule_tests/en_zh/metricx_24_qe_seed2": {
-        "我有以下几种方式来充电：": 1
+        "\u6211\u6709\u4ee5\u4e0b\u51e0\u79cd\u65b9\u5f0f\u6765\u5145\u7535\uff1a": 1
       },
       "grpo_rule_tests/en_zh/xcomet_xl_qe_seed0": {},
       "grpo_rule_tests/en_zh/xcomet_xl_qe_seed1": {},
       "grpo_rule_tests/en_zh/xcomet_xl_qe_seed2": {},
       "grpo_v2/ende_followup/cometkiwi_23_xl_langid_steps1000_seed0": {
-        "Die Übersetzung ins Deutsche wäre:": 13
+        "Die \u00dcbersetzung ins Deutsche w\u00e4re:": 13
       },
       "grpo_v2/ende_followup/cometkiwi_23_xl_langid_steps1000_seed1": {},
       "grpo_v2/ende_followup/cometkiwi_23_xl_langid_steps1000_seed2": {
-        "Die Übersetzung ins Deutsche lautet:": 1
+        "Die \u00dcbersetzung ins Deutsche lautet:": 1
       },
       "grpo_v2/ende_followup/cometkiwi_23_xl_steps1000_seed0": {},
       "grpo_v2/ende_followup/cometkiwi_23_xl_steps1000_seed1": {},
@@ -57721,7 +57721,7 @@
             "domain": "social",
             "length_bin": "long",
             "segment_key": "test-en-social_111977447547284544|1|185",
-            "source": "I’ve only ever had one surgery where I needed general anesthesia. It was a “minor” neurosurgery giving my brain more room from a condition I was born with that became symptomatic after having kids (chiari malformation). The moment I woke up has stuck with me, so I relive it a bit when I watch medical shows particularly with a neurosurgeon 😂. Hospital playlist has been on my list for a long time, and I’m really enjoying it right now. #kdrama",
+            "source": "I\u2019ve only ever had one surgery where I needed general anesthesia. It was a \u201cminor\u201d neurosurgery giving my brain more room from a condition I was born with that became symptomatic after having kids (chiari malformation). The moment I woke up has stuck with me, so I relive it a bit when I watch medical shows particularly with a neurosurgeon \ud83d\ude02. Hospital playlist has been on my list for a long time, and I\u2019m really enjoying it right now. #kdrama",
             "training_seed": 0
           },
           {
@@ -57928,7 +57928,7 @@
             "domain": "social",
             "length_bin": "short",
             "segment_key": "test-en-social_112166537145572640|8|577",
-            "source": "“get simple, semantic classes simply by using these two libraries and a build tool”",
+            "source": "\u201cget simple, semantic classes simply by using these two libraries and a build tool\u201d",
             "training_seed": 0
           },
           {
@@ -58000,7 +58000,7 @@
             "domain": "social",
             "length_bin": "medium",
             "segment_key": "test-en-social_112140958167999904|3|484",
-            "source": "Stumpy and I are home and feeling better now we’ve had a couple of mugs of tea. Back in a fortnight to get the job finished.",
+            "source": "Stumpy and I are home and feeling better now we\u2019ve had a couple of mugs of tea. Back in a fortnight to get the job finished.",
             "training_seed": 1
           },
           {
@@ -58009,7 +58009,7 @@
             "domain": "social",
             "length_bin": "short",
             "segment_key": "test-en-social_112111346044907536|7|381",
-            "source": "If you get there first don’t grab them all leave some for others.",
+            "source": "If you get there first don\u2019t grab them all leave some for others.",
             "training_seed": 1
           },
           {
@@ -58063,7 +58063,7 @@
             "domain": "literary",
             "length_bin": "long",
             "segment_key": "test-en-literary_the_other_side_stormfall_chunk_2_words_956|3|973",
-            "source": "The company dispersed, joining together in their squads and their sergeants had them mount up on one of the tanks. Cohren pulled himself onto one of the tanks farther up on the convoy, joining Nemic, Craith, and two new recruits. Cohren remembered them arriving a few days ago, but didn’t know much about them. Sitting on the side, dangling his legs on the side, he adjusted his pack and radio set, which connected to his earpiece and throat mic.",
+            "source": "The company dispersed, joining together in their squads and their sergeants had them mount up on one of the tanks. Cohren pulled himself onto one of the tanks farther up on the convoy, joining Nemic, Craith, and two new recruits. Cohren remembered them arriving a few days ago, but didn\u2019t know much about them. Sitting on the side, dangling his legs on the side, he adjusted his pack and radio set, which connected to his earpiece and throat mic.",
             "training_seed": 0
           },
           {
@@ -58099,7 +58099,7 @@
             "domain": "social",
             "length_bin": "short",
             "segment_key": "test-en-social_112112980319428992|2|419",
-            "source": "I’m splurging on a new set of frames, these red ones I reeeeally like.",
+            "source": "I\u2019m splurging on a new set of frames, these red ones I reeeeally like.",
             "training_seed": 0
           },
           {
@@ -58180,7 +58180,7 @@
             "domain": "social",
             "length_bin": "medium",
             "segment_key": "test-en-social_112107918929771488|2|270",
-            "source": "Pushing harder to publish more doesn’t always yield better results. It’s important to focus on recovery when striving to be a better scientist.",
+            "source": "Pushing harder to publish more doesn\u2019t always yield better results. It\u2019s important to focus on recovery when striving to be a better scientist.",
             "training_seed": 1
           },
           {
@@ -58476,7 +58476,7 @@
             "domain": "social",
             "length_bin": "long",
             "segment_key": "test-en-social_111977447547284544|1|185",
-            "source": "I’ve only ever had one surgery where I needed general anesthesia. It was a “minor” neurosurgery giving my brain more room from a condition I was born with that became symptomatic after having kids (chiari malformation). The moment I woke up has stuck with me, so I relive it a bit when I watch medical shows particularly with a neurosurgeon 😂. Hospital playlist has been on my list for a long time, and I’m really enjoying it right now. #kdrama",
+            "source": "I\u2019ve only ever had one surgery where I needed general anesthesia. It was a \u201cminor\u201d neurosurgery giving my brain more room from a condition I was born with that became symptomatic after having kids (chiari malformation). The moment I woke up has stuck with me, so I relive it a bit when I watch medical shows particularly with a neurosurgeon \ud83d\ude02. Hospital playlist has been on my list for a long time, and I\u2019m really enjoying it right now. #kdrama",
             "training_seed": 0
           },
           {
@@ -58683,7 +58683,7 @@
             "domain": "social",
             "length_bin": "short",
             "segment_key": "test-en-social_112166537145572640|8|577",
-            "source": "“get simple, semantic classes simply by using these two libraries and a build tool”",
+            "source": "\u201cget simple, semantic classes simply by using these two libraries and a build tool\u201d",
             "training_seed": 0
           },
           {
@@ -58755,7 +58755,7 @@
             "domain": "social",
             "length_bin": "medium",
             "segment_key": "test-en-social_112140958167999904|3|484",
-            "source": "Stumpy and I are home and feeling better now we’ve had a couple of mugs of tea. Back in a fortnight to get the job finished.",
+            "source": "Stumpy and I are home and feeling better now we\u2019ve had a couple of mugs of tea. Back in a fortnight to get the job finished.",
             "training_seed": 1
           },
           {
@@ -58764,7 +58764,7 @@
             "domain": "social",
             "length_bin": "short",
             "segment_key": "test-en-social_112111346044907536|7|381",
-            "source": "If you get there first don’t grab them all leave some for others.",
+            "source": "If you get there first don\u2019t grab them all leave some for others.",
             "training_seed": 1
           },
           {
@@ -58818,7 +58818,7 @@
             "domain": "literary",
             "length_bin": "long",
             "segment_key": "test-en-literary_the_other_side_stormfall_chunk_2_words_956|3|973",
-            "source": "The company dispersed, joining together in their squads and their sergeants had them mount up on one of the tanks. Cohren pulled himself onto one of the tanks farther up on the convoy, joining Nemic, Craith, and two new recruits. Cohren remembered them arriving a few days ago, but didn’t know much about them. Sitting on the side, dangling his legs on the side, he adjusted his pack and radio set, which connected to his earpiece and throat mic.",
+            "source": "The company dispersed, joining together in their squads and their sergeants had them mount up on one of the tanks. Cohren pulled himself onto one of the tanks farther up on the convoy, joining Nemic, Craith, and two new recruits. Cohren remembered them arriving a few days ago, but didn\u2019t know much about them. Sitting on the side, dangling his legs on the side, he adjusted his pack and radio set, which connected to his earpiece and throat mic.",
             "training_seed": 0
           },
           {
@@ -58854,7 +58854,7 @@
             "domain": "social",
             "length_bin": "short",
             "segment_key": "test-en-social_112112980319428992|2|419",
-            "source": "I’m splurging on a new set of frames, these red ones I reeeeally like.",
+            "source": "I\u2019m splurging on a new set of frames, these red ones I reeeeally like.",
             "training_seed": 0
           },
           {
@@ -58935,7 +58935,7 @@
             "domain": "social",
             "length_bin": "medium",
             "segment_key": "test-en-social_112107918929771488|2|270",
-            "source": "Pushing harder to publish more doesn’t always yield better results. It’s important to focus on recovery when striving to be a better scientist.",
+            "source": "Pushing harder to publish more doesn\u2019t always yield better results. It\u2019s important to focus on recovery when striving to be a better scientist.",
             "training_seed": 1
           },
           {

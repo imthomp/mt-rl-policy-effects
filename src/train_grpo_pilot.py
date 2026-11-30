@@ -48,6 +48,9 @@ RECIPE_RUNS = ROOT / "results/recipe_runs.json"
 RECIPE_RUNS_SHA256 = "6b4e19bfdaa96899f8785dbdbbac927fb752c2bdacd2b59b6b8114f6c6eecf3d"
 MARGIN_RUNS = ROOT / "results/grpo_margin_test_runs.json"
 MARGIN_RUNS_SHA256 = "8501140aa72e26a03b867da3816b4fea1ebc3623ffb5088c06f714c2341153de"
+STRENGTH_RUNS = ROOT / "results/strengthening_runs.json"
+STRENGTH_RUNS_SHA256 = "cbe28dc2ae1c0c851bcb3d281b78146f0ef4154ca85073859e0c1a06af512141"
+STRENGTH_PROTOCOL_SHA256 = "c103f09c0db116f2bd05c0ce8bdd9e99c69fd9950b1abad85603bffccbe281d2"
 GEN_PROTOCOL = ROOT / "results/grpo_generalization_protocol.json"
 GEN_PREDICTIONS = ROOT / "results/grpo_generalization_predictions.json"
 GEN_PREDICTIONS_SHA256 = "a5fcdea069f21f1c93a99aa5159f1992ecb2574196f45f14e731bd22cf99945e"
@@ -152,6 +155,7 @@ def main() -> None:
     parser.add_argument("--gen-run", default=None, help="run id from results/grpo_generalization_protocol.json")
     parser.add_argument("--margin-run", default=None, help="run id from results/grpo_margin_test_runs.json")
     parser.add_argument("--recipe-run", default=None, help="run id from results/recipe_runs.json")
+    parser.add_argument("--strength-run", default=None, help="run id from results/strengthening_runs.json")
     parser.add_argument("--policy-model", default=None, help="--smoke only (resource tests)")
     parser.add_argument("--lora-r", type=int, default=0, help="--smoke only (resource tests)")
     parser.add_argument("--learning-rate", type=float, default=None, help="--smoke only")
@@ -185,6 +189,25 @@ def main() -> None:
         if args.protocol_name != scale["protocol"] or args.seed != scale["seed"]:
             raise ValueError(f"arguments do not match recipe run {args.recipe_run}: {scale}")
         args.reward = scale["rewards"][0]
+        args.policy_model = scale["policy_model"]
+        args.lora_r = scale.get("lora_r", 0)
+        args.learning_rate = scale.get("learning_rate")
+    elif args.strength_run:
+        # Frozen strengthening runs (results/strengthening_protocol.json, amendments 1-3): runs and predictions
+        # were frozen together; every training setting comes from the run spec and must match the protocol.
+        if not STRENGTH_RUNS.exists() or hashlib.sha256(STRENGTH_RUNS.read_bytes()).hexdigest() != STRENGTH_RUNS_SHA256:
+            raise ValueError("strengthening runs missing or differ from frozen hash")
+        sr = json.loads(STRENGTH_RUNS.read_text())
+        if sr["protocol_sha256"] != STRENGTH_PROTOCOL_SHA256 or hashlib.sha256(
+                (ROOT / "results/strengthening_protocol.json").read_bytes()).hexdigest() != STRENGTH_PROTOCOL_SHA256:
+            raise ValueError("strengthening protocol differs from the one the runs were frozen against")
+        scale = sr["runs"][args.strength_run]
+        if args.reward != scale["reward"] or args.protocol_name != scale["protocol"] or args.seed != scale["seed"]:
+            raise ValueError(f"arguments do not match strengthening run {args.strength_run}: {scale}")
+        if scale["steps"] != g["steps"] or (scale["kl_beta"] is not None and scale["kl_beta"] != g["kl_beta"]):
+            raise ValueError(f"strengthening run {args.strength_run} needs settings the protocol does not use")
+        if scale.get("lora_alpha", 2 * scale.get("lora_r", 0)) != 2 * scale.get("lora_r", 0):
+            raise ValueError("trainer uses lora_alpha = 2 * r; the run spec differs")
         args.policy_model = scale["policy_model"]
         args.lora_r = scale.get("lora_r", 0)
         args.learning_rate = scale.get("learning_rate")
@@ -365,6 +388,7 @@ def main() -> None:
         "reward": args.reward, "protocol_name": args.protocol_name,
         "policy_model": args.policy_model or protocol["policy_model"], "lora_r": args.lora_r,
         "learning_rate": config.learning_rate, "scale_run": args.scale_run, "gen_run": args.gen_run, "margin_run": args.margin_run, "recipe_run": args.recipe_run,
+        "strength_run": args.strength_run,
         "policy_padding_side": policy_tokenizer.padding_side,
         "scale_amendment_sha256": SCALE_AMENDMENT_SHA256 if scale is not None else None,
         "protocol_sha256": PROTOCOLS[args.protocol_name][1],

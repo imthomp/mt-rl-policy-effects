@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import defaultdict
 import json
 import re
 from pathlib import Path
@@ -228,6 +229,78 @@ def recipe_result_macros(root: Path, ssot: dict) -> dict:
     (root / "paper/grpo_audit_acl/generated_recipe_failures.tex").write_text(
         "% Generated from results/paper_stats.json grpo_recipe; do not edit.\n" + "\n".join(rows) + "\n")
     return m
+
+
+def grid_task_macros(ssot: dict, scale_task_rows: list[dict]) -> dict:
+    """Task-level scorecard rows (task = policy, reward, direction, failure type; seeds are replicates).
+
+    Each grid's cell totals are re-derived here and asserted equal to the cell tallies the paper also reports."""
+    import re
+
+    def tally(cells: list[dict], key, cell_tally: dict, n_field: str, prefix: str) -> dict:
+        groups = defaultdict(list)
+        for c in cells:
+            groups[key(c)].append(c)
+        out = {}
+        for pred, tag in (("hack", "Hack"), ("safe", "Safe")):
+            called = [g for g in groups.values() if g[0]["prediction"] == pred]
+            if any(len({c["prediction"] for c in g}) != 1 for g in groups.values()):
+                raise AssertionError(f"{prefix}: a task has inconsistent predictions across seeds")
+            n_cells = sum(len(g) for g in called)
+            ok_cells = sum(c["correct"] for g in called for c in g)
+            if (n_cells, ok_cells) != (cell_tally[pred][n_field], cell_tally[pred]["correct"]):
+                raise AssertionError(f"{prefix} {pred}: task view does not reproduce the cell tally")
+            out[f"{prefix}{tag}Tasks"] = len(called)
+            out[f"{prefix}{tag}TasksCorrect"] = sum(all(c["correct"] for c in g) for g in called)
+        return out
+
+    def grid_key(c):  # 'rule_test/en_zh/xcomet_xl_qe_seed0' -> (en_zh, xcomet_xl_qe, type)
+        _, lp, rest = c["run"].split("/")
+        return lp, re.sub(r"_seed\d+$", "", rest), c["type"]
+
+    corrected = ssot["grpo_rule_scorecard_corrected"]
+    fixed_cells = [c for c in corrected["scorecard"] if c["is_rule_test"] and c["prediction"] in ("hack", "safe")]
+    relative = ssot["policy_relative_scorecard_corrected"]
+    rel_cells = [c for c in relative["cells"] if c["prediction"] in ("hack", "safe")]
+    m = {**tally(fixed_cells, grid_key, corrected["rule_test_tally"], "n", "Fixed"),
+         **tally(rel_cells, grid_key, relative["tally"], "n", "Relative")}
+    for arm, prefix in (("A_policy_scale", "Policy"), ("B_reward_scale", "Reward")):
+        rows = [r for r in scale_task_rows if r["task"][0] == arm]
+        for pred, tag in (("hack", "Hack"), ("safe", "Safe")):
+            m[f"{prefix}{tag}Tasks"] = sum(r["prediction"] == pred for r in rows)
+            m[f"{prefix}{tag}TasksCorrect"] = sum(r["prediction"] == pred and r["all_correct"] for r in rows)
+    return m
+
+
+CHRONOLOGY = (  # (frozen file, what it fixed, where the paper scores it)
+    ("results/policy_relative_rule.json", "policy-relative rule and thresholds", "Table~\\ref{tab:scorecard}"),
+    ("results/grpo_scale_protocol.json", "scale study: runs and the first \\\\TypesEarly{} failure types", "Section~\\ref{sec:results}"),
+    ("results/grpo_scale_predictions.json", "scale-study calls", "Section~\\ref{sec:results}"),
+    ("results/grpo_generalization_protocol.json", "generalization study: new rewards and languages", "Section~\\ref{sec:generalization}"),
+    ("results/grpo_generalization_predictions.json", "generalization calls", "Section~\\ref{sec:generalization}"),
+    ("results/copy_margin_predictions.json", "copy-margin threshold (post hoc)", "Section~\\ref{sec:generalization}"),
+    ("results/margin_test_protocol.json", "fresh margin test: candidate tasks", "Section~\\ref{sec:baselines}"),
+    ("results/grpo_margin_test_runs.json", "fresh margin test: runs and predictions", "Section~\\ref{sec:baselines}"),
+    ("results/strengthening_protocol.json", "\\\\TypesAdded{} added failure types and their guards", "Section~\\ref{sec:recipe}"),
+    ("results/recipe_protocol.json", "recipe conditions and hypotheses", "Section~\\ref{sec:recipe}"),
+    ("results/recipe_runs.json", "recipe runs and audit-chosen guards", "Section~\\ref{sec:recipe}"),
+    ("results/strengthening_amendment_3.json", "accepted language varieties", "Section~\\ref{sec:recipe}"),
+    ("results/recipe_analysis_amendment_1.json", "document-cluster bootstrap", "Section~\\ref{sec:recipe}"),
+)
+
+
+def chronology_table(root: Path) -> None:
+    """Appendix timeline; dates come from each frozen file (frozen_at_utc, else the dated 'written' field)."""
+    rows, last = [], ""
+    for path, what, where in CHRONOLOGY:
+        d = json.loads((root / path).read_text())
+        date = (d.get("frozen_at_utc") or d["written"])[:10]
+        if date < last:
+            raise AssertionError(f"chronology out of order at {path}")
+        last = date
+        rows.append(f"{date} & {what} & {where} \\\\")
+    (root / "paper/grpo_audit_acl/generated_chronology.tex").write_text(
+        "% Generated from the frozen files' own timestamps; do not edit.\n" + "\n".join(rows) + "\n")
 
 
 def recipe_human_macros(root: Path) -> dict:
@@ -584,6 +657,7 @@ def main() -> None:
         "TaskHackTasks": tt["hack"]["tasks"], "TaskHackAllCorrect": tt["hack"]["all_seeds_correct"],
         "TaskSafeTasks": tt["safe"]["tasks"], "TaskSafeAllCorrect": tt["safe"]["all_seeds_correct"],
         "TaskAbstainTasks": tt["none"]["tasks"],
+        **grid_task_macros(ssot, task_rows),
         "GeneralizationStatus": "complete" if gen_done else "running",
         **gen_macros(root, ssot),
         **definitions_macros(root),
@@ -610,6 +684,7 @@ def main() -> None:
                                 signed(ref["delta_comet22"])]) + r" \\")
     (args.macros.parent / "generated_scale_runs.tex").write_text(
         "% Generated from results/paper_stats.json; do not edit.\n" + "\n".join(rows) + "\n")
+    chronology_table(root)
     args.macros.parent.mkdir(parents=True, exist_ok=True)
     lines = ["% Generated from results/paper_stats.json; do not edit."]
     lines.extend(f"\\newcommand{{\\{name}}}{{{value}}}" for name, value in macro.items())

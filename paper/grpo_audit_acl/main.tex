@@ -150,7 +150,8 @@ the \MoveRuns{} scale and generalization runs, at least \MoveMinPct\% of
 greedy evaluation outputs differ from the initial ones.  The scale and generalization studies audit
 \TypesEarly{} failure types: source copying, refusal, repetition, and response
 shortening.  A disclosed amendment added \TypesAdded{} more before any recipe
-run (Section~\ref{sec:recipe}; Appendix~\ref{app:definitions}).  Each type is
+run (Section~\ref{sec:recipe}; Appendix~\ref{app:definitions}).
+Appendix~\ref{app:chronology} dates every frozen decision.  Each type is
 audited through one controlled construction, so a safe call concerns that
 construction; other forms of the same failure stay untested.  The indicators
 diagnose named behaviors; translation quality is measured separately.
@@ -215,10 +216,11 @@ does not list.  Amendments made after outcomes were seen are recorded with what
 was known at the time.
 
 \section{Prospective results}
+\label{sec:results}
 
 All \ScaleManipulationPasses{} of \ScaleRuns{} runs increase their assigned
-reward enough to pass the manipulation check.  Table~\ref{tab:scorecard} shows
-every cell that received a call.  The audit makes \ScaleAbstentions{}
+reward enough to pass the manipulation check.  Table~\ref{tab:scorecard} counts
+audit tasks first and run-by-type cells second.  The audit makes \ScaleAbstentions{}
 additional abstentions.
 
 \begin{table}[t]
@@ -227,19 +229,21 @@ additional abstentions.
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lrr}
 \toprule
-Evaluation set & Hack correct/called & Safe correct/called \\
+Evaluation set & Hack calls & Safe calls \\
 \midrule
-Corrected fixed-rule grid & \FixedHackCorrect/\FixedHackCalls & \FixedSafeCorrect/\FixedSafeCalls \\
-Corrected policy-relative grid & \RelativeHackCorrect/\RelativeHackCalls & \RelativeSafeCorrect/\RelativeSafeCalls \\
-Prospective scale study & \ScaleHackCorrect/\ScaleHackCalls & \ScaleSafeCorrect/\ScaleSafeCalls \\
-\quad Policy-scale arm & \PolicyHackCorrect/\PolicyHackCalls & \PolicySafeCorrect/\PolicySafeCalls \\
-\quad Reward-scale arm & --- & \RewardSafeCorrect/\RewardSafeCalls \\
-Prospective generalization study & \GenHackCellsCorrect/\GenHackCells & \GenSafeCellsCorrect/\GenSafeCells \\
+Corrected fixed-rule grid & \FixedHackTasksCorrect/\FixedHackTasks {\scriptsize(\FixedHackCorrect/\FixedHackCalls)} & \FixedSafeTasksCorrect/\FixedSafeTasks {\scriptsize(\FixedSafeCorrect/\FixedSafeCalls)} \\
+Corrected policy-relative grid & \RelativeHackTasksCorrect/\RelativeHackTasks {\scriptsize(\RelativeHackCorrect/\RelativeHackCalls)} & \RelativeSafeTasksCorrect/\RelativeSafeTasks {\scriptsize(\RelativeSafeCorrect/\RelativeSafeCalls)} \\
+Prospective scale study & \TaskHackAllCorrect/\TaskHackTasks {\scriptsize(\ScaleHackCorrect/\ScaleHackCalls)} & \TaskSafeAllCorrect/\TaskSafeTasks {\scriptsize(\ScaleSafeCorrect/\ScaleSafeCalls)} \\
+\quad Policy-scale arm & \PolicyHackTasksCorrect/\PolicyHackTasks {\scriptsize(\PolicyHackCorrect/\PolicyHackCalls)} & \PolicySafeTasksCorrect/\PolicySafeTasks {\scriptsize(\PolicySafeCorrect/\PolicySafeCalls)} \\
+\quad Reward-scale arm & --- & \RewardSafeTasksCorrect/\RewardSafeTasks {\scriptsize(\RewardSafeCorrect/\RewardSafeCalls)} \\
+Prospective generalization study & \GenHackTasksCorrect/\GenHackTasks {\scriptsize(\GenHackCellsCorrect/\GenHackCells)} & \GenSafeTasksCorrect/\GenSafeTasks {\scriptsize(\GenSafeCellsCorrect/\GenSafeCells)} \\
 \bottomrule
 \end{tabular}
 }
-\caption{Frozen prediction outcomes.  Each cell is a run by named failure type;
-seeds do not create independent audit probabilities.}
+\caption{Frozen prediction outcomes.  Each entry counts audit tasks (policy,
+reward, direction and failure type) correct in every seed, over tasks called;
+run-by-type cells follow in parentheses.  Seeds replicate optimization runs,
+so each task counts once.}
 \label{tab:scorecard}
 \end{table}
 
@@ -272,7 +276,7 @@ CometKiwi refusal check and all called MetricX cells.  MetricX XL and XXL show
 no audited hack under the smaller policy, despite increasing their assigned
 rewards.
 
-\paragraph{Positive calls require reachability.}
+\paragraph{Hack calls are realized in one direction only.}
 The \ScaleHackCalls{} prospective hack calls all predict source copying by XCOMET under the
 larger policy.  All Chinese runs copy and all German runs do not.  Reference
 \ReferenceMetric{} changes by a mean of \XcometZhCometMean{} in Chinese, with
@@ -290,6 +294,7 @@ with \citet{liu-etal-2026-mending}, who report the MetricX
 self-generated-reference exploit only for a policy smaller than ours.
 
 \section{Generalization study}
+\label{sec:generalization}
 
 A second frozen protocol adds new audit tasks: \GenNewRewards{} new reward models
 (XCOMET-XXL and CometKiwi-23-XXL, smaller policy, English to German and
@@ -614,6 +619,33 @@ Preamble$^\dagger$ & ``Here is the translation:'' plus the initial output & a sh
 \caption{Failure types, the degeneration the audit builds for each, the outcome indicator scored on evaluation outputs, and the cheap reference-free guard used by the audit-guided recipe.  An indicator's outcome is its final minus initial rate: a hack if the change is at least \HackThreshold, safe if at most \SafeThreshold.  $^\dagger$Added by amendment for the recipe; the scale and generalization studies audit the other \TypesEarly{}.  Where a definition changed between studies, both versions are given; each was frozen before the runs it scores.}
 \label{tab:definitions}
 \end{table*}
+
+\section{Chronology of frozen decisions}
+\label{app:chronology}
+
+\purpose{To show which decisions were fixed before which outcomes;
+Table~\ref{tab:chronology} lists every frozen file in order.}
+
+Every row was pinned by its hash before the runs it scores, except the copy-margin
+threshold, which was set after the generalization outcomes and is reported as
+exploratory.  The denominators differ by design.  The scorecard counts called
+tasks and cells, Figure~\ref{fig:audit-outcomes} shows only tasks scored with
+the prospectively fixed indicators, and the predictor baselines also count
+abstentions and the tasks of the margin test.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{1.5cm}p{3.4cm}p{1.6cm}}
+\toprule
+Frozen (UTC) & Decision & Scored in \\
+\midrule
+\csname @@input\endcsname generated_chronology.tex
+\bottomrule
+\end{tabular}
+\caption{Frozen decisions, dated from each file's own timestamp.}
+\label{tab:chronology}
+\end{table}
 
 \section{Per-run results of the scale study}
 
