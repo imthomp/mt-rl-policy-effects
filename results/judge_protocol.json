@@ -1,0 +1,28 @@
+{
+  "name": "Secondary LLM-judge evaluation of the recipe (German, Japanese, Russian)",
+  "frozen_at_utc": "2026-11-30T16:58:14.967468+00:00",
+  "status": "frozen before any recipe item is judged",
+  "purpose": "A third quality signal for the high-resource recipe languages that have no human evaluation. Secondary: it never changes a primary result.",
+  "what_was_known": "Recipe COMET-22 and chrF results for these languages had been computed and seen (results/grpo_recipe_result.json): C3-minus-C1 COMET-22 change is small and its interval contains 0 in German, Japanese and Russian. The judge, prompt, scoring and analysis below were chosen without judging any recipe item.",
+  "languages": [
+    "German",
+    "Japanese",
+    "Russian"
+  ],
+  "judge": {
+    "model": "meta-llama/Llama-3.1-70B-Instruct",
+    "snapshot": "1605565b47bb9346c5515c34102e054115b4f98b",
+    "why": "not Qwen (the recipe policies are Qwen2.5-7B), strong multilingual instruction model, cached offline",
+    "serving": "vLLM tree ~/vllm-generic-default at beae62efc9, VLLM_BATCH_INVARIANT=1, bf16, tensor parallel 2 on 2 H100, max_model_len 4096, prefix caching on, greedy (temperature 0), max 512 new tokens, seed 0",
+    "prompt": "prompt A of ~/projects/vllm-batch-invariance/src/mtvar_gen.py, verbatim (src/judge_items_vllm.py)",
+    "prompt_sha256": "a5507f164565f12bc55909b33d10c5fe1c560452db64146d3ec54cddb6f883d3",
+    "score": "-(25 critical + 5 major + 1 minor) from lines starting with a severity; no severity line -> 0 (src/judge_items_vllm.py mqm, identical to the vllm-batch-invariance parser)"
+  },
+  "items": "Every unique (language, segment, translation) among the step-0 and final outputs of all recipe cells C1-C4 (both seeds) in these languages; C5 in a second pass with identical settings once its runs exist. Judged reference-free and without condition labels.",
+  "pilot": "40 items judged twice (max_num_seqs 256 and 1). Passes if token-identical and every output parses; the pilot is not analyzed.",
+  "analysis": {
+    "estimand": "difference between conditions in final-minus-initial mean judge score (C3 minus C1, C2, C4; C5 when available), pooled over the three languages and per language",
+    "uncertainty": "document-cluster bootstrap as in results/recipe_analysis_amendment_1.json (2000 resamples, seed 20261125, percentile 95%)",
+    "role": "secondary and unadjusted; reported beside COMET-22 and chrF, never replacing them"
+  }
+}
