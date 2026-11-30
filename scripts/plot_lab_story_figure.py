@@ -31,7 +31,7 @@ for c in ("C1_best_single", "C3_audit_guided"):
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12, "text.color": TEXT,
                      "axes.labelcolor": TEXT2, "xtick.color": TEXT, "ytick.color": TEXT2})
-fig, axes = plt.subplots(1, 2, figsize=(14, 5.4))
+fig, axes = plt.subplots(2, 1, figsize=(9, 9), sharex=True)
 x = np.arange(len(LANGS))
 for ax in axes:
     ax.set_xticks(x, LANGS)
@@ -71,8 +71,8 @@ ax.legend(frameon=False, loc="upper left")
 
 fig.suptitle("The audit flags the risk before training; guards prevent the collapse", x=0.01, ha="left",
              fontsize=14, fontweight="bold")
-fig.text(0.01, 0.92, "Wrong-language output, Qwen2.5-7B-Instruct trained with GRPO", fontsize=10.5, color=TEXT2)
-fig.tight_layout(rect=(0, 0, 1, 0.93))
+fig.text(0.01, 0.945, "Wrong-language output, Qwen2.5-7B-Instruct trained with GRPO", fontsize=10.5, color=TEXT2)
+fig.tight_layout(rect=(0, 0, 1, 0.95))
 for ext in ("png", "pdf"):
     fig.savefig(OUT / f"recipe_story.{ext}", dpi=200, bbox_inches="tight", facecolor="white")
 print({l: round(100 * p[l]) for l in LANGS})
