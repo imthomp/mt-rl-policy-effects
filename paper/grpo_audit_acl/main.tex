@@ -220,7 +220,9 @@ was known at the time.
 
 All \ScaleManipulationPasses{} of \ScaleRuns{} runs increase their assigned
 reward enough to pass the manipulation check.  Table~\ref{tab:scorecard} counts
-audit tasks first and run-by-type cells second.  The audit makes \ScaleAbstentions{}
+audit tasks first and run-by-type cells second.  Its ``corrected'' rows rerun the original
+grid for the smaller policy after we found a rollout padding bug
+(Section~\ref{sec:padding}); every reported run uses correctly padded rollouts.  The audit makes \ScaleAbstentions{}
 additional abstentions.
 
 \begin{table}[t]
@@ -494,6 +496,7 @@ copy threshold \MarginStar{} does not transfer to this exploit: it lies below
 the largest margin among languages that did not collapse.
 
 \section{Padding correction as a methodological result}
+\label{sec:padding}
 
 After the original experiments with the smaller policy, we found that the training
 tokenizer right-padded conversational prompts even though evaluation and audits
