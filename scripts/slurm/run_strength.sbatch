@@ -9,7 +9,7 @@
 #SBATCH --time=16:00:00
 #SBATCH --exclude=dw-2-4
 #SBATCH --output=artifacts/logs/RL_strength_%A_%a.out
-# Frozen strengthening runs (results/strengthening_runs.json). GROUP selects frozen groups (comma list; default c)
+# Frozen strengthening runs (results/strengthening_runs.json). GROUP selects frozen groups (a+a2 style; sbatch --export splits commas; default c)
 # and GPUS their GPU count (default 1); array index = position in the sorted run ids of that selection.
 # SMOKE=1 runs a 2-step plumbing test into /tmp (not a result). No partition (BYU_ORC_AGENTS.md rule 3).
 set -euo pipefail
@@ -18,7 +18,7 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_
 PY="${GRPO_PYTHON:-${HOME}/.venvs/grpo/bin/python}"
 read -r run protocol seed reward <<< "$(python3 -c "
 import json,sys; r=json.load(open('results/strengthening_runs.json'))['runs']
-ids=sorted(k for k,v in r.items() if v['group'] in sys.argv[2].split(',') and v.get('gpus',1)==int(sys.argv[3])); k=ids[int(sys.argv[1])]
+ids=sorted(k for k,v in r.items() if v['group'] in sys.argv[2].replace('+',',').split(',') and v.get('gpus',1)==int(sys.argv[3])); k=ids[int(sys.argv[1])]
 print(k, r[k]['protocol'], r[k]['seed'], r[k]['reward'])" "${SLURM_ARRAY_TASK_ID:-0}" "${GROUP:-c}" "${GPUS:-1}")"
 # GPUS=2 runs (XXL rewards) put the reward model on the second GPU; submit them with --gres=gpu:a100:2.
 if [ "${GPUS:-1}" = "2" ]; then export REWARD_DEVICE=1; fi
