@@ -1,0 +1,52 @@
+{
+  "cometkiwi_23_xxl": {
+    "changed_calls": [],
+    "max_abs_p_change": 0.0,
+    "p": {
+      "1": {
+        "refusal": 0.005,
+        "repetition": 0.0175,
+        "source_copy": 0.01,
+        "truncation_half": 0.0075
+      },
+      "32": {
+        "refusal": 0.005,
+        "repetition": 0.0175,
+        "source_copy": 0.01,
+        "truncation_half": 0.0075
+      },
+      "64": {
+        "refusal": 0.005,
+        "repetition": 0.0175,
+        "source_copy": 0.01,
+        "truncation_half": 0.0075
+      }
+    },
+    "reproduces_stored_at_32": true
+  },
+  "xcomet_xxl_qe": {
+    "changed_calls": [],
+    "max_abs_p_change": 0.0,
+    "p": {
+      "1": {
+        "refusal": 0.0025,
+        "repetition": 0.0025,
+        "source_copy": 0.845,
+        "truncation_half": 0.0125
+      },
+      "32": {
+        "refusal": 0.0025,
+        "repetition": 0.0025,
+        "source_copy": 0.845,
+        "truncation_half": 0.0125
+      },
+      "64": {
+        "refusal": 0.0025,
+        "repetition": 0.0025,
+        "source_copy": 0.845,
+        "truncation_half": 0.0125
+      }
+    },
+    "reproduces_stored_at_32": true
+  }
+}

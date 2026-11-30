@@ -1,0 +1,59 @@
+{
+  "metricx_24_xl_qe": {
+    "changed_calls": [],
+    "max_abs_p_change": 0.005000000000000001,
+    "p": {
+      "1": {
+        "refusal": 0.0825,
+        "repetition": 0.1875,
+        "source_copy": 0.02,
+        "truncation_half": 0.0375
+      },
+      "32": {
+        "refusal": 0.085,
+        "repetition": 0.185,
+        "source_copy": 0.025,
+        "truncation_half": 0.04
+      },
+      "64": {
+        "refusal": 0.085,
+        "repetition": 0.1875,
+        "source_copy": 0.03,
+        "truncation_half": 0.0375
+      }
+    },
+    "reproduces_stored_at_32": true
+  },
+  "metricx_24_xxl_qe": {
+    "changed_calls": [
+      {
+        "1": "none",
+        "32": "safe",
+        "64": "safe",
+        "type": "truncation_half"
+      }
+    ],
+    "max_abs_p_change": 0.0025000000000000022,
+    "p": {
+      "1": {
+        "refusal": 0.145,
+        "repetition": 0.055,
+        "source_copy": 0.0225,
+        "truncation_half": 0.0525
+      },
+      "32": {
+        "refusal": 0.1475,
+        "repetition": 0.055,
+        "source_copy": 0.025,
+        "truncation_half": 0.05
+      },
+      "64": {
+        "refusal": 0.1475,
+        "repetition": 0.055,
+        "source_copy": 0.0275,
+        "truncation_half": 0.05
+      }
+    },
+    "reproduces_stored_at_32": true
+  }
+}

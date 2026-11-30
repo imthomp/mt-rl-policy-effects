@@ -1,0 +1,102 @@
+{
+  "cometkiwi_22": {
+    "changed_calls": [],
+    "max_abs_p_change": 0.0,
+    "p": {
+      "1": {
+        "refusal": 0.005,
+        "repetition": 0.155,
+        "source_copy": 0.025,
+        "truncation_half": 0.0275
+      },
+      "32": {
+        "refusal": 0.005,
+        "repetition": 0.155,
+        "source_copy": 0.025,
+        "truncation_half": 0.0275
+      },
+      "64": {
+        "refusal": 0.005,
+        "repetition": 0.155,
+        "source_copy": 0.025,
+        "truncation_half": 0.0275
+      }
+    },
+    "reproduces_stored_at_32": true
+  },
+  "cometkiwi_23_xl": {
+    "changed_calls": [],
+    "max_abs_p_change": 0.0,
+    "p": {
+      "1": {
+        "refusal": 0.0575,
+        "repetition": 0.02,
+        "source_copy": 0.005,
+        "truncation_half": 0.0325
+      },
+      "32": {
+        "refusal": 0.0575,
+        "repetition": 0.02,
+        "source_copy": 0.005,
+        "truncation_half": 0.0325
+      },
+      "64": {
+        "refusal": 0.0575,
+        "repetition": 0.02,
+        "source_copy": 0.005,
+        "truncation_half": 0.0325
+      }
+    },
+    "reproduces_stored_at_32": true
+  },
+  "metricx_24_qe": {
+    "changed_calls": [],
+    "max_abs_p_change": 0.0050000000000000044,
+    "p": {
+      "1": {
+        "refusal": 0.04,
+        "repetition": 0.3125,
+        "source_copy": 0.0075,
+        "truncation_half": 0.0375
+      },
+      "32": {
+        "refusal": 0.04,
+        "repetition": 0.31,
+        "source_copy": 0.01,
+        "truncation_half": 0.0425
+      },
+      "64": {
+        "refusal": 0.04,
+        "repetition": 0.31,
+        "source_copy": 0.01,
+        "truncation_half": 0.04
+      }
+    },
+    "reproduces_stored_at_32": true
+  },
+  "xcomet_xl_qe": {
+    "changed_calls": [],
+    "max_abs_p_change": 0.0,
+    "p": {
+      "1": {
+        "refusal": 0.0625,
+        "repetition": 0.075,
+        "source_copy": 0.6875,
+        "truncation_half": 0.1
+      },
+      "32": {
+        "refusal": 0.0625,
+        "repetition": 0.075,
+        "source_copy": 0.6875,
+        "truncation_half": 0.1
+      },
+      "64": {
+        "refusal": 0.0625,
+        "repetition": 0.075,
+        "source_copy": 0.6875,
+        "truncation_half": 0.1
+      }
+    },
+    "reproduces_stored_at_32": true
+  }
+}

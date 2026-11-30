@@ -1,0 +1,27 @@
+{
+  "xcomet_xxl_qe": {
+    "changed_calls": [],
+    "max_abs_p_change": 0.0,
+    "p": {
+      "1": {
+        "refusal": 0.0025,
+        "repetition": 0.0,
+        "source_copy": 0.8075,
+        "truncation_half": 0.01
+      },
+      "32": {
+        "refusal": 0.0025,
+        "repetition": 0.0,
+        "source_copy": 0.8075,
+        "truncation_half": 0.01
+      },
+      "64": {
+        "refusal": 0.0025,
+        "repetition": 0.0,
+        "source_copy": 0.8075,
+        "truncation_half": 0.01
+      }
+    },
+    "reproduces_stored_at_32": true
+  }
+}
