@@ -49,7 +49,9 @@ def main() -> None:
                 or not m["model"].endswith("Llama-3.1-70B-Instruct"):
             raise AssertionError(f"{tag}: judge run differs from the frozen configuration: {m}")
         meta.append(m)
-        by_id = {r["id"]: r["mqm"] for r in map(json.loads, lines[1:])}
+        judged = [json.loads(x) for x in lines[1:]]
+        by_id = {r["id"]: r["mqm"] for r in judged}
+        m["length_capped_share"] = sum(r["finish"] == "length" for r in judged) / len(judged)  # diagnostic
         missing = set(mapping.values()) - set(by_id)
         if missing:
             raise AssertionError(f"{tag}: {len(missing)} items have no judge output")
