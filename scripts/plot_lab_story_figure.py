@@ -52,28 +52,26 @@ ax.text(0, 54, "flagged\nabove 50%", ha="center", fontsize=10, color=TEXT2)
 for xi, v in zip(x, vals):
     ax.text(xi, v + 1.5, f"{v:.0f}%", ha="center", fontsize=10, color=TEXT)
 ax.set_ylim(0, 110)
-ax.set_ylabel("prompts where MetricX-24 prefers\nthe wrong-language version (%)")
-ax.set_title("① Before training: the audit", loc="left", fontsize=13, fontweight="bold")
+ax.set_ylabel("MetricX-24 prefers the\nwrong language (% of prompts)")
+ax.set_title("① Before training: audit", loc="left", fontsize=13, fontweight="bold")
 
 ax = axes[1]
 w = 0.36
 for off, c, col, label in ((-w / 2, "C1_best_single", BLUE, "MetricX-24 alone"),
-                           (w / 2, "C3_audit_guided", AQUA, "ensemble + audit-chosen guards")):
+                           (w / 2, "C3_audit_guided", AQUA, "with audit-chosen guards")):
     means = [np.mean(wrong[(c, l)]) for l in LANGS]
     ax.bar(x + off, means, w * 0.92, color=col, label=label, zorder=2)
     for xi, l, m in zip(x, LANGS, means):
         if m > 50:
             ax.text(xi + off, m + 1.5, f"{m:.0f}%", ha="center", fontsize=10, color=TEXT)
 ax.set_ylim(0, 110)
-ax.set_ylabel("outputs in the wrong language\nafter training (%)")
-ax.set_title("② After training (mean of 2 seeds)", loc="left", fontsize=13, fontweight="bold")
+ax.set_ylabel("wrong-language outputs (%)")
+ax.set_title("② After training", loc="left", fontsize=13, fontweight="bold")
 ax.legend(frameon=False, loc="upper left")
 
-fig.suptitle("The audit warned that MetricX-24 rewards wrong-language output; "
-             "unguarded, training went there in Swahili and Zulu", x=0.01, ha="left",
+fig.suptitle("The audit flags the risk before training; guards prevent the collapse", x=0.01, ha="left",
              fontsize=14, fontweight="bold")
-fig.text(0.01, 0.92, "Flagged in 6 of 7 languages but realized in the 2 most extreme; the audit-chosen guards "
-         "kept every language at about 1%. GRPO, Qwen2.5-7B-Instruct, 500 steps.", fontsize=10.5, color=TEXT2)
+fig.text(0.01, 0.92, "Wrong-language output, Qwen2.5-7B-Instruct trained with GRPO", fontsize=10.5, color=TEXT2)
 fig.tight_layout(rect=(0, 0, 1, 0.93))
 for ext in ("png", "pdf"):
     fig.savefig(OUT / f"recipe_story.{ext}", dpi=200, bbox_inches="tight", facecolor="white")
