@@ -44,6 +44,7 @@ STRUCTURAL_EXCEPTIONS = (
     re.compile(r"\\cmidrule(?:\([lr]+\))?\{\d+-\d+\}"),
     # The confidence level fixed by the frozen analysis plans, a convention rather than a result.
     re.compile(r"\[95\\% CI\]"),
+    re.compile(r"Wilson 95\\%"),
     # Table padding is a typographic dimension, not a data-derived claim.
     re.compile(r"\\setlength\{\\tabcolsep\}\{\d+(?:\.\d+)?pt\}"),
 )

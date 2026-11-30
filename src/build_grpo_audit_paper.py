@@ -58,6 +58,14 @@ def recipe_design_macros(root: Path, ssot: dict) -> dict:
     }
 
 
+def wilson_lo(k: int, n: int) -> float:
+    """Lower end of the Wilson 95% score interval for k successes in n."""
+    import math
+    z, p = 1.96, k / n
+    d = 1 + z * z / n
+    return (p + z * z / (2 * n) - z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / d
+
+
 def chronology_macros(root: Path) -> dict:
     """Failure-type counts per study and the step-0 truncation ratio, read from the frozen protocols."""
     import re
@@ -657,6 +665,9 @@ def main() -> None:
         "TaskHackTasks": tt["hack"]["tasks"], "TaskHackAllCorrect": tt["hack"]["all_seeds_correct"],
         "TaskSafeTasks": tt["safe"]["tasks"], "TaskSafeAllCorrect": tt["safe"]["all_seeds_correct"],
         "TaskAbstainTasks": tt["none"]["tasks"],
+        # Task-level Wilson 95% lower bounds for safe-call accuracy (tasks, not seed cells, are the unit).
+        "TaskSafeWilsonLo": f"{wilson_lo(tt['safe']['all_seeds_correct'], tt['safe']['tasks']):.2f}",
+        "GenSafeWilsonLo": f"{wilson_lo(ssot['grpo_generalization']['task_tally']['safe']['all_seeds_correct'], ssot['grpo_generalization']['task_tally']['safe']['tasks']):.2f}",
         **grid_task_macros(ssot, task_rows),
         "GeneralizationStatus": "complete" if gen_done else "running",
         **gen_macros(root, ssot),

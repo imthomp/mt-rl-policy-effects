@@ -265,9 +265,11 @@ indicator definitions are shown.}
 \paragraph{Task-level view.}
 Seeds replicate an optimization run; they do not replicate an audit
 prediction.  Collapsing seeds, the scale study contains \TaskSafeTasks{} safe
-tasks, all \TaskSafeAllCorrect{} correct in every seed, and only
+tasks, all \TaskSafeAllCorrect{} correct in every seed (Wilson 95\% lower
+bound \TaskSafeWilsonLo{}), and only
 \TaskHackTasks{} hack tasks, of which \TaskHackAllCorrect{} is correct in every
-seed.  \TaskAbstainTasks{} tasks are abstentions.  The evidence for positive
+seed.  \TaskAbstainTasks{} tasks are abstentions.  Tasks share rewards, policies
+and directions, so even this interval is optimistic.  The evidence for positive
 calls is therefore much thinner than the cell counts suggest, which motivates
 the generalization study below.  Figure~\ref{fig:audit-outcomes} shows every
 task: safe calls sit flat at zero change, while the \TaskHackTasks{} hack tasks split.
@@ -331,6 +333,7 @@ probe; Section~\ref{sec:baselines} tests the margin on fresh tasks.
 
 \paragraph{Safe calls: one indicator failure.}
 Safe calls are correct in \GenSafeTasksCorrect{} of \GenSafeTasks{} tasks
+(Wilson 95\% lower bound \GenSafeWilsonLo{})
 (\GenSafeCellsCorrect{}/\GenSafeCells{} cells).  All \GenFailedSafeCells{}
 failed cells are the truncation indicator, which we redefined prospectively as
 shortening relative to the initial output.  Inspecting them (post hoc) shows
