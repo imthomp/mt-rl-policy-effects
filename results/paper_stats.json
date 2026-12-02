@@ -59627,7 +59627,8 @@
       "C1_best_single": 1.4249999999999996,
       "C2_practice": 1.5137499999999997,
       "C3_audit_guided": 1.7716666666666663,
-      "C4_unguarded": 1.5145833333333332
+      "C4_unguarded": 1.5145833333333332,
+      "C5_all_guards": 1.7283333333333328
     },
     "contrasts": {
       "C3_audit_guided_vs_C1_best_single": {
@@ -59743,24 +59744,62 @@
           "n_documents": 161,
           "n_rows": 2400
         }
+      },
+      "C3_audit_guided_vs_C5_all_guards": {
+        "German": {
+          "ci95": [
+            -0.19773916136591896,
+            0.5373862674566227
+          ],
+          "contrast": 0.16875,
+          "n_documents": 161,
+          "n_rows": 800
+        },
+        "Japanese": {
+          "ci95": [
+            -0.3358333333333333,
+            0.3575578580250377
+          ],
+          "contrast": 0.00625,
+          "n_documents": 161,
+          "n_rows": 800
+        },
+        "Russian": {
+          "ci95": [
+            -0.3958798631123919,
+            0.30485973580685966
+          ],
+          "contrast": -0.045,
+          "n_documents": 161,
+          "n_rows": 800
+        },
+        "pooled": {
+          "ci95": [
+            -0.16667651694247437,
+            0.24831632575831256
+          ],
+          "contrast": 0.043333333333333335,
+          "n_documents": 161,
+          "n_rows": 2400
+        }
       }
     },
     "judge_runs": [
       {
         "batch_invariant": "1",
-        "gen_seconds": 2494.2346997261047,
-        "job": "15878103",
-        "length_capped_share": 0.016161811671344235,
+        "gen_seconds": 2993.069219350815,
+        "job": "15961964",
+        "length_capped_share": 0.015852474927208024,
         "max_num_seqs": 256,
         "model": "meta-llama/Llama-3.1-70B-Instruct",
-        "n": 10333,
+        "n": 12364,
         "prompt_sha256": "a5507f164565f12bc55909b33d10c5fe1c560452db64146d3ec54cddb6f883d3",
         "tp": 2,
         "vllm": "dev",
         "vllm_src": "/home/it238/vllm-generic-default"
       }
     ],
-    "n_scored_rows": 19200,
+    "n_scored_rows": 24000,
     "protocol": "results/judge_protocol.json"
   },
   "recipe_language_margin": {

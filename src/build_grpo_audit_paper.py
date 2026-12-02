@@ -281,6 +281,8 @@ def followup_macros(root: Path, ssot: dict) -> dict:
     for tag, base in (("One", "C1_best_single"), ("Two", "C2_practice"), ("Four", "C4_unguarded")):
         j = judge["contrasts"][f"C3_audit_guided_vs_{base}"]["pooled"]
         m.update({f"Judge{tag}": s2(j["contrast"]), f"Judge{tag}Lo": s2(j["ci95"][0]), f"Judge{tag}Hi": s2(j["ci95"][1])})
+    j5 = judge["contrasts"]["C3_audit_guided_vs_C5_all_guards"]["pooled"]
+    m.update({"JudgeFive": s2(j5["contrast"]), "JudgeFiveLo": s2(j5["ci95"][0]), "JudgeFiveHi": s2(j5["ci95"][1])})
     caps = [r["length_capped_share"] for r in judge["judge_runs"]]
     m["JudgeCapPct"] = f"{100 * max(caps):.1f}"
     for tag, g in (("A", "strengthening_a"), ("C", "strengthening_c")):
