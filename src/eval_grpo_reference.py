@@ -151,6 +151,16 @@ def main() -> None:
         path = ROOT / "artifacts/grpo_allguards" / run_id / "eval_outputs.jsonl"
         if path.exists():
             runs[f"grpo_allguards/{run_id}"] = (spec["protocol"], path)
+    ext = json.loads((ROOT / "results/recipe_extension_runs.json").read_text())
+    for run_id, spec in sorted(ext["runs"].items()):  # recipe extension parts A/B, scored once runs exist
+        path = ROOT / "artifacts/grpo_ext" / run_id / "eval_outputs.jsonl"
+        if path.exists():
+            runs[f"grpo_ext/{run_id}"] = (spec["protocol"], path)
+    for audit in ext["part_a_audits"].values():  # unguarded seeds 0-1 of part A (strengthening runs)
+        for run_id in audit["unguarded_seeds_0_1"]:
+            path = ROOT / "artifacts/grpo_strength" / run_id / "eval_outputs.jsonl"
+            if path.exists():
+                runs[f"grpo_strength/{run_id}"] = ("engu", path)
 
     cache = {}
     if CACHE.exists():

@@ -48,11 +48,14 @@ RECIPE_RUNS = ROOT / "results/recipe_runs.json"
 RECIPE_RUNS_SHA256 = "6b4e19bfdaa96899f8785dbdbbac927fb752c2bdacd2b59b6b8114f6c6eecf3d"
 ALLGUARDS_RUNS = ROOT / "results/recipe_allguards_runs.json"  # C5, frozen 2026-11-30 after recipe outcomes (disclosed)
 ALLGUARDS_RUNS_SHA256 = "8fa9936ac54a83815af16ce1e752db9d2ee90b7bed8d65ec70d9b325cc07b8cb"
+EXTENSION_RUNS = ROOT / "results/recipe_extension_runs.json"  # parts A/B, frozen 2026-12-02 (disclosed)
+EXTENSION_RUNS_SHA256 = "06aadaf7bb450cd60836dab6c668b32c8c1792f9a2862cc102ffd8fc17a9002e"
 
 
 def recipe_spec(run_id: str) -> dict:
-    """A frozen recipe run spec: C1-C4 from recipe_runs.json, C5 (all guards) from recipe_allguards_runs.json."""
+    """A frozen recipe run spec: C1-C4 from recipe_runs.json, C5 from recipe_allguards_runs.json, R_XA_/R_XB_ from recipe_extension_runs.json."""
     path, digest = ((ALLGUARDS_RUNS, ALLGUARDS_RUNS_SHA256) if run_id.startswith("R_C5_")
+                    else (EXTENSION_RUNS, EXTENSION_RUNS_SHA256) if run_id.startswith(("R_XA_", "R_XB_"))
                     else (RECIPE_RUNS, RECIPE_RUNS_SHA256))
     if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise ValueError(f"{path.name} missing or differs from frozen hash")
