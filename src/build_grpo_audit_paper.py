@@ -297,7 +297,8 @@ def followup_macros(root: Path, ssot: dict) -> dict:
               "CovTasksK": cov["tasks"]["guarded"], "CovTasksN": cov["tasks"]["realized"],
               "CovRunsAny": cov["runs"]["some_realized_guarded"], "CovRunsN": cov["runs"]["with_realized_exploit"],
               "CovMisses": cov["cells"]["realized"] - cov["cells"]["guarded"],
-              "CovMissesCooccur": cov["misses_with_cooccurring_guarded_collapse"]})
+              "CovMissesCooccur": cov["misses_with_cooccurring_guarded_collapse"],
+              "CovMissOverlapMin": f"{100 * cov['miss_overlap_share_min']:.0f}"})
     return m
 
 

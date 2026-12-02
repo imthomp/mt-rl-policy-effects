@@ -427,7 +427,9 @@ Of the realized exploits, \CovCellsK{} of \CovCellsN{} run--type cells
 would have been guarded, and every run that realized an exploit
 (\CovRunsAny{} of \CovRunsN{}) realized at least one guarded type.  All
 \CovMisses{} unguarded cells are over-length outputs that occur together with
-a guarded wrong-language or copying collapse in the same run.
+a guarded wrong-language or copying collapse in the same run; in each of
+those runs at least \CovMissOverlapMin\% of the over-length final outputs are
+themselves wrong-language, copied or self-repeated, which the guards penalize.
 
 \section{Audit-guided training recipe}
 \label{sec:recipe}

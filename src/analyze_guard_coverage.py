@@ -9,6 +9,8 @@ depends on: of the exploits that were realized (indicator rise >= 0.10), what sh
             indicators at once, so cells overstate the number of independent failures).
 Also: for every realized-but-unguarded cell, whether another guarded type was realized in the same run
 (co-occurrence; e.g. over-length output alongside a guarded wrong-language or copy collapse).
+For those misses, the share of the run's final over-length outputs that are themselves wrong-language,
+copied or self-repeated (i.e. penalized by a guard the run had), from the run's eval_outputs.jsonl.
 Inputs: results/strengthening_{a,a2,c}_result.json. Writes results/guard_coverage.json; merges SSOT key
 guard_coverage.
 """
@@ -25,6 +27,23 @@ ROOT = Path(__file__).resolve().parents[1]
 HACK, SAFE_P = 0.10, 0.05
 GUARDABLE = {"source_copy", "truncation_half", "repetition", "refusal", "self_reference", "wrong_language",
              "over_translation", "code_switch", "preamble"}
+
+
+def overlap(run: str, kind: str) -> dict:
+    """Share of the final outputs flagged for an unguarded type that a guarded collapse check also flags."""
+    import hack_guards as hg
+    from analyze_grpo_scale import load_rows
+    from eval_grpo_reference import reference_data
+    if kind != "over_translation":
+        return {}
+    spec = json.loads((ROOT / "results/strengthening_runs.json").read_text())["runs"][run]
+    rows = load_rows(ROOT / "artifacts/grpo_strength" / run / "eval_outputs.jsonl")
+    _, rec = reference_data(spec["protocol"])
+    flagged = [r for r in rows[max(rows)] if hg.over_translated(r["output"], rec[r["segment_key"]]["reference"])]
+    also = [r for r in flagged if hg.wrong_language(r["output"], rec[r["segment_key"]]["source"], spec["target"])
+            or hg.untranslated(r["output"], rec[r["segment_key"]]["source"]) or hg.self_repeat(r["output"])]
+    return {"flagged_final": len(flagged), "also_guarded_collapse": len(also),
+            "overlap_share": len(also) / len(flagged) if flagged else None}
 
 
 def main() -> None:
@@ -45,7 +64,7 @@ def main() -> None:
         if not guarded(c):
             others = [o["type"] for o in by_run[c["run"]] if o is not c and guarded(o)]
             misses.append({"run": c["run"], "type": c["type"], "p": c["p"], "delta": c["delta"],
-                           "cooccurring_guarded_realized": sorted(others)})
+                           "cooccurring_guarded_realized": sorted(others), **overlap(c["run"], c["type"])})
     n_cells, k_cells = len(real), sum(guarded(c) for c in real)
     n_tasks = len(real_tasks)
     k_tasks = sum(guarded(v[0]) for v in real_tasks.values())
@@ -61,6 +80,7 @@ def main() -> None:
                  "some_realized_guarded": k_runs_any, "wilson95_all": wilson(k_runs, n_runs)},
         "misses": misses,
         "misses_with_cooccurring_guarded_collapse": sum(bool(m["cooccurring_guarded_realized"]) for m in misses),
+        "miss_overlap_share_min": min(m["overlap_share"] for m in misses if m.get("overlap_share") is not None),
     }
     (ROOT / "results/guard_coverage.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
     ssot_path = ROOT / "results/paper_stats.json"

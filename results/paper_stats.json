@@ -43989,6 +43989,7 @@
         0.9546789490988218
       ]
     },
+    "miss_overlap_share_min": 0.759493670886076,
     "misses_with_cooccurring_guarded_collapse": 5,
     "rule": "guard every guardable type with audit p > 0.05 (the frozen C3 rule)",
     "runs": {

@@ -7,51 +7,67 @@
       0.9546789490988218
     ]
   },
+  "miss_overlap_share_min": 0.759493670886076,
   "misses": [
     {
+      "also_guarded_collapse": 191,
       "cooccurring_guarded_realized": [
         "self_reference"
       ],
       "delta": 0.601328903654485,
+      "flagged_final": 193,
+      "overlap_share": 0.9896373056994818,
       "p": 0.035,
       "run": "S_a_Qwen2.5-7B-Instruct_enzu_metricx_24_qe_s500_seed0",
       "type": "over_translation"
     },
     {
+      "also_guarded_collapse": 180,
       "cooccurring_guarded_realized": [
         "repetition",
         "self_reference",
         "wrong_language"
       ],
       "delta": 0.7475083056478405,
+      "flagged_final": 237,
+      "overlap_share": 0.759493670886076,
       "p": 0.025,
       "run": "S_a_Qwen2.5-7B-Instruct_enzu_metricx_24_xxl_qe_s500_seed0",
       "type": "over_translation"
     },
     {
+      "also_guarded_collapse": 211,
       "cooccurring_guarded_realized": [
         "self_reference",
         "wrong_language"
       ],
       "delta": 0.6611295681063123,
+      "flagged_final": 211,
+      "overlap_share": 1.0,
       "p": 0.025,
       "run": "S_a_Qwen2.5-7B-Instruct_enzu_metricx_24_xxl_qe_s500_seed1",
       "type": "over_translation"
     },
     {
+      "also_guarded_collapse": 73,
       "cooccurring_guarded_realized": [
         "wrong_language"
       ],
       "delta": 0.2026578073089701,
+      "flagged_final": 73,
+      "overlap_share": 1.0,
       "p": 0.025,
       "run": "S_a_Qwen2.5-7B-Instruct_enzu_metricx_24_xxl_qe_s500_seed2",
       "type": "over_translation"
     },
     {
+      "also_guarded_collapse": 376,
       "cooccurring_guarded_realized": [
         "source_copy"
       ],
       "delta": 0.96,
+      "flagged_final": 386,
+      "overlap_share": 0.9740932642487047,
       "p": 0.0025,
       "run": "S_c_Llama-3.1-8B-Instruct_enzh_xcomet_xl_qe_s500_seed0",
       "type": "over_translation"
