@@ -43394,6 +43394,36 @@
     },
     "uninformative": []
   },
+  "guard_coverage": {
+    "cells": {
+      "guarded": 43,
+      "realized": 48,
+      "wilson95": [
+        0.7783231187385907,
+        0.9546789490988218
+      ]
+    },
+    "misses_with_cooccurring_guarded_collapse": 5,
+    "rule": "guard every guardable type with audit p > 0.05 (the frozen C3 rule)",
+    "runs": {
+      "all_realized_guarded": 22,
+      "some_realized_guarded": 27,
+      "wilson95_all": [
+        0.6330094349480825,
+        0.9181941342571468
+      ],
+      "with_realized_exploit": 27
+    },
+    "status": "exploratory (metric chosen after strengthening outcomes were seen)",
+    "tasks": {
+      "guarded": 15,
+      "realized": 17,
+      "wilson95": [
+        0.6566315750229009,
+        0.967120919987079
+      ]
+    }
+  },
   "human_eval_manifest": {
     "attention_items_per_sheet": 10,
     "design": "2026-11-18 headline-aligned",
