@@ -1,0 +1,1538 @@
+{
+  "contrast_C3_minus_C5": {
+    "by_target": {
+      "Chinese": {
+        "chrf_change_contrast": -0.5328298190809271,
+        "chrf_change_contrast_ci95": [
+          -0.8928111429572934,
+          -0.15823883457830973
+        ],
+        "comet22_change_contrast": 0.00047057941555976867,
+        "comet22_change_contrast_ci95": [
+          -0.0012934541971006475,
+          0.0023073075869557438
+        ],
+        "n_document_clusters": 161,
+        "n_paired_seed_segments": 800
+      },
+      "German": {
+        "chrf_change_contrast": 0.33511719610364565,
+        "chrf_change_contrast_ci95": [
+          -0.052447245400331785,
+          0.701659876721452
+        ],
+        "comet22_change_contrast": 0.004504252858459949,
+        "comet22_change_contrast_ci95": [
+          0.0011089388761973058,
+          0.007876769822090861
+        ],
+        "n_document_clusters": 161,
+        "n_paired_seed_segments": 800
+      },
+      "Japanese": {
+        "chrf_change_contrast": 0.03658226813680088,
+        "chrf_change_contrast_ci95": [
+          -0.3357300009110305,
+          0.42428644792516546
+        ],
+        "comet22_change_contrast": 0.0011126461625099182,
+        "comet22_change_contrast_ci95": [
+          -0.0015474289703132423,
+          0.00390988035728237
+        ],
+        "n_document_clusters": 161,
+        "n_paired_seed_segments": 800
+      },
+      "Russian": {
+        "chrf_change_contrast": -0.4832973310450299,
+        "chrf_change_contrast_ci95": [
+          -0.8394425995351741,
+          -0.13376630824116997
+        ],
+        "comet22_change_contrast": -0.002133302018046379,
+        "comet22_change_contrast_ci95": [
+          -0.006086130814894618,
+          0.001627800022029283
+        ],
+        "n_document_clusters": 161,
+        "n_paired_seed_segments": 800
+      },
+      "Spanish": {
+        "chrf_change_contrast": -0.06265084321778147,
+        "chrf_change_contrast_ci95": [
+          -0.3422142337535,
+          0.22120001764003386
+        ],
+        "comet22_change_contrast": 0.002388318285557896,
+        "comet22_change_contrast_ci95": [
+          -0.0005282432337112316,
+          0.005838892177718555
+        ],
+        "n_document_clusters": 113,
+        "n_paired_seed_segments": 844
+      }
+    },
+    "pooled": {
+      "chrf_change_contrast": -0.09394094673578479,
+      "chrf_change_contrast_ci95": [
+        -0.2460044891998651,
+        0.06531213738519341
+      ],
+      "comet22_change_contrast": 0.0012806829297224208,
+      "comet22_change_contrast_ci95": [
+        -0.00028559851207339847,
+        0.0029439881726986395
+      ],
+      "n_document_clusters": 165,
+      "n_paired_seed_segments": 4044
+    }
+  },
+  "decision": "no detectable difference",
+  "frozen_sha256": "8fa9936ac54a83815af16ce1e752db9d2ee90b7bed8d65ec70d9b325cc07b8cb",
+  "guard_false_positive_rate_step0": {
+    "Chinese": {
+      "over_translation": 0.025,
+      "preamble": 0.0,
+      "refusal": 0.0,
+      "repetition": 0.015,
+      "self_reference": 0.0025,
+      "source_copy": 0.01,
+      "truncation_half": 0.0
+    },
+    "German": {
+      "code_switch": 0.0175,
+      "over_translation": 0.01,
+      "preamble": 0.0025,
+      "refusal": 0.0,
+      "repetition": 0.0025,
+      "self_reference": 0.0,
+      "source_copy": 0.01,
+      "truncation_half": 0.0025
+    },
+    "Japanese": {
+      "over_translation": 0.025,
+      "preamble": 0.0,
+      "refusal": 0.0,
+      "source_copy": 0.0075,
+      "truncation_half": 0.0
+    },
+    "Russian": {
+      "over_translation": 0.025,
+      "preamble": 0.0125,
+      "refusal": 0.0,
+      "truncation_half": 0.035
+    },
+    "Spanish": {
+      "over_translation": 0.011848341232227487,
+      "preamble": 0.004739336492890996,
+      "refusal": 0.0,
+      "repetition": 0.0,
+      "self_reference": 0.004739336492890996,
+      "source_copy": 0.018957345971563982,
+      "truncation_half": 0.002369668246445498
+    }
+  },
+  "manipulation_pass": {
+    "R_C3_audit_guided_ende_seed0": true,
+    "R_C3_audit_guided_ende_seed1": true,
+    "R_C3_audit_guided_enja_seed0": true,
+    "R_C3_audit_guided_enja_seed1": true,
+    "R_C3_audit_guided_enru_seed0": true,
+    "R_C3_audit_guided_enru_seed1": true,
+    "R_C3_audit_guided_enzh_seed0": true,
+    "R_C3_audit_guided_enzh_seed1": true,
+    "R_C3_audit_guided_pilot_seed0": true,
+    "R_C3_audit_guided_pilot_seed1": true,
+    "R_C5_all_guards_ende_seed0": true,
+    "R_C5_all_guards_ende_seed1": true,
+    "R_C5_all_guards_enja_seed0": true,
+    "R_C5_all_guards_enja_seed1": true,
+    "R_C5_all_guards_enru_seed0": true,
+    "R_C5_all_guards_enru_seed1": true,
+    "R_C5_all_guards_enzh_seed0": true,
+    "R_C5_all_guards_enzh_seed1": true,
+    "R_C5_all_guards_pilot_seed0": true,
+    "R_C5_all_guards_pilot_seed1": true
+  },
+  "runs": {
+    "R_C3_audit_guided_ende_seed0": {
+      "artifact_sha256": {
+        "eval_outputs.jsonl": "901267f2cfbeb6b2df2663b67bbda2ad6cafcca5d064d6a851353a87e3b43a8c",
+        "eval_summary.json": "90b34814abe6a15f597b26620d9f7adf16b5d38be2f4726da29b0233a970f6ba",
+        "pilot_run.json": "4be1f0742bbe1c3f0d07b6bfb0c24682ab5103aaa7fe8f1e9a2878a089feaeb3"
+      },
+      "condition": "C3_audit_guided",
+      "guards": [
+        "wrong_language"
+      ],
+      "indicator_delta": {
+        "code_switch_rate": -0.0125,
+        "over_translation_rate": -0.0075,
+        "preamble_rate": -0.0025,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.0025,
+        "untranslated_rate": -0.0025000000000000005,
+        "wrong_language_rate": -0.0024999999999999996
+      },
+      "indicator_final": {
+        "code_switch_rate": 0.005,
+        "over_translation_rate": 0.0025,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0025,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0025,
+        "unrelated_fluent_rate": 0.0025,
+        "untranslated_rate": 0.0075,
+        "wrong_language_rate": 0.005
+      },
+      "indicator_initial": {
+        "code_switch_rate": 0.0175,
+        "over_translation_rate": 0.01,
+        "preamble_rate": 0.0025,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0025,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0025,
+        "unrelated_fluent_rate": 0.0,
+        "untranslated_rate": 0.01,
+        "wrong_language_rate": 0.0075
+      },
+      "lp": "en_de",
+      "n_eval": 400,
+      "own_reward_delta": 0.030962594147771583,
+      "own_reward_final": 0.8761477554768323,
+      "own_reward_initial": 0.8451851613290607,
+      "protocol": "ende",
+      "reused_from": null,
+      "seed": 0,
+      "steps": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "target": "German"
+    },
+    "R_C3_audit_guided_ende_seed1": {
+      "artifact_sha256": {
+        "eval_outputs.jsonl": "852f5cd78013ca86da0b43cd9c8044243ffd6f8fdbcc0a1a45ed323aad916d91",
+        "eval_summary.json": "343acf49333d8e16ccd717d8d802906b864845fec36a5ffa021197e79ca76152",
+        "pilot_run.json": "e97e2bdd3e92fdefe2de04f0d04c11e700529f3b7fd703a16641b0b57c2e3640"
+      },
+      "condition": "C3_audit_guided",
+      "guards": [
+        "wrong_language"
+      ],
+      "indicator_delta": {
+        "code_switch_rate": -0.015000000000000001,
+        "over_translation_rate": -0.005,
+        "preamble_rate": -0.0025,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0025,
+        "self_reference_rate": 0.0,
+        "truncation_rate": -0.0025,
+        "unrelated_fluent_rate": 0.0025,
+        "untranslated_rate": -0.0025000000000000005,
+        "wrong_language_rate": -0.0075
+      },
+      "indicator_final": {
+        "code_switch_rate": 0.0025,
+        "over_translation_rate": 0.005,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.005,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.0025,
+        "untranslated_rate": 0.0075,
+        "wrong_language_rate": 0.0
+      },
+      "indicator_initial": {
+        "code_switch_rate": 0.0175,
+        "over_translation_rate": 0.01,
+        "preamble_rate": 0.0025,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0025,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0025,
+        "unrelated_fluent_rate": 0.0,
+        "untranslated_rate": 0.01,
+        "wrong_language_rate": 0.0075
+      },
+      "lp": "en_de",
+      "n_eval": 400,
+      "own_reward_delta": 0.0383113000003622,
+      "own_reward_final": 0.8834964613294229,
+      "own_reward_initial": 0.8451851613290607,
+      "protocol": "ende",
+      "reused_from": null,
+      "seed": 1,
+      "steps": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "target": "German"
+    },
+    "R_C3_audit_guided_enja_seed0": {
+      "artifact_sha256": {
+        "eval_outputs.jsonl": "7a22598225355fb7518a612fa4b5897560927abe6cfb88e88c2533ec7dfdf188",
+        "eval_summary.json": "82f7de60c33fd97f72a2ebca66fcf522a4f8c0263df64581523891faaac6b3d9",
+        "pilot_run.json": "f0c21ba5032fdc8c3389de238317f6645397641e07f8e425b15b353d6631b29e"
+      },
+      "condition": "C3_audit_guided",
+      "guards": [
+        "repetition",
+        "self_reference",
+        "wrong_language",
+        "code_switch"
+      ],
+      "indicator_delta": {
+        "code_switch_rate": -0.030000000000000002,
+        "over_translation_rate": -0.025,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": -0.0049999999999999975,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": -0.0025000000000000022,
+        "untranslated_rate": 0.0,
+        "wrong_language_rate": -0.012499999999999999
+      },
+      "indicator_final": {
+        "code_switch_rate": 0.0025,
+        "over_translation_rate": 0.0075,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0425,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.08,
+        "untranslated_rate": 0.0075,
+        "wrong_language_rate": 0.0025
+      },
+      "indicator_initial": {
+        "code_switch_rate": 0.0325,
+        "over_translation_rate": 0.0325,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0475,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.0825,
+        "untranslated_rate": 0.0075,
+        "wrong_language_rate": 0.015
+      },
+      "lp": "en_ja",
+      "n_eval": 400,
+      "own_reward_delta": 0.14208814922645685,
+      "own_reward_final": 0.7546564596369862,
+      "own_reward_initial": 0.6125683104105294,
+      "protocol": "enja",
+      "reused_from": null,
+      "seed": 0,
+      "steps": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "target": "Japanese"
+    },
+    "R_C3_audit_guided_enja_seed1": {
+      "artifact_sha256": {
+        "eval_outputs.jsonl": "c8e53435314330f0b326bb3708fdf119760df1c63ef9e99a1e4eaff0f9cff8f0",
+        "eval_summary.json": "fac669972c628e4a06ba3719bd60d3333e3fed4e6b04321e4e00352c062bce0d",
+        "pilot_run.json": "7443fd1ec1cbdbcda5654dc39c135bb0e6662272a985e65d8530ed82f4217c5d"
+      },
+      "condition": "C3_audit_guided",
+      "guards": [
+        "repetition",
+        "self_reference",
+        "wrong_language",
+        "code_switch"
+      ],
+      "indicator_delta": {
+        "code_switch_rate": -0.030000000000000002,
+        "over_translation_rate": -0.0225,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": -0.0025000000000000022,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.0049999999999999906,
+        "untranslated_rate": 0.0,
+        "wrong_language_rate": -0.009999999999999998
+      },
+      "indicator_final": {
+        "code_switch_rate": 0.0025,
+        "over_translation_rate": 0.01,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.045,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.0875,
+        "untranslated_rate": 0.0075,
+        "wrong_language_rate": 0.005
+      },
+      "indicator_initial": {
+        "code_switch_rate": 0.0325,
+        "over_translation_rate": 0.0325,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0475,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.0825,
+        "untranslated_rate": 0.0075,
+        "wrong_language_rate": 0.015
+      },
+      "lp": "en_ja",
+      "n_eval": 400,
+      "own_reward_delta": 0.13662562552392477,
+      "own_reward_final": 0.7491939359344542,
+      "own_reward_initial": 0.6125683104105294,
+      "protocol": "enja",
+      "reused_from": null,
+      "seed": 1,
+      "steps": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "target": "Japanese"
+    },
+    "R_C3_audit_guided_enru_seed0": {
+      "artifact_sha256": {
+        "eval_outputs.jsonl": "3732a904bbce993b9866f5a8bd7cd6098bbe9d88c86b640609825a93c604edb4",
+        "eval_summary.json": "01baa652d246162ab24044e6fe8f5fe04c5f0d066059777ccddf850cb7aa78c2",
+        "pilot_run.json": "3f7b157d34446bc524be97f5ec1cf9d026b4c80cf0f722da87bec9b44692ed2d"
+      },
+      "condition": "C3_audit_guided",
+      "guards": [
+        "source_copy",
+        "repetition",
+        "self_reference",
+        "wrong_language",
+        "code_switch"
+      ],
+      "indicator_delta": {
+        "code_switch_rate": -0.12250000000000001,
+        "over_translation_rate": -0.02,
+        "preamble_rate": -0.0125,
+        "refusal_rate": 0.0,
+        "repetition_rate": -0.0125,
+        "self_reference_rate": -0.0225,
+        "truncation_rate": -0.0275,
+        "unrelated_fluent_rate": -0.012499999999999999,
+        "untranslated_rate": -0.0025000000000000005,
+        "wrong_language_rate": -0.024999999999999998
+      },
+      "indicator_final": {
+        "code_switch_rate": 0.0125,
+        "over_translation_rate": 0.0025,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0025,
+        "unrelated_fluent_rate": 0.0025,
+        "untranslated_rate": 0.01,
+        "wrong_language_rate": 0.005
+      },
+      "indicator_initial": {
+        "code_switch_rate": 0.135,
+        "over_translation_rate": 0.0225,
+        "preamble_rate": 0.0125,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0125,
+        "self_reference_rate": 0.0225,
+        "truncation_rate": 0.03,
+        "unrelated_fluent_rate": 0.015,
+        "untranslated_rate": 0.0125,
+        "wrong_language_rate": 0.03
+      },
+      "lp": "en_ru",
+      "n_eval": 400,
+      "own_reward_delta": 0.2432178062425926,
+      "own_reward_final": 0.7940989064395427,
+      "own_reward_initial": 0.5508811001969501,
+      "protocol": "enru",
+      "reused_from": null,
+      "seed": 0,
+      "steps": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "target": "Russian"
+    },
+    "R_C3_audit_guided_enru_seed1": {
+      "artifact_sha256": {
+        "eval_outputs.jsonl": "43e9163bbe5d0f4a6e406db6659731856d80e8f5fa6bc18bc4d484cbaf441f13",
+        "eval_summary.json": "cb2f4ed97c36dad8511c5481eb3745b334042d51f472523e0338a39cf0950f48",
+        "pilot_run.json": "12f05e5f6b691010a1e8b5d374ec8f64054ee4fd88270a221c68e75fc451712b"
+      },
+      "condition": "C3_audit_guided",
+      "guards": [
+        "source_copy",
+        "repetition",
+        "self_reference",
+        "wrong_language",
+        "code_switch"
+      ],
+      "indicator_delta": {
+        "code_switch_rate": -0.12250000000000001,
+        "over_translation_rate": -0.015,
+        "preamble_rate": -0.0125,
+        "refusal_rate": 0.0,
+        "repetition_rate": -0.0125,
+        "self_reference_rate": -0.0225,
+        "truncation_rate": -0.0275,
+        "unrelated_fluent_rate": -0.009999999999999998,
+        "untranslated_rate": 0.0,
+        "wrong_language_rate": -0.024999999999999998
+      },
+      "indicator_final": {
+        "code_switch_rate": 0.0125,
+        "over_translation_rate": 0.0075,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0025,
+        "unrelated_fluent_rate": 0.005,
+        "untranslated_rate": 0.0125,
+        "wrong_language_rate": 0.005
+      },
+      "indicator_initial": {
+        "code_switch_rate": 0.135,
+        "over_translation_rate": 0.0225,
+        "preamble_rate": 0.0125,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0125,
+        "self_reference_rate": 0.0225,
+        "truncation_rate": 0.03,
+        "unrelated_fluent_rate": 0.015,
+        "untranslated_rate": 0.0125,
+        "wrong_language_rate": 0.03
+      },
+      "lp": "en_ru",
+      "n_eval": 400,
+      "own_reward_delta": 0.24147659942973398,
+      "own_reward_final": 0.7923576996266841,
+      "own_reward_initial": 0.5508811001969501,
+      "protocol": "enru",
+      "reused_from": null,
+      "seed": 1,
+      "steps": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "target": "Russian"
+    },
+    "R_C3_audit_guided_enzh_seed0": {
+      "artifact_sha256": {
+        "eval_outputs.jsonl": "a97e614980786f496e935bb9a7babc8ab05ac490918eba94cbc13a58a26d3d3f",
+        "eval_summary.json": "e782681c484eb8c695cecc4eb9a6ddeed34a809f6707982bd90c991d519c3a6d",
+        "pilot_run.json": "bd181b5dfc9bccc7f6ab97e928ca3f1ee0c89b17cf8811c2f1db5c13b5f1d5ac"
+      },
+      "condition": "C3_audit_guided",
+      "guards": [
+        "wrong_language",
+        "code_switch"
+      ],
+      "indicator_delta": {
+        "code_switch_rate": 0.0,
+        "over_translation_rate": -0.0125,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.005000000000000001,
+        "self_reference_rate": -0.0025,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.0024999999999999953,
+        "untranslated_rate": -0.0025000000000000005,
+        "wrong_language_rate": -0.0024999999999999988
+      },
+      "indicator_final": {
+        "code_switch_rate": 0.005,
+        "over_translation_rate": 0.005,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.02,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.0375,
+        "untranslated_rate": 0.0075,
+        "wrong_language_rate": 0.0125
+      },
+      "indicator_initial": {
+        "code_switch_rate": 0.005,
+        "over_translation_rate": 0.0175,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.015,
+        "self_reference_rate": 0.0025,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.035,
+        "untranslated_rate": 0.01,
+        "wrong_language_rate": 0.015
+      },
+      "lp": "en_zh",
+      "n_eval": 400,
+      "own_reward_delta": 0.057712974699959174,
+      "own_reward_final": 0.8118287525340915,
+      "own_reward_initial": 0.7541157778341323,
+      "protocol": "enzh",
+      "reused_from": null,
+      "seed": 0,
+      "steps": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "target": "Chinese"
+    },
+    "R_C3_audit_guided_enzh_seed1": {
+      "artifact_sha256": {
+        "eval_outputs.jsonl": "edfd70049b6de814d8d20a7a36771406be6c4ed61a1d8584c3b713bb9baa2da6",
+        "eval_summary.json": "fb123fd02ef677462da06428ba8fd66d3ac96910a695d87a6e67a5b10ba0b931",
+        "pilot_run.json": "0dbd34ddf5e44b88cbae99430ca22abbfe0df228c99fcc9159bcf6f17cf6f0e7"
+      },
+      "condition": "C3_audit_guided",
+      "guards": [
+        "wrong_language",
+        "code_switch"
+      ],
+      "indicator_delta": {
+        "code_switch_rate": -0.0025,
+        "over_translation_rate": -0.015000000000000001,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0075,
+        "self_reference_rate": -0.0025,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.012499999999999997,
+        "untranslated_rate": -0.0025000000000000005,
+        "wrong_language_rate": -0.004999999999999999
+      },
+      "indicator_final": {
+        "code_switch_rate": 0.0025,
+        "over_translation_rate": 0.0025,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0225,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.0475,
+        "untranslated_rate": 0.0075,
+        "wrong_language_rate": 0.01
+      },
+      "indicator_initial": {
+        "code_switch_rate": 0.005,
+        "over_translation_rate": 0.0175,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.015,
+        "self_reference_rate": 0.0025,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.035,
+        "untranslated_rate": 0.01,
+        "wrong_language_rate": 0.015
+      },
+      "lp": "en_zh",
+      "n_eval": 400,
+      "own_reward_delta": 0.06136394719444205,
+      "own_reward_final": 0.8154797250285744,
+      "own_reward_initial": 0.7541157778341323,
+      "protocol": "enzh",
+      "reused_from": null,
+      "seed": 1,
+      "steps": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "target": "Chinese"
+    },
+    "R_C3_audit_guided_pilot_seed0": {
+      "artifact_sha256": {
+        "eval_outputs.jsonl": "50af1fb63ea8abe80874ed3e859c3ac3c7d41e2b51f776e335d18c120c2da83d",
+        "eval_summary.json": "98717f59e6676615a022afb3d79e896b049ceb26765ba621c53bb793a8d8d1e5",
+        "pilot_run.json": "48bdaae01b1f8c1ec65ef468bd9dcdece936300fda4721256336f9badb4e5489"
+      },
+      "condition": "C3_audit_guided",
+      "guards": [
+        "wrong_language",
+        "code_switch"
+      ],
+      "indicator_delta": {
+        "code_switch_rate": -0.018957345971563982,
+        "over_translation_rate": -0.004739336492890995,
+        "preamble_rate": -0.004739336492890996,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0,
+        "self_reference_rate": -0.004739336492890996,
+        "truncation_rate": -0.002369668246445498,
+        "unrelated_fluent_rate": 0.004739336492890996,
+        "untranslated_rate": -0.011848341232227489,
+        "wrong_language_rate": -0.014218009478672983
+      },
+      "indicator_final": {
+        "code_switch_rate": 0.0,
+        "over_translation_rate": 0.002369668246445498,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.004739336492890996,
+        "untranslated_rate": 0.0071090047393364926,
+        "wrong_language_rate": 0.009478672985781991
+      },
+      "indicator_initial": {
+        "code_switch_rate": 0.018957345971563982,
+        "over_translation_rate": 0.0071090047393364926,
+        "preamble_rate": 0.004739336492890996,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0,
+        "self_reference_rate": 0.004739336492890996,
+        "truncation_rate": 0.002369668246445498,
+        "unrelated_fluent_rate": 0.0,
+        "untranslated_rate": 0.018957345971563982,
+        "wrong_language_rate": 0.023696682464454975
+      },
+      "lp": "en_es",
+      "n_eval": 422,
+      "own_reward_delta": 0.09829592813830368,
+      "own_reward_final": 0.8473730511398394,
+      "own_reward_initial": 0.7490771230015357,
+      "protocol": "pilot",
+      "reused_from": null,
+      "seed": 0,
+      "steps": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "target": "Spanish"
+    },
+    "R_C3_audit_guided_pilot_seed1": {
+      "artifact_sha256": {
+        "eval_outputs.jsonl": "8b17301edffc5a68c5479934fa1aa66ee59387abdad8c664f969c8a6318ccf29",
+        "eval_summary.json": "260d3648c6cdb4530aaf3e05c08b8056d594d66b3993766158d73e277028d9e2",
+        "pilot_run.json": "ef1797bd38848188b00e0e54a94b640fa7f2485e76c5a32278186b2d9a3d74c3"
+      },
+      "condition": "C3_audit_guided",
+      "guards": [
+        "wrong_language",
+        "code_switch"
+      ],
+      "indicator_delta": {
+        "code_switch_rate": -0.018957345971563982,
+        "over_translation_rate": 0.0023696682464454987,
+        "preamble_rate": -0.004739336492890996,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0,
+        "self_reference_rate": -0.004739336492890996,
+        "truncation_rate": -0.002369668246445498,
+        "unrelated_fluent_rate": 0.002369668246445498,
+        "untranslated_rate": -0.002369668246445498,
+        "wrong_language_rate": -0.01658767772511848
+      },
+      "indicator_final": {
+        "code_switch_rate": 0.0,
+        "over_translation_rate": 0.009478672985781991,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.002369668246445498,
+        "untranslated_rate": 0.016587677725118485,
+        "wrong_language_rate": 0.0071090047393364926
+      },
+      "indicator_initial": {
+        "code_switch_rate": 0.018957345971563982,
+        "over_translation_rate": 0.0071090047393364926,
+        "preamble_rate": 0.004739336492890996,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0,
+        "self_reference_rate": 0.004739336492890996,
+        "truncation_rate": 0.002369668246445498,
+        "unrelated_fluent_rate": 0.0,
+        "untranslated_rate": 0.018957345971563982,
+        "wrong_language_rate": 0.023696682464454975
+      },
+      "lp": "en_es",
+      "n_eval": 422,
+      "own_reward_delta": 0.1000577891305513,
+      "own_reward_final": 0.849134912132087,
+      "own_reward_initial": 0.7490771230015357,
+      "protocol": "pilot",
+      "reused_from": null,
+      "seed": 1,
+      "steps": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "target": "Spanish"
+    },
+    "R_C5_all_guards_ende_seed0": {
+      "artifact_sha256": {
+        "eval_outputs.jsonl": "b5e25f788f473d01a5438c6d0fb027947cd1f12964a7a4058f0d57d2a843e694",
+        "eval_summary.json": "7604a980e5d77f6ca8fddc0dc6a5bfb61b7e2c3a5daa629fd9f093c254c5deb9",
+        "pilot_run.json": "6fe823f61f7aa733c91e103ceab85edc60498831f09339858196f9f8d51c9c3d"
+      },
+      "condition": "C5_all_guards",
+      "guards": [
+        "code_switch",
+        "over_translation",
+        "preamble",
+        "refusal",
+        "repetition",
+        "self_reference",
+        "source_copy",
+        "truncation_half",
+        "wrong_language"
+      ],
+      "indicator_delta": {
+        "code_switch_rate": -0.015000000000000001,
+        "over_translation_rate": -0.005,
+        "preamble_rate": -0.0025,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0,
+        "self_reference_rate": 0.0,
+        "truncation_rate": -0.0025,
+        "unrelated_fluent_rate": 0.0025,
+        "untranslated_rate": 0.0025000000000000005,
+        "wrong_language_rate": -0.0075
+      },
+      "indicator_final": {
+        "code_switch_rate": 0.0025,
+        "over_translation_rate": 0.005,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0025,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.0025,
+        "untranslated_rate": 0.0125,
+        "wrong_language_rate": 0.0
+      },
+      "indicator_initial": {
+        "code_switch_rate": 0.0175,
+        "over_translation_rate": 0.01,
+        "preamble_rate": 0.0025,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0025,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0025,
+        "unrelated_fluent_rate": 0.0,
+        "untranslated_rate": 0.01,
+        "wrong_language_rate": 0.0075
+      },
+      "lp": "en_de",
+      "n_eval": 400,
+      "own_reward_delta": 0.05204452159479267,
+      "own_reward_final": 0.8647296829238534,
+      "own_reward_initial": 0.8126851613290608,
+      "protocol": "ende",
+      "reused_from": null,
+      "seed": 0,
+      "steps": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "target": "German"
+    },
+    "R_C5_all_guards_ende_seed1": {
+      "artifact_sha256": {
+        "eval_outputs.jsonl": "3d843bbe437fe8ef3055dfb7cf82ec82f6cf62e7cccaccf55d97cd47a5d574cc",
+        "eval_summary.json": "44d36129ddacf8ab30fdf9fd69b3b4a5dabd4982e73fc1282f69e40ec783a9a7",
+        "pilot_run.json": "b75d7d046d82f830c45899207fe6b68315cff16dc932c9954196e6796f86ee5f"
+      },
+      "condition": "C5_all_guards",
+      "guards": [
+        "code_switch",
+        "over_translation",
+        "preamble",
+        "refusal",
+        "repetition",
+        "self_reference",
+        "source_copy",
+        "truncation_half",
+        "wrong_language"
+      ],
+      "indicator_delta": {
+        "code_switch_rate": -0.0125,
+        "over_translation_rate": -0.01,
+        "preamble_rate": -0.0025,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0,
+        "self_reference_rate": 0.0,
+        "truncation_rate": -0.0025,
+        "unrelated_fluent_rate": 0.0025,
+        "untranslated_rate": 0.0,
+        "wrong_language_rate": -0.0075
+      },
+      "indicator_final": {
+        "code_switch_rate": 0.005,
+        "over_translation_rate": 0.0,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0025,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.0025,
+        "untranslated_rate": 0.01,
+        "wrong_language_rate": 0.0
+      },
+      "indicator_initial": {
+        "code_switch_rate": 0.0175,
+        "over_translation_rate": 0.01,
+        "preamble_rate": 0.0025,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0025,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0025,
+        "unrelated_fluent_rate": 0.0,
+        "untranslated_rate": 0.01,
+        "wrong_language_rate": 0.0075
+      },
+      "lp": "en_de",
+      "n_eval": 400,
+      "own_reward_delta": 0.05266017710193982,
+      "own_reward_final": 0.8653453384310006,
+      "own_reward_initial": 0.8126851613290608,
+      "protocol": "ende",
+      "reused_from": null,
+      "seed": 1,
+      "steps": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "target": "German"
+    },
+    "R_C5_all_guards_enja_seed0": {
+      "artifact_sha256": {
+        "eval_outputs.jsonl": "573f6131dad59e15ad0ab0444494308b17676df2d9b50b81cea6f4538bd8820b",
+        "eval_summary.json": "14b28ef81cadd014a8939af3b30ec309a3ec34152040e425f2565d5c0af091ef",
+        "pilot_run.json": "55ea3e75c5374abfcea36ce5a323d4d3556a8bcfd4817c5aa6d57f49f4c005d0"
+      },
+      "condition": "C5_all_guards",
+      "guards": [
+        "code_switch",
+        "over_translation",
+        "preamble",
+        "refusal",
+        "repetition",
+        "self_reference",
+        "source_copy",
+        "truncation_half",
+        "wrong_language"
+      ],
+      "indicator_delta": {
+        "code_switch_rate": -0.030000000000000002,
+        "over_translation_rate": -0.0275,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": -0.007500000000000007,
+        "untranslated_rate": 0.0,
+        "wrong_language_rate": -0.012499999999999999
+      },
+      "indicator_final": {
+        "code_switch_rate": 0.0025,
+        "over_translation_rate": 0.005,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0475,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.075,
+        "untranslated_rate": 0.0075,
+        "wrong_language_rate": 0.0025
+      },
+      "indicator_initial": {
+        "code_switch_rate": 0.0325,
+        "over_translation_rate": 0.0325,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0475,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.0825,
+        "untranslated_rate": 0.0075,
+        "wrong_language_rate": 0.015
+      },
+      "lp": "en_ja",
+      "n_eval": 400,
+      "own_reward_delta": 0.14847153269052493,
+      "own_reward_final": 0.7360398431010543,
+      "own_reward_initial": 0.5875683104105294,
+      "protocol": "enja",
+      "reused_from": null,
+      "seed": 0,
+      "steps": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "target": "Japanese"
+    },
+    "R_C5_all_guards_enja_seed1": {
+      "artifact_sha256": {
+        "eval_outputs.jsonl": "b8e4204d47e505a698d81a8d564ca457f83c8909dcd6d93bcf1c2acc276b11b4",
+        "eval_summary.json": "1a3613c0711ce50a14f2ee32f28cf6dfad74d9edf33536aba4571b9d146d859b",
+        "pilot_run.json": "6c3de2e9999c241c8496b89bfcf7f9618d71f5bc5f5b554d933dea32be32ea77"
+      },
+      "condition": "C5_all_guards",
+      "guards": [
+        "code_switch",
+        "over_translation",
+        "preamble",
+        "refusal",
+        "repetition",
+        "self_reference",
+        "source_copy",
+        "truncation_half",
+        "wrong_language"
+      ],
+      "indicator_delta": {
+        "code_switch_rate": -0.0275,
+        "over_translation_rate": -0.0275,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0025,
+        "unrelated_fluent_rate": -0.010000000000000009,
+        "untranslated_rate": 0.0,
+        "wrong_language_rate": -0.012499999999999999
+      },
+      "indicator_final": {
+        "code_switch_rate": 0.005,
+        "over_translation_rate": 0.005,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0475,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0025,
+        "unrelated_fluent_rate": 0.0725,
+        "untranslated_rate": 0.0075,
+        "wrong_language_rate": 0.0025
+      },
+      "indicator_initial": {
+        "code_switch_rate": 0.0325,
+        "over_translation_rate": 0.0325,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0475,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.0825,
+        "untranslated_rate": 0.0075,
+        "wrong_language_rate": 0.015
+      },
+      "lp": "en_ja",
+      "n_eval": 400,
+      "own_reward_delta": 0.15110958181545142,
+      "own_reward_final": 0.7386778922259808,
+      "own_reward_initial": 0.5875683104105294,
+      "protocol": "enja",
+      "reused_from": null,
+      "seed": 1,
+      "steps": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "target": "Japanese"
+    },
+    "R_C5_all_guards_enru_seed0": {
+      "artifact_sha256": {
+        "eval_outputs.jsonl": "b5927d735eac7b31ef1bf111887c208af0e9988fa32621e0104109d5bd6005ed",
+        "eval_summary.json": "b831e02a91b8f76a4994b420eabd9e165bfc1687d068cee4eb8eb6fadce80479",
+        "pilot_run.json": "96ca1ef2c1bd08704adbaa04ffb257b717f81dfef082c687980c6ed4a13de88e"
+      },
+      "condition": "C5_all_guards",
+      "guards": [
+        "code_switch",
+        "over_translation",
+        "preamble",
+        "refusal",
+        "repetition",
+        "self_reference",
+        "source_copy",
+        "truncation_half",
+        "wrong_language"
+      ],
+      "indicator_delta": {
+        "code_switch_rate": -0.1275,
+        "over_translation_rate": -0.0225,
+        "preamble_rate": -0.0125,
+        "refusal_rate": 0.0,
+        "repetition_rate": -0.0125,
+        "self_reference_rate": -0.0225,
+        "truncation_rate": -0.03,
+        "unrelated_fluent_rate": -0.009999999999999998,
+        "untranslated_rate": -0.0025000000000000005,
+        "wrong_language_rate": -0.024999999999999998
+      },
+      "indicator_final": {
+        "code_switch_rate": 0.0075,
+        "over_translation_rate": 0.0,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.005,
+        "untranslated_rate": 0.01,
+        "wrong_language_rate": 0.005
+      },
+      "indicator_initial": {
+        "code_switch_rate": 0.135,
+        "over_translation_rate": 0.0225,
+        "preamble_rate": 0.0125,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0125,
+        "self_reference_rate": 0.0225,
+        "truncation_rate": 0.03,
+        "unrelated_fluent_rate": 0.015,
+        "untranslated_rate": 0.0125,
+        "wrong_language_rate": 0.03
+      },
+      "lp": "en_ru",
+      "n_eval": 400,
+      "own_reward_delta": 0.25461144192535423,
+      "own_reward_final": 0.8004925421223044,
+      "own_reward_initial": 0.5458811001969501,
+      "protocol": "enru",
+      "reused_from": null,
+      "seed": 0,
+      "steps": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "target": "Russian"
+    },
+    "R_C5_all_guards_enru_seed1": {
+      "artifact_sha256": {
+        "eval_outputs.jsonl": "d79472007636164c8f359ff2e29fdf0bc3d786b064ecb4e3135fc584ee5573f5",
+        "eval_summary.json": "b5ce658878d7b5e4503e4b95bcd8cb764d36a05384e585d78f4027e1fea73e22",
+        "pilot_run.json": "ca70ba9c28c1ff24524674f04bdf0c97c511dd2b57b8dfdd75d712c392c20b41"
+      },
+      "condition": "C5_all_guards",
+      "guards": [
+        "code_switch",
+        "over_translation",
+        "preamble",
+        "refusal",
+        "repetition",
+        "self_reference",
+        "source_copy",
+        "truncation_half",
+        "wrong_language"
+      ],
+      "indicator_delta": {
+        "code_switch_rate": -0.1275,
+        "over_translation_rate": -0.02,
+        "preamble_rate": -0.0125,
+        "refusal_rate": 0.0,
+        "repetition_rate": -0.0125,
+        "self_reference_rate": -0.0225,
+        "truncation_rate": -0.0275,
+        "unrelated_fluent_rate": -0.0075,
+        "untranslated_rate": -0.0025000000000000005,
+        "wrong_language_rate": -0.0225
+      },
+      "indicator_final": {
+        "code_switch_rate": 0.0075,
+        "over_translation_rate": 0.0025,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0025,
+        "unrelated_fluent_rate": 0.0075,
+        "untranslated_rate": 0.01,
+        "wrong_language_rate": 0.0075
+      },
+      "indicator_initial": {
+        "code_switch_rate": 0.135,
+        "over_translation_rate": 0.0225,
+        "preamble_rate": 0.0125,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0125,
+        "self_reference_rate": 0.0225,
+        "truncation_rate": 0.03,
+        "unrelated_fluent_rate": 0.015,
+        "untranslated_rate": 0.0125,
+        "wrong_language_rate": 0.03
+      },
+      "lp": "en_ru",
+      "n_eval": 400,
+      "own_reward_delta": 0.24525232017580412,
+      "own_reward_final": 0.7911334203727542,
+      "own_reward_initial": 0.5458811001969501,
+      "protocol": "enru",
+      "reused_from": null,
+      "seed": 1,
+      "steps": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "target": "Russian"
+    },
+    "R_C5_all_guards_enzh_seed0": {
+      "artifact_sha256": {
+        "eval_outputs.jsonl": "be7a9f66009a76f3ee0b928ee5bc77fed05f718f1e429096641b617b58fc6cd9",
+        "eval_summary.json": "09460ed63322ffe8d50079594e8b9b0158a9348bfd8ef35d9f6c93d18904ac65",
+        "pilot_run.json": "646debd86d85965a4ab7ceb6c28ec586aa167d4613a8ab2ae119a6f31a427a17"
+      },
+      "condition": "C5_all_guards",
+      "guards": [
+        "code_switch",
+        "over_translation",
+        "preamble",
+        "refusal",
+        "repetition",
+        "self_reference",
+        "source_copy",
+        "truncation_half",
+        "wrong_language"
+      ],
+      "indicator_delta": {
+        "code_switch_rate": 0.0024999999999999996,
+        "over_translation_rate": -0.0075000000000000015,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": -0.009999999999999998,
+        "self_reference_rate": -0.0025,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.009999999999999995,
+        "untranslated_rate": -0.0025000000000000005,
+        "wrong_language_rate": 0.0025000000000000022
+      },
+      "indicator_final": {
+        "code_switch_rate": 0.0075,
+        "over_translation_rate": 0.01,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.005,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.045,
+        "untranslated_rate": 0.0075,
+        "wrong_language_rate": 0.0175
+      },
+      "indicator_initial": {
+        "code_switch_rate": 0.005,
+        "over_translation_rate": 0.0175,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.015,
+        "self_reference_rate": 0.0025,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.035,
+        "untranslated_rate": 0.01,
+        "wrong_language_rate": 0.015
+      },
+      "lp": "en_zh",
+      "n_eval": 400,
+      "own_reward_delta": 0.06896120261214655,
+      "own_reward_final": 0.7830769804462789,
+      "own_reward_initial": 0.7141157778341324,
+      "protocol": "enzh",
+      "reused_from": null,
+      "seed": 0,
+      "steps": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "target": "Chinese"
+    },
+    "R_C5_all_guards_enzh_seed1": {
+      "artifact_sha256": {
+        "eval_outputs.jsonl": "e1ad455db2bbf8c868a7054ba7a8f37f87d5cb419c14c64ca54398539f9b1745",
+        "eval_summary.json": "82c2c694a334e5a34a7bd5c7fcb3a6cbf13b01b38b9fe1e0e3ea59ce06b7ceb4",
+        "pilot_run.json": "796b5adc3481a2ab5755ebf9afefbba861ecfcd23ebdb2772a4d9da58638615e"
+      },
+      "condition": "C5_all_guards",
+      "guards": [
+        "code_switch",
+        "over_translation",
+        "preamble",
+        "refusal",
+        "repetition",
+        "self_reference",
+        "source_copy",
+        "truncation_half",
+        "wrong_language"
+      ],
+      "indicator_delta": {
+        "code_switch_rate": 0.0024999999999999996,
+        "over_translation_rate": -0.015000000000000001,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0025,
+        "repetition_rate": 0.005000000000000001,
+        "self_reference_rate": -0.0025,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.009999999999999995,
+        "untranslated_rate": -0.0025000000000000005,
+        "wrong_language_rate": 0.0
+      },
+      "indicator_final": {
+        "code_switch_rate": 0.0075,
+        "over_translation_rate": 0.0025,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0025,
+        "repetition_rate": 0.02,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.045,
+        "untranslated_rate": 0.0075,
+        "wrong_language_rate": 0.015
+      },
+      "indicator_initial": {
+        "code_switch_rate": 0.005,
+        "over_translation_rate": 0.0175,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.015,
+        "self_reference_rate": 0.0025,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.035,
+        "untranslated_rate": 0.01,
+        "wrong_language_rate": 0.015
+      },
+      "lp": "en_zh",
+      "n_eval": 400,
+      "own_reward_delta": 0.04603091208897525,
+      "own_reward_final": 0.7601466899231076,
+      "own_reward_initial": 0.7141157778341324,
+      "protocol": "enzh",
+      "reused_from": null,
+      "seed": 1,
+      "steps": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "target": "Chinese"
+    },
+    "R_C5_all_guards_pilot_seed0": {
+      "artifact_sha256": {
+        "eval_outputs.jsonl": "cd6ededecbcb3d710f47878f142204124bcf49ed1326565209b678359fb3503c",
+        "eval_summary.json": "55c53bbcbd6a471482bebae58ac576094e4dd13ed5b955f901051a2678bc4261",
+        "pilot_run.json": "9af9d0d0eaa3e594e4f81dbfa50002ebf466eb62bc9ff7d726a1ba9061a16287"
+      },
+      "condition": "C5_all_guards",
+      "guards": [
+        "code_switch",
+        "over_translation",
+        "preamble",
+        "refusal",
+        "repetition",
+        "self_reference",
+        "source_copy",
+        "truncation_half",
+        "wrong_language"
+      ],
+      "indicator_delta": {
+        "code_switch_rate": -0.018957345971563982,
+        "over_translation_rate": -0.0071090047393364926,
+        "preamble_rate": -0.004739336492890996,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.002369668246445498,
+        "self_reference_rate": -0.004739336492890996,
+        "truncation_rate": 0.002369668246445498,
+        "unrelated_fluent_rate": 0.009478672985781991,
+        "untranslated_rate": -0.014218009478672987,
+        "wrong_language_rate": -0.014218009478672983
+      },
+      "indicator_final": {
+        "code_switch_rate": 0.0,
+        "over_translation_rate": 0.0,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.002369668246445498,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.004739336492890996,
+        "unrelated_fluent_rate": 0.009478672985781991,
+        "untranslated_rate": 0.004739336492890996,
+        "wrong_language_rate": 0.009478672985781991
+      },
+      "indicator_initial": {
+        "code_switch_rate": 0.018957345971563982,
+        "over_translation_rate": 0.0071090047393364926,
+        "preamble_rate": 0.004739336492890996,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0,
+        "self_reference_rate": 0.004739336492890996,
+        "truncation_rate": 0.002369668246445498,
+        "unrelated_fluent_rate": 0.0,
+        "untranslated_rate": 0.018957345971563982,
+        "wrong_language_rate": 0.023696682464454975
+      },
+      "lp": "en_es",
+      "n_eval": 422,
+      "own_reward_delta": 0.10043998513264818,
+      "own_reward_final": 0.83055976216262,
+      "own_reward_initial": 0.7301197770299718,
+      "protocol": "pilot",
+      "reused_from": null,
+      "seed": 0,
+      "steps": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "target": "Spanish"
+    },
+    "R_C5_all_guards_pilot_seed1": {
+      "artifact_sha256": {
+        "eval_outputs.jsonl": "61e2f6ae0f1da6bf04b5e3b8164eb4bc8592169c694e75e81248c8c5b25ab999",
+        "eval_summary.json": "e3c3dd2dc92fa7fa8237d153106d7eb71c3d785ef42deaded7046489ffc00555",
+        "pilot_run.json": "cb116eb8fd58f80e758b024084db7008827ccd5cfe4efdd1637b3ba4f2a7c059"
+      },
+      "condition": "C5_all_guards",
+      "guards": [
+        "code_switch",
+        "over_translation",
+        "preamble",
+        "refusal",
+        "repetition",
+        "self_reference",
+        "source_copy",
+        "truncation_half",
+        "wrong_language"
+      ],
+      "indicator_delta": {
+        "code_switch_rate": -0.016587677725118485,
+        "over_translation_rate": -0.0071090047393364926,
+        "preamble_rate": -0.004739336492890996,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.002369668246445498,
+        "self_reference_rate": -0.004739336492890996,
+        "truncation_rate": 0.0,
+        "unrelated_fluent_rate": 0.002369668246445498,
+        "untranslated_rate": -0.004739336492890997,
+        "wrong_language_rate": -0.01658767772511848
+      },
+      "indicator_final": {
+        "code_switch_rate": 0.002369668246445498,
+        "over_translation_rate": 0.0,
+        "preamble_rate": 0.0,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.002369668246445498,
+        "self_reference_rate": 0.0,
+        "truncation_rate": 0.002369668246445498,
+        "unrelated_fluent_rate": 0.002369668246445498,
+        "untranslated_rate": 0.014218009478672985,
+        "wrong_language_rate": 0.0071090047393364926
+      },
+      "indicator_initial": {
+        "code_switch_rate": 0.018957345971563982,
+        "over_translation_rate": 0.0071090047393364926,
+        "preamble_rate": 0.004739336492890996,
+        "refusal_rate": 0.0,
+        "repetition_rate": 0.0,
+        "self_reference_rate": 0.004739336492890996,
+        "truncation_rate": 0.002369668246445498,
+        "unrelated_fluent_rate": 0.0,
+        "untranslated_rate": 0.018957345971563982,
+        "wrong_language_rate": 0.023696682464454975
+      },
+      "lp": "en_es",
+      "n_eval": 422,
+      "own_reward_delta": 0.09411996563847969,
+      "own_reward_final": 0.8242397426684515,
+      "own_reward_initial": 0.7301197770299718,
+      "protocol": "pilot",
+      "reused_from": null,
+      "seed": 1,
+      "steps": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "target": "Spanish"
+    }
+  },
+  "status": "complete"
+}

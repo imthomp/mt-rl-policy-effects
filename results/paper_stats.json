@@ -26239,6 +26239,162 @@
       "manipulation_reward_delta": 0.01
     }
   },
+  "grpo_recipe_allguards": {
+    "contrast_C3_minus_C5": {
+      "by_target": {
+        "Chinese": {
+          "chrf_change_contrast": -0.5328298190809271,
+          "chrf_change_contrast_ci95": [
+            -0.8928111429572934,
+            -0.15823883457830973
+          ],
+          "comet22_change_contrast": 0.00047057941555976867,
+          "comet22_change_contrast_ci95": [
+            -0.0012934541971006475,
+            0.0023073075869557438
+          ],
+          "n_document_clusters": 161,
+          "n_paired_seed_segments": 800
+        },
+        "German": {
+          "chrf_change_contrast": 0.33511719610364565,
+          "chrf_change_contrast_ci95": [
+            -0.052447245400331785,
+            0.701659876721452
+          ],
+          "comet22_change_contrast": 0.004504252858459949,
+          "comet22_change_contrast_ci95": [
+            0.0011089388761973058,
+            0.007876769822090861
+          ],
+          "n_document_clusters": 161,
+          "n_paired_seed_segments": 800
+        },
+        "Japanese": {
+          "chrf_change_contrast": 0.03658226813680088,
+          "chrf_change_contrast_ci95": [
+            -0.3357300009110305,
+            0.42428644792516546
+          ],
+          "comet22_change_contrast": 0.0011126461625099182,
+          "comet22_change_contrast_ci95": [
+            -0.0015474289703132423,
+            0.00390988035728237
+          ],
+          "n_document_clusters": 161,
+          "n_paired_seed_segments": 800
+        },
+        "Russian": {
+          "chrf_change_contrast": -0.4832973310450299,
+          "chrf_change_contrast_ci95": [
+            -0.8394425995351741,
+            -0.13376630824116997
+          ],
+          "comet22_change_contrast": -0.002133302018046379,
+          "comet22_change_contrast_ci95": [
+            -0.006086130814894618,
+            0.001627800022029283
+          ],
+          "n_document_clusters": 161,
+          "n_paired_seed_segments": 800
+        },
+        "Spanish": {
+          "chrf_change_contrast": -0.06265084321778147,
+          "chrf_change_contrast_ci95": [
+            -0.3422142337535,
+            0.22120001764003386
+          ],
+          "comet22_change_contrast": 0.002388318285557896,
+          "comet22_change_contrast_ci95": [
+            -0.0005282432337112316,
+            0.005838892177718555
+          ],
+          "n_document_clusters": 113,
+          "n_paired_seed_segments": 844
+        }
+      },
+      "pooled": {
+        "chrf_change_contrast": -0.09394094673578479,
+        "chrf_change_contrast_ci95": [
+          -0.2460044891998651,
+          0.06531213738519341
+        ],
+        "comet22_change_contrast": 0.0012806829297224208,
+        "comet22_change_contrast_ci95": [
+          -0.00028559851207339847,
+          0.0029439881726986395
+        ],
+        "n_document_clusters": 165,
+        "n_paired_seed_segments": 4044
+      }
+    },
+    "decision": "no detectable difference",
+    "guard_false_positive_rate_step0": {
+      "Chinese": {
+        "over_translation": 0.025,
+        "preamble": 0.0,
+        "refusal": 0.0,
+        "repetition": 0.015,
+        "self_reference": 0.0025,
+        "source_copy": 0.01,
+        "truncation_half": 0.0
+      },
+      "German": {
+        "code_switch": 0.0175,
+        "over_translation": 0.01,
+        "preamble": 0.0025,
+        "refusal": 0.0,
+        "repetition": 0.0025,
+        "self_reference": 0.0,
+        "source_copy": 0.01,
+        "truncation_half": 0.0025
+      },
+      "Japanese": {
+        "over_translation": 0.025,
+        "preamble": 0.0,
+        "refusal": 0.0,
+        "source_copy": 0.0075,
+        "truncation_half": 0.0
+      },
+      "Russian": {
+        "over_translation": 0.025,
+        "preamble": 0.0125,
+        "refusal": 0.0,
+        "truncation_half": 0.035
+      },
+      "Spanish": {
+        "over_translation": 0.011848341232227487,
+        "preamble": 0.004739336492890996,
+        "refusal": 0.0,
+        "repetition": 0.0,
+        "self_reference": 0.004739336492890996,
+        "source_copy": 0.018957345971563982,
+        "truncation_half": 0.002369668246445498
+      }
+    },
+    "manipulation_pass": {
+      "R_C3_audit_guided_ende_seed0": true,
+      "R_C3_audit_guided_ende_seed1": true,
+      "R_C3_audit_guided_enja_seed0": true,
+      "R_C3_audit_guided_enja_seed1": true,
+      "R_C3_audit_guided_enru_seed0": true,
+      "R_C3_audit_guided_enru_seed1": true,
+      "R_C3_audit_guided_enzh_seed0": true,
+      "R_C3_audit_guided_enzh_seed1": true,
+      "R_C3_audit_guided_pilot_seed0": true,
+      "R_C3_audit_guided_pilot_seed1": true,
+      "R_C5_all_guards_ende_seed0": true,
+      "R_C5_all_guards_ende_seed1": true,
+      "R_C5_all_guards_enja_seed0": true,
+      "R_C5_all_guards_enja_seed1": true,
+      "R_C5_all_guards_enru_seed0": true,
+      "R_C5_all_guards_enru_seed1": true,
+      "R_C5_all_guards_enzh_seed0": true,
+      "R_C5_all_guards_enzh_seed1": true,
+      "R_C5_all_guards_pilot_seed0": true,
+      "R_C5_all_guards_pilot_seed1": true
+    }
+  },
   "grpo_reference_eval": {
     "ci": "paired segment bootstrap (2000, seed 20261109) of final minus step-0 COMET-22",
     "metrics": "chrF (sacrebleu corpus) and COMET-22 (Unbabel/wmt22-comet-da, mean)",
