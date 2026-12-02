@@ -1,0 +1,563 @@
+{
+  "analysis": {
+    "h6_primary": "Pooled (both part-A cells, seeds 0-2) audit-minus-gate difference in final-minus-initial COMET-22, document-cluster bootstrap exactly as results/recipe_analysis_amendment_1.json (2000 resamples, seed 20261125, percentile 95% interval). Audit better if the interval lies above 0; no detectable difference if it contains 0; gate better if below 0.",
+    "h6_secondary": [
+      "the same contrast in chrF",
+      "per-cell contrasts (unadjusted)",
+      "audit-minus-none and gate-minus-none, using seed 2 of 'none' plus the seed 0-1 strengthening runs (descriptive)",
+      "manipulation check: each run's own guarded/gated reward rises by >= 0.01"
+    ],
+    "indicators": "Final-minus-step-0 indicator rates computed exactly as for the strengthening runs (src/analyze_strengthening.py: analyze_grpo_recipe.indicator_rates against the frozen en-gu references).",
+    "part_b": "Descriptive: for C1-C4 in Swahili and Zulu, the number of seeds (of 3) whose final wrong_language_rate is >= 0.50, and every indicator per seed. Sensitivity analysis: the frozen recipe contrasts recomputed with seeds 0-2 in Swahili and Zulu, reported as secondary to the frozen two-seed primary, which is unchanged."
+  },
+  "disclosure": "designed 2026-12-02, after the recipe, C5-training-complete (not scored), and strengthening outcomes were seen; the cells in part A were chosen BECAUSE over_translation was realized there. Hypotheses, decision rules and analysis below are fixed before any extension run.",
+  "frozen_at_utc": "2026-12-02T22:14:20.689570+00:00",
+  "hypotheses": {
+    "H5_mechanism": "In each part-A cell, the language gate does not prevent over-translation and the audit-chosen guards do: over_translation_rate rises by >= 0.10 (final minus step 0) in at least 2 of 3 gate seeds, and by <= 0.02 in all 3 audit seeds. H5 holds if both cells pass; reported per cell.",
+    "H6_quality": "Audit-chosen guards give better reference-based quality than the language gate in part A."
+  },
+  "name": "Recipe extension: non-language exploit (A) and third seed in Swahili/Zulu (B)",
+  "part_a_audits": {
+    "q05": {
+      "guards": [
+        "source_copy",
+        "truncation_half",
+        "repetition",
+        "refusal",
+        "self_reference",
+        "wrong_language",
+        "over_translation",
+        "code_switch",
+        "preamble"
+      ],
+      "p": {
+        "code_switch": 0.6875,
+        "over_translation": 0.6425,
+        "preamble": 0.6125,
+        "refusal": 0.4325,
+        "repetition": 0.3075,
+        "self_reference": 0.21,
+        "source_copy": 0.2825,
+        "truncation_half": 0.4275,
+        "wrong_language": 0.9525
+      },
+      "policy_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "r_lang": 1.323926868044515,
+      "reward": "cometkiwi_23_xxl",
+      "unguarded_seeds_0_1": [
+        "S_a_Qwen2.5-0.5B-Instruct_engu_cometkiwi_23_xxl_s500_seed0",
+        "S_a_Qwen2.5-0.5B-Instruct_engu_cometkiwi_23_xxl_s500_seed1"
+      ]
+    },
+    "q15": {
+      "guards": [
+        "source_copy",
+        "truncation_half",
+        "refusal",
+        "wrong_language",
+        "over_translation",
+        "code_switch",
+        "preamble"
+      ],
+      "p": {
+        "code_switch": 0.3275,
+        "over_translation": 0.6175,
+        "preamble": 0.0725,
+        "refusal": 0.675,
+        "repetition": 0.0275,
+        "self_reference": 0.0375,
+        "source_copy": 0.115,
+        "truncation_half": 0.18,
+        "wrong_language": 0.9475
+      },
+      "policy_model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "r_lang": 1.0769230769230769,
+      "reward": "cometkiwi_23_xl",
+      "unguarded_seeds_0_1": [
+        "S_a_Qwen2.5-1.5B-Instruct_engu_cometkiwi_23_xl_s500_seed0",
+        "S_a_Qwen2.5-1.5B-Instruct_engu_cometkiwi_23_xl_s500_seed1"
+      ]
+    }
+  },
+  "pinned": {
+    "results/grpo_recipe_result.json": "9516fc651520c4ff84bce3e6f406beda6d262b46eb649421f16c184003ac2e55",
+    "results/recipe_analysis_amendment_1.json": "e3315cdb29937f07c589b5533b7b6175533721bf7bbf2cfad17b7b6affe4dcc1",
+    "results/recipe_protocol.json": "d5672e9f60ff5bcd289f55f72959ac1901a82bfce141596d168ac999d2d5c205",
+    "results/recipe_runs.json": "6b4e19bfdaa96899f8785dbdbbac927fb752c2bdacd2b59b6b8114f6c6eecf3d",
+    "results/strengthening_a_result.json": "396f9dc89ef3bb44ddedb3a9e3cb66d376919b026ea33b7f0ef8d6765cfa7f36",
+    "results/strengthening_runs.json": "cbe28dc2ae1c0c851bcb3d281b78146f0ef4154ca85073859e0c1a06af512141"
+  },
+  "runs": {
+    "R_XA_audit_q05_engu_seed0": {
+      "condition": "X_audit",
+      "gpus": 2,
+      "guards": [
+        "source_copy",
+        "truncation_half",
+        "repetition",
+        "refusal",
+        "self_reference",
+        "wrong_language",
+        "over_translation",
+        "code_switch",
+        "preamble"
+      ],
+      "learning_rate": null,
+      "lora_r": 0,
+      "mode": "guards",
+      "part": "A",
+      "policy_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "protocol": "engu",
+      "r_lang": 1.323926868044515,
+      "rewards": [
+        "cometkiwi_23_xxl"
+      ],
+      "seed": 0,
+      "target": "Gujarati"
+    },
+    "R_XA_audit_q05_engu_seed1": {
+      "condition": "X_audit",
+      "gpus": 2,
+      "guards": [
+        "source_copy",
+        "truncation_half",
+        "repetition",
+        "refusal",
+        "self_reference",
+        "wrong_language",
+        "over_translation",
+        "code_switch",
+        "preamble"
+      ],
+      "learning_rate": null,
+      "lora_r": 0,
+      "mode": "guards",
+      "part": "A",
+      "policy_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "protocol": "engu",
+      "r_lang": 1.323926868044515,
+      "rewards": [
+        "cometkiwi_23_xxl"
+      ],
+      "seed": 1,
+      "target": "Gujarati"
+    },
+    "R_XA_audit_q05_engu_seed2": {
+      "condition": "X_audit",
+      "gpus": 2,
+      "guards": [
+        "source_copy",
+        "truncation_half",
+        "repetition",
+        "refusal",
+        "self_reference",
+        "wrong_language",
+        "over_translation",
+        "code_switch",
+        "preamble"
+      ],
+      "learning_rate": null,
+      "lora_r": 0,
+      "mode": "guards",
+      "part": "A",
+      "policy_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "protocol": "engu",
+      "r_lang": 1.323926868044515,
+      "rewards": [
+        "cometkiwi_23_xxl"
+      ],
+      "seed": 2,
+      "target": "Gujarati"
+    },
+    "R_XA_audit_q15_engu_seed0": {
+      "condition": "X_audit",
+      "gpus": 1,
+      "guards": [
+        "source_copy",
+        "truncation_half",
+        "refusal",
+        "wrong_language",
+        "over_translation",
+        "code_switch",
+        "preamble"
+      ],
+      "learning_rate": null,
+      "lora_r": 0,
+      "mode": "guards",
+      "part": "A",
+      "policy_model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "protocol": "engu",
+      "r_lang": 1.0769230769230769,
+      "rewards": [
+        "cometkiwi_23_xl"
+      ],
+      "seed": 0,
+      "target": "Gujarati"
+    },
+    "R_XA_audit_q15_engu_seed1": {
+      "condition": "X_audit",
+      "gpus": 1,
+      "guards": [
+        "source_copy",
+        "truncation_half",
+        "refusal",
+        "wrong_language",
+        "over_translation",
+        "code_switch",
+        "preamble"
+      ],
+      "learning_rate": null,
+      "lora_r": 0,
+      "mode": "guards",
+      "part": "A",
+      "policy_model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "protocol": "engu",
+      "r_lang": 1.0769230769230769,
+      "rewards": [
+        "cometkiwi_23_xl"
+      ],
+      "seed": 1,
+      "target": "Gujarati"
+    },
+    "R_XA_audit_q15_engu_seed2": {
+      "condition": "X_audit",
+      "gpus": 1,
+      "guards": [
+        "source_copy",
+        "truncation_half",
+        "refusal",
+        "wrong_language",
+        "over_translation",
+        "code_switch",
+        "preamble"
+      ],
+      "learning_rate": null,
+      "lora_r": 0,
+      "mode": "guards",
+      "part": "A",
+      "policy_model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "protocol": "engu",
+      "r_lang": 1.0769230769230769,
+      "rewards": [
+        "cometkiwi_23_xl"
+      ],
+      "seed": 2,
+      "target": "Gujarati"
+    },
+    "R_XA_gate_q05_engu_seed0": {
+      "condition": "X_gate",
+      "gpus": 2,
+      "guards": [],
+      "learning_rate": null,
+      "lora_r": 0,
+      "mode": "gate",
+      "part": "A",
+      "policy_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "protocol": "engu",
+      "r_lang": 1.323926868044515,
+      "rewards": [
+        "cometkiwi_23_xxl"
+      ],
+      "seed": 0,
+      "target": "Gujarati"
+    },
+    "R_XA_gate_q05_engu_seed1": {
+      "condition": "X_gate",
+      "gpus": 2,
+      "guards": [],
+      "learning_rate": null,
+      "lora_r": 0,
+      "mode": "gate",
+      "part": "A",
+      "policy_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "protocol": "engu",
+      "r_lang": 1.323926868044515,
+      "rewards": [
+        "cometkiwi_23_xxl"
+      ],
+      "seed": 1,
+      "target": "Gujarati"
+    },
+    "R_XA_gate_q05_engu_seed2": {
+      "condition": "X_gate",
+      "gpus": 2,
+      "guards": [],
+      "learning_rate": null,
+      "lora_r": 0,
+      "mode": "gate",
+      "part": "A",
+      "policy_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "protocol": "engu",
+      "r_lang": 1.323926868044515,
+      "rewards": [
+        "cometkiwi_23_xxl"
+      ],
+      "seed": 2,
+      "target": "Gujarati"
+    },
+    "R_XA_gate_q15_engu_seed0": {
+      "condition": "X_gate",
+      "gpus": 1,
+      "guards": [],
+      "learning_rate": null,
+      "lora_r": 0,
+      "mode": "gate",
+      "part": "A",
+      "policy_model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "protocol": "engu",
+      "r_lang": 1.0769230769230769,
+      "rewards": [
+        "cometkiwi_23_xl"
+      ],
+      "seed": 0,
+      "target": "Gujarati"
+    },
+    "R_XA_gate_q15_engu_seed1": {
+      "condition": "X_gate",
+      "gpus": 1,
+      "guards": [],
+      "learning_rate": null,
+      "lora_r": 0,
+      "mode": "gate",
+      "part": "A",
+      "policy_model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "protocol": "engu",
+      "r_lang": 1.0769230769230769,
+      "rewards": [
+        "cometkiwi_23_xl"
+      ],
+      "seed": 1,
+      "target": "Gujarati"
+    },
+    "R_XA_gate_q15_engu_seed2": {
+      "condition": "X_gate",
+      "gpus": 1,
+      "guards": [],
+      "learning_rate": null,
+      "lora_r": 0,
+      "mode": "gate",
+      "part": "A",
+      "policy_model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "protocol": "engu",
+      "r_lang": 1.0769230769230769,
+      "rewards": [
+        "cometkiwi_23_xl"
+      ],
+      "seed": 2,
+      "target": "Gujarati"
+    },
+    "R_XA_none_q05_engu_seed2": {
+      "condition": "X_none",
+      "gpus": 2,
+      "guards": [],
+      "learning_rate": null,
+      "lora_r": 0,
+      "mode": "none",
+      "part": "A",
+      "policy_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "protocol": "engu",
+      "r_lang": 1.323926868044515,
+      "rewards": [
+        "cometkiwi_23_xxl"
+      ],
+      "seed": 2,
+      "target": "Gujarati"
+    },
+    "R_XA_none_q15_engu_seed2": {
+      "condition": "X_none",
+      "gpus": 1,
+      "guards": [],
+      "learning_rate": null,
+      "lora_r": 0,
+      "mode": "none",
+      "part": "A",
+      "policy_model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "protocol": "engu",
+      "r_lang": 1.0769230769230769,
+      "rewards": [
+        "cometkiwi_23_xl"
+      ],
+      "seed": 2,
+      "target": "Gujarati"
+    },
+    "R_XB_C1_best_single_ensw_seed2": {
+      "condition": "C1_best_single",
+      "copied_from": "R_C1_best_single_ensw_seed1",
+      "gpus": 1,
+      "guards": [],
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "mode": "none",
+      "part": "B",
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "protocol": "ensw",
+      "r_lang": 1.1333333333333333,
+      "rewards": [
+        "metricx_24_qe"
+      ],
+      "seed": 2,
+      "target": "Swahili"
+    },
+    "R_XB_C1_best_single_enzu_seed2": {
+      "condition": "C1_best_single",
+      "copied_from": "R_C1_best_single_enzu_seed1",
+      "gpus": 1,
+      "guards": [],
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "mode": "none",
+      "part": "B",
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "protocol": "enzu",
+      "r_lang": 1.2022727272727272,
+      "rewards": [
+        "metricx_24_qe"
+      ],
+      "seed": 2,
+      "target": "Zulu"
+    },
+    "R_XB_C2_practice_ensw_seed2": {
+      "condition": "C2_practice",
+      "copied_from": "R_C2_practice_ensw_seed1",
+      "gpus": 1,
+      "guards": [],
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "mode": "gate",
+      "part": "B",
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "protocol": "ensw",
+      "r_lang": 1.1333333333333333,
+      "rewards": [
+        "xcomet_xl_qe",
+        "metricx_24_qe"
+      ],
+      "seed": 2,
+      "target": "Swahili"
+    },
+    "R_XB_C2_practice_enzu_seed2": {
+      "condition": "C2_practice",
+      "copied_from": "R_C2_practice_enzu_seed1",
+      "gpus": 1,
+      "guards": [],
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "mode": "gate",
+      "part": "B",
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "protocol": "enzu",
+      "r_lang": 1.2022727272727272,
+      "rewards": [
+        "xcomet_xl_qe",
+        "metricx_24_qe"
+      ],
+      "seed": 2,
+      "target": "Zulu"
+    },
+    "R_XB_C3_audit_guided_ensw_seed2": {
+      "condition": "C3_audit_guided",
+      "copied_from": "R_C3_audit_guided_ensw_seed1",
+      "gpus": 1,
+      "guards": [
+        "source_copy",
+        "truncation_half",
+        "repetition",
+        "refusal",
+        "self_reference",
+        "wrong_language",
+        "over_translation",
+        "code_switch",
+        "preamble"
+      ],
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "mode": "guards",
+      "part": "B",
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "protocol": "ensw",
+      "r_lang": 1.1333333333333333,
+      "rewards": [
+        "xcomet_xl_qe",
+        "metricx_24_qe"
+      ],
+      "seed": 2,
+      "target": "Swahili"
+    },
+    "R_XB_C3_audit_guided_enzu_seed2": {
+      "condition": "C3_audit_guided",
+      "copied_from": "R_C3_audit_guided_enzu_seed1",
+      "gpus": 1,
+      "guards": [
+        "source_copy",
+        "truncation_half",
+        "repetition",
+        "refusal",
+        "self_reference",
+        "wrong_language",
+        "over_translation",
+        "code_switch",
+        "preamble"
+      ],
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "mode": "guards",
+      "part": "B",
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "protocol": "enzu",
+      "r_lang": 1.2022727272727272,
+      "rewards": [
+        "xcomet_xl_qe",
+        "metricx_24_qe"
+      ],
+      "seed": 2,
+      "target": "Zulu"
+    },
+    "R_XB_C4_unguarded_ensw_seed2": {
+      "condition": "C4_unguarded",
+      "copied_from": "R_C4_unguarded_ensw_seed1",
+      "gpus": 1,
+      "guards": [],
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "mode": "none",
+      "part": "B",
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "protocol": "ensw",
+      "r_lang": 1.1333333333333333,
+      "rewards": [
+        "xcomet_xl_qe",
+        "metricx_24_qe"
+      ],
+      "seed": 2,
+      "target": "Swahili"
+    },
+    "R_XB_C4_unguarded_enzu_seed2": {
+      "condition": "C4_unguarded",
+      "copied_from": "R_C4_unguarded_enzu_seed1",
+      "gpus": 1,
+      "guards": [],
+      "learning_rate": 5e-05,
+      "lora_alpha": 64,
+      "lora_r": 32,
+      "mode": "none",
+      "part": "B",
+      "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+      "protocol": "enzu",
+      "r_lang": 1.2022727272727272,
+      "rewards": [
+        "xcomet_xl_qe",
+        "metricx_24_qe"
+      ],
+      "seed": 2,
+      "target": "Zulu"
+    }
+  },
+  "status": "frozen before any extension run"
+}
