@@ -231,9 +231,15 @@ def recipe_result_macros(root: Path, ssot: dict) -> dict:
         "% Generated from results/paper_stats.json grpo_recipe; do not edit.\n" + "\n".join(rows) + "\n")
     rows = []
     mean = lambda xs: sum(xs) / len(xs)
-    for t in langs:
-        vals = [mean(wl0[t])] + [mean(wl[(t, c)]) for c in ("C1_best_single", "C2_practice", "C3_audit_guided", "C4_unguarded")]
-        rows.append(" & ".join([t] + [f"{v:.3f}" for v in vals]) + r" \\")
+    by_seed = {(t, c): [r["indicator_final"]["wrong_language_rate"]
+                        for r in sorted(runs, key=lambda r: r["seed"]) if r["target"] == t and r["condition"] == c]
+               for t in langs for c in ("C1_best_single", "C2_practice", "C3_audit_guided", "C4_unguarded")}
+    for t in langs:  # per seed, never averaged: seeds can disagree (C4 collapses in one seed only)
+        if any(len(v) != 2 for k, v in by_seed.items() if k[0] == t):
+            raise AssertionError(f"{t}: expected two seeds per condition")
+        cells = [pct(mean(wl0[t]))] + ["/".join(pct(x) for x in by_seed[(t, c)])
+                                       for c in ("C1_best_single", "C2_practice", "C3_audit_guided", "C4_unguarded")]
+        rows.append(" & ".join([t] + cells) + r" \\")
     (root / "paper/grpo_audit_acl/generated_recipe_failures.tex").write_text(
         "% Generated from results/paper_stats.json grpo_recipe; do not edit.\n" + "\n".join(rows) + "\n")
     return m
