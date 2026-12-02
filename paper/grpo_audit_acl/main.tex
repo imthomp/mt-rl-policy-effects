@@ -11,34 +11,36 @@
 
 \input{generated_stats}
 
-\title{Predicting and Preventing Named Reward Failures in Reinforcement Learning for Translation}
+\title{Auditing Translation Rewards Before Reinforcement Learning: Reliable Safe Calls and Cheap Guards}
 \author{Anonymous ACL submission}
 
 \newcommand{\purpose}[1]{\noindent\textit{Purpose.} #1\par\medskip}
 \begin{document}
 \maketitle
 
-% DRAFT abstract (2026-11-18), written from docs/GRPO_PAPER_OUTLINE.md at the author's request; revise freely.
-% The generalization sentence is filled in once results/grpo_generalization_result.json exists.
+% Abstract rewritten 2026-12-02 around the reframed claim (author approved the reframe and asked Claude to draft it).
 \begin{abstract}
 Quality-estimation (QE) models let reinforcement learning improve machine
-translation without references, but policies can learn to exploit them.  We ask
-whether a named exploit can be predicted before training and then prevented.  A
-policy-relative audit measures how often a reward prefers a controlled
-degenerate output, such as a source copy or a translation into the wrong
-language, over the initial policy's own translation.  A frozen rule turns that
-rate into a hack call, a safe call or an abstention.  In GRPO studies frozen
-before training, safe calls held in \TaskSafeAllCorrect{} of \TaskSafeTasks{}
-tasks of a scale study and in \GenSafeTasksCorrect{} of \GenSafeTasks{} generalization
-tasks, every exception being an indicator that mistakes cleanup for
-truncation.  Hack calls came true only probabilistically.  Using the audit to
-choose cheap guards improves translation.  Across \RecipeLanguages{} target
-languages, the audit-guided reward beats the best single reward by
-\RecOneComet{} \ReferenceMetric{} [\RecOneCometLo{}, \RecOneCometHi{}] and
-\RecOneChrf{} chrF, mainly by preventing a collapse into wrong-language output
-in Swahili and Zulu that the audit had flagged.  It matches or slightly
-exceeds a fixed language gate.  A rollout padding bug had manufactured a refusal collapse, a cautionary
-result for reward-hacking studies.
+translation without references, but policies can learn to exploit them, for
+example by answering in the wrong language.  We ask what a developer can learn
+about a reward before training.  A policy-relative audit measures how often a
+reward prefers a controlled degenerate output, such as a source copy or a
+wrong-language translation, over the initial policy's own translation.  A
+frozen rule turns that rate into a safe call, a hack call or an abstention.
+In GRPO studies frozen before training, safe calls held in
+\TaskSafeAllCorrect{} of \TaskSafeTasks{} scale tasks, \GenSafeTasksCorrect{}
+of \GenSafeTasks{} generalization tasks, and \StrCSafeK{} of \StrCSafeN{} tasks
+on a second model family.  Hack calls mark vulnerabilities: within the
+training budget, few came true.  Guarding every failure
+the audit does not clear contains the exploits that did occur
+(\CovCellsK{} of \CovCellsN{} realized cases) and improves translation.  The
+guarded ensemble beats the best single reward by \RecOneComet{}
+\ReferenceMetric{} [\RecOneCometLo{}, \RecOneCometHi{}] and \RecOneChrf{} chrF,
+mainly by preventing a wrong-language collapse in Swahili and Zulu that
+\ReferenceMetric{} itself prefers in Swahili.  The guards are cheap: switching
+on every guard matches the set the audit chose.  A rollout padding bug had
+manufactured a refusal collapse, a cautionary result for reward-hacking
+studies.
 \end{abstract}
 
 \section{Introduction}
@@ -54,13 +56,17 @@ hypothesis, so a hybrid QE model switches to reference-based scoring.  The
 same work mitigates these failures with language and word-alignment terms.  The practical question is therefore whether a
 developer can identify a risky reward before paying for a full training run.
 
-We study an interpretable pre-training audit.  For each initial policy, reward,
-direction, and named failure type, we construct controlled degenerate outputs
-and measure how often the reward prefers them to the policy's translation.  A
-frozen rule converts that preference rate into a hack call, safe call, or
-abstention.  Unlike simulation-based prediction from smaller RL runs
+We study an interpretable pre-training audit that answers a pair of practical
+questions: in which ways can a reward \emph{not} be gamed, and which failures
+should training guard against?  For each initial policy, reward, direction,
+and named failure type, we construct controlled degenerate outputs and measure
+how often the reward prefers them to the policy's translation.  A frozen rule
+converts that preference rate into a hack call, safe call, or abstention.  A
+safe call clears the reward for that failure; every other call adds the
+failure to the list of guards.  Unlike simulation-based prediction from smaller RL runs
 \citep{deng-etal-2026-simhack}, our audit requires no reference optimization
-run, and it predicts the type of failure, where SimHack predicts its onset.
+run, and it addresses which failure types a reward admits, where SimHack
+predicts the onset of hacking.
 
 Our contributions are:
 \begin{itemize}
@@ -68,18 +74,22 @@ Our contributions are:
         scale and \GenRuns{} generalization GRPO runs, with every
         apparent safe outcome gated on reward improvement;
   \item evidence that the audit's safe calls held across the tested policies,
-        reward families, directions and training budget, while its hack calls
-        are realized only probabilistically;
-  \item an audit-guided training recipe that improves translation over the
-        best single reward, chiefly by preventing a wrong-language collapse in
-        low-resource languages; and
+        a second model family, reward families, directions and training
+        budget, while its hack calls mark vulnerabilities that training often
+        leaves unexploited;
+  \item an audit-guided training recipe that guards every failure the audit
+        does not clear and contains the exploits that occurred.  It improves
+        translation over the best single reward, chiefly by preventing a
+        wrong-language collapse in low-resource languages, and costs about as
+        little as guarding everything; and
   \item a complete correction analysis showing that rollout padding can create
         dramatic but spurious refusal and preamble failures.
 \end{itemize}
 
 The result is intentionally narrower than a universal reward-hacking detector.
-It is evidence for a cheap screen over named failure modes, a diagnosis of
-what that screen omits, and a recipe that turns the screen into guards.
+The audit reliably clears rewards for named failure modes and lists the rest;
+it does not forecast which listed exploit a policy will find, which also
+depends on what the policy tends to produce \citep{lyu-etal-2026-loopholes}.
 
 \section{Related work}
 
@@ -106,7 +116,7 @@ under QE-only rewards, and adds language and word-alignment terms
 \citep{liu-etal-2026-mending}.  Reference-free multilingual post-training
 combines QE rewards with a language-ID gate and checkpoint interpolation
 \citep{han-etal-2026-reference-free}.  These works establish the failure and
-its mitigations; we ask whether the failure type can be forecast before the
+its mitigations; we ask which failure types a reward can be cleared of before the
 target run.
 
 \paragraph{Stress-testing metrics.}
@@ -125,7 +135,7 @@ prospectively under GRPO.
 \paragraph{Predicting hacking before training.}
 SimHack learns training dynamics from smaller code-RL runs to predict when
 hacking will begin under a target recipe \citep{deng-etal-2026-simhack}.  Our
-audit needs no optimization runs at all, but it predicts only
+audit needs no optimization runs at all, but it covers only
 the behaviors it tests and, as we show, its positive calls depend on more than
 the reward's preference.  Concurrent work on LLM judges in GRPO
 predicts which exploitable pattern a policy finds first from its
@@ -603,17 +613,20 @@ arrive, automatic quality results serve as corroborating evidence.
 \section{Conclusion}
 \label{sec:conclusion}
 
-A cheap policy-relative audit can screen named MT reward failures before GRPO.
-Its safe calls survive meaningful optimization across policies, rewards and
-\AllDirections{} directions, apart from an indicator that cannot tell cleanup
-from truncation.  Its hack calls usually came true, but realization is
-probabilistic; how much the exploit gains over the initial translation
-explains part of the difference, as an exploratory finding.  The audit is also
-useful in practice.  Guarding the failures it does not call safe improves
-translation over the best single reward and prevents a wrong-language collapse
-that the strongest single reward produces in low-resource languages.  The
-padding rerun shows why seemingly strong reward-hacking results require exact
-rollout provenance before they support a scientific claim.
+A cheap policy-relative audit can clear MT rewards for named failures before
+GRPO.  Its safe calls survive meaningful optimization across policies, a
+second model family, rewards and \AllDirections{} directions, apart from an
+indicator that cannot tell cleanup from truncation.  Its hack calls mark
+vulnerabilities: most were not exploited within the training budget, and the
+exploit's gain over the initial translation explains part of the difference,
+as an exploratory finding.  Together the calls give a practical recipe.
+Guarding every failure the audit does not clear contained the exploits that
+occurred and improved translation over the best single reward.  It prevented
+a wrong-language collapse that the strongest single reward produces in
+low-resource languages.  Because the guards rarely fire on acceptable
+translations, guarding everything costs about as little.  The padding rerun
+shows why seemingly strong reward-hacking results require exact rollout
+provenance before they support a scientific claim.
 
 \section*{Limitations}
 \label{sec:limitations}
@@ -624,8 +637,12 @@ and its fresh test was mixed.  A safe call cannot exclude an unmodeled exploit, 
 probed with one construction.  Safe calls hold for the tested GRPO budget; a
 longer or stronger optimization could still find the exploit.  The recipe's C1
 baseline was chosen using observed outcomes.
-A hack call measures reward preference; whether a particular optimizer and
-policy reach the behavior is partly a matter of chance.
+A hack call measures reward preference only; whether a particular optimizer
+and policy reach the behavior also depends on what the policy tends to
+produce, which our audit does not measure, and is partly a matter of chance.
+The analysis of guard coverage was specified after the strengthening outcomes were
+seen.  Guard selectivity did not matter here because the guards rarely fire on
+acceptable translations; with costlier or noisier guards it might.
 The policy-scale comparison also changes parameterization and learning rate.
 Reward families are correlated, and repeated seeds measure optimization
 variability, so we count each audit task once.
