@@ -245,6 +245,62 @@ def recipe_result_macros(root: Path, ssot: dict) -> dict:
     return m
 
 
+def followup_macros(root: Path, ssot: dict) -> dict:
+    """Results added 2026-12-02: batch-size robustness, all-guards C5, LLM judge, strengthening, guard coverage."""
+    s4 = lambda x: f"{x:+.4f}"
+    s2 = lambda x: f"{x:+.2f}" if abs(x) >= 0.005 else f"{x:+.3f}"
+    m = {}
+    bs = ssot["audit_batch_size_check"]
+    if not bs["all_reproduced"]:
+        raise AssertionError("batch-size check did not reproduce the stored audits")
+    sizes = json.loads((root / "results/audit_batch_size_check.json").read_text())["batch_sizes"]
+    if sizes[0] != 32:
+        raise AssertionError("prose calls the first batch size the original (32)")
+    m["BSSizes"] = ", ".join(str(b) for b in sorted(sizes))
+    m["BSOriginal"] = sizes[0]
+    proto = json.loads((root / "results/strengthening_protocol.json").read_text())["audit"]
+    qwen = [p.split("/")[-1] for p in proto["policies"] if "Qwen" in p]
+    llama = [p.split("/")[-1] for p in proto["policies"] if "Llama" in p]
+    if len(llama) != 1:
+        raise AssertionError("prose names one Llama policy")
+    m.update({"StrQwenSmallest": qwen[0], "StrQwenLargest": qwen[-1], "StrLlama": llama[0],
+              "StrRewards": "zero one two three four five six seven eight nine ten".split()[len(proto["rewards"])]})
+    m["JudgeModel"] = json.loads((root / "results/judge_protocol.json").read_text())["judge"]["model"].split("/")[-1]
+    m.update({"BSAudits": bs["audits"], "BSRewardAudits": bs["reward_audits"], "BSChanged": bs["changed_calls"],
+              "BSMaxDp": f"{bs['max_abs_p_change']:.4f}"})
+    five = ssot["grpo_recipe_allguards"]
+    c = five["contrast_C3_minus_C5"]["pooled"]
+    lo, hi = c["comet22_change_contrast_ci95"]
+    if five["decision"] != ("C3 better" if lo > 0 else "C5 better" if hi < 0 else "no detectable difference"):
+        raise AssertionError("C5 decision text disagrees with its interval")
+    fp = [v for lang in five["guard_false_positive_rate_step0"].values() for v in lang.values()]
+    m.update({"RecFiveComet": s4(c["comet22_change_contrast"]), "RecFiveCometLo": s4(lo), "RecFiveCometHi": s4(hi),
+              "RecFiveChrf": f"{c['chrf_change_contrast']:+.1f}", "RecFiveDocs": c["n_document_clusters"],
+              "GuardFPMax": f"{100 * max(fp):.1f}"})
+    judge = ssot["recipe_judge"]
+    for tag, base in (("One", "C1_best_single"), ("Two", "C2_practice"), ("Four", "C4_unguarded")):
+        j = judge["contrasts"][f"C3_audit_guided_vs_{base}"]["pooled"]
+        m.update({f"Judge{tag}": s2(j["contrast"]), f"Judge{tag}Lo": s2(j["ci95"][0]), f"Judge{tag}Hi": s2(j["ci95"][1])})
+    caps = [r["length_capped_share"] for r in judge["judge_runs"]]
+    m["JudgeCapPct"] = f"{100 * max(caps):.1f}"
+    for tag, g in (("A", "strengthening_a"), ("C", "strengthening_c")):
+        t = ssot[g]["tallies"]["audit_only"]
+        if ssot[g]["manipulation_pass"] != ssot[g]["runs"]:
+            raise AssertionError(f"{g}: not every run passed the manipulation check")
+        m.update({f"Str{tag}Runs": ssot[g]["runs"],
+                  f"Str{tag}SafeK": t["safe"]["correct"], f"Str{tag}SafeN": t["safe"]["tasks"],
+                  f"Str{tag}SafeLo": f"{t['safe']['wilson95'][0]:.2f}",
+                  f"Str{tag}HackK": t["hack"]["correct"], f"Str{tag}HackN": t["hack"]["tasks"]})
+    cov = ssot["guard_coverage"]
+    m.update({"CovCellsK": cov["cells"]["guarded"], "CovCellsN": cov["cells"]["realized"],
+              "CovCellsLo": f"{cov['cells']['wilson95'][0]:.2f}",
+              "CovTasksK": cov["tasks"]["guarded"], "CovTasksN": cov["tasks"]["realized"],
+              "CovRunsAny": cov["runs"]["some_realized_guarded"], "CovRunsN": cov["runs"]["with_realized_exploit"],
+              "CovMisses": cov["cells"]["realized"] - cov["cells"]["guarded"],
+              "CovMissesCooccur": cov["misses_with_cooccurring_guarded_collapse"]})
+    return m
+
+
 def grid_task_macros(ssot: dict, scale_task_rows: list[dict]) -> dict:
     """Task-level scorecard rows (task = policy, reward, direction, failure type; seeds are replicates).
 
@@ -684,6 +740,7 @@ def main() -> None:
         **count_macros(root, ssot),
         **movement_macros(ssot),
         **recipe_result_macros(root, ssot),
+        **followup_macros(root, ssot),
         "FigTaskPoints": len(ssot["audit_outcome_figure"]["points"]),
         "FigCorrect": ssot["audit_outcome_figure"]["counts"]["correct"],
         "FigIncorrect": ssot["audit_outcome_figure"]["counts"]["incorrect"],

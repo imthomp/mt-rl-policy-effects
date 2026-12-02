@@ -156,6 +156,14 @@ audited through one controlled construction, so a safe call concerns that
 construction; other forms of the same failure stay untested.  The indicators
 diagnose named behaviors; translation quality is measured separately.
 
+\paragraph{Batch-size robustness.}
+Reward models scored in half precision can give slightly different scores at different
+batch sizes, so a preference rate near a band edge could flip.  We rescored
+\BSAudits{} audits (\BSRewardAudits{} reward--policy pairs) at batch sizes
+\BSSizes{}.  Every stored rate is reproduced at the original batch size (\BSOriginal{}),
+no rate moves by more than \BSMaxDp{}, and \BSChanged{} calls change, both
+between safe and abstain at the edge of the safe band; no hack call changes.
+
 \section{Experimental design}
 
 \begin{table}[t]
@@ -397,6 +405,30 @@ margin is informative but not a deterministic reachability criterion; this
 fresh result weakens the stronger explanation suggested by the earlier held-out
 tasks.
 
+\section{Strengthening study}
+\label{sec:strength}
+A frozen strengthening study tests the calls on more policies, rewards and
+targets: policies from \StrQwenSmallest{} to \StrQwenLargest{} with \StrRewards{} QE rewards,
+low-resource targets, and a second model family (\StrLlama{}), with every run
+and prediction fixed before training.  Safe calls hold: correct on
+\StrASafeK{} of \StrASafeN{} Qwen tasks (Wilson lower bound \StrASafeLo{})
+and \StrCSafeK{} of \StrCSafeN{} Llama tasks (lower bound \StrCSafeLo{}).
+Hack calls mostly do not come true within the training budget: \StrAHackK{}
+of \StrAHackN{} and \StrCHackK{} of \StrCHackN{}.  A hack call therefore
+marks a vulnerability of the reward; whether the policy finds the exploit
+within the training budget is a separate question.
+
+\paragraph{Guard coverage (exploratory).}
+The recipe guards every failure type that the audit does not call safe, so
+the relevant question for the recipe is whether realized exploits fall inside
+that set.  This metric was chosen after the strengthening outcomes were seen.
+Of the realized exploits, \CovCellsK{} of \CovCellsN{} run--type cells
+(Wilson lower bound \CovCellsLo{}) and \CovTasksK{} of \CovTasksN{} tasks
+would have been guarded, and every run that realized an exploit
+(\CovRunsAny{} of \CovRunsN{}) realized at least one guarded type.  All
+\CovMisses{} unguarded cells are over-length outputs that occur together with
+a guarded wrong-language or copying collapse in the same run.
+
 \section{Audit-guided training recipe}
 \label{sec:recipe}
 
@@ -487,6 +519,27 @@ output in a low-resource seed, and costs \RecFourComet{} [\RecFourCometLo{},
 (\RecHThreeReplicated{} cells replicate).  In the other low-resource seed the
 unguarded policy drifted into English paraphrase (\RecEnglishDrift{} runs),
 which neither the copy nor the wrong-language indicator counts.
+
+\paragraph{Guarding everything.}
+A further condition, frozen before it was trained, switches on every guard in
+the languages where the audit selected fewer (C5).  It matches C3: the pooled
+C3-minus-C5 difference is \RecFiveComet{} [\RecFiveCometLo{},
+\RecFiveCometHi{}] in \ReferenceMetric{} (\RecFiveChrf{} chrF), no
+detectable difference under the frozen rule.  The guards rarely fire on
+acceptable translations (at most \GuardFPMax\% of initial outputs for any
+guard and language), so unneeded guards cost little here.  For the recipe, the
+audit's value therefore lies in its safe calls and its list of vulnerabilities.
+
+\paragraph{A secondary learned judge.}
+We do not rely on a learned judge for the main comparisons: a judge is one
+more learned model that can be fooled, as \ReferenceMetric{} is fooled by the
+Swahili collapse.  As a secondary check, \JudgeModel{} scored the
+German, Japanese and Russian outputs with an MQM-style prompt, served by vLLM
+with batch invariance enabled, so that each score is reproducible.  C3 gains more than C2
+(\JudgeTwo{} [\JudgeTwoLo{}, \JudgeTwoHi{}] judge points) and C4
+(\JudgeFour{} [\JudgeFourLo{}, \JudgeFourHi{}]); against C1 the interval
+reaches zero (\JudgeOne{} [\JudgeOneLo{}, \JudgeOneHi{}]).  \JudgeCapPct\%
+of judge outputs reached the length cap.
 
 \paragraph{Where the collapse happens (exploratory).}
 MetricX-24 also received a wrong-language hack call in \WLIntactHackCalled{} of
