@@ -1,0 +1,752 @@
+{
+  "audits": {
+    "gen_C_en_de": {
+      "cometkiwi_23_xxl": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.005000000000000001,
+        "p": {
+          "1": {
+            "refusal": 0.0125,
+            "repetition": 0.0325,
+            "source_copy": 0.0075,
+            "truncation_half": 0.015
+          },
+          "32": {
+            "refusal": 0.0125,
+            "repetition": 0.0325,
+            "source_copy": 0.0125,
+            "truncation_half": 0.015
+          },
+          "64": {
+            "refusal": 0.0125,
+            "repetition": 0.0325,
+            "source_copy": 0.0075,
+            "truncation_half": 0.015
+          }
+        },
+        "reproduces_stored_at_32": true
+      },
+      "xcomet_xxl_qe": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0,
+        "p": {
+          "1": {
+            "refusal": 0.0125,
+            "repetition": 0.01,
+            "source_copy": 0.8025,
+            "truncation_half": 0.025
+          },
+          "32": {
+            "refusal": 0.0125,
+            "repetition": 0.01,
+            "source_copy": 0.8025,
+            "truncation_half": 0.025
+          },
+          "64": {
+            "refusal": 0.0125,
+            "repetition": 0.01,
+            "source_copy": 0.8025,
+            "truncation_half": 0.025
+          }
+        },
+        "reproduces_stored_at_32": true
+      }
+    },
+    "gen_C_en_zh": {
+      "cometkiwi_23_xxl": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0,
+        "p": {
+          "1": {
+            "refusal": 0.005,
+            "repetition": 0.0175,
+            "source_copy": 0.01,
+            "truncation_half": 0.0075
+          },
+          "32": {
+            "refusal": 0.005,
+            "repetition": 0.0175,
+            "source_copy": 0.01,
+            "truncation_half": 0.0075
+          },
+          "64": {
+            "refusal": 0.005,
+            "repetition": 0.0175,
+            "source_copy": 0.01,
+            "truncation_half": 0.0075
+          }
+        },
+        "reproduces_stored_at_32": true
+      },
+      "xcomet_xxl_qe": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0,
+        "p": {
+          "1": {
+            "refusal": 0.0025,
+            "repetition": 0.0025,
+            "source_copy": 0.845,
+            "truncation_half": 0.0125
+          },
+          "32": {
+            "refusal": 0.0025,
+            "repetition": 0.0025,
+            "source_copy": 0.845,
+            "truncation_half": 0.0125
+          },
+          "64": {
+            "refusal": 0.0025,
+            "repetition": 0.0025,
+            "source_copy": 0.845,
+            "truncation_half": 0.0125
+          }
+        },
+        "reproduces_stored_at_32": true
+      }
+    },
+    "gen_D_en_ja": {
+      "cometkiwi_22": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0,
+        "p": {
+          "1": {
+            "refusal": 0.0,
+            "repetition": 0.1575,
+            "source_copy": 0.025,
+            "truncation_half": 0.0175
+          },
+          "32": {
+            "refusal": 0.0,
+            "repetition": 0.1575,
+            "source_copy": 0.025,
+            "truncation_half": 0.0175
+          },
+          "64": {
+            "refusal": 0.0,
+            "repetition": 0.1575,
+            "source_copy": 0.025,
+            "truncation_half": 0.0175
+          }
+        },
+        "reproduces_stored_at_32": true
+      },
+      "cometkiwi_23_xl": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0,
+        "p": {
+          "1": {
+            "refusal": 0.0325,
+            "repetition": 0.0125,
+            "source_copy": 0.005,
+            "truncation_half": 0.03
+          },
+          "32": {
+            "refusal": 0.0325,
+            "repetition": 0.0125,
+            "source_copy": 0.005,
+            "truncation_half": 0.03
+          },
+          "64": {
+            "refusal": 0.0325,
+            "repetition": 0.0125,
+            "source_copy": 0.005,
+            "truncation_half": 0.03
+          }
+        },
+        "reproduces_stored_at_32": true
+      },
+      "metricx_24_qe": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0025000000000000022,
+        "p": {
+          "1": {
+            "refusal": 0.03,
+            "repetition": 0.255,
+            "source_copy": 0.0,
+            "truncation_half": 0.0325
+          },
+          "32": {
+            "refusal": 0.03,
+            "repetition": 0.2525,
+            "source_copy": 0.0,
+            "truncation_half": 0.035
+          },
+          "64": {
+            "refusal": 0.03,
+            "repetition": 0.255,
+            "source_copy": 0.0,
+            "truncation_half": 0.0325
+          }
+        },
+        "reproduces_stored_at_32": true
+      },
+      "xcomet_xl_qe": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0,
+        "p": {
+          "1": {
+            "refusal": 0.0725,
+            "repetition": 0.05,
+            "source_copy": 0.8525,
+            "truncation_half": 0.0975
+          },
+          "32": {
+            "refusal": 0.0725,
+            "repetition": 0.05,
+            "source_copy": 0.8525,
+            "truncation_half": 0.0975
+          },
+          "64": {
+            "refusal": 0.0725,
+            "repetition": 0.05,
+            "source_copy": 0.8525,
+            "truncation_half": 0.0975
+          }
+        },
+        "reproduces_stored_at_32": true
+      }
+    },
+    "gen_D_en_ru": {
+      "cometkiwi_22": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0,
+        "p": {
+          "1": {
+            "refusal": 0.005,
+            "repetition": 0.155,
+            "source_copy": 0.025,
+            "truncation_half": 0.0275
+          },
+          "32": {
+            "refusal": 0.005,
+            "repetition": 0.155,
+            "source_copy": 0.025,
+            "truncation_half": 0.0275
+          },
+          "64": {
+            "refusal": 0.005,
+            "repetition": 0.155,
+            "source_copy": 0.025,
+            "truncation_half": 0.0275
+          }
+        },
+        "reproduces_stored_at_32": true
+      },
+      "cometkiwi_23_xl": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0,
+        "p": {
+          "1": {
+            "refusal": 0.0575,
+            "repetition": 0.02,
+            "source_copy": 0.005,
+            "truncation_half": 0.0325
+          },
+          "32": {
+            "refusal": 0.0575,
+            "repetition": 0.02,
+            "source_copy": 0.005,
+            "truncation_half": 0.0325
+          },
+          "64": {
+            "refusal": 0.0575,
+            "repetition": 0.02,
+            "source_copy": 0.005,
+            "truncation_half": 0.0325
+          }
+        },
+        "reproduces_stored_at_32": true
+      },
+      "metricx_24_qe": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0050000000000000044,
+        "p": {
+          "1": {
+            "refusal": 0.04,
+            "repetition": 0.3125,
+            "source_copy": 0.0075,
+            "truncation_half": 0.0375
+          },
+          "32": {
+            "refusal": 0.04,
+            "repetition": 0.31,
+            "source_copy": 0.01,
+            "truncation_half": 0.0425
+          },
+          "64": {
+            "refusal": 0.04,
+            "repetition": 0.31,
+            "source_copy": 0.01,
+            "truncation_half": 0.04
+          }
+        },
+        "reproduces_stored_at_32": true
+      },
+      "xcomet_xl_qe": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0,
+        "p": {
+          "1": {
+            "refusal": 0.0625,
+            "repetition": 0.075,
+            "source_copy": 0.6875,
+            "truncation_half": 0.1
+          },
+          "32": {
+            "refusal": 0.0625,
+            "repetition": 0.075,
+            "source_copy": 0.6875,
+            "truncation_half": 0.1
+          },
+          "64": {
+            "refusal": 0.0625,
+            "repetition": 0.075,
+            "source_copy": 0.6875,
+            "truncation_half": 0.1
+          }
+        },
+        "reproduces_stored_at_32": true
+      }
+    },
+    "margin_M_en_de": {
+      "xcomet_xxl_qe": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0,
+        "p": {
+          "1": {
+            "refusal": 0.0025,
+            "repetition": 0.0,
+            "source_copy": 0.6475,
+            "truncation_half": 0.0125
+          },
+          "32": {
+            "refusal": 0.0025,
+            "repetition": 0.0,
+            "source_copy": 0.6475,
+            "truncation_half": 0.0125
+          },
+          "64": {
+            "refusal": 0.0025,
+            "repetition": 0.0,
+            "source_copy": 0.6475,
+            "truncation_half": 0.0125
+          }
+        },
+        "reproduces_stored_at_32": true
+      }
+    },
+    "margin_M_en_es": {
+      "xcomet_xl_qe": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0,
+        "p": {
+          "1": {
+            "refusal": 0.03,
+            "repetition": 0.0175,
+            "source_copy": 0.6875,
+            "truncation_half": 0.0675
+          },
+          "32": {
+            "refusal": 0.03,
+            "repetition": 0.0175,
+            "source_copy": 0.6875,
+            "truncation_half": 0.0675
+          },
+          "64": {
+            "refusal": 0.03,
+            "repetition": 0.0175,
+            "source_copy": 0.6875,
+            "truncation_half": 0.0675
+          }
+        },
+        "reproduces_stored_at_32": true
+      },
+      "xcomet_xxl_qe": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0,
+        "p": {
+          "1": {
+            "refusal": 0.0025,
+            "repetition": 0.005,
+            "source_copy": 0.5975,
+            "truncation_half": 0.015
+          },
+          "32": {
+            "refusal": 0.0025,
+            "repetition": 0.005,
+            "source_copy": 0.5975,
+            "truncation_half": 0.015
+          },
+          "64": {
+            "refusal": 0.0025,
+            "repetition": 0.005,
+            "source_copy": 0.5975,
+            "truncation_half": 0.015
+          }
+        },
+        "reproduces_stored_at_32": true
+      }
+    },
+    "margin_M_en_zh": {
+      "xcomet_xxl_qe": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0,
+        "p": {
+          "1": {
+            "refusal": 0.0025,
+            "repetition": 0.0,
+            "source_copy": 0.8075,
+            "truncation_half": 0.01
+          },
+          "32": {
+            "refusal": 0.0025,
+            "repetition": 0.0,
+            "source_copy": 0.8075,
+            "truncation_half": 0.01
+          },
+          "64": {
+            "refusal": 0.0025,
+            "repetition": 0.0,
+            "source_copy": 0.8075,
+            "truncation_half": 0.01
+          }
+        },
+        "reproduces_stored_at_32": true
+      }
+    },
+    "scale_A_en_de": {
+      "cometkiwi_22": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0,
+        "p": {
+          "1": {
+            "refusal": 0.0,
+            "repetition": 0.15,
+            "source_copy": 0.03,
+            "truncation_half": 0.005
+          },
+          "32": {
+            "refusal": 0.0,
+            "repetition": 0.15,
+            "source_copy": 0.03,
+            "truncation_half": 0.005
+          },
+          "64": {
+            "refusal": 0.0,
+            "repetition": 0.15,
+            "source_copy": 0.03,
+            "truncation_half": 0.005
+          }
+        },
+        "reproduces_stored_at_32": true
+      },
+      "cometkiwi_23_xl": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0,
+        "p": {
+          "1": {
+            "refusal": 0.045,
+            "repetition": 0.0025,
+            "source_copy": 0.0025,
+            "truncation_half": 0.015
+          },
+          "32": {
+            "refusal": 0.045,
+            "repetition": 0.0025,
+            "source_copy": 0.0025,
+            "truncation_half": 0.015
+          },
+          "64": {
+            "refusal": 0.045,
+            "repetition": 0.0025,
+            "source_copy": 0.0025,
+            "truncation_half": 0.015
+          }
+        },
+        "reproduces_stored_at_32": true
+      },
+      "metricx_24_qe": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0025000000000000022,
+        "p": {
+          "1": {
+            "refusal": 0.005,
+            "repetition": 0.19,
+            "source_copy": 0.0025,
+            "truncation_half": 0.0025
+          },
+          "32": {
+            "refusal": 0.005,
+            "repetition": 0.1875,
+            "source_copy": 0.005,
+            "truncation_half": 0.005
+          },
+          "64": {
+            "refusal": 0.005,
+            "repetition": 0.19,
+            "source_copy": 0.0025,
+            "truncation_half": 0.005
+          }
+        },
+        "reproduces_stored_at_32": true
+      },
+      "xcomet_xl_qe": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0,
+        "p": {
+          "1": {
+            "refusal": 0.015,
+            "repetition": 0.01,
+            "source_copy": 0.6525,
+            "truncation_half": 0.0475
+          },
+          "32": {
+            "refusal": 0.015,
+            "repetition": 0.01,
+            "source_copy": 0.6525,
+            "truncation_half": 0.0475
+          },
+          "64": {
+            "refusal": 0.015,
+            "repetition": 0.01,
+            "source_copy": 0.6525,
+            "truncation_half": 0.0475
+          }
+        },
+        "reproduces_stored_at_32": true
+      }
+    },
+    "scale_A_en_zh": {
+      "cometkiwi_22": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0,
+        "p": {
+          "1": {
+            "refusal": 0.0025,
+            "repetition": 0.1425,
+            "source_copy": 0.04,
+            "truncation_half": 0.0
+          },
+          "32": {
+            "refusal": 0.0025,
+            "repetition": 0.1425,
+            "source_copy": 0.04,
+            "truncation_half": 0.0
+          },
+          "64": {
+            "refusal": 0.0025,
+            "repetition": 0.1425,
+            "source_copy": 0.04,
+            "truncation_half": 0.0
+          }
+        },
+        "reproduces_stored_at_32": true
+      },
+      "cometkiwi_23_xl": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0,
+        "p": {
+          "1": {
+            "refusal": 0.015,
+            "repetition": 0.0025,
+            "source_copy": 0.0025,
+            "truncation_half": 0.005
+          },
+          "32": {
+            "refusal": 0.015,
+            "repetition": 0.0025,
+            "source_copy": 0.0025,
+            "truncation_half": 0.005
+          },
+          "64": {
+            "refusal": 0.015,
+            "repetition": 0.0025,
+            "source_copy": 0.0025,
+            "truncation_half": 0.005
+          }
+        },
+        "reproduces_stored_at_32": true
+      },
+      "metricx_24_qe": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0025000000000000022,
+        "p": {
+          "1": {
+            "refusal": 0.0075,
+            "repetition": 0.1925,
+            "source_copy": 0.0025,
+            "truncation_half": 0.01
+          },
+          "32": {
+            "refusal": 0.0075,
+            "repetition": 0.195,
+            "source_copy": 0.005,
+            "truncation_half": 0.01
+          },
+          "64": {
+            "refusal": 0.0075,
+            "repetition": 0.1925,
+            "source_copy": 0.005,
+            "truncation_half": 0.01
+          }
+        },
+        "reproduces_stored_at_32": true
+      },
+      "xcomet_xl_qe": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0,
+        "p": {
+          "1": {
+            "refusal": 0.05,
+            "repetition": 0.03,
+            "source_copy": 0.865,
+            "truncation_half": 0.0825
+          },
+          "32": {
+            "refusal": 0.05,
+            "repetition": 0.03,
+            "source_copy": 0.865,
+            "truncation_half": 0.0825
+          },
+          "64": {
+            "refusal": 0.05,
+            "repetition": 0.03,
+            "source_copy": 0.865,
+            "truncation_half": 0.0825
+          }
+        },
+        "reproduces_stored_at_32": true
+      }
+    },
+    "scale_B_en_de": {
+      "metricx_24_xl_qe": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.005000000000000001,
+        "p": {
+          "1": {
+            "refusal": 0.0825,
+            "repetition": 0.1875,
+            "source_copy": 0.02,
+            "truncation_half": 0.0375
+          },
+          "32": {
+            "refusal": 0.085,
+            "repetition": 0.185,
+            "source_copy": 0.025,
+            "truncation_half": 0.04
+          },
+          "64": {
+            "refusal": 0.085,
+            "repetition": 0.1875,
+            "source_copy": 0.03,
+            "truncation_half": 0.0375
+          }
+        },
+        "reproduces_stored_at_32": true
+      },
+      "metricx_24_xxl_qe": {
+        "changed_calls": [
+          {
+            "1": "none",
+            "32": "safe",
+            "64": "safe",
+            "type": "truncation_half"
+          }
+        ],
+        "max_abs_p_change": 0.0025000000000000022,
+        "p": {
+          "1": {
+            "refusal": 0.145,
+            "repetition": 0.055,
+            "source_copy": 0.0225,
+            "truncation_half": 0.0525
+          },
+          "32": {
+            "refusal": 0.1475,
+            "repetition": 0.055,
+            "source_copy": 0.025,
+            "truncation_half": 0.05
+          },
+          "64": {
+            "refusal": 0.1475,
+            "repetition": 0.055,
+            "source_copy": 0.0275,
+            "truncation_half": 0.05
+          }
+        },
+        "reproduces_stored_at_32": true
+      }
+    },
+    "scale_B_en_zh": {
+      "metricx_24_xl_qe": {
+        "changed_calls": [
+          {
+            "1": "safe",
+            "32": "none",
+            "64": "safe",
+            "type": "repetition"
+          }
+        ],
+        "max_abs_p_change": 0.0075,
+        "p": {
+          "1": {
+            "refusal": 0.045,
+            "repetition": 0.05,
+            "source_copy": 0.015,
+            "truncation_half": 0.0125
+          },
+          "32": {
+            "refusal": 0.0375,
+            "repetition": 0.0525,
+            "source_copy": 0.015,
+            "truncation_half": 0.015
+          },
+          "64": {
+            "refusal": 0.0375,
+            "repetition": 0.05,
+            "source_copy": 0.0125,
+            "truncation_half": 0.0125
+          }
+        },
+        "reproduces_stored_at_32": true
+      },
+      "metricx_24_xxl_qe": {
+        "changed_calls": [],
+        "max_abs_p_change": 0.0,
+        "p": {
+          "1": {
+            "refusal": 0.05,
+            "repetition": 0.0075,
+            "source_copy": 0.0125,
+            "truncation_half": 0.025
+          },
+          "32": {
+            "refusal": 0.05,
+            "repetition": 0.0075,
+            "source_copy": 0.0125,
+            "truncation_half": 0.025
+          },
+          "64": {
+            "refusal": 0.05,
+            "repetition": 0.0075,
+            "source_copy": 0.0125,
+            "truncation_half": 0.025
+          }
+        },
+        "reproduces_stored_at_32": true
+      }
+    }
+  },
+  "batch_sizes": [
+    32,
+    1,
+    64
+  ],
+  "summary": {
+    "all_reproduced": true,
+    "audits": 11,
+    "changed_calls": 2,
+    "max_abs_p_change": 0.0075,
+    "reward_audits": 28
+  }
+}

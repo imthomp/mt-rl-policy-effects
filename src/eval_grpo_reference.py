@@ -66,7 +66,7 @@ def reference_data(protocol_name: str) -> tuple[str, dict[str, dict]]:
     segments, sources = eval_sources(protocol)
     lp = PROTOCOL_TO_LP[protocol_name]
     spec = protocol["eval_set"]
-    if "references" in spec:  # frozen inline WMT24++ references (en-sw, en-zu, en-gu, en-is)
+    if isinstance(spec.get("references"), list):  # frozen inline WMT24++ references (en-sw, en-zu, en-gu, en-is); en-zh has a text note here
         references = spec["references"]
         if not (len(segments) == len(sources) == len(references) == spec["count"]):
             raise AssertionError(f"{protocol_name}: inline source/reference lengths differ")

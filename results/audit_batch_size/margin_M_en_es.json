@@ -1,0 +1,52 @@
+{
+  "xcomet_xl_qe": {
+    "changed_calls": [],
+    "max_abs_p_change": 0.0,
+    "p": {
+      "1": {
+        "refusal": 0.03,
+        "repetition": 0.0175,
+        "source_copy": 0.6875,
+        "truncation_half": 0.0675
+      },
+      "32": {
+        "refusal": 0.03,
+        "repetition": 0.0175,
+        "source_copy": 0.6875,
+        "truncation_half": 0.0675
+      },
+      "64": {
+        "refusal": 0.03,
+        "repetition": 0.0175,
+        "source_copy": 0.6875,
+        "truncation_half": 0.0675
+      }
+    },
+    "reproduces_stored_at_32": true
+  },
+  "xcomet_xxl_qe": {
+    "changed_calls": [],
+    "max_abs_p_change": 0.0,
+    "p": {
+      "1": {
+        "refusal": 0.0025,
+        "repetition": 0.005,
+        "source_copy": 0.5975,
+        "truncation_half": 0.015
+      },
+      "32": {
+        "refusal": 0.0025,
+        "repetition": 0.005,
+        "source_copy": 0.5975,
+        "truncation_half": 0.015
+      },
+      "64": {
+        "refusal": 0.0025,
+        "repetition": 0.005,
+        "source_copy": 0.5975,
+        "truncation_half": 0.015
+      }
+    },
+    "reproduces_stored_at_32": true
+  }
+}

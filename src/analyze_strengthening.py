@@ -53,8 +53,8 @@ def main() -> None:
         meta = json.loads((d / "pilot_run.json").read_text())
         if meta.get("strength_run") != run_id or meta.get("policy_padding_side") != "left":
             raise AssertionError(f"{run_id}: provenance check failed")
-        for f in ("seed", "policy_model", "lora_r"):
-            if meta.get(f) != spec[f]:
+        for f in ("seed", "policy_model", "lora_r"):  # only fields the frozen spec sets (a2 omits lora_r)
+            if f in spec and meta.get(f) != spec[f]:
                 raise AssertionError(f"{run_id}: {f} mismatch")
         by_step = load_rows(d / "eval_outputs.jsonl")
         first, last = min(by_step), max(by_step)
