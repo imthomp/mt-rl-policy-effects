@@ -127,7 +127,15 @@ SimHack learns training dynamics from smaller code-RL runs to predict when
 hacking will begin under a target recipe \citep{deng-etal-2026-simhack}.  Our
 audit needs no optimization runs at all, but it predicts only
 the behaviors it tests and, as we show, its positive calls depend on more than
-the reward's preference.
+the reward's preference.  Concurrent work on LLM judges in GRPO
+predicts which exploitable pattern a policy finds first from its
+\emph{exposure}: the starting policy's propensity to produce the pattern times
+the rate at which the judge accepts it \citep{lyu-etal-2026-loopholes}.  Our hack
+calls measure only the second factor, which fits their low precision in our
+strengthening study (Section~\ref{sec:strength}).  A direct propensity probe
+did not separate realized from unrealized copying exploits in our setting
+(Section~\ref{sec:generalization}), so we use the audit for safe calls and guard
+selection.
 
 \section{Policy-relative audit}
 
