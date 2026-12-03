@@ -431,7 +431,7 @@ def grid_task_macros(ssot: dict, scale_task_rows: list[dict]) -> dict:
 
 CHRONOLOGY = (  # (frozen file, what it fixed, where the paper scores it)
     ("results/policy_relative_rule.json", "policy-relative rule and thresholds", "Table~\\ref{tab:scorecard}"),
-    ("results/grpo_scale_protocol.json", "scale study: runs and the first \\\\TypesEarly{} failure types", "Section~\\ref{sec:results}"),
+    ("results/grpo_scale_protocol.json", "scale study: runs and the first \\TypesEarly{} failure types", "Section~\\ref{sec:results}"),
     ("results/grpo_scale_predictions.json", "scale-study calls", "Section~\\ref{sec:results}"),
     ("results/grpo_generalization_protocol.json", "generalization study: new rewards and languages", "Section~\\ref{sec:generalization}"),
     ("results/grpo_generalization_predictions.json", "generalization calls", "Section~\\ref{sec:generalization}"),
