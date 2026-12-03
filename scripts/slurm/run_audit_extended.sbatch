@@ -14,7 +14,7 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENSSL_CONF=/dev/null
-PY="${GRPO_PYTHON:-${HOME}/.venvs/grpo/bin/python}"
+PY="${GRPO_PYTHON:-${SLURM_SUBMIT_DIR}/.venv/bin/python}"
 SHA=$(sha256sum results/strengthening_protocol.json | cut -c1-64)
 read -r policy target <<< "$(python3 -c "
 import json,sys; p=json.load(open('results/strengthening_protocol.json'))['audit']; i=int(sys.argv[1])

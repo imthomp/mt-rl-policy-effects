@@ -15,7 +15,7 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENSSL_CONF=/dev/null
-PY="${GRPO_PYTHON:-${HOME}/.venvs/grpo/bin/python}"
+PY="${GRPO_PYTHON:-${SLURM_SUBMIT_DIR}/.venv/bin/python}"
 read -r run protocol seed reward <<< "$(python3 -c "
 import json,sys; r=json.load(open('results/strengthening_runs.json'))['runs']
 ids=sorted(k for k,v in r.items() if v['group'] in sys.argv[2].replace('+',',').split(',') and v.get('gpus',1)==int(sys.argv[3])); k=ids[int(sys.argv[1])]

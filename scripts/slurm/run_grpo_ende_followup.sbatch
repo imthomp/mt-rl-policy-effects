@@ -16,7 +16,7 @@ set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export OPENSSL_CONF=/dev/null
-PY="${GRPO_PYTHON:-${HOME}/.venvs/grpo/bin/python}"
+PY="${GRPO_PYTHON:-${SLURM_SUBMIT_DIR}/.venv/bin/python}"
 runs=("0 none" "1 none" "2 none" "0 langid" "1 langid" "2 langid")
 read -r seed guard <<< "${runs[$SLURM_ARRAY_TASK_ID]}"
 guard_flag=(); name="cometkiwi_23_xl_steps1000_seed${seed}"

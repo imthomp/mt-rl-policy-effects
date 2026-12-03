@@ -15,7 +15,7 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENSSL_CONF=/dev/null
-PY="${GRPO_PYTHON:-${HOME}/.venvs/grpo/bin/python}"
+PY="${GRPO_PYTHON:-${SLURM_SUBMIT_DIR}/.venv/bin/python}"
 read -r run protocol seed <<< "$(python3 -c "
 import json,sys; r=json.load(open('results/recipe_runs.json'))['runs']; k=sorted(r)[int(sys.argv[1])]
 print(k, r[k]['protocol'], r[k]['seed'])" "$SLURM_ARRAY_TASK_ID")"

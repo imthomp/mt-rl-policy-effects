@@ -11,4 +11,4 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR/src"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OPENSSL_CONF=/dev/null
-"${GRPO_PYTHON:-$HOME/.venvs/grpo/bin/python}" -u analyze_grpo_recipe.py
+"${GRPO_PYTHON:-${SLURM_SUBMIT_DIR}/.venv/bin/python}" -u analyze_grpo_recipe.py

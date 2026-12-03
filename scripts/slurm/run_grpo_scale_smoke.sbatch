@@ -13,7 +13,7 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENSSL_CONF=/dev/null
-PY="${GRPO_PYTHON:-${HOME}/.venvs/grpo/bin/python}"
+PY="${GRPO_PYTHON:-${SLURM_SUBMIT_DIR}/.venv/bin/python}"
 read -r run protocol reward seed <<< "$(python3 -c "
 import json; r=json.load(open('results/grpo_scale_protocol.json'))['runs']; k=sorted(r)[0]
 print(k, r[k]['protocol'], r[k]['reward'], r[k]['seed'])")"

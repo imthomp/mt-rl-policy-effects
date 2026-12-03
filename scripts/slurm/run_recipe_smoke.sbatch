@@ -15,7 +15,7 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENSSL_CONF=/dev/null
-PY="${GRPO_PYTHON:-${HOME}/.venvs/grpo/bin/python}"
+PY="${GRPO_PYTHON:-${SLURM_SUBMIT_DIR}/.venv/bin/python}"
 runs=("R_C3_audit_guided_enzu_seed0 enzu 0" "R_C2_practice_pilot_seed0 pilot 0" "R_C4_unguarded_ende_seed0 ende 0")
 read -r run proto seed <<< "${runs[$SLURM_ARRAY_TASK_ID]}"
 cd src

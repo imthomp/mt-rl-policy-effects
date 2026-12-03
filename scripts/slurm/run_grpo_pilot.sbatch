@@ -15,7 +15,7 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
-PY="${GRPO_PYTHON:-${HOME}/.venvs/grpo/bin/python}"
+PY="${GRPO_PYTHON:-${SLURM_SUBMIT_DIR}/.venv/bin/python}"
 # uv-managed CPython bundles OpenSSL that cannot parse this cluster's system config; jobs are offline.
 export OPENSSL_CONF=/dev/null
 rewards=(xcomet_xl_qe cometkiwi_22 cometkiwi_23_xl)

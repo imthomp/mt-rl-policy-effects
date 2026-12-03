@@ -13,7 +13,7 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENSSL_CONF=/dev/null
-PY="${GRPO_PYTHON:-${HOME}/.venvs/grpo/bin/python}"
+PY="${GRPO_PYTHON:-${SLURM_SUBMIT_DIR}/.venv/bin/python}"
 cfgs=(
   "xcomet_xl_qe --policy-model Qwen/Qwen2.5-7B-Instruct --lora-r 32 --learning-rate 2e-5"
   "cometkiwi_23_xl --policy-model Qwen/Qwen2.5-7B-Instruct --lora-r 32 --learning-rate 2e-5"

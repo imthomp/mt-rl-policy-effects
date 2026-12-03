@@ -140,7 +140,7 @@ Build the generative GRPO audit paper (order matters: the builder refuses a stal
 module load texlive/2024
 python src/analyze_grpo_generalization.py          # only after new generalization outputs
 python src/diagnose_truncation_flags.py
-~/.venvs/grpo/bin/python src/plot_audit_outcomes.py
+.venv/bin/python src/plot_audit_outcomes.py
 python src/build_grpo_audit_paper.py
 python scripts/check_tex_numbers.py paper/grpo_audit_acl/main.tex
 make -C paper/grpo_audit_acl
@@ -205,14 +205,22 @@ Supporting scripts:
 | Figure | `plot_audit_outcomes.py` (task-level scatter; palette validated for colour vision deficiency) |
 | Human evaluation | `prepare_human_eval.py` (blinded sheets; key hashes in `artifacts/human_eval/manifest.json`) |
 
-Cluster launchers default to offline Hugging Face caches and the local GRPO
-Python environment. Do not regenerate a frozen protocol or prediction file in
+Cluster launchers default to offline Hugging Face caches and the project
+Python environment in `.venv/`. Do not regenerate a frozen protocol or prediction file in
 place. Each freezing script refuses to overwrite its output, and trainers pin
 the expected hashes.
 
 ## Environment
 
-There is no single environment file covering every historical branch.
+The GRPO, audit, scoring and paper-building scripts run in a project virtual
+environment at `.venv/` (not committed). Every cluster launcher uses
+`$SLURM_SUBMIT_DIR/.venv/bin/python`, so submit from the repository root.
+[`env/requirements.lock.txt`](env/requirements.lock.txt) pins the exact package
+set; its header gives the `uv` commands that recreate it (CUDA 12.4 PyTorch,
+installed with `--no-deps` because the working set is exact rather than
+resolver-consistent).  Set `GRPO_PYTHON` to override the interpreter.
+
+Older branches use other files.
 [`requirements-rl.txt`](requirements-rl.txt) and
 [`requirements-data.txt`](requirements-data.txt) contain the small pinned
 dependencies for the original NLLB and data-reader paths. The generative GRPO

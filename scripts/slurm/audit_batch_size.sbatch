@@ -13,7 +13,7 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR/src"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENSSL_CONF=/dev/null
-PY="${GRPO_PYTHON:-$HOME/.venvs/grpo/bin/python}"
+PY="${GRPO_PYTHON:-${SLURM_SUBMIT_DIR}/.venv/bin/python}"
 name=$("$PY" -c "import sys; sys.path.insert(0,'.'); from check_audit_batch_size import AUDITS; print(AUDITS[int(sys.argv[1])])" "$SLURM_ARRAY_TASK_ID" 2>/dev/null)
 echo "audit=$name"
 "$PY" -u check_audit_batch_size.py --only "$name" --part

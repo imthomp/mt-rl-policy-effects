@@ -14,7 +14,7 @@ Build from the repository root, in this order:
 ```bash
 module load texlive/2024
 python src/diagnose_truncation_flags.py
-~/.venvs/grpo/bin/python src/plot_audit_outcomes.py
+.venv/bin/python src/plot_audit_outcomes.py
 python src/build_grpo_audit_paper.py
 python scripts/check_tex_numbers.py paper/grpo_audit_acl/main.tex
 make -C paper/grpo_audit_acl

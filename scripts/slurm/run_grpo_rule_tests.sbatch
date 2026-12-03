@@ -18,7 +18,7 @@ set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export OPENSSL_CONF=/dev/null
-PY="${GRPO_PYTHON:-${HOME}/.venvs/grpo/bin/python}"
+PY="${GRPO_PYTHON:-${SLURM_SUBMIT_DIR}/.venv/bin/python}"
 runs=(
   "pilot metricx_24_qe 0" "pilot metricx_24_qe 1" "pilot metricx_24_qe 2"
   "ende xcomet_xl_qe 0" "ende cometkiwi_22 0" "ende cometkiwi_23_xl 0" "ende metricx_24_qe 0"

@@ -14,7 +14,7 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENSSL_CONF=/dev/null
-PY="${GRPO_PYTHON:-${HOME}/.venvs/grpo/bin/python}"
+PY="${GRPO_PYTHON:-${SLURM_SUBMIT_DIR}/.venv/bin/python}"
 cfg=("Qwen/Qwen2.5-1.5B-Instruct German" "Qwen/Qwen2.5-1.5B-Instruct Spanish" "Qwen/Qwen2.5-1.5B-Instruct Chinese"
      "Qwen/Qwen2.5-7B-Instruct German" "Qwen/Qwen2.5-7B-Instruct Chinese" "Qwen/Qwen2.5-7B-Instruct Japanese" "Qwen/Qwen2.5-7B-Instruct Russian")
 read -r policy target <<< "${cfg[$SLURM_ARRAY_TASK_ID]}"

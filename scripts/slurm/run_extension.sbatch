@@ -16,7 +16,7 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENSSL_CONF=/dev/null
-PY="${GRPO_PYTHON:-${HOME}/.venvs/grpo/bin/python}"
+PY="${GRPO_PYTHON:-${SLURM_SUBMIT_DIR}/.venv/bin/python}"
 read -r run protocol seed <<< "$(python3 -c "
 import json,sys; r=json.load(open('results/recipe_extension_runs.json'))['runs']
 ks=sorted(k for k in r if r[k]['gpus']==int(sys.argv[2])); k=ks[int(sys.argv[1])]

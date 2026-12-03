@@ -13,4 +13,4 @@ set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENSSL_CONF=/dev/null
 cd src
-"${GRPO_PYTHON:-${HOME}/.venvs/grpo/bin/python}" -u audit_refusal_exploratory.py
+"${GRPO_PYTHON:-${SLURM_SUBMIT_DIR}/.venv/bin/python}" -u audit_refusal_exploratory.py
