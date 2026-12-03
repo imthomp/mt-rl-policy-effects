@@ -71,7 +71,7 @@ Studies, all complete unless noted:
 | Strengthening study | [`strengthening_protocol.json`](results/strengthening_protocol.json), [`strengthening_runs.json`](results/strengthening_runs.json) | Safe calls transfer across additional rewards, targets and Llama-3.1-8B; most hack calls remain unrealized |
 | Audit-guided recipe, C1--C4 | [`recipe_protocol.json`](results/recipe_protocol.json), [`recipe_runs.json`](results/recipe_runs.json) | C3 improves over C1 and slightly over C2, chiefly by preventing Swahili/Zulu wrong-language collapse |
 | All-guards comparator, C5 | [`recipe_allguards_runs.json`](results/recipe_allguards_runs.json) | C5 is not detectably different from C3; unnecessary guards have low measured cost in this setting |
-| Recipe extension (running) | [`recipe_extension_runs.json`](results/recipe_extension_runs.json) | Tests audit guards against a language gate on Gujarati over-translation and adds a third Swahili/Zulu seed |
+| Recipe extension | [`recipe_extension_runs.json`](results/recipe_extension_runs.json), [`recipe_extension_result.json`](results/recipe_extension_result.json) | On Gujarati over-translation, which a language gate cannot see, audit-chosen guards beat the gate in COMET-22 and chrF; a third Swahili/Zulu seed repeats the collapse pattern |
 
 Reference-based automatic metrics, behavior indicators, and a secondary learned
 judge evaluate the recipe. Blinded human evaluation is prepared but not yet
@@ -104,8 +104,8 @@ pass. It does not claim a translation-learning effect. See
 - [`paper/grpo_audit_acl/`](paper/grpo_audit_acl/): ACL-format manuscript for
   the prospective generative reward-audit study. It covers safe-call transfer,
   strengthening, guard coverage, the audit-guided recipe, the all-guards
-  comparator, a secondary judge, and the padding correction. Human evaluation
-  and the running recipe extension remain pending.
+  comparator, the recipe extension, a secondary judge, and the padding
+  correction. Human evaluation remains pending.
 - [`paper/tokenization_acl/`](paper/tokenization_acl/): short negative-result
   paper for the tokenization branch.
 - [`paper/class_project_proposal/`](paper/class_project_proposal/): proposal for
