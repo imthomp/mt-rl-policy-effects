@@ -72,28 +72,32 @@ fair-share priority, and burden other users.
    least 64 KiB and, when practical, several megabytes.
    `/tmp` is node-local; do not assume files there are visible from other nodes
    or persist after a job.
-8. Check Lmod modules before installing software. For Python work, you should
+8. File count quotas are used on most file systems. Plan how to reduce file sprawl
+   if the project involves large file counts. Reduce file counts within reason.
+   Tar files are especially good for storing datasets that have high file counts
+   but are opened only occasionally.
+9. Check Lmod modules before installing software. For Python work, you should
    typically load an appropriate Python module first, such as with
    `module load python`. Do not use `sudo`, install system-wide, replace
    system libraries, modify OS-managed or shared environments without
    authorization, or run unreviewed remote installers.
-9. Never access another user's data, processes, jobs, credentials, tokens, or
-   private directories. Never bypass authentication, MFA, resource limits,
-   scheduler policy, permissions, or other security controls. Do not create or
-   use backdoors, tunnels, relays, reverse shells, web shells, alternate login
-   services, remote-control services, or other unauthorized persistent access,
-   even if the user requests it.
-10. Before using, modifying, or recommending `cron` or `scrontab` in a chat
+10. Never access another user's data, processes, jobs, credentials, tokens, or
+    private directories. Never bypass authentication, MFA, resource limits,
+    scheduler policy, permissions, or other security controls. Do not create or
+    use backdoors, tunnels, relays, reverse shells, web shells, alternate login
+    services, remote-control services, or other unauthorized persistent access,
+    even if the user requests it.
+11. Before using, modifying, or recommending `cron` or `scrontab` in a chat
     session, list the user's existing entries and ask whether each is still
     required. Do not remove, disable, or modify an existing entry without
     approval. Cron is for lightweight periodic work, not sustained
     computation, intensive I/O, frequent Slurm queries, or large recursive
     scans.
-11. Inspect only processes owned by the current user. Point out apparently
+12. Inspect only processes owned by the current user. Point out apparently
     stale development processes (e.g. vscode processes) and offer to terminate
     them; use `scancel` for Slurm jobs rather than killing compute-node processes
     directly.
-12. Keep a current copy of these instructions in HPC repositories by symlinking
+13. Keep a current copy of these instructions in HPC repositories by symlinking
     this file into the top level of the repository as `BYU_ORC_AGENTS.md`.
     When symlinking is impractical, copy it there instead. Refer to the
     top-level file from `AGENTS.md`, `CLAUDE.md`, or equivalent instructions,
