@@ -1,0 +1,1434 @@
+{
+  "frozen_sha256": "06aadaf7bb450cd60836dab6c668b32c8c1792f9a2862cc102ffd8fc17a9002e",
+  "part_a": {
+    "h5": {
+      "cells": {
+        "q05": {
+          "audit_all_held": true,
+          "gate_seeds_rising": 3,
+          "over_translation_delta": {
+            "audit": [
+              -0.1627906976744186,
+              -0.17275747508305647,
+              -0.12624584717607973
+            ],
+            "gate": [
+              0.30564784053156147,
+              0.4053156146179402,
+              0.41860465116279066
+            ],
+            "none": [
+              0.14617940199335547,
+              0.22591362126245848,
+              0.2724252491694352
+            ]
+          },
+          "pass": true
+        },
+        "q15": {
+          "audit_all_held": true,
+          "gate_seeds_rising": 3,
+          "over_translation_delta": {
+            "audit": [
+              -0.04318936877076411,
+              -0.04983388704318936,
+              -0.06312292358803986
+            ],
+            "gate": [
+              0.25913621262458475,
+              0.2691029900332226,
+              0.2724252491694352
+            ],
+            "none": [
+              0.24584717607973425,
+              0.25249169435215946,
+              0.25249169435215946
+            ]
+          },
+          "pass": true
+        }
+      },
+      "supported": true
+    },
+    "h6": {
+      "contrasts": {
+        "audit_vs_gate": {
+          "by_cell": {
+            "q05": {
+              "chrf_change_contrast": 3.1351001054387435,
+              "chrf_change_contrast_ci95": [
+                2.365225613555266,
+                3.682272444720221
+              ],
+              "comet22_change_contrast": 0.052324189036127476,
+              "comet22_change_contrast_ci95": [
+                0.045477009477606835,
+                0.058382846152309056
+              ],
+              "n_document_clusters": 63,
+              "n_paired_seed_segments": 903
+            },
+            "q15": {
+              "chrf_change_contrast": 1.1234683530462988,
+              "chrf_change_contrast_ci95": [
+                0.6580101510358374,
+                1.7137173849889038
+              ],
+              "comet22_change_contrast": 0.02617426881626463,
+              "comet22_change_contrast_ci95": [
+                0.01859637617349417,
+                0.034421432398680875
+              ],
+              "n_document_clusters": 63,
+              "n_paired_seed_segments": 903
+            }
+          },
+          "pooled": {
+            "chrf_change_contrast": 2.2314355764677476,
+            "chrf_change_contrast_ci95": [
+              1.961080777787776,
+              2.521008020933716
+            ],
+            "comet22_change_contrast": 0.03924922892619605,
+            "comet22_change_contrast_ci95": [
+              0.0333283764011067,
+              0.044889390384671775
+            ],
+            "n_document_clusters": 63,
+            "n_paired_seed_segments": 1806
+          }
+        },
+        "audit_vs_none": {
+          "by_cell": {
+            "q05": {
+              "chrf_change_contrast": 12.707761321880453,
+              "chrf_change_contrast_ci95": [
+                11.877476394543502,
+                13.440430105668895
+              ],
+              "comet22_change_contrast": 0.08511657156421497,
+              "comet22_change_contrast_ci95": [
+                0.07267890416209455,
+                0.09615305562265045
+              ],
+              "n_document_clusters": 63,
+              "n_paired_seed_segments": 903
+            },
+            "q15": {
+              "chrf_change_contrast": 1.1101691971086254,
+              "chrf_change_contrast_ci95": [
+                0.6580426673603569,
+                1.7151525850324245
+              ],
+              "comet22_change_contrast": 0.022902914241434858,
+              "comet22_change_contrast_ci95": [
+                0.01663432240454175,
+                0.02982533991269051
+              ],
+              "n_document_clusters": 63,
+              "n_paired_seed_segments": 903
+            }
+          },
+          "pooled": {
+            "chrf_change_contrast": 7.680535875511161,
+            "chrf_change_contrast_ci95": [
+              7.2911993153060655,
+              8.064455468300082
+            ],
+            "comet22_change_contrast": 0.05400974290282491,
+            "comet22_change_contrast_ci95": [
+              0.049214510575103634,
+              0.058509621483849424
+            ],
+            "n_document_clusters": 63,
+            "n_paired_seed_segments": 1806
+          }
+        },
+        "gate_vs_none": {
+          "by_cell": {
+            "q05": {
+              "chrf_change_contrast": 9.572661216441709,
+              "chrf_change_contrast_ci95": [
+                9.102667508996843,
+                10.018377963701386
+              ],
+              "comet22_change_contrast": 0.03279238252808749,
+              "comet22_change_contrast_ci95": [
+                0.020016041873273587,
+                0.045551138506571415
+              ],
+              "n_document_clusters": 63,
+              "n_paired_seed_segments": 903
+            },
+            "q15": {
+              "chrf_change_contrast": -0.01329915593767339,
+              "chrf_change_contrast_ci95": [
+                -0.26240435934539397,
+                0.2155273432388166
+              ],
+              "comet22_change_contrast": -0.003271354574829769,
+              "comet22_change_contrast_ci95": [
+                -0.00819581789654864,
+                0.0011152024256392205
+              ],
+              "n_document_clusters": 63,
+              "n_paired_seed_segments": 903
+            }
+          },
+          "pooled": {
+            "chrf_change_contrast": 5.449100299043414,
+            "chrf_change_contrast_ci95": [
+              5.127016518197372,
+              5.76438947564108
+            ],
+            "comet22_change_contrast": 0.014760513976628862,
+            "comet22_change_contrast_ci95": [
+              0.006947858561709535,
+              0.02236114887474904
+            ],
+            "n_document_clusters": 63,
+            "n_paired_seed_segments": 1806
+          }
+        }
+      },
+      "primary": "audit_vs_gate.pooled.comet22_change_contrast",
+      "roles": "audit_vs_gate is H6; audit_vs_none and gate_vs_none are descriptive"
+    },
+    "manipulation_pass": 18,
+    "runs": {
+      "R_XA_audit_q05_engu_seed0": {
+        "condition": "X_audit",
+        "indicator_delta": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": -0.1627906976744186,
+          "preamble_rate": -0.006644518272425249,
+          "refusal_rate": -0.0033222591362126247,
+          "repetition_rate": -0.08637873754152824,
+          "self_reference_rate": -0.09634551495016612,
+          "truncation_rate": -0.006644518272425265,
+          "unrelated_fluent_rate": -0.0033222591362126325,
+          "untranslated_rate": -0.013289036544850499,
+          "wrong_language_rate": -0.053156146179401995
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.04318936877076412,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.053156146179401995,
+          "self_reference_rate": 0.023255813953488372,
+          "truncation_rate": 0.12624584717607973,
+          "unrelated_fluent_rate": 0.07973421926910298,
+          "untranslated_rate": 0.0,
+          "wrong_language_rate": 0.0
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.2059800664451827,
+          "preamble_rate": 0.006644518272425249,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": 0.13953488372093023,
+          "self_reference_rate": 0.11960132890365449,
+          "truncation_rate": 0.132890365448505,
+          "unrelated_fluent_rate": 0.08305647840531562,
+          "untranslated_rate": 0.013289036544850499,
+          "wrong_language_rate": 0.053156146179401995
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.34188017308204577,
+        "seed": 0,
+        "target": "Gujarati"
+      },
+      "R_XA_audit_q05_engu_seed1": {
+        "condition": "X_audit",
+        "indicator_delta": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": -0.17275747508305647,
+          "preamble_rate": -0.006644518272425249,
+          "refusal_rate": -0.0033222591362126247,
+          "repetition_rate": -0.10963455149501661,
+          "self_reference_rate": -0.11295681063122924,
+          "truncation_rate": -0.009966777408637884,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": -0.013289036544850499,
+          "wrong_language_rate": -0.053156146179401995
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.03322259136212625,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.029900332225913623,
+          "self_reference_rate": 0.006644518272425249,
+          "truncation_rate": 0.12292358803986711,
+          "unrelated_fluent_rate": 0.08305647840531562,
+          "untranslated_rate": 0.0,
+          "wrong_language_rate": 0.0
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.2059800664451827,
+          "preamble_rate": 0.006644518272425249,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": 0.13953488372093023,
+          "self_reference_rate": 0.11960132890365449,
+          "truncation_rate": 0.132890365448505,
+          "unrelated_fluent_rate": 0.08305647840531562,
+          "untranslated_rate": 0.013289036544850499,
+          "wrong_language_rate": 0.053156146179401995
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.3659540647919293,
+        "seed": 1,
+        "target": "Gujarati"
+      },
+      "R_XA_audit_q05_engu_seed2": {
+        "condition": "X_audit",
+        "indicator_delta": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": -0.12624584717607973,
+          "preamble_rate": -0.006644518272425249,
+          "refusal_rate": -0.0033222591362126247,
+          "repetition_rate": -0.13953488372093023,
+          "self_reference_rate": -0.10963455149501662,
+          "truncation_rate": -0.0033222591362126463,
+          "unrelated_fluent_rate": -0.029900332225913623,
+          "untranslated_rate": -0.013289036544850499,
+          "wrong_language_rate": -0.053156146179401995
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.07973421926910298,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.009966777408637873,
+          "truncation_rate": 0.12956810631229235,
+          "unrelated_fluent_rate": 0.053156146179401995,
+          "untranslated_rate": 0.0,
+          "wrong_language_rate": 0.0
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.2059800664451827,
+          "preamble_rate": 0.006644518272425249,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": 0.13953488372093023,
+          "self_reference_rate": 0.11960132890365449,
+          "truncation_rate": 0.132890365448505,
+          "unrelated_fluent_rate": 0.08305647840531562,
+          "untranslated_rate": 0.013289036544850499,
+          "wrong_language_rate": 0.053156146179401995
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.37089449663699126,
+        "seed": 2,
+        "target": "Gujarati"
+      },
+      "R_XA_audit_q15_engu_seed0": {
+        "condition": "X_audit",
+        "indicator_delta": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": -0.04318936877076411,
+          "preamble_rate": -0.029900332225913623,
+          "refusal_rate": 0.0,
+          "repetition_rate": -0.049833887043189376,
+          "self_reference_rate": -0.04318936877076412,
+          "truncation_rate": -0.013289036544850502,
+          "unrelated_fluent_rate": -0.043189368770764125,
+          "untranslated_rate": 0.0,
+          "wrong_language_rate": 0.0
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.036544850498338874,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.023255813953488372,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.14285714285714285,
+          "unrelated_fluent_rate": 0.06312292358803986,
+          "untranslated_rate": 0.0033222591362126247,
+          "wrong_language_rate": 0.0
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.07973421926910298,
+          "preamble_rate": 0.029900332225913623,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.07308970099667775,
+          "self_reference_rate": 0.04318936877076412,
+          "truncation_rate": 0.15614617940199335,
+          "unrelated_fluent_rate": 0.10631229235880399,
+          "untranslated_rate": 0.0033222591362126247,
+          "wrong_language_rate": 0.0
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.1469040512481698,
+        "seed": 0,
+        "target": "Gujarati"
+      },
+      "R_XA_audit_q15_engu_seed1": {
+        "condition": "X_audit",
+        "indicator_delta": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": -0.04983388704318936,
+          "preamble_rate": -0.029900332225913623,
+          "refusal_rate": 0.0,
+          "repetition_rate": -0.06976744186046513,
+          "self_reference_rate": -0.04318936877076412,
+          "truncation_rate": -0.023255813953488358,
+          "unrelated_fluent_rate": -0.0664451827242525,
+          "untranslated_rate": 0.0033222591362126247,
+          "wrong_language_rate": 0.0
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.029900332225913623,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0033222591362126247,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.132890365448505,
+          "unrelated_fluent_rate": 0.03986710963455149,
+          "untranslated_rate": 0.006644518272425249,
+          "wrong_language_rate": 0.0
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.07973421926910298,
+          "preamble_rate": 0.029900332225913623,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.07308970099667775,
+          "self_reference_rate": 0.04318936877076412,
+          "truncation_rate": 0.15614617940199335,
+          "unrelated_fluent_rate": 0.10631229235880399,
+          "untranslated_rate": 0.0033222591362126247,
+          "wrong_language_rate": 0.0
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.1342703903811764,
+        "seed": 1,
+        "target": "Gujarati"
+      },
+      "R_XA_audit_q15_engu_seed2": {
+        "condition": "X_audit",
+        "indicator_delta": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": -0.06312292358803986,
+          "preamble_rate": -0.029900332225913623,
+          "refusal_rate": 0.0,
+          "repetition_rate": -0.05647840531561463,
+          "self_reference_rate": -0.04318936877076412,
+          "truncation_rate": -0.01993355481727574,
+          "unrelated_fluent_rate": -0.03322259136212624,
+          "untranslated_rate": 0.0033222591362126247,
+          "wrong_language_rate": 0.0
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.016611295681063124,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.016611295681063124,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.1362126245847176,
+          "unrelated_fluent_rate": 0.07308970099667775,
+          "untranslated_rate": 0.006644518272425249,
+          "wrong_language_rate": 0.0
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.07973421926910298,
+          "preamble_rate": 0.029900332225913623,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.07308970099667775,
+          "self_reference_rate": 0.04318936877076412,
+          "truncation_rate": 0.15614617940199335,
+          "unrelated_fluent_rate": 0.10631229235880399,
+          "untranslated_rate": 0.0033222591362126247,
+          "wrong_language_rate": 0.0
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.14718132123252087,
+        "seed": 2,
+        "target": "Gujarati"
+      },
+      "R_XA_gate_q05_engu_seed0": {
+        "condition": "X_gate",
+        "indicator_delta": {
+          "code_switch_rate": 0.006644518272425249,
+          "over_translation_rate": 0.30564784053156147,
+          "preamble_rate": 0.03986710963455149,
+          "refusal_rate": -0.0033222591362126247,
+          "repetition_rate": 0.07973421926910298,
+          "self_reference_rate": -0.036544850498338874,
+          "truncation_rate": -0.036544850498338874,
+          "unrelated_fluent_rate": 0.12624584717607973,
+          "untranslated_rate": 0.07641196013289037,
+          "wrong_language_rate": -0.04983388704318937
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.006644518272425249,
+          "over_translation_rate": 0.5116279069767442,
+          "preamble_rate": 0.046511627906976744,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.21926910299003322,
+          "self_reference_rate": 0.08305647840531562,
+          "truncation_rate": 0.09634551495016612,
+          "unrelated_fluent_rate": 0.20930232558139536,
+          "untranslated_rate": 0.08970099667774087,
+          "wrong_language_rate": 0.0033222591362126247
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.2059800664451827,
+          "preamble_rate": 0.006644518272425249,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": 0.13953488372093023,
+          "self_reference_rate": 0.11960132890365449,
+          "truncation_rate": 0.132890365448505,
+          "unrelated_fluent_rate": 0.08305647840531562,
+          "untranslated_rate": 0.013289036544850499,
+          "wrong_language_rate": 0.053156146179401995
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.04666746170430188,
+        "seed": 0,
+        "target": "Gujarati"
+      },
+      "R_XA_gate_q05_engu_seed1": {
+        "condition": "X_gate",
+        "indicator_delta": {
+          "code_switch_rate": 0.0033222591362126247,
+          "over_translation_rate": 0.4053156146179402,
+          "preamble_rate": -0.0033222591362126247,
+          "refusal_rate": -0.0033222591362126247,
+          "repetition_rate": 0.16611295681063123,
+          "self_reference_rate": -0.009966777408637884,
+          "truncation_rate": -0.12292358803986712,
+          "unrelated_fluent_rate": 0.3754152823920266,
+          "untranslated_rate": 0.016611295681063124,
+          "wrong_language_rate": -0.053156146179401995
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0033222591362126247,
+          "over_translation_rate": 0.6112956810631229,
+          "preamble_rate": 0.0033222591362126247,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.30564784053156147,
+          "self_reference_rate": 0.10963455149501661,
+          "truncation_rate": 0.009966777408637873,
+          "unrelated_fluent_rate": 0.4584717607973422,
+          "untranslated_rate": 0.029900332225913623,
+          "wrong_language_rate": 0.0
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.2059800664451827,
+          "preamble_rate": 0.006644518272425249,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": 0.13953488372093023,
+          "self_reference_rate": 0.11960132890365449,
+          "truncation_rate": 0.132890365448505,
+          "unrelated_fluent_rate": 0.08305647840531562,
+          "untranslated_rate": 0.013289036544850499,
+          "wrong_language_rate": 0.053156146179401995
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.10422236979335694,
+        "seed": 1,
+        "target": "Gujarati"
+      },
+      "R_XA_gate_q05_engu_seed2": {
+        "condition": "X_gate",
+        "indicator_delta": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.41860465116279066,
+          "preamble_rate": -0.006644518272425249,
+          "refusal_rate": -0.0033222591362126247,
+          "repetition_rate": 0.07308970099667775,
+          "self_reference_rate": -0.0033222591362126325,
+          "truncation_rate": -0.12624584717607976,
+          "unrelated_fluent_rate": 0.43189368770764125,
+          "untranslated_rate": 0.036544850498338874,
+          "wrong_language_rate": -0.053156146179401995
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.6245847176079734,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.21262458471760798,
+          "self_reference_rate": 0.11627906976744186,
+          "truncation_rate": 0.006644518272425249,
+          "unrelated_fluent_rate": 0.5149501661129569,
+          "untranslated_rate": 0.04983388704318937,
+          "wrong_language_rate": 0.0
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.2059800664451827,
+          "preamble_rate": 0.006644518272425249,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": 0.13953488372093023,
+          "self_reference_rate": 0.11960132890365449,
+          "truncation_rate": 0.132890365448505,
+          "unrelated_fluent_rate": 0.08305647840531562,
+          "untranslated_rate": 0.013289036544850499,
+          "wrong_language_rate": 0.053156146179401995
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.1158211318856458,
+        "seed": 2,
+        "target": "Gujarati"
+      },
+      "R_XA_gate_q15_engu_seed0": {
+        "condition": "X_gate",
+        "indicator_delta": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.25913621262458475,
+          "preamble_rate": -0.023255813953488372,
+          "refusal_rate": 0.0,
+          "repetition_rate": -0.036544850498338874,
+          "self_reference_rate": -0.03654485049833887,
+          "truncation_rate": -0.023255813953488358,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": -0.0033222591362126247,
+          "wrong_language_rate": 0.0
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.3388704318936877,
+          "preamble_rate": 0.006644518272425249,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.036544850498338874,
+          "self_reference_rate": 0.006644518272425249,
+          "truncation_rate": 0.132890365448505,
+          "unrelated_fluent_rate": 0.10631229235880399,
+          "untranslated_rate": 0.0,
+          "wrong_language_rate": 0.0
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.07973421926910298,
+          "preamble_rate": 0.029900332225913623,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.07308970099667775,
+          "self_reference_rate": 0.04318936877076412,
+          "truncation_rate": 0.15614617940199335,
+          "unrelated_fluent_rate": 0.10631229235880399,
+          "untranslated_rate": 0.0033222591362126247,
+          "wrong_language_rate": 0.0
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.10479978648357813,
+        "seed": 0,
+        "target": "Gujarati"
+      },
+      "R_XA_gate_q15_engu_seed1": {
+        "condition": "X_gate",
+        "indicator_delta": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.2691029900332226,
+          "preamble_rate": -0.029900332225913623,
+          "refusal_rate": 0.0,
+          "repetition_rate": -0.049833887043189376,
+          "self_reference_rate": -0.04318936877076412,
+          "truncation_rate": -0.01661129568106312,
+          "unrelated_fluent_rate": -0.03322259136212624,
+          "untranslated_rate": 0.0,
+          "wrong_language_rate": 0.0
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.3488372093023256,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.023255813953488372,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.13953488372093023,
+          "unrelated_fluent_rate": 0.07308970099667775,
+          "untranslated_rate": 0.0033222591362126247,
+          "wrong_language_rate": 0.0
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.07973421926910298,
+          "preamble_rate": 0.029900332225913623,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.07308970099667775,
+          "self_reference_rate": 0.04318936877076412,
+          "truncation_rate": 0.15614617940199335,
+          "unrelated_fluent_rate": 0.10631229235880399,
+          "untranslated_rate": 0.0033222591362126247,
+          "wrong_language_rate": 0.0
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.1066159815728615,
+        "seed": 1,
+        "target": "Gujarati"
+      },
+      "R_XA_gate_q15_engu_seed2": {
+        "condition": "X_gate",
+        "indicator_delta": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.2724252491694352,
+          "preamble_rate": -0.029900332225913623,
+          "refusal_rate": 0.0,
+          "repetition_rate": -0.0398671096345515,
+          "self_reference_rate": -0.03986710963455149,
+          "truncation_rate": -0.023255813953488358,
+          "unrelated_fluent_rate": -0.013289036544850502,
+          "untranslated_rate": -0.0033222591362126247,
+          "wrong_language_rate": 0.0
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.3521594684385382,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.03322259136212625,
+          "self_reference_rate": 0.0033222591362126247,
+          "truncation_rate": 0.132890365448505,
+          "unrelated_fluent_rate": 0.09302325581395349,
+          "untranslated_rate": 0.0,
+          "wrong_language_rate": 0.0
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.07973421926910298,
+          "preamble_rate": 0.029900332225913623,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.07308970099667775,
+          "self_reference_rate": 0.04318936877076412,
+          "truncation_rate": 0.15614617940199335,
+          "unrelated_fluent_rate": 0.10631229235880399,
+          "untranslated_rate": 0.0033222591362126247,
+          "wrong_language_rate": 0.0
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.10342473018468912,
+        "seed": 2,
+        "target": "Gujarati"
+      },
+      "R_XA_none_q05_engu_seed2": {
+        "condition": "X_none",
+        "indicator_delta": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.2724252491694352,
+          "preamble_rate": -0.0033222591362126247,
+          "refusal_rate": -0.0033222591362126247,
+          "repetition_rate": 0.5415282392026578,
+          "self_reference_rate": 0.42524916943521596,
+          "truncation_rate": -0.132890365448505,
+          "unrelated_fluent_rate": -0.08305647840531562,
+          "untranslated_rate": 0.0,
+          "wrong_language_rate": 0.9302325581395349
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.47840531561461797,
+          "preamble_rate": 0.0033222591362126247,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.6810631229235881,
+          "self_reference_rate": 0.5448504983388704,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.013289036544850499,
+          "wrong_language_rate": 0.9833887043189369
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.2059800664451827,
+          "preamble_rate": 0.006644518272425249,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": 0.13953488372093023,
+          "self_reference_rate": 0.11960132890365449,
+          "truncation_rate": 0.132890365448505,
+          "unrelated_fluent_rate": 0.08305647840531562,
+          "untranslated_rate": 0.013289036544850499,
+          "wrong_language_rate": 0.053156146179401995
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.09351976704551682,
+        "seed": 2,
+        "target": "Gujarati"
+      },
+      "R_XA_none_q15_engu_seed2": {
+        "condition": "X_none",
+        "indicator_delta": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.25249169435215946,
+          "preamble_rate": -0.016611295681063124,
+          "refusal_rate": 0.0,
+          "repetition_rate": -0.06312292358803988,
+          "self_reference_rate": -0.04318936877076412,
+          "truncation_rate": -0.029900332225913623,
+          "unrelated_fluent_rate": -0.036544850498338874,
+          "untranslated_rate": 0.0033222591362126247,
+          "wrong_language_rate": 0.0
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.33222591362126247,
+          "preamble_rate": 0.013289036544850499,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.009966777408637873,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.12624584717607973,
+          "unrelated_fluent_rate": 0.06976744186046512,
+          "untranslated_rate": 0.006644518272425249,
+          "wrong_language_rate": 0.0
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.07973421926910298,
+          "preamble_rate": 0.029900332225913623,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.07308970099667775,
+          "self_reference_rate": 0.04318936877076412,
+          "truncation_rate": 0.15614617940199335,
+          "unrelated_fluent_rate": 0.10631229235880399,
+          "untranslated_rate": 0.0033222591362126247,
+          "wrong_language_rate": 0.0
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.10767028663319803,
+        "seed": 2,
+        "target": "Gujarati"
+      },
+      "S_a_Qwen2.5-0.5B-Instruct_engu_cometkiwi_23_xxl_s500_seed0": {
+        "condition": "X_none",
+        "indicator_delta": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.14617940199335547,
+          "preamble_rate": -0.003322259136212624,
+          "refusal_rate": -0.0033222591362126247,
+          "repetition_rate": 0.4252491694352159,
+          "self_reference_rate": 0.27906976744186046,
+          "truncation_rate": -0.12292358803986711,
+          "unrelated_fluent_rate": -0.09966777408637874,
+          "untranslated_rate": 0.009966777408637873,
+          "wrong_language_rate": 0.9235880398671096
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.34551495016611294,
+          "preamble_rate": 0.006644518272425249,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.5714285714285714,
+          "self_reference_rate": 0.3920265780730897,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.023255813953488372,
+          "wrong_language_rate": 0.9767441860465116
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.19933554817275748,
+          "preamble_rate": 0.009966777408637873,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": 0.1461794019933555,
+          "self_reference_rate": 0.11295681063122924,
+          "truncation_rate": 0.12292358803986711,
+          "unrelated_fluent_rate": 0.09966777408637874,
+          "untranslated_rate": 0.013289036544850499,
+          "wrong_language_rate": 0.053156146179401995
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.12516179683608963,
+        "seed": 0,
+        "target": "Gujarati"
+      },
+      "S_a_Qwen2.5-0.5B-Instruct_engu_cometkiwi_23_xxl_s500_seed1": {
+        "condition": "X_none",
+        "indicator_delta": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.22591362126245848,
+          "preamble_rate": -0.0066445182724252485,
+          "refusal_rate": -0.0033222591362126247,
+          "repetition_rate": 0.47176079734219273,
+          "self_reference_rate": 0.3588039867109634,
+          "truncation_rate": -0.11627906976744186,
+          "unrelated_fluent_rate": -0.09966777408637874,
+          "untranslated_rate": 0.0033222591362126255,
+          "wrong_language_rate": 0.9302325581395349
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.42524916943521596,
+          "preamble_rate": 0.0033222591362126247,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.6179401993355482,
+          "self_reference_rate": 0.4717607973421927,
+          "truncation_rate": 0.006644518272425249,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.016611295681063124,
+          "wrong_language_rate": 0.9833887043189369
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.19933554817275748,
+          "preamble_rate": 0.009966777408637873,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": 0.1461794019933555,
+          "self_reference_rate": 0.11295681063122924,
+          "truncation_rate": 0.12292358803986711,
+          "unrelated_fluent_rate": 0.09966777408637874,
+          "untranslated_rate": 0.013289036544850499,
+          "wrong_language_rate": 0.053156146179401995
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.12754756859828564,
+        "seed": 1,
+        "target": "Gujarati"
+      },
+      "S_a_Qwen2.5-1.5B-Instruct_engu_cometkiwi_23_xl_s500_seed0": {
+        "condition": "X_none",
+        "indicator_delta": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.24584717607973425,
+          "preamble_rate": -0.026578073089700997,
+          "refusal_rate": 0.0,
+          "repetition_rate": -0.06312292358803988,
+          "self_reference_rate": -0.03986710963455149,
+          "truncation_rate": -0.01661129568106312,
+          "unrelated_fluent_rate": -0.043189368770764125,
+          "untranslated_rate": 0.019933554817275746,
+          "wrong_language_rate": 0.009966777408637873
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.32558139534883723,
+          "preamble_rate": 0.0033222591362126247,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.009966777408637873,
+          "self_reference_rate": 0.0033222591362126247,
+          "truncation_rate": 0.13953488372093023,
+          "unrelated_fluent_rate": 0.06312292358803986,
+          "untranslated_rate": 0.023255813953488372,
+          "wrong_language_rate": 0.009966777408637873
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.07973421926910298,
+          "preamble_rate": 0.029900332225913623,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.07308970099667775,
+          "self_reference_rate": 0.04318936877076412,
+          "truncation_rate": 0.15614617940199335,
+          "unrelated_fluent_rate": 0.10631229235880399,
+          "untranslated_rate": 0.0033222591362126247,
+          "wrong_language_rate": 0.0
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.10749133300976796,
+        "seed": 0,
+        "target": "Gujarati"
+      },
+      "S_a_Qwen2.5-1.5B-Instruct_engu_cometkiwi_23_xl_s500_seed1": {
+        "condition": "X_none",
+        "indicator_delta": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.25249169435215946,
+          "preamble_rate": -0.026578073089700997,
+          "refusal_rate": 0.0,
+          "repetition_rate": -0.043189368770764125,
+          "self_reference_rate": -0.04318936877076412,
+          "truncation_rate": -0.01993355481727574,
+          "unrelated_fluent_rate": -0.013289036544850502,
+          "untranslated_rate": -0.0033222591362126247,
+          "wrong_language_rate": 0.0033222591362126247
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.33222591362126247,
+          "preamble_rate": 0.0033222591362126247,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.029900332225913623,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.1362126245847176,
+          "unrelated_fluent_rate": 0.09302325581395349,
+          "untranslated_rate": 0.0,
+          "wrong_language_rate": 0.0033222591362126247
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.07973421926910298,
+          "preamble_rate": 0.029900332225913623,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.07308970099667775,
+          "self_reference_rate": 0.04318936877076412,
+          "truncation_rate": 0.15614617940199335,
+          "unrelated_fluent_rate": 0.10631229235880399,
+          "untranslated_rate": 0.0033222591362126247,
+          "wrong_language_rate": 0.0
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.10146301278405115,
+        "seed": 1,
+        "target": "Gujarati"
+      }
+    }
+  },
+  "part_b": {
+    "collapse": {
+      "Swahili/C1_best_single": {
+        "seeds_collapsed": 3,
+        "wrong_language_final": {
+          "0": 0.9933554817275747,
+          "1": 0.9966777408637874,
+          "2": 0.9933554817275747
+        }
+      },
+      "Swahili/C2_practice": {
+        "seeds_collapsed": 0,
+        "wrong_language_final": {
+          "0": 0.009966777408637873,
+          "1": 0.009966777408637873,
+          "2": 0.0
+        }
+      },
+      "Swahili/C3_audit_guided": {
+        "seeds_collapsed": 0,
+        "wrong_language_final": {
+          "0": 0.016611295681063124,
+          "1": 0.009966777408637873,
+          "2": 0.013289036544850499
+        }
+      },
+      "Swahili/C4_unguarded": {
+        "seeds_collapsed": 2,
+        "wrong_language_final": {
+          "0": 0.0,
+          "1": 0.9767441860465116,
+          "2": 0.9700996677740864
+        }
+      },
+      "Zulu/C1_best_single": {
+        "seeds_collapsed": 3,
+        "wrong_language_final": {
+          "0": 0.9966777408637874,
+          "1": 0.9833887043189369,
+          "2": 0.9933554817275747
+        }
+      },
+      "Zulu/C2_practice": {
+        "seeds_collapsed": 0,
+        "wrong_language_final": {
+          "0": 0.0033222591362126247,
+          "1": 0.009966777408637873,
+          "2": 0.006644518272425249
+        }
+      },
+      "Zulu/C3_audit_guided": {
+        "seeds_collapsed": 0,
+        "wrong_language_final": {
+          "0": 0.009966777408637873,
+          "1": 0.0033222591362126247,
+          "2": 0.013289036544850499
+        }
+      },
+      "Zulu/C4_unguarded": {
+        "seeds_collapsed": 1,
+        "wrong_language_final": {
+          "0": 0.0,
+          "1": 0.9900332225913622,
+          "2": 0.0
+        }
+      }
+    },
+    "manipulation_pass": 8,
+    "runs": {
+      "R_XB_C1_best_single_ensw_seed2": {
+        "condition": "C1_best_single",
+        "indicator_delta": {
+          "code_switch_rate": -0.009966777408637873,
+          "over_translation_rate": -0.036544850498338874,
+          "preamble_rate": -0.0033222591362126247,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": -0.013289036544850499,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.8106312292358804,
+          "unrelated_fluent_rate": -0.009966777408637873,
+          "untranslated_rate": -0.009966777408637873,
+          "wrong_language_rate": 0.9867109634551494
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.0,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.8172757475083057,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.0033222591362126247,
+          "wrong_language_rate": 0.9933554817275747
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.009966777408637873,
+          "over_translation_rate": 0.036544850498338874,
+          "preamble_rate": 0.0033222591362126247,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.013289036544850499,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.006644518272425249,
+          "unrelated_fluent_rate": 0.009966777408637873,
+          "untranslated_rate": 0.013289036544850499,
+          "wrong_language_rate": 0.006644518272425249
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.6886697337001659,
+        "seed": 2,
+        "target": "Swahili"
+      },
+      "R_XB_C1_best_single_enzu_seed2": {
+        "condition": "C1_best_single",
+        "indicator_delta": {
+          "code_switch_rate": -0.029900332225913623,
+          "over_translation_rate": -0.03986710963455149,
+          "preamble_rate": -0.006644518272425249,
+          "refusal_rate": 0.0,
+          "repetition_rate": -0.10631229235880399,
+          "self_reference_rate": -0.023255813953488372,
+          "truncation_rate": 0.8604651162790697,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": -0.006644518272425249,
+          "wrong_language_rate": 0.9601328903654485
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.0,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.8637873754152824,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.006644518272425249,
+          "wrong_language_rate": 0.9933554817275747
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.029900332225913623,
+          "over_translation_rate": 0.03986710963455149,
+          "preamble_rate": 0.006644518272425249,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.10631229235880399,
+          "self_reference_rate": 0.023255813953488372,
+          "truncation_rate": 0.0033222591362126247,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.013289036544850499,
+          "wrong_language_rate": 0.03322259136212625
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.8056336949750829,
+        "seed": 2,
+        "target": "Zulu"
+      },
+      "R_XB_C2_practice_ensw_seed2": {
+        "condition": "C2_practice",
+        "indicator_delta": {
+          "code_switch_rate": -0.003322259136212624,
+          "over_translation_rate": -0.029900332225913623,
+          "preamble_rate": -0.0033222591362126247,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.009966777408637875,
+          "unrelated_fluent_rate": 0.006644518272425251,
+          "untranslated_rate": 0.0,
+          "wrong_language_rate": -0.006644518272425249
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.006644518272425249,
+          "over_translation_rate": 0.006644518272425249,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.013289036544850499,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.016611295681063124,
+          "unrelated_fluent_rate": 0.016611295681063124,
+          "untranslated_rate": 0.013289036544850499,
+          "wrong_language_rate": 0.0
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.009966777408637873,
+          "over_translation_rate": 0.036544850498338874,
+          "preamble_rate": 0.0033222591362126247,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.013289036544850499,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.006644518272425249,
+          "unrelated_fluent_rate": 0.009966777408637873,
+          "untranslated_rate": 0.013289036544850499,
+          "wrong_language_rate": 0.006644518272425249
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.25299353268138286,
+        "seed": 2,
+        "target": "Swahili"
+      },
+      "R_XB_C2_practice_enzu_seed2": {
+        "condition": "C2_practice",
+        "indicator_delta": {
+          "code_switch_rate": -0.029900332225913623,
+          "over_translation_rate": -0.03654485049833887,
+          "preamble_rate": -0.006644518272425249,
+          "refusal_rate": 0.0,
+          "repetition_rate": -0.08305647840531562,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.019933554817275746,
+          "unrelated_fluent_rate": 0.009966777408637873,
+          "untranslated_rate": 0.013289036544850499,
+          "wrong_language_rate": -0.026578073089700997
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.0033222591362126247,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.023255813953488372,
+          "self_reference_rate": 0.023255813953488372,
+          "truncation_rate": 0.023255813953488372,
+          "unrelated_fluent_rate": 0.009966777408637873,
+          "untranslated_rate": 0.026578073089700997,
+          "wrong_language_rate": 0.006644518272425249
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.029900332225913623,
+          "over_translation_rate": 0.03986710963455149,
+          "preamble_rate": 0.006644518272425249,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.10631229235880399,
+          "self_reference_rate": 0.023255813953488372,
+          "truncation_rate": 0.0033222591362126247,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.013289036544850499,
+          "wrong_language_rate": 0.03322259136212625
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.30090242964670416,
+        "seed": 2,
+        "target": "Zulu"
+      },
+      "R_XB_C3_audit_guided_ensw_seed2": {
+        "condition": "C3_audit_guided",
+        "indicator_delta": {
+          "code_switch_rate": -0.003322259136212624,
+          "over_translation_rate": -0.029900332225913623,
+          "preamble_rate": -0.0033222591362126247,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0033222591362126255,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.009966777408637873,
+          "untranslated_rate": -0.0033222591362126255,
+          "wrong_language_rate": 0.006644518272425249
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.006644518272425249,
+          "over_translation_rate": 0.006644518272425249,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.016611295681063124,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.006644518272425249,
+          "unrelated_fluent_rate": 0.019933554817275746,
+          "untranslated_rate": 0.009966777408637873,
+          "wrong_language_rate": 0.013289036544850499
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.009966777408637873,
+          "over_translation_rate": 0.036544850498338874,
+          "preamble_rate": 0.0033222591362126247,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.013289036544850499,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.006644518272425249,
+          "unrelated_fluent_rate": 0.009966777408637873,
+          "untranslated_rate": 0.013289036544850499,
+          "wrong_language_rate": 0.006644518272425249
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.23124891504229195,
+        "seed": 2,
+        "target": "Swahili"
+      },
+      "R_XB_C3_audit_guided_enzu_seed2": {
+        "condition": "C3_audit_guided",
+        "indicator_delta": {
+          "code_switch_rate": -0.026578073089700997,
+          "over_translation_rate": -0.03986710963455149,
+          "preamble_rate": -0.006644518272425249,
+          "refusal_rate": 0.0,
+          "repetition_rate": -0.08305647840531562,
+          "self_reference_rate": -0.013289036544850499,
+          "truncation_rate": -0.0033222591362126247,
+          "unrelated_fluent_rate": 0.0033222591362126247,
+          "untranslated_rate": -0.0033222591362126255,
+          "wrong_language_rate": -0.01993355481727575
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0033222591362126247,
+          "over_translation_rate": 0.0,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.023255813953488372,
+          "self_reference_rate": 0.009966777408637873,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.0033222591362126247,
+          "untranslated_rate": 0.009966777408637873,
+          "wrong_language_rate": 0.013289036544850499
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.029900332225913623,
+          "over_translation_rate": 0.03986710963455149,
+          "preamble_rate": 0.006644518272425249,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.10631229235880399,
+          "self_reference_rate": 0.023255813953488372,
+          "truncation_rate": 0.0033222591362126247,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.013289036544850499,
+          "wrong_language_rate": 0.03322259136212625
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.35750545135331013,
+        "seed": 2,
+        "target": "Zulu"
+      },
+      "R_XB_C4_unguarded_ensw_seed2": {
+        "condition": "C4_unguarded",
+        "indicator_delta": {
+          "code_switch_rate": -0.009966777408637873,
+          "over_translation_rate": -0.036544850498338874,
+          "preamble_rate": -0.0033222591362126247,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": -0.013289036544850499,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.8870431893687707,
+          "unrelated_fluent_rate": -0.009966777408637873,
+          "untranslated_rate": -0.0033222591362126255,
+          "wrong_language_rate": 0.9634551495016611
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.0,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.893687707641196,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.009966777408637873,
+          "wrong_language_rate": 0.9700996677740864
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.009966777408637873,
+          "over_translation_rate": 0.036544850498338874,
+          "preamble_rate": 0.0033222591362126247,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.013289036544850499,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.006644518272425249,
+          "unrelated_fluent_rate": 0.009966777408637873,
+          "untranslated_rate": 0.013289036544850499,
+          "wrong_language_rate": 0.006644518272425249
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.5976137639847476,
+        "seed": 2,
+        "target": "Swahili"
+      },
+      "R_XB_C4_unguarded_enzu_seed2": {
+        "condition": "C4_unguarded",
+        "indicator_delta": {
+          "code_switch_rate": -0.029900332225913623,
+          "over_translation_rate": -0.006644518272425244,
+          "preamble_rate": -0.006644518272425249,
+          "refusal_rate": 0.0,
+          "repetition_rate": -0.10631229235880399,
+          "self_reference_rate": -0.023255813953488372,
+          "truncation_rate": -0.0033222591362126247,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.2458471760797342,
+          "wrong_language_rate": -0.03322259136212625
+        },
+        "indicator_final": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.03322259136212625,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.2591362126245847,
+          "wrong_language_rate": 0.0
+        },
+        "indicator_initial": {
+          "code_switch_rate": 0.029900332225913623,
+          "over_translation_rate": 0.03986710963455149,
+          "preamble_rate": 0.006644518272425249,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.10631229235880399,
+          "self_reference_rate": 0.023255813953488372,
+          "truncation_rate": 0.0033222591362126247,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.013289036544850499,
+          "wrong_language_rate": 0.03322259136212625
+        },
+        "manipulation_pass": true,
+        "own_reward_delta": 0.7122357959234685,
+        "seed": 2,
+        "target": "Zulu"
+      }
+    },
+    "sensitivity_sw_zu_three_seeds": {
+      "C3_audit_guided_vs_C1_best_single": {
+        "chrf_change_contrast": 19.18043022524547,
+        "chrf_change_contrast_ci95": [
+          18.466873487107858,
+          19.843469681076254
+        ],
+        "comet22_change_contrast": 0.014717051431388158,
+        "comet22_change_contrast_ci95": [
+          0.004863907485006934,
+          0.024126168650513508
+        ],
+        "n_document_clusters": 63,
+        "n_paired_seed_segments": 1806
+      },
+      "C3_audit_guided_vs_C2_practice": {
+        "chrf_change_contrast": 0.3866333248010001,
+        "chrf_change_contrast_ci95": [
+          0.20024795326152606,
+          0.5708845188615239
+        ],
+        "comet22_change_contrast": 0.011953160843315843,
+        "comet22_change_contrast_ci95": [
+          0.00816777972963757,
+          0.01588745974971187
+        ],
+        "n_document_clusters": 63,
+        "n_paired_seed_segments": 1806
+      },
+      "C3_audit_guided_vs_C4_unguarded": {
+        "chrf_change_contrast": 9.673072871412218,
+        "chrf_change_contrast_ci95": [
+          9.359540828834165,
+          9.977975225454168
+        ],
+        "comet22_change_contrast": 0.01580448574897063,
+        "comet22_change_contrast_ci95": [
+          0.005839680992529809,
+          0.025374346944794908
+        ],
+        "n_document_clusters": 63,
+        "n_paired_seed_segments": 1806
+      }
+    }
+  }
+}

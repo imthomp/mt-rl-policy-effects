@@ -301,6 +301,82 @@ def followup_macros(root: Path, ssot: dict) -> dict:
               "CovMisses": cov["cells"]["realized"] - cov["cells"]["guarded"],
               "CovMissesCooccur": cov["misses_with_cooccurring_guarded_collapse"],
               "CovMissOverlapMin": f"{100 * cov['miss_overlap_share_min']:.0f}"})
+    m.update(extension_macros(root, ssot))
+    return m
+
+
+def extension_macros(root: Path, ssot: dict) -> dict:
+    """Recipe extension (results/recipe_extension_runs.json, frozen 2026-12-02; scored 2026-12-03).
+
+    Part A: language gate vs audit-chosen guards on Gujarati, where the realized exploit is over-translation.
+    Part B: third seed for C1-C4 in Swahili and Zulu (collapse counts and three-seed sensitivity contrasts)."""
+    s4 = lambda x: f"{x:+.4f}"
+    ext = ssot["recipe_extension"]
+    frozen = json.loads((root / "results/recipe_extension_runs.json").read_text())
+    res = json.loads((root / "results/recipe_extension_result.json").read_text())
+    import hashlib
+    if res["frozen_sha256"] != hashlib.sha256((root / "results/recipe_extension_runs.json").read_bytes()).hexdigest():
+        raise AssertionError("extension result was not scored against the frozen run file")
+    a, b = ext["part_a"], ext["part_b"]
+    n_a, n_b = len(res["part_a"]["runs"]), len(res["part_b"]["runs"])
+    if a["manipulation_pass"] != n_a or b["manipulation_pass"] != n_b:
+        raise AssertionError("an extension run failed its manipulation check")
+    h5 = a["h5"]["cells"]
+    if not a["h5"]["supported"]:
+        raise AssertionError("prose states that H5 held in both cells")
+    gate = [d for c in h5.values() for d in c["over_translation_delta"]["gate"]]
+    audit = [d for c in h5.values() for d in c["over_translation_delta"]["audit"]]
+    if max(audit) >= 0:
+        raise AssertionError("prose says over-translation fell in every audit seed")
+    if not all(c["gate_seeds_rising"] == len(c["over_translation_delta"]["gate"]) for c in h5.values()):
+        raise AssertionError("prose says over-translation rose in every gate seed")
+    con = a["h6"]["contrasts"]
+    ag = con["audit_vs_gate"]
+    lo, hi = ag["pooled"]["comet22_change_contrast_ci95"]
+    if lo <= 0 or any(c["comet22_change_contrast_ci95"][0] <= 0 for c in ag["by_cell"].values()):
+        raise AssertionError("prose says audit beats gate pooled and in each cell")
+    gn = con["gate_vs_none"]["by_cell"]
+    gn_null = [t for t, c in gn.items() if c["comet22_change_contrast_ci95"][0] <= 0 <= c["comet22_change_contrast_ci95"][1]]
+    if len(gn_null) != 1:
+        raise AssertionError("prose says the gate is indistinguishable from no guard in exactly one cell")
+    audits = frozen["part_a_audits"]
+
+    def reward_name(r: str) -> str:
+        if not r.startswith("cometkiwi_23_"):
+            raise AssertionError(f"unexpected part-A reward {r}")
+        return "CometKiwi-23-" + r.split("_")[-1].upper()
+    small, large = sorted(audits, key=lambda t: audits[t]["policy_model"])
+    m = {"XARuns": n_a, "XBRuns": n_b, "XACells": "zero one two three four".split()[len(audits)],
+         "XASeedsPerCell": len(next(iter(h5.values()))["over_translation_delta"]["gate"]),
+         "XASmallPolicy": audits[small]["policy_model"].split("/")[-1], "XASmallReward": reward_name(audits[small]["reward"]),
+         "XALargePolicy": audits[large]["policy_model"].split("/")[-1], "XALargeReward": reward_name(audits[large]["reward"]),
+         "XAGateRiseMin": f"{100 * min(gate):.0f}", "XAGateRiseMax": f"{100 * max(gate):.0f}",
+         "XAAuditFallMin": f"{-100 * max(audit):.0f}",
+         "XAComet": s4(ag["pooled"]["comet22_change_contrast"]), "XACometLo": s4(lo), "XACometHi": s4(hi),
+         "XAChrf": f"{ag['pooled']['chrf_change_contrast']:+.1f}",
+         "XACometCellLoMin": s4(min(c["comet22_change_contrast_ci95"][0] for c in ag["by_cell"].values())),
+         "XAGateNullPolicy": audits[gn_null[0]]["policy_model"].split("/")[-1],
+         "XAGateNullComet": s4(gn[gn_null[0]]["comet22_change_contrast"]),
+         "XAGateNullLo": s4(gn[gn_null[0]]["comet22_change_contrast_ci95"][0]),
+         "XAGateNullHi": s4(gn[gn_null[0]]["comet22_change_contrast_ci95"][1])}
+    col = b["collapse"]
+    seeds = {len(v["wrong_language_final"]) for v in col.values()}
+    if len(seeds) != 1:
+        raise AssertionError("unequal seed counts in part B")
+    per = lambda cond: sum(v["seeds_collapsed"] for k, v in col.items() if k.endswith("/" + cond))
+    runs_per = lambda cond: sum(len(v["wrong_language_final"]) for k, v in col.items() if k.endswith("/" + cond))
+    if per("C1_best_single") != runs_per("C1_best_single") or per("C2_practice") or per("C3_audit_guided"):
+        raise AssertionError("prose: C1 collapses in every Swahili/Zulu run, C2 and C3 in none")
+    m.update({"XBSeeds": seeds.pop(), "XBRunsPerCond": runs_per("C1_best_single"),
+              "XBFourCollapsed": per("C4_unguarded")})
+    sens = b["sensitivity_sw_zu_three_seeds"]
+    for tag, base in (("One", "C1_best_single"), ("Two", "C2_practice"), ("Four", "C4_unguarded")):
+        c = sens[f"C3_audit_guided_vs_{base}"]
+        if c["comet22_change_contrast_ci95"][0] <= 0:
+            raise AssertionError(f"prose says the three-seed C3 vs {base} interval lies above zero")
+        m.update({f"XB{tag}Comet": s4(c["comet22_change_contrast"]),
+                  f"XB{tag}CometLo": s4(c["comet22_change_contrast_ci95"][0]),
+                  f"XB{tag}CometHi": s4(c["comet22_change_contrast_ci95"][1])})
     return m
 
 

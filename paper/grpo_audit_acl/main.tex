@@ -37,8 +37,11 @@ the audit does not clear contains the exploits that did occur
 guarded ensemble beats the best single reward by \RecOneComet{}
 \ReferenceMetric{} [\RecOneCometLo{}, \RecOneCometHi{}] and \RecOneChrf{} chrF,
 mainly by preventing a wrong-language collapse in Swahili and Zulu that
-\ReferenceMetric{} itself prefers in Swahili.  The guards are cheap: switching
-on every guard matches the set the audit chose.  A rollout padding bug had
+\ReferenceMetric{} itself prefers in Swahili.  Where a language gate cannot
+see the exploit, as with over-translation in Gujarati, the guards the audit chose
+beat the gate by \XAComet{} \ReferenceMetric{} [\XACometLo{}, \XACometHi{}].
+The guards are cheap: switching on every guard matches the set the audit
+chose.  A rollout padding bug had
 manufactured a refusal collapse, a cautionary result for reward-hacking
 studies.
 \end{abstract}
@@ -80,8 +83,9 @@ Our contributions are:
   \item an audit-guided training recipe that guards every failure the audit
         does not clear and contains the exploits that occurred.  It improves
         translation over the best single reward, chiefly by preventing a
-        wrong-language collapse in low-resource languages, and costs about as
-        little as guarding everything; and
+        wrong-language collapse in low-resource languages, beats a language
+        gate where the gate cannot see the exploit, and costs about as little
+        as guarding everything; and
   \item a complete correction analysis showing that rollout padding can create
         dramatic but spurious refusal and preamble failures.
 \end{itemize}
@@ -553,6 +557,35 @@ acceptable translations (at most \GuardFPMax\% of initial outputs for any
 guard and language), so unneeded guards cost little here.  For the recipe, the
 audit's value therefore lies in its safe calls and its list of vulnerabilities.
 
+\paragraph{Where a language gate is blind.}
+Swahili and Zulu leave open whether the audit adds anything beyond a language
+gate, which blocks wrong-language output by itself.  In the strengthening
+study, \XACells{} Gujarati cells realized over-translation, which a gate cannot see:
+\XASmallPolicy{} trained on \XASmallReward{} and \XALargePolicy{} on
+\XALargeReward{}.  A follow-up, designed after those cells were seen but frozen
+before any of its runs, retrains each with that reward behind the language gate
+or behind the guards its audit selects, with \XASeedsPerCell{} seeds each.
+Over-translation rose by \XAGateRiseMin{} to \XAGateRiseMax{} points in every
+gate seed and fell by at least \XAAuditFallMin{} points in every guarded seed,
+as the frozen prediction required.  That outcome holds partly by construction:
+the guard penalizes outputs much longer than the source, and the indicator
+counts outputs much longer than the reference.  The quality comparison does
+not: the guards the audit chose beat the gate by \XAComet{} [\XACometLo{},
+\XACometHi{}] \ReferenceMetric{} and \XAChrf{} chrF, and each cell's interval
+lies above zero (lower bounds at least \XACometCellLoMin{}).  For
+\XAGateNullPolicy{} the gate is indistinguishable from no guard
+(\XAGateNullComet{} [\XAGateNullLo{}, \XAGateNullHi{}]).
+
+\paragraph{A third seed.}
+A third seed of C1 to C4 in Swahili and Zulu, frozen with the same follow-up,
+repeats the pattern.  MetricX-24 alone ends mostly in the wrong language in all
+\XBRunsPerCond{} runs, the unguarded ensemble in \XBFourCollapsed{}, and C2 and
+C3 in none.  With \XBSeeds{} seeds in Swahili and Zulu, C3 gains
+\XBOneComet{} [\XBOneCometLo{}, \XBOneCometHi{}] \ReferenceMetric{} over C1,
+\XBTwoComet{} [\XBTwoCometLo{}, \XBTwoCometHi{}] over C2 and \XBFourComet{}
+[\XBFourCometLo{}, \XBFourCometHi{}] over C4.  The frozen analysis with \RecipeSeeds{} seeds
+above remains the primary result; this is a sensitivity check.
+
 \paragraph{A secondary learned judge.}
 We do not rely on a learned judge for the main comparisons: a judge is one
 more learned model that can be fooled, as \ReferenceMetric{} is fooled by the
@@ -626,7 +659,8 @@ as an exploratory finding.  Together the calls give a practical recipe.
 Guarding every failure the audit does not clear contained the exploits that
 occurred and improved translation over the best single reward.  It prevented
 a wrong-language collapse that the strongest single reward produces in
-low-resource languages.  Because the guards rarely fire on acceptable
+low-resource languages, and where a language gate could not see the exploit,
+the audit's guards outperformed it.  Because the guards rarely fire on acceptable
 translations, guarding everything costs about as little.  The padding rerun
 shows why seemingly strong reward-hacking results require exact rollout
 provenance before they support a scientific claim.
@@ -644,7 +678,9 @@ A hack call measures reward preference only; whether a particular optimizer
 and policy reach the behavior also depends on what the policy tends to
 produce, which our audit does not measure, and is partly a matter of chance.
 The analysis of guard coverage was specified after the strengthening outcomes were
-seen.  Guard selectivity did not matter here because the guards rarely fire on
+seen.  The Gujarati comparison with a language gate tests \XACells{} cells chosen
+because over-translation had been realized there; it shows that a gate can be
+blind, and says nothing about how often.  Guard selectivity did not matter here because the guards rarely fire on
 acceptable translations; with costlier or noisier guards it might.
 The policy-scale comparison also changes parameterization and learning rate.
 Reward families are correlated, and repeated seeds measure optimization
