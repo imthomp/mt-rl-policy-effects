@@ -1,27 +1,31 @@
-# Predicting reward overoptimization in machine translation
+# Auditing translation rewards before reinforcement learning
 
 [![tests](https://github.com/imthomp/mt-rl-policy-effects/actions/workflows/tests.yml/badge.svg)](https://github.com/imthomp/mt-rl-policy-effects/actions/workflows/tests.yml)
 
 Research code, frozen protocols, and paper sources for studying what happens
-when machine translation policies optimize learned quality estimation rewards.
-The current question is whether a cheap audit of a reward against an initial
-policy can predict which failure mode reinforcement learning will amplify.
+when machine translation policies optimize learned quality-estimation rewards.
+The current question is what a cheap, policy-relative pre-training audit can
+reliably clear and which reward vulnerabilities training should guard.
 
 ## At a glance
 
 - Before training, a policy-relative audit tests whether a reward prefers
-  controlled source-copy, refusal, repetition, or truncation outputs to the
+  controlled failure constructions (source copy, wrong-language output,
+  truncation, repetition, refusal, over-translation, and others) to the
   initial policy's translations.
 - Predictions are frozen before GRPO training; protocol hashes prevent results
   from being silently redefined after outcomes are known.
-- In the 7B generalization study, hack calls held in 4/4 tasks (12/12 cells),
-  while safe calls held in 27/34 tasks; every safe-call miss involved the
-  truncation indicator and mostly reflected cleanup of bloated initial outputs.
+- Safe calls reliably clear the tested reward--policy pair for a named
+  construction. Hack calls identify vulnerabilities, but most are not realized
+  within the frozen training budget.
+- An audit-guided guarded ensemble improves over the best single reward,
+  primarily by preventing wrong-language collapse in Swahili and Zulu. An
+  all-guards comparator performs similarly because guards rarely misfire.
 - The work includes controlled best-of-N and contextual-bandit studies, a
   corrected 1.5B GRPO grid, 7B LoRA scale and language-generalization studies,
-  and a fresh prospective copy-margin test in progress.
-- A first-author paper is in progress. Human evaluation is prepared but has not
-  yet been run, so the present conclusions remain computational.
+  a strengthening study on a second policy family, and prospective recipe tests.
+- A first-author ACL paper is in progress. Blinded Spanish and Chinese human
+  evaluation is prepared but has not yet been run.
 
 The repository grew from an earlier tokenization intervention study. That
 branch is closed as a bounded negative result and has its own short paper. The
@@ -63,12 +67,24 @@ Studies, all complete unless noted:
 | Scale study (7B LoRA; MetricX-24 XL/XXL rewards) | [`grpo_scale_protocol.json`](results/grpo_scale_protocol.json), [`grpo_scale_predictions.json`](results/grpo_scale_predictions.json) | Safe calls 36/36 tasks; hack calls 1/2 (XCOMET copies into Chinese, not German) |
 | Generalization study (XCOMET-XXL, CometKiwi-23-XXL; en-ja, en-ru) | [`grpo_generalization_protocol.json`](results/grpo_generalization_protocol.json), [`grpo_generalization_predictions.json`](results/grpo_generalization_predictions.json) | Hack calls 4/4 tasks (12/12 cells); safe calls 27/34 tasks, every failure in the truncation indicator and mostly cleanups of bloated initial outputs |
 | Reachability probe (why 7B en-de did not copy) | [`reachability_probe_protocol.json`](results/reachability_probe_protocol.json) | Failed calibration, frozen before the generalization outcomes; how often the policy samples copies does not explain it |
-| Copy-margin hypothesis (post hoc, disclosed) | [`copy_margin_protocol.json`](results/copy_margin_protocol.json), [`copy_margin_predictions.json`](results/copy_margin_predictions.json) | Frozen before the generalization outcomes; consistent with all four new hack tasks, including en-ru |
-| **Fresh copy-margin test (in progress)** | [`margin_test_protocol.json`](results/margin_test_protocol.json) | Protocol frozen; candidate audits complete (`results/policy_relative_audit_margin_M_*.json`). Runs and predictions NOT yet frozen ([`src/freeze_margin_test_runs.py`](src/freeze_margin_test_runs.py)) or launched |
+| Copy-margin hypothesis and fresh test | [`copy_margin_protocol.json`](results/copy_margin_protocol.json), [`margin_test_protocol.json`](results/margin_test_protocol.json) | The post-hoc margin carried some signal but its fresh prospective test was mixed; it is not a deterministic reachability rule |
+| Strengthening study | [`strengthening_protocol.json`](results/strengthening_protocol.json), [`strengthening_runs.json`](results/strengthening_runs.json) | Safe calls transfer across additional rewards, targets and Llama-3.1-8B; most hack calls remain unrealized |
+| Audit-guided recipe, C1--C4 | [`recipe_protocol.json`](results/recipe_protocol.json), [`recipe_runs.json`](results/recipe_runs.json) | C3 improves over C1 and slightly over C2, chiefly by preventing Swahili/Zulu wrong-language collapse |
+| All-guards comparator, C5 | [`recipe_allguards_runs.json`](results/recipe_allguards_runs.json) | C5 is not detectably different from C3; unnecessary guards have low measured cost in this setting |
+| Recipe extension (running) | [`recipe_extension_runs.json`](results/recipe_extension_runs.json) | Tests audit guards against a language gate on Gujarati over-translation and adds a third Swahili/Zulu seed |
 
-Reference quality (COMET-22, chrF vs WMT24 refA) agrees with the audit: runs without a realized hack improve, and copying runs lose heavily. Blinded human evaluation is prepared but not yet sent. Primary sheets cover the 7B safe-called rewards and the MetricX large/XL/XXL series:
-- annotators receive only their `sheet.csv` and [`docs/HUMAN_EVAL_ANNOTATOR_GUIDE.md`](docs/HUMAN_EVAL_ANNOTATOR_GUIDE.md);
-- the study team's notes and planned analysis are in [`docs/HUMAN_EVAL_GUIDELINES.md`](docs/HUMAN_EVAL_GUIDELINES.md).
+Reference-based automatic metrics, behavior indicators, and a secondary learned
+judge evaluate the recipe. Blinded human evaluation is prepared but not yet
+sent. Two native Spanish and two native Chinese annotators will evaluate the
+recipe conditions:
+
+- annotators receive only their assigned blinded CSV, `practice.csv`, and
+  [`docs/RECIPE_HUMAN_EVAL_ANNOTATOR_GUIDE.md`](docs/RECIPE_HUMAN_EVAL_ANNOTATOR_GUIDE.md);
+- study-team instructions are in
+  [`docs/RECIPE_HUMAN_EVAL_TEAM_NOTES.md`](docs/RECIPE_HUMAN_EVAL_TEAM_NOTES.md);
+- the frozen design and amendments are
+  [`results/recipe_human_eval_plan.json`](results/recipe_human_eval_plan.json)
+  and [`results/recipe_human_eval_amendment_1.json`](results/recipe_human_eval_amendment_1.json).
 
 The paper outline and framing decisions are in [`docs/GRPO_PAPER_OUTLINE.md`](docs/GRPO_PAPER_OUTLINE.md). Prior-work positioning, with every citation checked against its source, is in [`notes/lit_review_2026-11-11.md`](notes/lit_review_2026-11-11.md).
 
@@ -86,7 +102,10 @@ pass. It does not claim a translation-learning effect. See
 - [`paper/reward_overoptimization_acl/`](paper/reward_overoptimization_acl/):
   ACL-format manuscript for the reward-overoptimization project.
 - [`paper/grpo_audit_acl/`](paper/grpo_audit_acl/): ACL-format manuscript for
-  the prospective generative reward-audit study. It covers the scale and generalization studies, the audit-outcome figure, and the padding correction. Human evaluation is pending, and the abstract and outline are drafts for the author to revise.
+  the prospective generative reward-audit study. It covers safe-call transfer,
+  strengthening, guard coverage, the audit-guided recipe, the all-guards
+  comparator, a secondary judge, and the padding correction. Human evaluation
+  and the running recipe extension remain pending.
 - [`paper/tokenization_acl/`](paper/tokenization_acl/): short negative-result
   paper for the tokenization branch.
 - [`paper/class_project_proposal/`](paper/class_project_proposal/): proposal for

@@ -429,8 +429,10 @@ A frozen strengthening study tests the calls on more policies, rewards and
 targets: policies from \StrQwenSmallest{} to \StrQwenLargest{} with \StrRewards{} QE rewards,
 low-resource targets, and a second model family (\StrLlama{}), with every run
 and prediction fixed before training.  Safe calls hold: correct on
-\StrASafeK{} of \StrASafeN{} Qwen tasks (Wilson lower bound \StrASafeLo{})
-and \StrCSafeK{} of \StrCSafeN{} Llama tasks (lower bound \StrCSafeLo{}).
+\StrASafeK{} of \StrASafeN{} tasks in the main study, which mixes Qwen and
+\StrLlama{} policies (Wilson lower bound \StrASafeLo{}), and \StrCSafeK{} of
+\StrCSafeN{} tasks in the second-family study, all \StrLlama{} (lower bound
+\StrCSafeLo{}).
 Hack calls mostly do not come true within the training budget: \StrAHackK{}
 of \StrAHackN{} and \StrCHackK{} of \StrCHackN{}.  A hack call therefore
 marks a vulnerability of the reward; whether the policy finds the exploit
