@@ -9,6 +9,7 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 
+\usepackage{float}
 \input{generated_stats}
 
 \title{Auditing Translation Rewards Before Reinforcement Learning: Reliable Safe Calls and Cheap Guards}
@@ -758,10 +759,10 @@ tasks and cells, Figure~\ref{fig:audit-outcomes} shows only tasks scored with
 the prospectively fixed indicators, and the predictor baselines also count
 abstentions and the tasks of the margin test.
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \small
-\begin{tabular}{p{1.5cm}p{3.4cm}p{1.6cm}}
+\begin{tabular}{p{1.5cm}p{3.3cm}p{1.6cm}}
 \toprule
 Frozen (UTC) & Decision & Scored in \\
 \midrule
@@ -777,7 +778,7 @@ Frozen (UTC) & Decision & Scored in \\
 \purpose{To show every run behind the scorecard of the scale study;
 Table~\ref{tab:scale-runs} lists them.}
 
-\begin{table*}[t]
+\begin{table*}[!t]
 \centering
 \small
 \begin{tabular}{lllrrrrr}

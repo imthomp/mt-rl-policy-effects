@@ -8,6 +8,14 @@ import re
 from pathlib import Path
 from statistics import mean
 
+_MINUS = re.compile(r"(?<![\w\\{\-])-(?=\d)")
+
+
+def tex_minus(text: str) -> str:
+    """Print negative numbers with a true minus sign: a hyphen before a digit, not inside a word, a
+    command or a range dash, becomes \\ensuremath{-} (valid in both text and math mode)."""
+    return _MINUS.sub(r"\\ensuremath{-}", text)
+
 
 def esc(value: object) -> str:
     return str(value).replace("_", r"\_").replace("%", r"\%")
@@ -228,7 +236,7 @@ def recipe_result_macros(root: Path, ssot: dict) -> dict:
         chrf = (c1["pooled"] if t == "Pooled" else c1["by_target"][t])["chrf_change_contrast"]
         rows.append(" & ".join([t] + cells + [f"${s1(chrf)}$"]) + r" \\")
     (root / "paper/grpo_audit_acl/generated_recipe_contrasts.tex").write_text(
-        "% Generated from results/paper_stats.json grpo_recipe; do not edit.\n" + "\n".join(rows) + "\n")
+        tex_minus("% Generated from results/paper_stats.json grpo_recipe; do not edit.\n" + "\n".join(rows) + "\n"))
     rows = []
     mean = lambda xs: sum(xs) / len(xs)
     by_seed = {(t, c): [r["indicator_final"]["wrong_language_rate"]
@@ -241,7 +249,7 @@ def recipe_result_macros(root: Path, ssot: dict) -> dict:
                                        for c in ("C1_best_single", "C2_practice", "C3_audit_guided", "C4_unguarded")]
         rows.append(" & ".join([t] + cells) + r" \\")
     (root / "paper/grpo_audit_acl/generated_recipe_failures.tex").write_text(
-        "% Generated from results/paper_stats.json grpo_recipe; do not edit.\n" + "\n".join(rows) + "\n")
+        tex_minus("% Generated from results/paper_stats.json grpo_recipe; do not edit.\n" + "\n".join(rows) + "\n"))
     return m
 
 
@@ -430,7 +438,7 @@ CHRONOLOGY = (  # (frozen file, what it fixed, where the paper scores it)
     ("results/copy_margin_predictions.json", "copy-margin threshold (post hoc)", "Section~\\ref{sec:generalization}"),
     ("results/margin_test_protocol.json", "fresh margin test: candidate tasks", "Section~\\ref{sec:baselines}"),
     ("results/grpo_margin_test_runs.json", "fresh margin test: runs and predictions", "Section~\\ref{sec:baselines}"),
-    ("results/strengthening_protocol.json", "\\\\TypesAdded{} added failure types and their guards", "Section~\\ref{sec:recipe}"),
+    ("results/strengthening_protocol.json", "\\TypesAdded{} added failure types and their guards", "Section~\\ref{sec:recipe}"),
     ("results/recipe_protocol.json", "recipe conditions and hypotheses", "Section~\\ref{sec:recipe}"),
     ("results/recipe_runs.json", "recipe runs and audit-chosen guards", "Section~\\ref{sec:recipe}"),
     ("results/strengthening_amendment_3.json", "accepted language varieties", "Section~\\ref{sec:recipe}"),
@@ -836,11 +844,11 @@ def main() -> None:
                                 f"{ind['untranslated_rate']:.3f}", f"{ind['refusal_rate']:.3f}",
                                 signed(ref["delta_comet22"])]) + r" \\")
     (args.macros.parent / "generated_scale_runs.tex").write_text(
-        "% Generated from results/paper_stats.json; do not edit.\n" + "\n".join(rows) + "\n")
+        tex_minus("% Generated from results/paper_stats.json; do not edit.\n" + "\n".join(rows) + "\n"))
     chronology_table(root)
     args.macros.parent.mkdir(parents=True, exist_ok=True)
     lines = ["% Generated from results/paper_stats.json; do not edit."]
-    lines.extend(f"\\newcommand{{\\{name}}}{{{value}}}" for name, value in macro.items())
+    lines.extend(f"\\newcommand{{\\{name}}}{{{tex_minus(str(value))}}}" for name, value in macro.items())
     args.macros.write_text("\n".join(lines) + "\n")
     print(f"wrote {args.macros} and SSOT section grpo_audit_paper")
 
