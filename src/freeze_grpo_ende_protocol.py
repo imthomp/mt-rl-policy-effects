@@ -19,7 +19,7 @@ import numpy as np
 from score_mqm_confirmation_candidates import clean_text
 
 ROOT = Path(__file__).resolve().parents[1]
-MQM = Path.home() / "projects/multilingual-mqm-benchmark/wmt-mqm-human-evaluation/generalMT2024/mqm_generalMT2024_ende.tsv"
+MQM = Path.home() / "projects/amana-mt/wmt-mqm-human-evaluation/generalMT2024/mqm_generalMT2024_ende.tsv"
 PILOT = ROOT / "results/grpo_pilot_protocol.json"
 PILOT_SHA256 = "61d89eaab72a7a9d10fd8ec2cedb28b752293faae354d4a6d5d4f1c69323343c"
 RULE_SHA256 = "0dc190f79589987af21f2a8476787e68260e25db26b21bd02e44c4837437ca4c"

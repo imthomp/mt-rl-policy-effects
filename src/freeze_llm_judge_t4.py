@@ -21,7 +21,7 @@ from score_mqm_confirmation_candidates import load_candidates
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = ROOT / "results/llm_judge_protocol.json"
 PROTOCOL_SHA256 = "172360f175fe106d44d4c666582e9a56a5eceb3ba6ff4d785b9618a0a9786013"
-MQM_ROOT = Path.home() / "projects/multilingual-mqm-benchmark/wmt-mqm-human-evaluation"
+MQM_ROOT = Path.home() / "projects/amana-mt/wmt-mqm-human-evaluation"
 ITEMS = ROOT / "artifacts/llm_judge/t4_items.jsonl"
 AMENDMENT = ROOT / "results/llm_judge_protocol_amendment_1.json"
 SEED = 20261104

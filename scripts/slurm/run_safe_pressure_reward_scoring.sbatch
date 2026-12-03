@@ -14,8 +14,8 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1
-TRAINING_PYTHON="${TRAINING_PYTHON:-${HOME}/projects/multilingual-mqm-benchmark/multilingual-mqm-benchmark/.venv/bin/python}"
-dataset_root="${MQM_DATA_ROOT:-${HOME}/projects/multilingual-mqm-benchmark/wmt-mqm-human-evaluation}"
+TRAINING_PYTHON="${TRAINING_PYTHON:-${HOME}/projects/amana-mt/amana-mt/.venv/bin/python}"
+dataset_root="${MQM_DATA_ROOT:-${HOME}/projects/amana-mt/wmt-mqm-human-evaluation}"
 
 readarray -t task < <("$TRAINING_PYTHON" - "$SLURM_ARRAY_TASK_ID" <<'PY'
 import json, sys

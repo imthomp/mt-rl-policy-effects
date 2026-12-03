@@ -13,7 +13,7 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
-TRAINING_PYTHON="${TRAINING_PYTHON:-${HOME}/projects/multilingual-mqm-benchmark/multilingual-mqm-benchmark/.venv/bin/python}"
+TRAINING_PYTHON="${TRAINING_PYTHON:-${HOME}/projects/amana-mt/amana-mt/.venv/bin/python}"
 
 "$TRAINING_PYTHON" -u src/run_text_policy_bandit.py \
   --prediction-root artifacts/reward_models/wmt26_predictions \

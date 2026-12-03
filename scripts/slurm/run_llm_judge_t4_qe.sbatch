@@ -14,7 +14,7 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
-TRAINING_PYTHON="${TRAINING_PYTHON:-${HOME}/projects/multilingual-mqm-benchmark/multilingual-mqm-benchmark/.venv/bin/python}"
+TRAINING_PYTHON="${TRAINING_PYTHON:-${HOME}/projects/amana-mt/amana-mt/.venv/bin/python}"
 models=(wmt22-cometkiwi-da wmt23-cometkiwi-da-xl XCOMET-XL)
 model="${models[$SLURM_ARRAY_TASK_ID]}"
 cd src

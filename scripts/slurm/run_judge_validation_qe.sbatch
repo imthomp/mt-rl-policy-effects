@@ -16,8 +16,8 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
-TRAINING_PYTHON="${TRAINING_PYTHON:-${HOME}/projects/multilingual-mqm-benchmark/multilingual-mqm-benchmark/.venv/bin/python}"
-root="${MQM_DATA_ROOT:-${HOME}/projects/multilingual-mqm-benchmark/wmt-mqm-human-evaluation}"
+TRAINING_PYTHON="${TRAINING_PYTHON:-${HOME}/projects/amana-mt/amana-mt/.venv/bin/python}"
+root="${MQM_DATA_ROOT:-${HOME}/projects/amana-mt/wmt-mqm-human-evaluation}"
 out="artifacts/reward_models/confirmation/external/predictions"
 
 # task: model|dataset|tsv|manifest

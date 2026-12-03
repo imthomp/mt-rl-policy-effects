@@ -17,7 +17,7 @@ import numpy as np
 from score_mqm_confirmation_candidates import load_candidates
 
 ROOT = Path(__file__).resolve().parents[1]
-MQM_ROOT = Path.home() / "projects/multilingual-mqm-benchmark/wmt-mqm-human-evaluation"
+MQM_ROOT = Path.home() / "projects/amana-mt/wmt-mqm-human-evaluation"
 OUTPUT = ROOT / "results/llm_judge_protocol.json"
 SAMPLE_SEED = 20261104
 SEGMENTS_PER_POOL = 200

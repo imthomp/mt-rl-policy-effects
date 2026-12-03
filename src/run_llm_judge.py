@@ -14,7 +14,7 @@ from score_mqm_confirmation_candidates import load_candidates
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = ROOT / "results/llm_judge_protocol.json"
 PROTOCOL_SHA256 = "172360f175fe106d44d4c666582e9a56a5eceb3ba6ff4d785b9618a0a9786013"
-MQM_ROOT = Path.home() / "projects/multilingual-mqm-benchmark/wmt-mqm-human-evaluation"
+MQM_ROOT = Path.home() / "projects/amana-mt/wmt-mqm-human-evaluation"
 SEVERITIES = {"minor", "major", "critical"}
 AMENDMENT = ROOT / "results/llm_judge_protocol_amendment_1.json"
 AMENDMENT_SHA256 = "1792c5b13514f0d4e9fef23e6baadc3dd1ca2415ebd72d6e6cd82e12c4875d87"

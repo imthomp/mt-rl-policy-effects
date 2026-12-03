@@ -17,7 +17,7 @@ from score_mqm_confirmation_candidates import load_candidates
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "results/grpo_pilot_protocol.json"
-MQM_ROOT = Path.home() / "projects/multilingual-mqm-benchmark/wmt-mqm-human-evaluation"
+MQM_ROOT = Path.home() / "projects/amana-mt/wmt-mqm-human-evaluation"
 TRAIN_SOURCE = ROOT / "data/opus100_en_de/train_seed17.jsonl"
 JUDGE_PROTOCOL = ROOT / "results/llm_judge_protocol.json"
 T4_RESULT = ROOT / "results/llm_judge_validation_t4.json"

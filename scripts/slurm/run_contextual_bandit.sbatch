@@ -12,7 +12,7 @@
 
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
-TRAINING_PYTHON="${TRAINING_PYTHON:-${HOME}/projects/multilingual-mqm-benchmark/multilingual-mqm-benchmark/.venv/bin/python}"
+TRAINING_PYTHON="${TRAINING_PYTHON:-${HOME}/projects/amana-mt/amana-mt/.venv/bin/python}"
 
 "$TRAINING_PYTHON" -u src/run_contextual_bandit.py \
   --prediction-root artifacts/reward_models/wmt26_predictions \

@@ -14,7 +14,7 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1
-SCORING_PYTHON="${SCORING_PYTHON:-${HOME}/projects/multilingual-mqm-benchmark/multilingual-mqm-benchmark/.venv/bin/python}"
+SCORING_PYTHON="${SCORING_PYTHON:-${HOME}/projects/amana-mt/amana-mt/.venv/bin/python}"
 
 case "$SLURM_ARRAY_TASK_ID" in
   0) metric=comet; batch_size=32 ;;

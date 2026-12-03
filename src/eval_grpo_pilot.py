@@ -14,7 +14,7 @@ from score_mqm_confirmation_candidates import load_candidates
 from train_grpo_pilot import NEW_REWARDS, PROTOCOLS, REWARD_CHECKPOINTS, load_protocol, make_scorer
 
 ROOT = Path(__file__).resolve().parents[1]
-MQM_ROOT = Path.home() / "projects/multilingual-mqm-benchmark/wmt-mqm-human-evaluation"
+MQM_ROOT = Path.home() / "projects/amana-mt/wmt-mqm-human-evaluation"
 
 
 def eval_sources(protocol: dict) -> tuple[list[str], list[str]]:

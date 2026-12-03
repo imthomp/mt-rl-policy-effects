@@ -29,7 +29,7 @@ V1 = ROOT / "results/llm_judge_protocol.json"
 V1_SHA256 = "172360f175fe106d44d4c666582e9a56a5eceb3ba6ff4d785b9618a0a9786013"
 OUTPUT = ROOT / "results/llm_judge_protocol_v2.json"
 ITEMS = ROOT / "artifacts/llm_judge/v2/t4_items.jsonl"
-MQM_ROOT = Path.home() / "projects/multilingual-mqm-benchmark/wmt-mqm-human-evaluation"
+MQM_ROOT = Path.home() / "projects/amana-mt/wmt-mqm-human-evaluation"
 SEED = 20261105
 SEGMENTS_PER_POOL = 150
 

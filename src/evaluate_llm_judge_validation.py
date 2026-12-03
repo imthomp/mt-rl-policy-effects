@@ -21,7 +21,7 @@ from mqm_human_scores import load_mqm_quality
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = ROOT / "results/llm_judge_protocol.json"
 PROTOCOL_SHA256 = "172360f175fe106d44d4c666582e9a56a5eceb3ba6ff4d785b9618a0a9786013"
-MQM_ROOT = Path.home() / "projects/multilingual-mqm-benchmark/wmt-mqm-human-evaluation"
+MQM_ROOT = Path.home() / "projects/amana-mt/wmt-mqm-human-evaluation"
 JUDGE_ROOT = ROOT / "artifacts/llm_judge/validation"
 EXTERNAL_ROOT = ROOT / "artifacts/reward_models/confirmation/external/predictions"
 TRAINED_ROOTS = {

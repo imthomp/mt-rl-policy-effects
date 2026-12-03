@@ -11,6 +11,6 @@
 
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
-TRAINING_PYTHON="${TRAINING_PYTHON:-${HOME}/projects/multilingual-mqm-benchmark/multilingual-mqm-benchmark/.venv/bin/python}"
+TRAINING_PYTHON="${TRAINING_PYTHON:-${HOME}/projects/amana-mt/amana-mt/.venv/bin/python}"
 
 "$TRAINING_PYTHON" -u src/evaluate_safe_pressure_confirmation.py

@@ -14,8 +14,8 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1
-TRAINING_PYTHON="${TRAINING_PYTHON:-${HOME}/projects/multilingual-mqm-benchmark/multilingual-mqm-benchmark/.venv/bin/python}"
-dataset_root="${MQM_DATA_ROOT:-${HOME}/projects/multilingual-mqm-benchmark/wmt-mqm-human-evaluation}"
+TRAINING_PYTHON="${TRAINING_PYTHON:-${HOME}/projects/amana-mt/amana-mt/.venv/bin/python}"
+dataset_root="${MQM_DATA_ROOT:-${HOME}/projects/amana-mt/wmt-mqm-human-evaluation}"
 
 seeds=(20261203 20261204 20261205)
 conditions=(all_data diagnostic_filtered global_random_2 direction_matched_earlier_year)
