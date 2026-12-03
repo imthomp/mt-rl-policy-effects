@@ -14712,8 +14712,8 @@
   },
   "grpo_audit_paper": {
     "compute": {
-      "corrected_grid_gpu_hours": 128.92479891666667,
-      "scale_gpu_hours": 123.96448708333334
+      "corrected_grid_gpu_hours": 128.92479891666665,
+      "scale_gpu_hours": 123.96448708333335
     },
     "corrected_earlier_grid": {
       "fixed_rule": {
