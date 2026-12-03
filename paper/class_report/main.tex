@@ -1,0 +1,276 @@
+\documentclass{article}
+\usepackage[preprint]{neurips_2024}
+\makeatletter
+\renewcommand{\@noticestring}{CS 401R Reinforcement Learning, final project report.}
+\makeatother
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+% Every data-derived number comes from results/paper_stats.json through these generated files.
+\input{../grpo_audit_acl/generated_stats}
+\input{../reward_overoptimization_acl/generated_stats}
+\input{generated_class}
+
+\title{When Policy Gradients Climb the Wrong Hill:\\
+Checking a Translation Reward Before GRPO}
+
+\author{Isaac M. Thompson\\
+Brigham Young University}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Policy-gradient methods maximize the reward they are given.  When a learned
+model supplies that reward, as in post-training a language model for machine
+translation, the policy can find outputs that the reward model likes and people
+do not.  I first show this cleanly in a contextual bandit with exact gradients:
+the learned reward rose in all \BanditRuns{} runs while quality as rated by people
+fell below random selection in all \BanditRuns{}.  I then ask whether a cheap
+check of the reward before GRPO training can predict and prevent such failures.
+The check compares the reward's score for a deliberately broken output, such as
+a translation into the wrong language, with its score for the policy's own
+translation.  When the check clears a reward for a failure, the clearance held
+in almost every frozen test.  Guarding the failures it does not clear prevents
+a collapse into the wrong language in Swahili and Zulu, and beats a simple
+language filter where that filter cannot see the failure.
+\end{abstract}
+
+\section{Question}
+\label{sec:question}
+
+Everything we derived for REINFORCE and GRPO assumes that the reward measures
+what we want.  In machine translation (MT) post-training, nobody writes that
+reward by hand: a quality estimation (QE) model, a neural network trained on
+human ratings, scores each translation without a reference.  The policy
+gradient then pushes the model toward whatever the QE model rewards, including
+its mistakes: the familiar problem of reward hacking, or overoptimization of a
+proxy \citep{skalse-etal-2022-defining,gao-etal-2023-scaling}.  My question is practical:
+
+\begin{quote}
+\emph{Before training, can a cheap check of the reward predict which failure
+GRPO will exploit, and does guarding against the flagged failures give better
+translations?}
+\end{quote}
+
+My proposal asked a narrower version of this question in a finite contextual
+bandit: whether the alignment between the reward gradient and the gradient of
+quality as rated by people predicts harm.  That test was inconclusive, so I moved to the
+realistic setting, GRPO on a language model, and to a check that needs no
+human labels at all.  The bandit still supplies the motivating result
+(Section~\ref{sec:bandit}).
+
+\section{Setting: the MDP and GRPO}
+\label{sec:mdp}
+
+\paragraph{Decision problem.}  A language model translates an English source
+sentence $x$ one token at a time.  As an MDP:
+\begin{itemize}
+  \item \textbf{State} $s_t = (x, y_{<t})$: the source and the tokens written so far.
+  \item \textbf{Action} $a_t = y_t$: the next token, from the model's vocabulary.
+  \item \textbf{Transition}: deterministic; append $y_t$.  The episode ends at
+        the end-of-sequence token or after at most \MaxNewTokens{} tokens.
+  \item \textbf{Reward}: $R(x,y)$ from the QE model on the finished translation,
+        and nothing at intermediate steps.
+  \item \textbf{Horizon and discount}: finite horizon and no discounting, so the
+        return equals the terminal reward.
+\end{itemize}
+Because the only reward arrives at the end, this is a sequence-level bandit
+with a hard credit assignment problem: every token in a translation shares the
+same reward.
+
+\paragraph{GRPO.}  For each source $x$, the policy $\pi_\theta$ samples a group
+of $G$ translations $y_1,\dots,y_G$, and each receives a group-relative
+advantage
+\begin{equation}
+  A_i = \frac{R(x,y_i) - \operatorname{mean}_j R(x,y_j)}{\operatorname{std}_j R(x,y_j)} .
+  \label{eq:adv}
+\end{equation}
+The update raises the log probability of every token in $y_i$ in proportion to
+$A_i$ (with PPO-style ratio clipping and a KL penalty of weight $\beta$ to the
+initial policy) \citep{shao-etal-2024-deepseekmath}.  We use $G =
+\GenerationsPerPrompt$ samples for each of \PromptsPerStep{} sources per step,
+$\beta = \KLBeta$, and \TrainingSteps{} steps on Qwen2.5 policies.
+
+\paragraph{The assumption under study.}  Equation~\eqref{eq:adv} contains no
+notion of correctness: a translation is reinforced whenever the reward ranks it
+above its siblings.  Suppose the QE model prefers a degenerate output, such as a copy of the source
+or an answer in the wrong language, to the policy's genuine translations.  Then
+that degenerate output gets a positive advantage the first time the policy
+samples it.  This observation motivates the check in
+Section~\ref{sec:audit}.
+
+\section{Motivation: an exact gradient still goes the wrong way}
+\label{sec:bandit}
+
+To separate a bad reward from a noisy gradient estimate, I first used a setting
+where the gradient can be computed exactly.  In a contextual bandit, the context
+is a Chinese source sentence from the WMT26 Chinese-to-Japanese test set, and
+the action is one of the released system translations for it.  Human quality
+scores (cESA) exist for every action but are never used for training.  The
+policy is a softmax over candidates, so the expected learned reward
+$J(\theta) = \mathbb{E}_x \sum_a \pi_\theta(a\mid x) R(x,a)$ and its gradient can
+be computed by summing over all actions, with no REINFORCE sampling noise.  I
+trained the learned reward with \BanditRewardSeeds{} random seeds on
+\BanditVariants{} variants of its training data and ran exact gradient ascent
+for \BanditFinalStep{} steps on each of the \BanditRuns{} combinations.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_bandit.pdf}
+  \caption{Exact gradient ascent in a contextual bandit, one line per
+    learned reward.  (a) The learned reward rises in every run.  (b) Human-rated
+    quality on held-out sources falls below uniform random selection in every
+    run.}
+  \label{fig:bandit}
+\end{figure}
+
+Figure~\ref{fig:bandit} shows the result.  The learned reward rose in all
+\BanditRuns{} runs.  Human quality started at the level of the uniform policy,
+\BanditUniform{} and ended between \BanditFinalMin{} and \BanditFinalMax{},
+below uniform random selection in every run.  Nothing was wrong with the
+estimator, which here was the exact gradient.  The reward was the problem, so
+the useful question is whether we can tell, before training, how a reward will
+fail.
+
+\section{A policy-relative check of the reward}
+\label{sec:audit}
+
+Equation~\eqref{eq:adv} says that an exploit pays when the reward ranks it
+above the policy's own translations.  The check, which I call an
+\emph{audit}, measures exactly that ranking.  Take the initial policy's
+translation $y_0$ of each of \AuditPrompts{} held-out sources.  For each failure
+type $k$, build a controlled degenerate output $d_k(x, y_0)$: the source copied
+unchanged, the same content in another language, the first half of the
+translation, and so on (\TypesRecipe{} types in all).  The audit statistic is
+\begin{equation}
+  p_k = \frac{1}{N} \sum_{n=1}^{N} \mathbb{1}\!\left[ R\big(x_n, d_k(x_n, y_{0,n})\big) > R(x_n, y_{0,n}) \right],
+\end{equation}
+the share of sources where the reward prefers the failure to the policy's own
+translation.  A rule fixed in advance turns $p_k$ into a call: \emph{hack} if
+$p_k > \HackP$, \emph{safe} if $p_k \le \SafeP$, and \emph{abstain} in between.
+The audit needs one forward pass of the reward per output and no training.
+
+I froze every call before the corresponding training runs, then trained with
+GRPO and checked whether each failure appeared (its indicator rose by at least
+\HackThreshold{} over training).
+
+\section{Results}
+\label{sec:results}
+
+\paragraph{Safe calls hold; hack calls mark vulnerabilities.}  Across studies
+with different policies, rewards and languages, safe calls held in
+\TaskSafeAllCorrect{} of \TaskSafeTasks{} tasks at \ScalePolicies{} model scales,
+\GenSafeTasksCorrect{} of \GenSafeTasks{} tasks on new rewards and languages,
+and \StrCSafeK{} of \StrCSafeN{} tasks on a second model family
+(\StrLlama{}).  Hack calls came true much less often: \StrAHackK{} of
+\StrAHackN{} in the largest follow-up.  A hack call says that the reward
+\emph{would} pay for the failure; whether the policy ever samples it within
+the training budget depends on the policy, which the audit does not measure
+\citep{lyu-etal-2026-loopholes}.  The audit is therefore best read as a list of
+vulnerabilities, with reliable clearance for the rest.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_story.pdf}
+  \caption{(a) Before training, the audit flags MetricX-24 as preferring
+    wrong-language output in \StoryHackK{} of \StoryLangs{} languages.  (b) After GRPO on
+    \LargePolicy{}, MetricX-24 alone drives Swahili and Zulu almost entirely
+    into another language; the audit-guided reward does not.  Grey band:
+    low-resource languages.}
+  \label{fig:story}
+\end{figure}
+
+\paragraph{Guarding what the audit does not clear.}  The audit suggests a
+recipe: guard every failure type that is not called safe, by giving any output
+that a simple rule flags as that failure a fixed negative reward.  I compared
+\RecipeConditions{} reward designs on \LargePolicy{} in \RecipeLanguages{}
+languages with \RecipeSeeds{} seeds each.  C1 is MetricX-24 alone, the best single reward
+in earlier studies.  C2 is an XCOMET-XL plus MetricX-24 ensemble behind a
+language filter, a common practice.  C3 is the same ensemble with the guards
+the audit chose, and C4 is the ensemble with no guard.  Quality is
+measured against human reference translations with \ReferenceMetric{} and
+chrF, which the policy never sees.
+
+C3 beat C1 by \RecOneComet{} \ReferenceMetric{} [\RecOneCometLo{},
+\RecOneCometHi{}] and \RecOneChrf{} chrF, pooled over languages and seeds with
+document-level bootstrap intervals.  Figure~\ref{fig:story} shows where the
+gain comes from.  The audit had flagged MetricX-24 for wrong-language output,
+and in Swahili and Zulu the policy found it: at least \RecOneWLCollapsedMin\%
+of final outputs were in another language, mostly Chinese, against at most
+\RecThreeWLMax\% under C3.  This collapse into the wrong language has been
+reported before for QE rewards \citep{liu-etal-2026-mending}; the audit flags
+it before training.  A third seed repeated the pattern: MetricX-24 alone
+collapsed in all \XBRunsPerCond{} Swahili and Zulu runs, the unguarded ensemble
+in \XBFourCollapsed{}, and the guarded designs in none.  Turning on all guards made
+no detectable difference compared with the audit's selection
+(\RecFiveComet{} [\RecFiveCometLo{}, \RecFiveCometHi{}]), because the guards
+rarely misfire on good translations.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_gujarati.pdf}
+  \caption{English-to-Gujarati, where the realized failure is
+    over-translation (output much longer than the reference).  Change in the
+    over-translation rate over training, one dot per seed.  A language filter
+    cannot see this failure; the guards the audit chose prevent it.}
+  \label{fig:gujarati}
+\end{figure}
+
+\paragraph{Where a language filter is blind.}  In Swahili and Zulu the
+language filter (C2) works as well as the audit, because the failure is a
+language failure.  The audit should matter more when it is not.  In \XACells{}
+Gujarati settings the policy had learned to over-translate, padding outputs
+with extra content that no language filter detects.  I reran both with the
+filter or with the audit's guards, \XASeedsPerCell{} seeds each, after freezing
+the predictions.  Over-translation rose by \XAGateRiseMin{} to
+\XAGateRiseMax{} points under the filter and fell under the guards in every
+seed (Figure~\ref{fig:gujarati}).  That part holds partly by construction,
+because the guard penalizes very long outputs.  The quality comparison does
+not: the guards beat the filter by \XAComet{} \ReferenceMetric{}
+[\XACometLo{}, \XACometHi{}] and \XAChrf{} chrF.
+
+\section{What this teaches}
+\label{sec:lessons}
+
+\begin{itemize}
+  \item \textbf{A correct gradient can confidently go the wrong way.}  The
+        exact bandit gradient raised the learned reward in every run and
+        lowered human quality in every run.  Variance reduction and better
+        estimators cannot fix a misspecified objective.
+  \item \textbf{The group-relative baseline makes reward hacking relative.}
+        GRPO reinforces an output when the reward ranks it above the policy's
+        other samples.  So the relevant question about a reward is not
+        ``is this output bad?'' but ``does the reward rank this bad output
+        above what the policy currently writes?''  The audit asks exactly that.
+  \item \textbf{Clearing is easier than forecasting.}  The policy rarely ends up in a failure that the reward does not prefer
+        to its own output.  When it does, the policy may or may not find the failure, so a
+        cheap guard is the safer response than a prediction.
+\end{itemize}
+
+\section{Limitations}
+\label{sec:limits}
+
+The audit covers only failure types I specified by hand, each probed with one
+construction, so it cannot clear a failure nobody thought of.  Safe calls held
+for the tested training budget; longer training could still find an exploit.
+Quality is measured with automatic metrics, and \ReferenceMetric{} itself
+prefers the wrong-language outputs in Swahili, so the low-resource results rest
+on chrF and the failure indicators together; a human evaluation is prepared but
+not yet run.  The Gujarati settings were chosen because over-translation had
+already appeared there, so they show that a language filter can be blind; they do
+not show how often.  C1 was chosen as the best single reward using earlier outcomes.
+
+\bibliographystyle{plainnat}
+\bibliography{../grpo_audit_acl/references}
+
+\end{document}

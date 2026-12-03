@@ -47,6 +47,16 @@ STRUCTURAL_EXCEPTIONS = (
     re.compile(r"Wilson 95\\%"),
     # Table padding is a typographic dimension, not a data-derived claim.
     re.compile(r"\\setlength\{\\tabcolsep\}\{\d+(?:\.\d+)?pt\}"),
+    # Class report (paper/class_report): style-file name, course number, model and dataset identifiers.
+    re.compile(r"\\usepackage\[preprint\]\{neurips_\d+\}"),
+    re.compile(r"CS 401R"),
+    re.compile(r"\bQwen\d+(?:\.\d+)?"),
+    re.compile(r"\bWMT\d+\b"),
+    # Math notation: subscript indices, the indicator 1, and an average's 1/N are symbols, not results.
+    re.compile(r"_\{?[0-9][0-9,a-z]*\}?"),
+    re.compile(r"\\mathbb\{1\}"),
+    re.compile(r"\\frac\{1\}\{N\}"),
+    re.compile(r"\\sum_\{n=1\}"),
 )
 
 

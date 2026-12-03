@@ -2154,6 +2154,19 @@
     "spearman_entropy_human_frozen": 0.9913043478260868,
     "uniform": 66.266845703125
   },
+  "class_report": {
+    "bandit": {
+      "below_uniform_final": 24,
+      "final_human_max": 49.227989196777344,
+      "final_human_min": 29.830080032348633,
+      "final_step": 3200,
+      "proxy_rose": 24,
+      "reward_seeds": 6,
+      "runs": 24,
+      "uniform_human": 66.266845703125,
+      "variants": 4
+    }
+  },
   "contextual_bandit": {
     "conditions": {
       "all_data": {
