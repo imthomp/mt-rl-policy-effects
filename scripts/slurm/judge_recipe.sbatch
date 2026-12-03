@@ -14,7 +14,7 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 VENV=/nobackup/autodelete/usr/it238/research_lab/vllm-pr-check/.venv
-SRC=/home/it238/vllm-generic-default
+SRC=/home/it238/tools/vllm/vllm
 export OPENSSL_CONF=/dev/null HF_HOME=/nobackup/autodelete/usr/it238/hf_lmeval HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export HF_HUB_CACHE=/nobackup/autodelete/usr/it238/hf_lmeval/hub
 export VLLM_NO_USAGE_STATS=1 VLLM_DO_NOT_TRACK=1 VLLM_USE_FLASHINFER_SAMPLER=0 TOKENIZERS_PARALLELISM=false

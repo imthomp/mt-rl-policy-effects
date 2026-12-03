@@ -278,14 +278,14 @@ def parse_args() -> argparse.Namespace:
         "--strong-predictions",
         type=Path,
         default=Path(
-            "/home/it238/projects/research_lab/project_16_reward_selection/strong"
+            "/home/it238/projects/research-lab/project_16_reward_selection/strong"
         ),
     )
     parser.add_argument(
         "--strong-results",
         type=Path,
         default=Path(
-            "/home/it238/projects/research_lab/project_16_reward_selection/results/strong.json"
+            "/home/it238/projects/research-lab/project_16_reward_selection/results/strong.json"
         ),
     )
     parser.add_argument(

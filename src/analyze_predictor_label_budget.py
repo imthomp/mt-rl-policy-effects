@@ -214,7 +214,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seed-results", type=Path, default=root / "results/bandit_seeds")
     parser.add_argument("--campaign-archive", type=Path, default=root / "data/reward_da/wmt26-campaign_sources.zip")
     parser.add_argument("--development-results", type=Path, default=root / "results/preoptimization_predictor_development.json")
-    parser.add_argument("--strong-predictions", type=Path, default=Path("/home/it238/projects/research_lab/project_16_reward_selection/strong"))
+    parser.add_argument("--strong-predictions", type=Path, default=Path("/home/it238/projects/research-lab/project_16_reward_selection/strong"))
     parser.add_argument("--output", type=Path, default=root / "results/preoptimization_predictor_label_budget.json")
     parser.add_argument("--ssot", type=Path, default=root / "results/paper_stats.json")
     return parser.parse_args()

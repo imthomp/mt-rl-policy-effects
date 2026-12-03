@@ -22,7 +22,7 @@ from audit_reward_holdouts import sha256_file
 
 
 DEFAULT_ROOT = Path(
-    "/home/it238/projects/multilingual-mqm-benchmark/wmt-mqm-human-evaluation"
+    "/home/it238/projects/amana-mt/wmt-mqm-human-evaluation"
 )
 DEFAULT_FILES = (
     "generalMT2023/ende/mqm_generalMT2023_ende.tsv",

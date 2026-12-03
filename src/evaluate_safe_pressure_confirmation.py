@@ -159,7 +159,7 @@ def main() -> None:
     systems = arrays["heldout_systems"].tolist()
 
     source = Path(
-        "/home/it238/projects/multilingual-mqm-benchmark/wmt-mqm-human-evaluation/"
+        "/home/it238/projects/amana-mt/wmt-mqm-human-evaluation/"
         "generalMT2024/mqm_generalMT2024_enes.tsv"
     )
     human, human_metadata = load_mqm_quality(source, contexts, systems)

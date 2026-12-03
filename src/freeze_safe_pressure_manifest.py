@@ -161,7 +161,7 @@ def build(root: Path) -> dict[str, Any]:
         raise ValueError("Calibration-document count differs from frozen protocol")
 
     mqm_root = Path(
-        "/home/it238/projects/multilingual-mqm-benchmark/wmt-mqm-human-evaluation"
+        "/home/it238/projects/amana-mt/wmt-mqm-human-evaluation"
     )
     mqm_path = mqm_root / "generalMT2024/mqm_generalMT2024_enes.tsv"
     xml_root = root / "data/wmt24_news_systems"
