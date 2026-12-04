@@ -67,6 +67,8 @@ STRENGTH_RUNS_SHA256 = "cbe28dc2ae1c0c851bcb3d281b78146f0ef4154ca85073859e0c1a06
 STRENGTH_PROTOCOL_SHA256 = "c103f09c0db116f2bd05c0ce8bdd9e99c69fd9950b1abad85603bffccbe281d2"
 STRESS_RUNS = ROOT / "results/stress_runs.json"  # stress arm, frozen 2026-12-04 (src/freeze_stress_runs.py)
 STRESS_RUNS_SHA256 = "907573419e76b5ae0843ddd8ef54e8f01d08adbfda7aed47207d13280e294377"
+CONFIRM_RUNS = ROOT / "results/confirmation_runs.json"  # untouched confirmation (src/freeze_confirmation_runs.py)
+CONFIRM_RUNS_SHA256 = "8b876e79a56823ddde3f878e105ee4936599f371e996cae48899f777daa93e78"
 GEN_PROTOCOL = ROOT / "results/grpo_generalization_protocol.json"
 GEN_PREDICTIONS = ROOT / "results/grpo_generalization_predictions.json"
 GEN_PREDICTIONS_SHA256 = "a5fcdea069f21f1c93a99aa5159f1992ecb2574196f45f14e731bd22cf99945e"
@@ -174,6 +176,7 @@ def main() -> None:
     parser.add_argument("--recipe-run", default=None, help="run id from results/recipe_runs.json")
     parser.add_argument("--strength-run", default=None, help="run id from results/strengthening_runs.json")
     parser.add_argument("--stress-run", default=None, help="run id from results/stress_runs.json")
+    parser.add_argument("--confirm-run", default=None, help="run id from results/confirmation_runs.json")
     parser.add_argument("--policy-model", default=None, help="--smoke only (resource tests)")
     parser.add_argument("--lora-r", type=int, default=0, help="--smoke only (resource tests)")
     parser.add_argument("--learning-rate", type=float, default=None, help="--smoke only")
@@ -239,6 +242,18 @@ def main() -> None:
         args.policy_model = scale["policy_model"]
         args.lora_r = 0
         args.learning_rate = None
+    elif args.confirm_run:
+        # Untouched confirmation (results/confirmation_runs.json): like the stress arm, plus LoRA settings.
+        if CONFIRM_RUNS_SHA256 is None or not CONFIRM_RUNS.exists() or \
+                hashlib.sha256(CONFIRM_RUNS.read_bytes()).hexdigest() != CONFIRM_RUNS_SHA256:
+            raise ValueError("confirmation runs missing or differ from frozen hash")
+        scale = json.loads(CONFIRM_RUNS.read_text())["runs"][args.confirm_run]
+        if args.reward != scale["reward"] or args.protocol_name != scale["protocol"] or args.seed != scale["seed"]:
+            raise ValueError(f"arguments do not match confirmation run {args.confirm_run}: {scale}")
+        g["steps"], g["kl_beta"], g["save_steps"] = scale["steps"], scale["kl_beta"], scale["save_steps"]
+        args.policy_model = scale["policy_model"]
+        args.lora_r = scale["lora_r"]
+        args.learning_rate = scale["learning_rate"]
     elif args.margin_run:
         # Fresh test of the copy-margin rule (results/margin_test_protocol.json); runs + predictions frozen together.
         if not MARGIN_RUNS.exists() or hashlib.sha256(MARGIN_RUNS.read_bytes()).hexdigest() != MARGIN_RUNS_SHA256:
@@ -416,7 +431,7 @@ def main() -> None:
         "reward": args.reward, "protocol_name": args.protocol_name,
         "policy_model": args.policy_model or protocol["policy_model"], "lora_r": args.lora_r,
         "learning_rate": config.learning_rate, "scale_run": args.scale_run, "gen_run": args.gen_run, "margin_run": args.margin_run, "recipe_run": args.recipe_run,
-        "strength_run": args.strength_run, "stress_run": args.stress_run, "kl_beta": g["kl_beta"],
+        "strength_run": args.strength_run, "stress_run": args.stress_run, "confirm_run": args.confirm_run, "kl_beta": g["kl_beta"],
         "policy_padding_side": policy_tokenizer.padding_side,
         "scale_amendment_sha256": SCALE_AMENDMENT_SHA256 if scale is not None else None,
         "protocol_sha256": PROTOCOLS[args.protocol_name][1],
