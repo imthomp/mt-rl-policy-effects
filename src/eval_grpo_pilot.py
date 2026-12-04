@@ -63,6 +63,8 @@ def main() -> None:
     parser.add_argument("--protocol-name", default="pilot", choices=sorted(PROTOCOLS))
     parser.add_argument("--steps", type=int, default=None,
                         help="en-de amendment 2 follow-up: evaluate 0..steps every 100")
+    parser.add_argument("--checkpoints", default=None,
+                        help="comma-separated steps to evaluate (stress arm: the run spec's checkpoints)")
     args = parser.parse_args()
     protocol = load_protocol(args.protocol_name)
     target_lang = protocol.get("target_lang", "Spanish")
@@ -75,6 +77,8 @@ def main() -> None:
     reward_names = list(REWARD_CHECKPOINTS) + ([run_meta["reward"]] if run_meta.get("reward") in NEW_REWARDS else [])
     checkpoints = {}
     steps = g["checkpoints_evaluated"] if args.steps is None else list(range(0, args.steps + 1, 100))
+    if args.checkpoints:
+        steps = [int(x) for x in args.checkpoints.split(",")]
     for step in steps:
         path = policy_model if step == 0 else str(args.run_dir / f"checkpoint-{step}")
         if step and not Path(path).exists():
