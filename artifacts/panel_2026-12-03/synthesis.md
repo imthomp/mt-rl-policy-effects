@@ -14,3 +14,6 @@ Audit + scorecard: ~120 numbers recompute from raw outputs (evidence tracer); no
 7. Factual corrections (LOW each, must fix): H3 sentence (passes in both seeds; copy indicator caught seed-0 drift; third-seed Zulu C4 English drift); coverage 43/48 -> 44/49 (float compare bug); chronology table missing 4 files; bootstrap amendment exposure; C3 guards exempt English; "identical settings" for reused runs; label sets built from refs incl. eval refs.
 8. Clarity (LOW-MED): define terms/C1-C5 up front, study map, reconcile abstention counts.
 9. MT scope (LOW): into-English, different-family metric, test-set provenance; Zulu->Xhosa label drift (plausible, unverified).
+
+## Outcome (2026-12-04, commit 5d3ee03)
+Done: 1, 2 (text), 3 (realization-by-call table; stress arm NOT run), 4, 5, 7, 8 (study map sentence; C1-C5 still defined in Sec. 9), 9 (Zulu/Xhosa second-LID check; other items as limitations). Not done: 6 (human eval, annotators pending), stress arm, into-English, other metric family.
