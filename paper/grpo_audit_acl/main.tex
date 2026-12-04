@@ -31,7 +31,9 @@ frozen rule turns that rate into a safe call, a hack call or an abstention.
 In GRPO studies frozen before training, safe calls held in
 \TaskSafeAllCorrect{} of \TaskSafeTasks{} scale tasks, \GenSafeTasksCorrect{}
 of \GenSafeTasks{} generalization tasks, and \StrCSafeK{} of \StrCSafeN{} tasks
-on a second model family.  Hack calls mark vulnerabilities: within the
+on a second model family.  A frozen stress arm with \StressStepMultiple{} times
+the updates retained \StressSafeK{} of \StressSafeN{} safe cells.
+Hack calls mark vulnerabilities: within the
 training budget, few came true.  Guarding every failure
 the audit does not clear contains the exploits that did occur
 (\CovCellsK{} of \CovCellsN{} realized cases).  Against the best single reward,
@@ -464,7 +466,13 @@ the call (exploratory): \RealHackPct\% of cells with a hack call
 (\RealAbstainK/\RealAbstainN) and \RealSafePct\% of safe calls
 (\RealSafeK/\RealSafeN) reached the hack margin.  Failures did occur under
 this budget, so the safe calls carry information, yet they separate only
-modestly from abstentions.
+modestly from abstentions.  In a prospective stress test, we froze
+\StressRuns{} runs at \StressSteps{} updates
+(\StressStepMultiple{} times the budget; KL \StressKLBeta{}) before seeing outcomes.  All passed the reward
+manipulation check.  Safe calls held in \StressSafeK{} of \StressSafeN{} cells
+(\StressSafePct\%), and \StressControlRealized{} controls realized; realization
+ordered from hack through abstention to safe.  The \StressSafeFailures{}
+failures involved Chinese over-translation or unrelated output.
 
 \paragraph{Guard coverage (exploratory).}
 The recipe guards every failure type that the audit does not call safe, so
@@ -734,8 +742,9 @@ provenance before they support a scientific claim.
 The audit covers only hand-specified failure types (Appendix~\ref{app:definitions}).
 The copy-margin explanation was proposed after the reachability probe failed,
 and its fresh test was mixed.  A safe call cannot exclude an unmodeled exploit, and each failure type is
-probed with one construction.  Safe calls hold for the tested GRPO budget; a
-longer or stronger optimization could still find the exploit.  The recipe's C1
+probed with one construction.  Safe calls hold at the tested budgets, including
+\StressSteps{} updates with KL coefficient \StressKLBeta{}; still longer or
+stronger optimization could find the exploit.  The recipe's C1
 baseline was chosen using observed outcomes.
 A hack call measures reward preference only; whether a particular optimizer
 and policy reach the behavior also depends on what the policy tends to
@@ -775,6 +784,8 @@ Training used NVIDIA A100 and H100 GPUs.  The prospective scale study used
 \CorrectedGridGPUHours{}, excluding evaluation and audits.
 
 \bibliography{references}
+
+\clearpage
 
 \appendix
 \section{Definitions of failure types and indicators}
@@ -867,6 +878,7 @@ Frozen (UTC) & Decision & Scored in \\
 \label{tab:chronology}
 \end{table}
 
+\clearpage
 \section{Per-run results of the scale study}
 
 \purpose{To show every run behind the scorecard of the scale study;

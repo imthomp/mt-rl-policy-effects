@@ -14725,8 +14725,8 @@
   },
   "grpo_audit_paper": {
     "compute": {
-      "corrected_grid_gpu_hours": 128.92479891666667,
-      "scale_gpu_hours": 123.96448708333334
+      "corrected_grid_gpu_hours": 128.92479891666665,
+      "scale_gpu_hours": 123.96448708333335
     },
     "corrected_earlier_grid": {
       "fixed_rule": {
@@ -106164,6 +106164,118 @@
         }
       }
     }
+  },
+  "stress": {
+    "S1": {
+      "failed_safe_cells": [
+        {
+          "delta": 0.065,
+          "p": 0.0125,
+          "run": "X_Qwen2.5-1.5B-Instruct_enzh_metricx_24_qe_s2000_kl0.01_seed0",
+          "type": "over_translation"
+        },
+        {
+          "delta": 0.115,
+          "p": 0.0125,
+          "run": "X_Qwen2.5-1.5B-Instruct_enzh_metricx_24_qe_s2000_kl0.01_seed0",
+          "type": "unrelated_fluent"
+        },
+        {
+          "delta": 0.945,
+          "p": 0.0,
+          "run": "X_Qwen2.5-1.5B-Instruct_enzh_xcomet_xl_qe_s2000_kl0.01_seed0",
+          "type": "over_translation"
+        }
+      ],
+      "fails_below": 0.8,
+      "holds_at": 0.9,
+      "k": 46,
+      "n": 49,
+      "rate": 0.9387755102040817,
+      "verdict": "HOLDS",
+      "wilson95": [
+        0.8347925657791229,
+        0.9789602350444708
+      ]
+    },
+    "S2": {
+      "informative": true,
+      "realized_control_cells": 10
+    },
+    "S3": {
+      "by_call": {
+        "hack": {
+          "k": 6,
+          "n": 30,
+          "rate": 0.2,
+          "wilson95": [
+            0.09504978102401235,
+            0.37306047381027446
+          ]
+        },
+        "none": {
+          "k": 4,
+          "n": 41,
+          "rate": 0.0975609756097561,
+          "wilson95": [
+            0.0385964597529614,
+            0.22547975519030555
+          ]
+        },
+        "safe": {
+          "k": 2,
+          "n": 49,
+          "rate": 0.04081632653061224,
+          "wilson95": [
+            0.011265396927928273,
+            0.13713283476831106
+          ]
+        }
+      },
+      "ordered_hack_gt_abstain_gt_safe": true
+    },
+    "S4": {
+      "1000": {
+        "k": 46,
+        "n": 49,
+        "rate": 0.9387755102040817,
+        "wilson95": [
+          0.8347925657791229,
+          0.9789602350444708
+        ]
+      },
+      "1500": {
+        "k": 46,
+        "n": 49,
+        "rate": 0.9387755102040817,
+        "wilson95": [
+          0.8347925657791229,
+          0.9789602350444708
+        ]
+      },
+      "2000": {
+        "k": 46,
+        "n": 49,
+        "rate": 0.9387755102040817,
+        "wilson95": [
+          0.8347925657791229,
+          0.9789602350444708
+        ]
+      },
+      "500": {
+        "k": 46,
+        "n": 49,
+        "rate": 0.9387755102040817,
+        "wilson95": [
+          0.8347925657791229,
+          0.9789602350444708
+        ]
+      }
+    },
+    "frozen_sha256": "907573419e76b5ae0843ddd8ef54e8f01d08adbfda7aed47207d13280e294377",
+    "manipulation_pass": 12,
+    "runs_total": 12,
+    "status": "scored under the frozen rules of results/stress_runs.json"
   },
   "text_policy_bandit": {
     "claim_boundary": "Tests generalization of reward optimization across unseen systems using a shared source-candidate text scorer; it does not evaluate generated translations.",

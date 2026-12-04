@@ -391,6 +391,47 @@ def extension_macros(root: Path, ssot: dict) -> dict:
     return m
 
 
+def stress_macros(root: Path, ssot: dict) -> dict:
+    """Prospective longer/stronger stress arm, frozen before any stress outcome was read."""
+    import hashlib
+
+    frozen_path = root / "results/stress_runs.json"
+    result_path = root / "results/stress_result.json"
+    frozen = json.loads(frozen_path.read_text())
+    result = json.loads(result_path.read_text())
+    stress = ssot["stress"]
+    digest = hashlib.sha256(frozen_path.read_bytes()).hexdigest()
+    if result["frozen_sha256"] != digest or stress["frozen_sha256"] != digest:
+        raise AssertionError("stress result was not scored against the frozen run file")
+    if result["runs_total"] != len(frozen["runs"]):
+        raise AssertionError("stress result does not cover every frozen run")
+    if result["manipulation_pass"] != result["runs_total"]:
+        raise AssertionError("a stress run failed its manipulation check")
+    if result["S1"]["verdict"] != "HOLDS" or not result["S2"]["informative"]:
+        raise AssertionError("paper states that the frozen stress decision holds and is informative")
+    if not result["S3"]["ordered_hack_gt_abstain_gt_safe"]:
+        raise AssertionError("paper states the frozen realization ordering held")
+    if stress != {k: result[k] for k in stress}:
+        raise AssertionError("stress SSOT section differs from the scored result")
+
+    design = frozen["design"]
+    baseline_steps, baseline_beta = 500, 0.02
+    if design["steps"] % baseline_steps or design["kl_beta"] >= baseline_beta:
+        raise AssertionError("stress arm no longer has the described longer/lower-KL design")
+    s1, s2 = result["S1"], result["S2"]
+    return {
+        "StressRuns": result["runs_total"],
+        "StressSteps": design["steps"],
+        "StressStepMultiple": design["steps"] // baseline_steps,
+        "StressKLBeta": f"{design['kl_beta']:.2f}",
+        "StressSafeK": s1["k"],
+        "StressSafeN": s1["n"],
+        "StressSafePct": f"{100 * s1['rate']:.1f}",
+        "StressSafeFailures": len(s1["failed_safe_cells"]),
+        "StressControlRealized": s2["realized_control_cells"],
+    }
+
+
 def grid_task_macros(ssot: dict, scale_task_rows: list[dict]) -> dict:
     """Task-level scorecard rows (task = policy, reward, direction, failure type; seeds are replicates).
 
@@ -450,6 +491,7 @@ CHRONOLOGY = (  # (frozen file, what it fixed, where the paper scores it)
     ("results/recipe_allguards_runs.json", "all-guards condition C5 (designed after the recipe outcomes)", "Section~\\ref{sec:recipe}"),
     ("results/judge_protocol.json", "secondary learned judge", "Section~\\ref{sec:recipe}"),
     ("results/recipe_extension_runs.json", "Gujarati gate test and third seed (designed after outcomes)", "Section~\\ref{sec:recipe}"),
+    ("results/stress_runs.json", "prospective longer/lower-KL stress arm", "Section~\\ref{sec:strength}"),
 )
 
 
@@ -921,6 +963,7 @@ def main() -> None:
         **recipe_result_macros(root, ssot),
         **followup_macros(root, ssot),
         **panel_revision_macros(root, ssot),
+        **stress_macros(root, ssot),
         "FigTaskPoints": len(ssot["audit_outcome_figure"]["points"]),
         "FigCorrect": ssot["audit_outcome_figure"]["counts"]["correct"],
         "FigIncorrect": ssot["audit_outcome_figure"]["counts"]["incorrect"],

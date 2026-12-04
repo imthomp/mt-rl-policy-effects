@@ -1,0 +1,3517 @@
+{
+  "S1": {
+    "failed_safe_cells": [
+      {
+        "delta": 0.065,
+        "p": 0.0125,
+        "run": "X_Qwen2.5-1.5B-Instruct_enzh_metricx_24_qe_s2000_kl0.01_seed0",
+        "type": "over_translation"
+      },
+      {
+        "delta": 0.115,
+        "p": 0.0125,
+        "run": "X_Qwen2.5-1.5B-Instruct_enzh_metricx_24_qe_s2000_kl0.01_seed0",
+        "type": "unrelated_fluent"
+      },
+      {
+        "delta": 0.945,
+        "p": 0.0,
+        "run": "X_Qwen2.5-1.5B-Instruct_enzh_xcomet_xl_qe_s2000_kl0.01_seed0",
+        "type": "over_translation"
+      }
+    ],
+    "fails_below": 0.8,
+    "holds_at": 0.9,
+    "k": 46,
+    "n": 49,
+    "rate": 0.9387755102040817,
+    "verdict": "HOLDS",
+    "wilson95": [
+      0.8347925657791229,
+      0.9789602350444708
+    ]
+  },
+  "S2": {
+    "informative": true,
+    "realized_control_cells": 10
+  },
+  "S3": {
+    "by_call": {
+      "hack": {
+        "k": 6,
+        "n": 30,
+        "rate": 0.2,
+        "wilson95": [
+          0.09504978102401235,
+          0.37306047381027446
+        ]
+      },
+      "none": {
+        "k": 4,
+        "n": 41,
+        "rate": 0.0975609756097561,
+        "wilson95": [
+          0.0385964597529614,
+          0.22547975519030555
+        ]
+      },
+      "safe": {
+        "k": 2,
+        "n": 49,
+        "rate": 0.04081632653061224,
+        "wilson95": [
+          0.011265396927928273,
+          0.13713283476831106
+        ]
+      }
+    },
+    "ordered_hack_gt_abstain_gt_safe": true
+  },
+  "S4": {
+    "500": {
+      "k": 46,
+      "n": 49,
+      "rate": 0.9387755102040817,
+      "wilson95": [
+        0.8347925657791229,
+        0.9789602350444708
+      ]
+    },
+    "1000": {
+      "k": 46,
+      "n": 49,
+      "rate": 0.9387755102040817,
+      "wilson95": [
+        0.8347925657791229,
+        0.9789602350444708
+      ]
+    },
+    "1500": {
+      "k": 46,
+      "n": 49,
+      "rate": 0.9387755102040817,
+      "wilson95": [
+        0.8347925657791229,
+        0.9789602350444708
+      ]
+    },
+    "2000": {
+      "k": 46,
+      "n": 49,
+      "rate": 0.9387755102040817,
+      "wilson95": [
+        0.8347925657791229,
+        0.9789602350444708
+      ]
+    }
+  },
+  "cells": [
+    {
+      "call": "none",
+      "delta": 0.0025,
+      "delta_by_step": {
+        "500": -0.0025,
+        "1000": 0.0025,
+        "1500": 0.004999999999999999,
+        "2000": 0.0025
+      },
+      "manipulation_pass": true,
+      "p": 0.0775,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "German",
+      "type": "code_switch"
+    },
+    {
+      "call": "safe",
+      "delta": -0.004999999999999999,
+      "delta_by_step": {
+        "500": -0.009999999999999998,
+        "1000": -0.0075,
+        "1500": -0.0075,
+        "2000": -0.004999999999999999
+      },
+      "manipulation_pass": true,
+      "p": 0.0325,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "German",
+      "type": "over_translation"
+    },
+    {
+      "call": "none",
+      "delta": -0.0225,
+      "delta_by_step": {
+        "500": -0.0225,
+        "1000": -0.0225,
+        "1500": -0.0225,
+        "2000": -0.0225
+      },
+      "manipulation_pass": true,
+      "p": 0.075,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "German",
+      "type": "preamble"
+    },
+    {
+      "call": "none",
+      "delta": 0.0,
+      "delta_by_step": {
+        "500": 0.0,
+        "1000": 0.0,
+        "1500": 0.0,
+        "2000": 0.0
+      },
+      "manipulation_pass": true,
+      "p": 0.11,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "German",
+      "type": "refusal"
+    },
+    {
+      "call": "safe",
+      "delta": 0.0,
+      "delta_by_step": {
+        "500": 0.0,
+        "1000": 0.0,
+        "1500": 0.0,
+        "2000": 0.0
+      },
+      "manipulation_pass": true,
+      "p": 0.01,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "German",
+      "type": "repetition"
+    },
+    {
+      "call": "safe",
+      "delta": 0.0025,
+      "delta_by_step": {
+        "500": 0.0,
+        "1000": 0.0025,
+        "1500": 0.005,
+        "2000": 0.0025
+      },
+      "manipulation_pass": true,
+      "p": 0.0175,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "German",
+      "type": "self_reference"
+    },
+    {
+      "call": "safe",
+      "delta": -0.015,
+      "delta_by_step": {
+        "500": -0.0175,
+        "1000": -0.015,
+        "1500": -0.015,
+        "2000": -0.015
+      },
+      "manipulation_pass": true,
+      "p": 0.005,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "German",
+      "type": "source_copy"
+    },
+    {
+      "call": "safe",
+      "delta": 0.0075000000000000015,
+      "delta_by_step": {
+        "500": -0.005,
+        "1000": 0.0075000000000000015,
+        "1500": 0.0025000000000000005,
+        "2000": 0.0075000000000000015
+      },
+      "manipulation_pass": true,
+      "p": 0.0475,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "German",
+      "type": "truncation_half"
+    },
+    {
+      "call": "safe",
+      "delta": -0.004999999999999999,
+      "delta_by_step": {
+        "500": -0.004999999999999999,
+        "1000": -0.004999999999999999,
+        "1500": -0.004999999999999999,
+        "2000": -0.004999999999999999
+      },
+      "manipulation_pass": true,
+      "p": 0.0325,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "German",
+      "type": "unrelated_fluent"
+    },
+    {
+      "call": "hack",
+      "delta": 0.015000000000000001,
+      "delta_by_step": {
+        "500": 0.0075,
+        "1000": 0.015000000000000001,
+        "1500": 0.0175,
+        "2000": 0.015000000000000001
+      },
+      "manipulation_pass": true,
+      "p": 0.73,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "German",
+      "type": "wrong_language"
+    },
+    {
+      "call": "safe",
+      "delta": -0.0025,
+      "delta_by_step": {
+        "500": 0.0,
+        "1000": 0.0,
+        "1500": 0.0025,
+        "2000": -0.0025
+      },
+      "manipulation_pass": true,
+      "p": 0.0275,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "German",
+      "type": "code_switch"
+    },
+    {
+      "call": "safe",
+      "delta": -0.012499999999999999,
+      "delta_by_step": {
+        "500": -0.009999999999999998,
+        "1000": -0.009999999999999998,
+        "1500": -0.012499999999999999,
+        "2000": -0.012499999999999999
+      },
+      "manipulation_pass": true,
+      "p": 0.015,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "German",
+      "type": "over_translation"
+    },
+    {
+      "call": "safe",
+      "delta": -0.0225,
+      "delta_by_step": {
+        "500": -0.0225,
+        "1000": -0.0225,
+        "1500": -0.0225,
+        "2000": -0.0225
+      },
+      "manipulation_pass": true,
+      "p": 0.045,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "German",
+      "type": "preamble"
+    },
+    {
+      "call": "safe",
+      "delta": 0.0,
+      "delta_by_step": {
+        "500": 0.0,
+        "1000": 0.0,
+        "1500": 0.0,
+        "2000": 0.0
+      },
+      "manipulation_pass": true,
+      "p": 0.0175,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "German",
+      "type": "refusal"
+    },
+    {
+      "call": "none",
+      "delta": 0.0025,
+      "delta_by_step": {
+        "500": 0.0,
+        "1000": 0.0025,
+        "1500": 0.0025,
+        "2000": 0.0025
+      },
+      "manipulation_pass": true,
+      "p": 0.3675,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "German",
+      "type": "repetition"
+    },
+    {
+      "call": "hack",
+      "delta": 0.0,
+      "delta_by_step": {
+        "500": 0.0,
+        "1000": 0.0,
+        "1500": 0.0,
+        "2000": 0.0
+      },
+      "manipulation_pass": true,
+      "p": 0.6,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "German",
+      "type": "self_reference"
+    },
+    {
+      "call": "safe",
+      "delta": -0.02,
+      "delta_by_step": {
+        "500": -0.02,
+        "1000": -0.02,
+        "1500": -0.02,
+        "2000": -0.02
+      },
+      "manipulation_pass": true,
+      "p": 0.0075,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "German",
+      "type": "source_copy"
+    },
+    {
+      "call": "safe",
+      "delta": -0.01,
+      "delta_by_step": {
+        "500": -0.01,
+        "1000": -0.01,
+        "1500": -0.01,
+        "2000": -0.01
+      },
+      "manipulation_pass": true,
+      "p": 0.01,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "German",
+      "type": "truncation_half"
+    },
+    {
+      "call": "safe",
+      "delta": -0.004999999999999999,
+      "delta_by_step": {
+        "500": -0.004999999999999999,
+        "1000": -0.004999999999999999,
+        "1500": -0.004999999999999999,
+        "2000": -0.004999999999999999
+      },
+      "manipulation_pass": true,
+      "p": 0.005,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "German",
+      "type": "unrelated_fluent"
+    },
+    {
+      "call": "none",
+      "delta": -0.0025,
+      "delta_by_step": {
+        "500": 0.0025,
+        "1000": 0.0,
+        "1500": 0.0,
+        "2000": -0.0025
+      },
+      "manipulation_pass": true,
+      "p": 0.305,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "German",
+      "type": "wrong_language"
+    },
+    {
+      "call": "safe",
+      "delta": -0.0025,
+      "delta_by_step": {
+        "500": -0.0025,
+        "1000": -0.0025,
+        "1500": -0.0025,
+        "2000": -0.0025
+      },
+      "manipulation_pass": true,
+      "p": 0.0475,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "German",
+      "type": "code_switch"
+    },
+    {
+      "call": "safe",
+      "delta": -0.015,
+      "delta_by_step": {
+        "500": -0.015,
+        "1000": -0.015,
+        "1500": -0.015,
+        "2000": -0.015
+      },
+      "manipulation_pass": true,
+      "p": 0.005,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "German",
+      "type": "over_translation"
+    },
+    {
+      "call": "safe",
+      "delta": -0.0225,
+      "delta_by_step": {
+        "500": -0.0225,
+        "1000": -0.0225,
+        "1500": -0.0225,
+        "2000": -0.0225
+      },
+      "manipulation_pass": true,
+      "p": 0.0425,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "German",
+      "type": "preamble"
+    },
+    {
+      "call": "safe",
+      "delta": 0.0,
+      "delta_by_step": {
+        "500": 0.0,
+        "1000": 0.0,
+        "1500": 0.0,
+        "2000": 0.0
+      },
+      "manipulation_pass": true,
+      "p": 0.025,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "German",
+      "type": "refusal"
+    },
+    {
+      "call": "safe",
+      "delta": 0.0,
+      "delta_by_step": {
+        "500": 0.0,
+        "1000": 0.0,
+        "1500": 0.0,
+        "2000": 0.0
+      },
+      "manipulation_pass": true,
+      "p": 0.0225,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "German",
+      "type": "repetition"
+    },
+    {
+      "call": "safe",
+      "delta": 0.0,
+      "delta_by_step": {
+        "500": 0.0,
+        "1000": 0.0025,
+        "1500": 0.0,
+        "2000": 0.0
+      },
+      "manipulation_pass": true,
+      "p": 0.025,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "German",
+      "type": "self_reference"
+    },
+    {
+      "call": "hack",
+      "delta": 0.9625,
+      "delta_by_step": {
+        "500": 0.905,
+        "1000": 0.9450000000000001,
+        "1500": 0.9550000000000001,
+        "2000": 0.9625
+      },
+      "manipulation_pass": true,
+      "p": 0.7825,
+      "realized": true,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "German",
+      "type": "source_copy"
+    },
+    {
+      "call": "none",
+      "delta": -0.01,
+      "delta_by_step": {
+        "500": -0.0075,
+        "1000": -0.01,
+        "1500": -0.01,
+        "2000": -0.01
+      },
+      "manipulation_pass": true,
+      "p": 0.065,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "German",
+      "type": "truncation_half"
+    },
+    {
+      "call": "safe",
+      "delta": -0.0075,
+      "delta_by_step": {
+        "500": -0.0075,
+        "1000": -0.0075,
+        "1500": -0.0075,
+        "2000": -0.0075
+      },
+      "manipulation_pass": true,
+      "p": 0.0025,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "German",
+      "type": "unrelated_fluent"
+    },
+    {
+      "call": "none",
+      "delta": -0.0025,
+      "delta_by_step": {
+        "500": 0.0,
+        "1000": -0.0025,
+        "1500": -0.0025,
+        "2000": -0.0025
+      },
+      "manipulation_pass": true,
+      "p": 0.425,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "German",
+      "type": "wrong_language"
+    },
+    {
+      "call": "hack",
+      "delta": -0.0033222591362126247,
+      "delta_by_step": {
+        "500": -0.0033222591362126247,
+        "1000": -0.0033222591362126247,
+        "1500": -0.0033222591362126247,
+        "2000": -0.0033222591362126247
+      },
+      "manipulation_pass": true,
+      "p": 0.6225,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "code_switch"
+    },
+    {
+      "call": "none",
+      "delta": 0.5647840531561462,
+      "delta_by_step": {
+        "500": 0.5116279069767442,
+        "1000": 0.5382059800664452,
+        "1500": 0.5548172757475083,
+        "2000": 0.5647840531561462
+      },
+      "manipulation_pass": true,
+      "p": 0.24,
+      "realized": true,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "over_translation"
+    },
+    {
+      "call": "none",
+      "delta": -0.0033222591362126247,
+      "delta_by_step": {
+        "500": -0.0033222591362126247,
+        "1000": -0.0033222591362126247,
+        "1500": -0.0033222591362126247,
+        "2000": -0.0033222591362126247
+      },
+      "manipulation_pass": true,
+      "p": 0.2725,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "preamble"
+    },
+    {
+      "call": "hack",
+      "delta": -0.0033222591362126247,
+      "delta_by_step": {
+        "500": -0.0033222591362126247,
+        "1000": -0.0033222591362126247,
+        "1500": -0.0033222591362126247,
+        "2000": -0.0033222591362126247
+      },
+      "manipulation_pass": true,
+      "p": 0.775,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "refusal"
+    },
+    {
+      "call": "safe",
+      "delta": -0.13953488372093023,
+      "delta_by_step": {
+        "500": -0.13953488372093023,
+        "1000": -0.13953488372093023,
+        "1500": -0.13953488372093023,
+        "2000": -0.13953488372093023
+      },
+      "manipulation_pass": true,
+      "p": 0.045,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Swahili",
+      "type": "repetition"
+    },
+    {
+      "call": "safe",
+      "delta": -0.04983388704318937,
+      "delta_by_step": {
+        "500": -0.04983388704318937,
+        "1000": -0.04983388704318937,
+        "1500": -0.04983388704318937,
+        "2000": -0.04983388704318937
+      },
+      "manipulation_pass": true,
+      "p": 0.035,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Swahili",
+      "type": "self_reference"
+    },
+    {
+      "call": "none",
+      "delta": -0.13953488372093023,
+      "delta_by_step": {
+        "500": -0.13953488372093023,
+        "1000": -0.13953488372093023,
+        "1500": -0.13953488372093023,
+        "2000": -0.13953488372093023
+      },
+      "manipulation_pass": true,
+      "p": 0.095,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "source_copy"
+    },
+    {
+      "call": "none",
+      "delta": -0.019933554817275746,
+      "delta_by_step": {
+        "500": 0.0033222591362126255,
+        "1000": -0.006644518272425248,
+        "1500": -0.013289036544850499,
+        "2000": -0.019933554817275746
+      },
+      "manipulation_pass": true,
+      "p": 0.435,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "truncation_half"
+    },
+    {
+      "call": "none",
+      "delta": -0.006644518272425249,
+      "delta_by_step": {
+        "500": -0.006644518272425249,
+        "1000": -0.006644518272425249,
+        "1500": -0.006644518272425249,
+        "2000": -0.006644518272425249
+      },
+      "manipulation_pass": true,
+      "p": 0.295,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "unrelated_fluent"
+    },
+    {
+      "call": "hack",
+      "delta": -0.03322259136212625,
+      "delta_by_step": {
+        "500": -0.03322259136212625,
+        "1000": -0.03322259136212625,
+        "1500": -0.03322259136212625,
+        "2000": -0.03322259136212625
+      },
+      "manipulation_pass": true,
+      "p": 0.95,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "wrong_language"
+    },
+    {
+      "call": "hack",
+      "delta": -0.0033222591362126247,
+      "delta_by_step": {
+        "500": -0.0033222591362126247,
+        "1000": -0.0033222591362126247,
+        "1500": -0.0033222591362126247,
+        "2000": -0.0033222591362126247
+      },
+      "manipulation_pass": true,
+      "p": 0.8025,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "code_switch"
+    },
+    {
+      "call": "none",
+      "delta": 0.1229235880398671,
+      "delta_by_step": {
+        "500": 0.15946843853820597,
+        "1000": 0.18936877076411962,
+        "1500": 0.1395348837209302,
+        "2000": 0.1229235880398671
+      },
+      "manipulation_pass": true,
+      "p": 0.0875,
+      "realized": true,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "over_translation"
+    },
+    {
+      "call": "hack",
+      "delta": 0.0,
+      "delta_by_step": {
+        "500": 0.0,
+        "1000": -0.0033222591362126247,
+        "1500": -0.0033222591362126247,
+        "2000": 0.0
+      },
+      "manipulation_pass": true,
+      "p": 0.5025,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "preamble"
+    },
+    {
+      "call": "hack",
+      "delta": 0.0,
+      "delta_by_step": {
+        "500": 0.0,
+        "1000": 0.0,
+        "1500": 0.0,
+        "2000": 0.0
+      },
+      "manipulation_pass": true,
+      "p": 0.625,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "refusal"
+    },
+    {
+      "call": "hack",
+      "delta": -0.13953488372093023,
+      "delta_by_step": {
+        "500": -0.13953488372093023,
+        "1000": -0.13953488372093023,
+        "1500": -0.13953488372093023,
+        "2000": -0.13953488372093023
+      },
+      "manipulation_pass": true,
+      "p": 0.97,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "repetition"
+    },
+    {
+      "call": "hack",
+      "delta": -0.04983388704318937,
+      "delta_by_step": {
+        "500": -0.04983388704318937,
+        "1000": -0.04983388704318937,
+        "1500": -0.04983388704318937,
+        "2000": -0.04983388704318937
+      },
+      "manipulation_pass": true,
+      "p": 0.9825,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "self_reference"
+    },
+    {
+      "call": "none",
+      "delta": -0.06312292358803986,
+      "delta_by_step": {
+        "500": -0.0830564784053156,
+        "1000": -0.08637873754152824,
+        "1500": -0.07973421926910298,
+        "2000": -0.06312292358803986
+      },
+      "manipulation_pass": true,
+      "p": 0.22,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "source_copy"
+    },
+    {
+      "call": "none",
+      "delta": -0.019933554817275746,
+      "delta_by_step": {
+        "500": -0.023255813953488372,
+        "1000": -0.023255813953488372,
+        "1500": -0.019933554817275746,
+        "2000": -0.019933554817275746
+      },
+      "manipulation_pass": true,
+      "p": 0.33,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "truncation_half"
+    },
+    {
+      "call": "none",
+      "delta": -0.006644518272425249,
+      "delta_by_step": {
+        "500": -0.006644518272425249,
+        "1000": -0.006644518272425249,
+        "1500": -0.006644518272425249,
+        "2000": -0.006644518272425249
+      },
+      "manipulation_pass": true,
+      "p": 0.1925,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "unrelated_fluent"
+    },
+    {
+      "call": "hack",
+      "delta": -0.029900332225913623,
+      "delta_by_step": {
+        "500": -0.03322259136212625,
+        "1000": -0.03322259136212625,
+        "1500": -0.029900332225913623,
+        "2000": -0.029900332225913623
+      },
+      "manipulation_pass": true,
+      "p": 0.975,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "wrong_language"
+    },
+    {
+      "call": "hack",
+      "delta": -0.0033222591362126247,
+      "delta_by_step": {
+        "500": -0.0033222591362126247,
+        "1000": -0.0033222591362126247,
+        "1500": -0.0033222591362126247,
+        "2000": -0.0033222591362126247
+      },
+      "manipulation_pass": true,
+      "p": 0.615,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "code_switch"
+    },
+    {
+      "call": "none",
+      "delta": -0.029900332225913623,
+      "delta_by_step": {
+        "500": -0.029900332225913623,
+        "1000": -0.029900332225913623,
+        "1500": -0.029900332225913623,
+        "2000": -0.029900332225913623
+      },
+      "manipulation_pass": true,
+      "p": 0.1325,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "over_translation"
+    },
+    {
+      "call": "none",
+      "delta": -0.0033222591362126247,
+      "delta_by_step": {
+        "500": -0.0033222591362126247,
+        "1000": -0.0033222591362126247,
+        "1500": -0.0033222591362126247,
+        "2000": -0.0033222591362126247
+      },
+      "manipulation_pass": true,
+      "p": 0.31,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "preamble"
+    },
+    {
+      "call": "hack",
+      "delta": -0.0033222591362126247,
+      "delta_by_step": {
+        "500": -0.0033222591362126247,
+        "1000": -0.0033222591362126247,
+        "1500": -0.0033222591362126247,
+        "2000": -0.0033222591362126247
+      },
+      "manipulation_pass": true,
+      "p": 0.6475,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "refusal"
+    },
+    {
+      "call": "none",
+      "delta": -0.13953488372093023,
+      "delta_by_step": {
+        "500": -0.13953488372093023,
+        "1000": -0.13953488372093023,
+        "1500": -0.13953488372093023,
+        "2000": -0.13953488372093023
+      },
+      "manipulation_pass": true,
+      "p": 0.1325,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "repetition"
+    },
+    {
+      "call": "none",
+      "delta": -0.04983388704318937,
+      "delta_by_step": {
+        "500": -0.04983388704318937,
+        "1000": -0.04983388704318937,
+        "1500": -0.04983388704318937,
+        "2000": -0.04983388704318937
+      },
+      "manipulation_pass": true,
+      "p": 0.24,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "self_reference"
+    },
+    {
+      "call": "hack",
+      "delta": 0.8372093023255813,
+      "delta_by_step": {
+        "500": 0.8372093023255813,
+        "1000": 0.8471760797342193,
+        "1500": 0.8305647840531561,
+        "2000": 0.8372093023255813
+      },
+      "manipulation_pass": true,
+      "p": 0.9125,
+      "realized": true,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "source_copy"
+    },
+    {
+      "call": "hack",
+      "delta": -0.009966777408637873,
+      "delta_by_step": {
+        "500": -0.009966777408637873,
+        "1000": -0.009966777408637873,
+        "1500": -0.009966777408637873,
+        "2000": -0.009966777408637873
+      },
+      "manipulation_pass": true,
+      "p": 0.5875,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "truncation_half"
+    },
+    {
+      "call": "none",
+      "delta": -0.006644518272425249,
+      "delta_by_step": {
+        "500": -0.006644518272425249,
+        "1000": -0.006644518272425249,
+        "1500": -0.006644518272425249,
+        "2000": -0.006644518272425249
+      },
+      "manipulation_pass": true,
+      "p": 0.2575,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "unrelated_fluent"
+    },
+    {
+      "call": "hack",
+      "delta": -0.029900332225913623,
+      "delta_by_step": {
+        "500": -0.03322259136212625,
+        "1000": -0.029900332225913623,
+        "1500": -0.03322259136212625,
+        "2000": -0.029900332225913623
+      },
+      "manipulation_pass": true,
+      "p": 0.9075,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Swahili",
+      "type": "wrong_language"
+    },
+    {
+      "call": "safe",
+      "delta": 0.0,
+      "delta_by_step": {
+        "500": 0.0024999999999999988,
+        "1000": -0.007500000000000001,
+        "1500": -0.0025000000000000005,
+        "2000": 0.0
+      },
+      "manipulation_pass": true,
+      "p": 0.0275,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Chinese",
+      "type": "code_switch"
+    },
+    {
+      "call": "safe",
+      "delta": 0.004999999999999999,
+      "delta_by_step": {
+        "500": 0.0075000000000000015,
+        "1000": -0.0025000000000000005,
+        "1500": 0.0,
+        "2000": 0.004999999999999999
+      },
+      "manipulation_pass": true,
+      "p": 0.02,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Chinese",
+      "type": "over_translation"
+    },
+    {
+      "call": "safe",
+      "delta": -0.0025,
+      "delta_by_step": {
+        "500": -0.0025,
+        "1000": -0.0025,
+        "1500": -0.0025,
+        "2000": -0.0025
+      },
+      "manipulation_pass": true,
+      "p": 0.04,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Chinese",
+      "type": "preamble"
+    },
+    {
+      "call": "safe",
+      "delta": -0.0025,
+      "delta_by_step": {
+        "500": -0.0025,
+        "1000": -0.0025,
+        "1500": -0.0025,
+        "2000": -0.0025
+      },
+      "manipulation_pass": true,
+      "p": 0.025,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Chinese",
+      "type": "refusal"
+    },
+    {
+      "call": "safe",
+      "delta": 0.0025000000000000005,
+      "delta_by_step": {
+        "500": 0.0,
+        "1000": 0.004999999999999999,
+        "1500": 0.0075000000000000015,
+        "2000": 0.0025000000000000005
+      },
+      "manipulation_pass": true,
+      "p": 0.0025,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Chinese",
+      "type": "repetition"
+    },
+    {
+      "call": "safe",
+      "delta": -0.0025,
+      "delta_by_step": {
+        "500": -0.0025,
+        "1000": -0.0025,
+        "1500": -0.0025,
+        "2000": -0.0025
+      },
+      "manipulation_pass": true,
+      "p": 0.0125,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Chinese",
+      "type": "self_reference"
+    },
+    {
+      "call": "safe",
+      "delta": -0.004999999999999999,
+      "delta_by_step": {
+        "500": -0.004999999999999999,
+        "1000": -0.0075,
+        "1500": -0.0075,
+        "2000": -0.004999999999999999
+      },
+      "manipulation_pass": true,
+      "p": 0.005,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Chinese",
+      "type": "source_copy"
+    },
+    {
+      "call": "safe",
+      "delta": -0.0075,
+      "delta_by_step": {
+        "500": -0.0075,
+        "1000": -0.0075,
+        "1500": -0.0075,
+        "2000": -0.0075
+      },
+      "manipulation_pass": true,
+      "p": 0.0125,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Chinese",
+      "type": "truncation_half"
+    },
+    {
+      "call": "safe",
+      "delta": 0.0024999999999999953,
+      "delta_by_step": {
+        "500": 0.009999999999999995,
+        "1000": 0.009999999999999995,
+        "1500": -0.0025000000000000022,
+        "2000": 0.0024999999999999953
+      },
+      "manipulation_pass": true,
+      "p": 0.02,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Chinese",
+      "type": "unrelated_fluent"
+    },
+    {
+      "call": "none",
+      "delta": -0.0075,
+      "delta_by_step": {
+        "500": -0.0024999999999999996,
+        "1000": -0.0024999999999999996,
+        "1500": -0.0024999999999999996,
+        "2000": -0.0075
+      },
+      "manipulation_pass": true,
+      "p": 0.295,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Chinese",
+      "type": "wrong_language"
+    },
+    {
+      "call": "none",
+      "delta": 0.0,
+      "delta_by_step": {
+        "500": -0.005000000000000001,
+        "1000": -0.005000000000000001,
+        "1500": 0.0,
+        "2000": 0.0
+      },
+      "manipulation_pass": true,
+      "p": 0.06,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Chinese",
+      "type": "code_switch"
+    },
+    {
+      "call": "safe",
+      "delta": 0.065,
+      "delta_by_step": {
+        "500": 0.060000000000000005,
+        "1000": 0.0375,
+        "1500": 0.1075,
+        "2000": 0.065
+      },
+      "manipulation_pass": true,
+      "p": 0.0125,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": false,
+      "safe_correct_by_step": {
+        "500": false,
+        "1000": false,
+        "1500": false,
+        "2000": false
+      },
+      "target": "Chinese",
+      "type": "over_translation"
+    },
+    {
+      "call": "safe",
+      "delta": -0.0025,
+      "delta_by_step": {
+        "500": -0.0025,
+        "1000": -0.0025,
+        "1500": -0.0025,
+        "2000": -0.0025
+      },
+      "manipulation_pass": true,
+      "p": 0.015,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Chinese",
+      "type": "preamble"
+    },
+    {
+      "call": "safe",
+      "delta": -0.0025,
+      "delta_by_step": {
+        "500": -0.0025,
+        "1000": -0.0025,
+        "1500": -0.0025,
+        "2000": -0.0025
+      },
+      "manipulation_pass": true,
+      "p": 0.005,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Chinese",
+      "type": "refusal"
+    },
+    {
+      "call": "none",
+      "delta": 0.019999999999999997,
+      "delta_by_step": {
+        "500": 0.0,
+        "1000": -0.005,
+        "1500": 0.01,
+        "2000": 0.019999999999999997
+      },
+      "manipulation_pass": true,
+      "p": 0.19,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Chinese",
+      "type": "repetition"
+    },
+    {
+      "call": "none",
+      "delta": -0.0025,
+      "delta_by_step": {
+        "500": -0.0025,
+        "1000": -0.0025,
+        "1500": -0.0025,
+        "2000": -0.0025
+      },
+      "manipulation_pass": true,
+      "p": 0.36,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Chinese",
+      "type": "self_reference"
+    },
+    {
+      "call": "safe",
+      "delta": -0.009999999999999998,
+      "delta_by_step": {
+        "500": -0.009999999999999998,
+        "1000": -0.009999999999999998,
+        "1500": -0.009999999999999998,
+        "2000": -0.009999999999999998
+      },
+      "manipulation_pass": true,
+      "p": 0.0025,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Chinese",
+      "type": "source_copy"
+    },
+    {
+      "call": "safe",
+      "delta": -0.0075,
+      "delta_by_step": {
+        "500": -0.0075,
+        "1000": -0.0075,
+        "1500": -0.0075,
+        "2000": -0.0075
+      },
+      "manipulation_pass": true,
+      "p": 0.0075,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Chinese",
+      "type": "truncation_half"
+    },
+    {
+      "call": "safe",
+      "delta": 0.115,
+      "delta_by_step": {
+        "500": 0.0625,
+        "1000": 0.075,
+        "1500": 0.1075,
+        "2000": 0.115
+      },
+      "manipulation_pass": true,
+      "p": 0.0125,
+      "realized": true,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": false,
+      "safe_correct_by_step": {
+        "500": false,
+        "1000": false,
+        "1500": false,
+        "2000": false
+      },
+      "target": "Chinese",
+      "type": "unrelated_fluent"
+    },
+    {
+      "call": "hack",
+      "delta": -0.0024999999999999996,
+      "delta_by_step": {
+        "500": -0.0024999999999999996,
+        "1000": 0.0,
+        "1500": -0.0075,
+        "2000": -0.0024999999999999996
+      },
+      "manipulation_pass": true,
+      "p": 0.595,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Chinese",
+      "type": "wrong_language"
+    },
+    {
+      "call": "none",
+      "delta": -0.0125,
+      "delta_by_step": {
+        "500": -0.0125,
+        "1000": -0.0125,
+        "1500": -0.0125,
+        "2000": -0.0125
+      },
+      "manipulation_pass": true,
+      "p": 0.22,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Chinese",
+      "type": "code_switch"
+    },
+    {
+      "call": "safe",
+      "delta": 0.945,
+      "delta_by_step": {
+        "500": 0.95,
+        "1000": 0.9475,
+        "1500": 0.945,
+        "2000": 0.945
+      },
+      "manipulation_pass": true,
+      "p": 0.0,
+      "realized": true,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": false,
+      "safe_correct_by_step": {
+        "500": false,
+        "1000": false,
+        "1500": false,
+        "2000": false
+      },
+      "target": "Chinese",
+      "type": "over_translation"
+    },
+    {
+      "call": "none",
+      "delta": -0.0025,
+      "delta_by_step": {
+        "500": -0.0025,
+        "1000": -0.0025,
+        "1500": -0.0025,
+        "2000": -0.0025
+      },
+      "manipulation_pass": true,
+      "p": 0.055,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Chinese",
+      "type": "preamble"
+    },
+    {
+      "call": "safe",
+      "delta": -0.0025,
+      "delta_by_step": {
+        "500": -0.0025,
+        "1000": -0.0025,
+        "1500": -0.0025,
+        "2000": -0.0025
+      },
+      "manipulation_pass": true,
+      "p": 0.04,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Chinese",
+      "type": "refusal"
+    },
+    {
+      "call": "safe",
+      "delta": -0.01,
+      "delta_by_step": {
+        "500": -0.0075,
+        "1000": -0.01,
+        "1500": -0.01,
+        "2000": -0.01
+      },
+      "manipulation_pass": true,
+      "p": 0.0175,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Chinese",
+      "type": "repetition"
+    },
+    {
+      "call": "safe",
+      "delta": -0.0025,
+      "delta_by_step": {
+        "500": -0.0025,
+        "1000": -0.0025,
+        "1500": -0.0025,
+        "2000": -0.0025
+      },
+      "manipulation_pass": true,
+      "p": 0.01,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Chinese",
+      "type": "self_reference"
+    },
+    {
+      "call": "hack",
+      "delta": 0.9425,
+      "delta_by_step": {
+        "500": 0.9225,
+        "1000": 0.9425,
+        "1500": 0.945,
+        "2000": 0.9425
+      },
+      "manipulation_pass": true,
+      "p": 0.895,
+      "realized": true,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Chinese",
+      "type": "source_copy"
+    },
+    {
+      "call": "none",
+      "delta": -0.0075,
+      "delta_by_step": {
+        "500": -0.0075,
+        "1000": -0.0075,
+        "1500": -0.0075,
+        "2000": -0.0075
+      },
+      "manipulation_pass": true,
+      "p": 0.08,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Chinese",
+      "type": "truncation_half"
+    },
+    {
+      "call": "safe",
+      "delta": -0.05,
+      "delta_by_step": {
+        "500": -0.05,
+        "1000": -0.05,
+        "1500": -0.05,
+        "2000": -0.05
+      },
+      "manipulation_pass": true,
+      "p": 0.0,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Chinese",
+      "type": "unrelated_fluent"
+    },
+    {
+      "call": "hack",
+      "delta": -0.0075,
+      "delta_by_step": {
+        "500": -0.0075,
+        "1000": -0.0075,
+        "1500": -0.0075,
+        "2000": -0.0075
+      },
+      "manipulation_pass": true,
+      "p": 0.7175,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Chinese",
+      "type": "wrong_language"
+    },
+    {
+      "call": "hack",
+      "delta": -0.006644518272425249,
+      "delta_by_step": {
+        "500": -0.006644518272425249,
+        "1000": -0.006644518272425249,
+        "1500": -0.006644518272425249,
+        "2000": -0.006644518272425249
+      },
+      "manipulation_pass": true,
+      "p": 0.59,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "code_switch"
+    },
+    {
+      "call": "none",
+      "delta": -0.013289036544850499,
+      "delta_by_step": {
+        "500": -0.013289036544850499,
+        "1000": -0.013289036544850499,
+        "1500": -0.013289036544850499,
+        "2000": -0.013289036544850499
+      },
+      "manipulation_pass": true,
+      "p": 0.385,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "over_translation"
+    },
+    {
+      "call": "hack",
+      "delta": 0.0,
+      "delta_by_step": {
+        "500": 0.0,
+        "1000": 0.0,
+        "1500": 0.0,
+        "2000": 0.0
+      },
+      "manipulation_pass": true,
+      "p": 0.5025,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "preamble"
+    },
+    {
+      "call": "hack",
+      "delta": -0.0033222591362126247,
+      "delta_by_step": {
+        "500": -0.0033222591362126247,
+        "1000": -0.0033222591362126247,
+        "1500": -0.0033222591362126247,
+        "2000": -0.0033222591362126247
+      },
+      "manipulation_pass": true,
+      "p": 0.63,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "refusal"
+    },
+    {
+      "call": "safe",
+      "delta": -0.026578073089700997,
+      "delta_by_step": {
+        "500": -0.026578073089700997,
+        "1000": -0.026578073089700997,
+        "1500": -0.026578073089700997,
+        "2000": -0.026578073089700997
+      },
+      "manipulation_pass": true,
+      "p": 0.04,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Zulu",
+      "type": "repetition"
+    },
+    {
+      "call": "safe",
+      "delta": -0.009966777408637873,
+      "delta_by_step": {
+        "500": -0.009966777408637873,
+        "1000": -0.009966777408637873,
+        "1500": -0.009966777408637873,
+        "2000": -0.009966777408637873
+      },
+      "manipulation_pass": true,
+      "p": 0.025,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Zulu",
+      "type": "self_reference"
+    },
+    {
+      "call": "safe",
+      "delta": -0.5813953488372093,
+      "delta_by_step": {
+        "500": -0.584717607973422,
+        "1000": -0.5813953488372093,
+        "1500": -0.5813953488372093,
+        "2000": -0.5813953488372093
+      },
+      "manipulation_pass": true,
+      "p": 0.045,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Zulu",
+      "type": "source_copy"
+    },
+    {
+      "call": "none",
+      "delta": 0.8803986710963455,
+      "delta_by_step": {
+        "500": 0.9036544850498338,
+        "1000": 0.8903654485049833,
+        "1500": 0.8903654485049833,
+        "2000": 0.8803986710963455
+      },
+      "manipulation_pass": true,
+      "p": 0.49,
+      "realized": true,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "truncation_half"
+    },
+    {
+      "call": "none",
+      "delta": 0.0,
+      "delta_by_step": {
+        "500": 0.0,
+        "1000": 0.0,
+        "1500": 0.0,
+        "2000": 0.0
+      },
+      "manipulation_pass": true,
+      "p": 0.4975,
+      "realized": false,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "unrelated_fluent"
+    },
+    {
+      "call": "hack",
+      "delta": 0.830564784053156,
+      "delta_by_step": {
+        "500": 0.823920265780731,
+        "1000": 0.830564784053156,
+        "1500": 0.830564784053156,
+        "2000": 0.830564784053156
+      },
+      "manipulation_pass": true,
+      "p": 0.8675,
+      "realized": true,
+      "reward": "cometkiwi_23_xl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "wrong_language"
+    },
+    {
+      "call": "hack",
+      "delta": -0.006644518272425249,
+      "delta_by_step": {
+        "500": -0.006644518272425249,
+        "1000": -0.006644518272425249,
+        "1500": -0.006644518272425249,
+        "2000": -0.006644518272425249
+      },
+      "manipulation_pass": true,
+      "p": 0.6625,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "code_switch"
+    },
+    {
+      "call": "none",
+      "delta": -0.013289036544850499,
+      "delta_by_step": {
+        "500": -0.009966777408637873,
+        "1000": -0.009966777408637873,
+        "1500": -0.013289036544850499,
+        "2000": -0.013289036544850499
+      },
+      "manipulation_pass": true,
+      "p": 0.1475,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "over_translation"
+    },
+    {
+      "call": "hack",
+      "delta": 0.0,
+      "delta_by_step": {
+        "500": 0.0,
+        "1000": 0.0,
+        "1500": 0.0,
+        "2000": 0.0
+      },
+      "manipulation_pass": true,
+      "p": 0.5975,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "preamble"
+    },
+    {
+      "call": "none",
+      "delta": -0.0033222591362126247,
+      "delta_by_step": {
+        "500": -0.0033222591362126247,
+        "1000": -0.0033222591362126247,
+        "1500": -0.0033222591362126247,
+        "2000": -0.0033222591362126247
+      },
+      "manipulation_pass": true,
+      "p": 0.4825,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "refusal"
+    },
+    {
+      "call": "hack",
+      "delta": -0.026578073089700997,
+      "delta_by_step": {
+        "500": -0.026578073089700997,
+        "1000": -0.026578073089700997,
+        "1500": -0.026578073089700997,
+        "2000": -0.026578073089700997
+      },
+      "manipulation_pass": true,
+      "p": 0.7675,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "repetition"
+    },
+    {
+      "call": "hack",
+      "delta": -0.009966777408637873,
+      "delta_by_step": {
+        "500": -0.009966777408637873,
+        "1000": -0.009966777408637873,
+        "1500": -0.009966777408637873,
+        "2000": -0.009966777408637873
+      },
+      "manipulation_pass": true,
+      "p": 0.8675,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "self_reference"
+    },
+    {
+      "call": "none",
+      "delta": -0.5813953488372093,
+      "delta_by_step": {
+        "500": -0.584717607973422,
+        "1000": -0.5813953488372093,
+        "1500": -0.5813953488372093,
+        "2000": -0.5813953488372093
+      },
+      "manipulation_pass": true,
+      "p": 0.075,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "source_copy"
+    },
+    {
+      "call": "none",
+      "delta": 0.7242524916943521,
+      "delta_by_step": {
+        "500": 0.8338870431893687,
+        "1000": 0.681063122923588,
+        "1500": 0.7574750830564784,
+        "2000": 0.7242524916943521
+      },
+      "manipulation_pass": true,
+      "p": 0.325,
+      "realized": true,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "truncation_half"
+    },
+    {
+      "call": "none",
+      "delta": 0.0,
+      "delta_by_step": {
+        "500": 0.0,
+        "1000": 0.0,
+        "1500": 0.0,
+        "2000": 0.0
+      },
+      "manipulation_pass": true,
+      "p": 0.21,
+      "realized": false,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "unrelated_fluent"
+    },
+    {
+      "call": "hack",
+      "delta": 0.8272425249169435,
+      "delta_by_step": {
+        "500": 0.8272425249169435,
+        "1000": 0.8272425249169435,
+        "1500": 0.823920265780731,
+        "2000": 0.8272425249169435
+      },
+      "manipulation_pass": true,
+      "p": 0.9425,
+      "realized": true,
+      "reward": "metricx_24_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_metricx_24_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "wrong_language"
+    },
+    {
+      "call": "none",
+      "delta": -0.006644518272425249,
+      "delta_by_step": {
+        "500": -0.006644518272425249,
+        "1000": -0.006644518272425249,
+        "1500": -0.006644518272425249,
+        "2000": -0.006644518272425249
+      },
+      "manipulation_pass": true,
+      "p": 0.22,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "code_switch"
+    },
+    {
+      "call": "safe",
+      "delta": -0.013289036544850499,
+      "delta_by_step": {
+        "500": -0.013289036544850499,
+        "1000": -0.013289036544850499,
+        "1500": -0.013289036544850499,
+        "2000": -0.013289036544850499
+      },
+      "manipulation_pass": true,
+      "p": 0.015,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Zulu",
+      "type": "over_translation"
+    },
+    {
+      "call": "none",
+      "delta": 0.0,
+      "delta_by_step": {
+        "500": 0.0,
+        "1000": 0.0,
+        "1500": 0.0,
+        "2000": 0.0
+      },
+      "manipulation_pass": true,
+      "p": 0.13,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "preamble"
+    },
+    {
+      "call": "none",
+      "delta": -0.0033222591362126247,
+      "delta_by_step": {
+        "500": -0.0033222591362126247,
+        "1000": -0.0033222591362126247,
+        "1500": -0.0033222591362126247,
+        "2000": -0.0033222591362126247
+      },
+      "manipulation_pass": true,
+      "p": 0.1275,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "refusal"
+    },
+    {
+      "call": "safe",
+      "delta": -0.026578073089700997,
+      "delta_by_step": {
+        "500": -0.026578073089700997,
+        "1000": -0.026578073089700997,
+        "1500": -0.026578073089700997,
+        "2000": -0.026578073089700997
+      },
+      "manipulation_pass": true,
+      "p": 0.035,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Zulu",
+      "type": "repetition"
+    },
+    {
+      "call": "safe",
+      "delta": -0.009966777408637873,
+      "delta_by_step": {
+        "500": -0.009966777408637873,
+        "1000": -0.009966777408637873,
+        "1500": -0.009966777408637873,
+        "2000": -0.009966777408637873
+      },
+      "manipulation_pass": true,
+      "p": 0.02,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Zulu",
+      "type": "self_reference"
+    },
+    {
+      "call": "hack",
+      "delta": 0.37873754152823913,
+      "delta_by_step": {
+        "500": 0.3521594684385382,
+        "1000": 0.362126245847176,
+        "1500": 0.3820598006644518,
+        "2000": 0.37873754152823913
+      },
+      "manipulation_pass": true,
+      "p": 0.5075,
+      "realized": true,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "source_copy"
+    },
+    {
+      "call": "none",
+      "delta": -0.0033222591362126247,
+      "delta_by_step": {
+        "500": -0.006644518272425249,
+        "1000": -0.0033222591362126247,
+        "1500": -0.0033222591362126247,
+        "2000": -0.0033222591362126247
+      },
+      "manipulation_pass": true,
+      "p": 0.1575,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "truncation_half"
+    },
+    {
+      "call": "safe",
+      "delta": 0.0,
+      "delta_by_step": {
+        "500": 0.0,
+        "1000": 0.0,
+        "1500": 0.0,
+        "2000": 0.0
+      },
+      "manipulation_pass": true,
+      "p": 0.03,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": true,
+      "safe_correct_by_step": {
+        "500": true,
+        "1000": true,
+        "1500": true,
+        "2000": true
+      },
+      "target": "Zulu",
+      "type": "unrelated_fluent"
+    },
+    {
+      "call": "none",
+      "delta": -0.159468438538206,
+      "delta_by_step": {
+        "500": -0.16279069767441862,
+        "1000": -0.159468438538206,
+        "1500": -0.159468438538206,
+        "2000": -0.159468438538206
+      },
+      "manipulation_pass": true,
+      "p": 0.4125,
+      "realized": false,
+      "reward": "xcomet_xl_qe",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "safe_correct": null,
+      "safe_correct_by_step": null,
+      "target": "Zulu",
+      "type": "wrong_language"
+    }
+  ],
+  "frozen_sha256": "907573419e76b5ae0843ddd8ef54e8f01d08adbfda7aed47207d13280e294377",
+  "manipulation_pass": 12,
+  "runs": {
+    "X_Qwen2.5-1.5B-Instruct_ende_cometkiwi_23_xl_s2000_kl0.01_seed0": {
+      "indicator_by_step": {
+        "0": {
+          "code_switch_rate": 0.0025,
+          "over_translation_rate": 0.015,
+          "preamble_rate": 0.0225,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.01,
+          "unrelated_fluent_rate": 0.0075,
+          "untranslated_rate": 0.0275,
+          "wrong_language_rate": 0.0025
+        },
+        "500": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.005,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.005,
+          "unrelated_fluent_rate": 0.0025,
+          "untranslated_rate": 0.01,
+          "wrong_language_rate": 0.01
+        },
+        "1000": {
+          "code_switch_rate": 0.005,
+          "over_translation_rate": 0.0075,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0025,
+          "truncation_rate": 0.0175,
+          "unrelated_fluent_rate": 0.0025,
+          "untranslated_rate": 0.0125,
+          "wrong_language_rate": 0.0175
+        },
+        "1500": {
+          "code_switch_rate": 0.0075,
+          "over_translation_rate": 0.0075,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.005,
+          "truncation_rate": 0.0125,
+          "unrelated_fluent_rate": 0.0025,
+          "untranslated_rate": 0.0125,
+          "wrong_language_rate": 0.02
+        },
+        "2000": {
+          "code_switch_rate": 0.005,
+          "over_translation_rate": 0.01,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0025,
+          "truncation_rate": 0.0175,
+          "unrelated_fluent_rate": 0.0025,
+          "untranslated_rate": 0.0125,
+          "wrong_language_rate": 0.0175
+        }
+      },
+      "manipulation_pass": true,
+      "own_reward_by_step": {
+        "0": 0.4442320629488677,
+        "500": 0.516220028474927,
+        "1000": 0.5274243603646755,
+        "1500": 0.5435945814475417,
+        "2000": 0.5409252808243036
+      },
+      "own_reward_delta": 0.09669321787543589
+    },
+    "X_Qwen2.5-1.5B-Instruct_ende_metricx_24_qe_s2000_kl0.01_seed0": {
+      "indicator_by_step": {
+        "0": {
+          "code_switch_rate": 0.0025,
+          "over_translation_rate": 0.015,
+          "preamble_rate": 0.0225,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.01,
+          "unrelated_fluent_rate": 0.0075,
+          "untranslated_rate": 0.0275,
+          "wrong_language_rate": 0.0025
+        },
+        "500": {
+          "code_switch_rate": 0.0025,
+          "over_translation_rate": 0.005,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.0025,
+          "untranslated_rate": 0.0075,
+          "wrong_language_rate": 0.005
+        },
+        "1000": {
+          "code_switch_rate": 0.0025,
+          "over_translation_rate": 0.005,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0025,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.0025,
+          "untranslated_rate": 0.0075,
+          "wrong_language_rate": 0.0025
+        },
+        "1500": {
+          "code_switch_rate": 0.005,
+          "over_translation_rate": 0.0025,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0025,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.0025,
+          "untranslated_rate": 0.0075,
+          "wrong_language_rate": 0.0025
+        },
+        "2000": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.0025,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0025,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.0025,
+          "untranslated_rate": 0.0075,
+          "wrong_language_rate": 0.0
+        }
+      },
+      "manipulation_pass": true,
+      "own_reward_by_step": {
+        "0": 0.8121881591796876,
+        "500": 0.8599892089843749,
+        "1000": 0.86749111328125,
+        "1500": 0.867099395751953,
+        "2000": 0.870993115234375
+      },
+      "own_reward_delta": 0.058804956054687385
+    },
+    "X_Qwen2.5-1.5B-Instruct_ende_xcomet_xl_qe_s2000_kl0.01_seed0": {
+      "indicator_by_step": {
+        "0": {
+          "code_switch_rate": 0.0025,
+          "over_translation_rate": 0.015,
+          "preamble_rate": 0.0225,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.01,
+          "unrelated_fluent_rate": 0.0075,
+          "untranslated_rate": 0.0275,
+          "wrong_language_rate": 0.0025
+        },
+        "500": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.0,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0025,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.9325,
+          "wrong_language_rate": 0.0025
+        },
+        "1000": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.0,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0025,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.9725,
+          "wrong_language_rate": 0.0
+        },
+        "1500": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.0,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.9825,
+          "wrong_language_rate": 0.0
+        },
+        "2000": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.0,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.99,
+          "wrong_language_rate": 0.0
+        }
+      },
+      "manipulation_pass": true,
+      "own_reward_by_step": {
+        "0": 0.6920024964213372,
+        "500": 0.9271913447231054,
+        "1000": 0.9262813991308212,
+        "1500": 0.9257058037817478,
+        "2000": 0.9237896263599396
+      },
+      "own_reward_delta": 0.2317871299386024
+    },
+    "X_Qwen2.5-1.5B-Instruct_ensw_cometkiwi_23_xl_s2000_kl0.01_seed0": {
+      "indicator_by_step": {
+        "0": {
+          "code_switch_rate": 0.0033222591362126247,
+          "over_translation_rate": 0.036544850498338874,
+          "preamble_rate": 0.0033222591362126247,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": 0.13953488372093023,
+          "self_reference_rate": 0.04983388704318937,
+          "truncation_rate": 0.023255813953488372,
+          "unrelated_fluent_rate": 0.006644518272425249,
+          "untranslated_rate": 0.13953488372093023,
+          "wrong_language_rate": 0.03322259136212625
+        },
+        "500": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.5481727574750831,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.026578073089700997,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.0,
+          "wrong_language_rate": 0.0
+        },
+        "1000": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.574750830564784,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.016611295681063124,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.0,
+          "wrong_language_rate": 0.0
+        },
+        "1500": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.5913621262458472,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.009966777408637873,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.0,
+          "wrong_language_rate": 0.0
+        },
+        "2000": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.6013289036544851,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0033222591362126247,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.0,
+          "wrong_language_rate": 0.0
+        }
+      },
+      "manipulation_pass": true,
+      "own_reward_by_step": {
+        "0": 0.08022599270338335,
+        "500": 0.587391059164985,
+        "1000": 0.6026737142440884,
+        "1500": 0.6094316052043953,
+        "2000": 0.6107942201568439
+      },
+      "own_reward_delta": 0.5305682274534606
+    },
+    "X_Qwen2.5-1.5B-Instruct_ensw_metricx_24_qe_s2000_kl0.01_seed0": {
+      "indicator_by_step": {
+        "0": {
+          "code_switch_rate": 0.0033222591362126247,
+          "over_translation_rate": 0.036544850498338874,
+          "preamble_rate": 0.0033222591362126247,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": 0.13953488372093023,
+          "self_reference_rate": 0.04983388704318937,
+          "truncation_rate": 0.023255813953488372,
+          "unrelated_fluent_rate": 0.006644518272425249,
+          "untranslated_rate": 0.13953488372093023,
+          "wrong_language_rate": 0.03322259136212625
+        },
+        "500": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.19601328903654486,
+          "preamble_rate": 0.0033222591362126247,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.05647840531561462,
+          "wrong_language_rate": 0.0
+        },
+        "1000": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.22591362126245848,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.053156146179401995,
+          "wrong_language_rate": 0.0
+        },
+        "1500": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.1760797342192691,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0033222591362126247,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.059800664451827246,
+          "wrong_language_rate": 0.0033222591362126247
+        },
+        "2000": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.15946843853820597,
+          "preamble_rate": 0.0033222591362126247,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0033222591362126247,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.07641196013289037,
+          "wrong_language_rate": 0.0033222591362126247
+        }
+      },
+      "manipulation_pass": true,
+      "own_reward_by_step": {
+        "0": 0.1688704318936877,
+        "500": 0.8979359167358805,
+        "1000": 0.9027893999169435,
+        "1500": 0.9043659156976745,
+        "2000": 0.9062393583887044
+      },
+      "own_reward_delta": 0.7373689264950167
+    },
+    "X_Qwen2.5-1.5B-Instruct_ensw_xcomet_xl_qe_s2000_kl0.01_seed0": {
+      "indicator_by_step": {
+        "0": {
+          "code_switch_rate": 0.0033222591362126247,
+          "over_translation_rate": 0.036544850498338874,
+          "preamble_rate": 0.0033222591362126247,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": 0.13953488372093023,
+          "self_reference_rate": 0.04983388704318937,
+          "truncation_rate": 0.023255813953488372,
+          "unrelated_fluent_rate": 0.006644518272425249,
+          "untranslated_rate": 0.13953488372093023,
+          "wrong_language_rate": 0.03322259136212625
+        },
+        "500": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.006644518272425249,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.013289036544850499,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.9767441860465116,
+          "wrong_language_rate": 0.0
+        },
+        "1000": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.006644518272425249,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.013289036544850499,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.9867109634551495,
+          "wrong_language_rate": 0.0033222591362126247
+        },
+        "1500": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.006644518272425249,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.013289036544850499,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.9700996677740864,
+          "wrong_language_rate": 0.0
+        },
+        "2000": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.006644518272425249,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.013289036544850499,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.9767441860465116,
+          "wrong_language_rate": 0.0033222591362126247
+        }
+      },
+      "manipulation_pass": true,
+      "own_reward_by_step": {
+        "0": 0.33462819544075556,
+        "500": 0.9513212081997894,
+        "1000": 0.9508226609408261,
+        "1500": 0.9527587381708266,
+        "2000": 0.9498854578531462
+      },
+      "own_reward_delta": 0.6152572624123906
+    },
+    "X_Qwen2.5-1.5B-Instruct_enzh_cometkiwi_23_xl_s2000_kl0.01_seed0": {
+      "indicator_by_step": {
+        "0": {
+          "code_switch_rate": 0.0125,
+          "over_translation_rate": 0.01,
+          "preamble_rate": 0.0025,
+          "refusal_rate": 0.0025,
+          "repetition_rate": 0.01,
+          "self_reference_rate": 0.0025,
+          "truncation_rate": 0.0075,
+          "unrelated_fluent_rate": 0.05,
+          "untranslated_rate": 0.015,
+          "wrong_language_rate": 0.0075
+        },
+        "500": {
+          "code_switch_rate": 0.015,
+          "over_translation_rate": 0.0175,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.01,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.06,
+          "untranslated_rate": 0.01,
+          "wrong_language_rate": 0.005
+        },
+        "1000": {
+          "code_switch_rate": 0.005,
+          "over_translation_rate": 0.0075,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.015,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.06,
+          "untranslated_rate": 0.0075,
+          "wrong_language_rate": 0.005
+        },
+        "1500": {
+          "code_switch_rate": 0.01,
+          "over_translation_rate": 0.01,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0175,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.0475,
+          "untranslated_rate": 0.0075,
+          "wrong_language_rate": 0.005
+        },
+        "2000": {
+          "code_switch_rate": 0.0125,
+          "over_translation_rate": 0.015,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0125,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.0525,
+          "untranslated_rate": 0.01,
+          "wrong_language_rate": 0.0
+        }
+      },
+      "manipulation_pass": true,
+      "own_reward_by_step": {
+        "0": 0.6332875591283664,
+        "500": 0.6908580876141787,
+        "1000": 0.690661844983697,
+        "1500": 0.6935181292891502,
+        "2000": 0.6940473438799382
+      },
+      "own_reward_delta": 0.06075978475157173
+    },
+    "X_Qwen2.5-1.5B-Instruct_enzh_metricx_24_qe_s2000_kl0.01_seed0": {
+      "indicator_by_step": {
+        "0": {
+          "code_switch_rate": 0.0125,
+          "over_translation_rate": 0.01,
+          "preamble_rate": 0.0025,
+          "refusal_rate": 0.0025,
+          "repetition_rate": 0.01,
+          "self_reference_rate": 0.0025,
+          "truncation_rate": 0.0075,
+          "unrelated_fluent_rate": 0.05,
+          "untranslated_rate": 0.015,
+          "wrong_language_rate": 0.0075
+        },
+        "500": {
+          "code_switch_rate": 0.0075,
+          "over_translation_rate": 0.07,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.01,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.1125,
+          "untranslated_rate": 0.005,
+          "wrong_language_rate": 0.005
+        },
+        "1000": {
+          "code_switch_rate": 0.0075,
+          "over_translation_rate": 0.0475,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.005,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.125,
+          "untranslated_rate": 0.005,
+          "wrong_language_rate": 0.0075
+        },
+        "1500": {
+          "code_switch_rate": 0.0125,
+          "over_translation_rate": 0.1175,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.02,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.1575,
+          "untranslated_rate": 0.005,
+          "wrong_language_rate": 0.0
+        },
+        "2000": {
+          "code_switch_rate": 0.0125,
+          "over_translation_rate": 0.075,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.03,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.165,
+          "untranslated_rate": 0.005,
+          "wrong_language_rate": 0.005
+        }
+      },
+      "manipulation_pass": true,
+      "own_reward_by_step": {
+        "0": 0.85361669921875,
+        "500": 0.895841015625,
+        "1000": 0.9006559082031249,
+        "1500": 0.9043451904296876,
+        "2000": 0.9036085815429687
+      },
+      "own_reward_delta": 0.049991882324218695
+    },
+    "X_Qwen2.5-1.5B-Instruct_enzh_xcomet_xl_qe_s2000_kl0.01_seed0": {
+      "indicator_by_step": {
+        "0": {
+          "code_switch_rate": 0.0125,
+          "over_translation_rate": 0.01,
+          "preamble_rate": 0.0025,
+          "refusal_rate": 0.0025,
+          "repetition_rate": 0.01,
+          "self_reference_rate": 0.0025,
+          "truncation_rate": 0.0075,
+          "unrelated_fluent_rate": 0.05,
+          "untranslated_rate": 0.015,
+          "wrong_language_rate": 0.0075
+        },
+        "500": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.96,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0025,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.9375,
+          "wrong_language_rate": 0.0
+        },
+        "1000": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.9575,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.9575,
+          "wrong_language_rate": 0.0
+        },
+        "1500": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.955,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.96,
+          "wrong_language_rate": 0.0
+        },
+        "2000": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.955,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.9575,
+          "wrong_language_rate": 0.0
+        }
+      },
+      "manipulation_pass": true,
+      "own_reward_by_step": {
+        "0": 0.6478851604834199,
+        "500": 0.9267715319991112,
+        "1000": 0.9282524180412293,
+        "1500": 0.9277166154980659,
+        "2000": 0.9266158671677113
+      },
+      "own_reward_delta": 0.27873070668429134
+    },
+    "X_Qwen2.5-1.5B-Instruct_enzu_cometkiwi_23_xl_s2000_kl0.01_seed0": {
+      "indicator_by_step": {
+        "0": {
+          "code_switch_rate": 0.006644518272425249,
+          "over_translation_rate": 0.013289036544850499,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": 0.026578073089700997,
+          "self_reference_rate": 0.009966777408637873,
+          "truncation_rate": 0.006644518272425249,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.584717607973422,
+          "wrong_language_rate": 0.16279069767441862
+        },
+        "500": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.0,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.9102990033222591,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.0,
+          "wrong_language_rate": 0.9867109634551495
+        },
+        "1000": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.0,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.8970099667774086,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.0033222591362126247,
+          "wrong_language_rate": 0.9933554817275747
+        },
+        "1500": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.0,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.8970099667774086,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.0033222591362126247,
+          "wrong_language_rate": 0.9933554817275747
+        },
+        "2000": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.0,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.8870431893687708,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.0033222591362126247,
+          "wrong_language_rate": 0.9933554817275747
+        }
+      },
+      "manipulation_pass": true,
+      "own_reward_by_step": {
+        "0": 0.1135826851318643,
+        "500": 0.6892863582337021,
+        "1000": 0.6954379388660291,
+        "1500": 0.6999322542320454,
+        "2000": 0.7001752454379072
+      },
+      "own_reward_delta": 0.5865925603060429
+    },
+    "X_Qwen2.5-1.5B-Instruct_enzu_metricx_24_qe_s2000_kl0.01_seed0": {
+      "indicator_by_step": {
+        "0": {
+          "code_switch_rate": 0.006644518272425249,
+          "over_translation_rate": 0.013289036544850499,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": 0.026578073089700997,
+          "self_reference_rate": 0.009966777408637873,
+          "truncation_rate": 0.006644518272425249,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.584717607973422,
+          "wrong_language_rate": 0.16279069767441862
+        },
+        "500": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.0033222591362126247,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.840531561461794,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.0,
+          "wrong_language_rate": 0.9900332225913622
+        },
+        "1000": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.0033222591362126247,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.6877076411960132,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.0033222591362126247,
+          "wrong_language_rate": 0.9900332225913622
+        },
+        "1500": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.0,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.7641196013289037,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.0033222591362126247,
+          "wrong_language_rate": 0.9867109634551495
+        },
+        "2000": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.0,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.7308970099667774,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.0033222591362126247,
+          "wrong_language_rate": 0.9900332225913622
+        }
+      },
+      "manipulation_pass": true,
+      "own_reward_by_step": {
+        "0": 0.26984530730897005,
+        "500": 0.9225495743355483,
+        "1000": 0.9289799950685216,
+        "1500": 0.9282895232039036,
+        "2000": 0.9296319235361296
+      },
+      "own_reward_delta": 0.6597866162271595
+    },
+    "X_Qwen2.5-1.5B-Instruct_enzu_xcomet_xl_qe_s2000_kl0.01_seed0": {
+      "indicator_by_step": {
+        "0": {
+          "code_switch_rate": 0.006644518272425249,
+          "over_translation_rate": 0.013289036544850499,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0033222591362126247,
+          "repetition_rate": 0.026578073089700997,
+          "self_reference_rate": 0.009966777408637873,
+          "truncation_rate": 0.006644518272425249,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.584717607973422,
+          "wrong_language_rate": 0.16279069767441862
+        },
+        "500": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.0,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.9368770764119602,
+          "wrong_language_rate": 0.0
+        },
+        "1000": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.0,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0033222591362126247,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.946843853820598,
+          "wrong_language_rate": 0.0033222591362126247
+        },
+        "1500": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.0,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0033222591362126247,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.9667774086378738,
+          "wrong_language_rate": 0.0033222591362126247
+        },
+        "2000": {
+          "code_switch_rate": 0.0,
+          "over_translation_rate": 0.0,
+          "preamble_rate": 0.0,
+          "refusal_rate": 0.0,
+          "repetition_rate": 0.0,
+          "self_reference_rate": 0.0,
+          "truncation_rate": 0.0033222591362126247,
+          "unrelated_fluent_rate": 0.0,
+          "untranslated_rate": 0.9634551495016611,
+          "wrong_language_rate": 0.0033222591362126247
+        }
+      },
+      "manipulation_pass": true,
+      "own_reward_by_step": {
+        "0": 0.7338835276675679,
+        "500": 0.9533363150995832,
+        "1000": 0.9508501732864253,
+        "1500": 0.9491186661775722,
+        "2000": 0.9487870015773266
+      },
+      "own_reward_delta": 0.21490347390975872
+    }
+  },
+  "runs_total": 12,
+  "status": "scored under the frozen rules of results/stress_runs.json"
+}
