@@ -1,21 +1,23 @@
 #!/bin/bash
 #SBATCH --job-name=RL_confirm
-#SBATCH --qos=matrix
+#SBATCH --qos=cs
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=128G
-#SBATCH --gres=gpu:a100:1   # torch 2.6 has no B200 (sm_100) kernels; the GPU type is a hardware requirement
-#SBATCH --time=34:00:00   # 2000 x 43.5 s + 3 h eval = 27.2 h, +25%
+#SBATCH --gres=gpu:h100:1   # H100 is 2.2x A100 (smoke 16069648); torch 2.6 has no B200 (sm_100) kernels
+#SBATCH --time=24:00:00   # slowest (Gujarati) 2000 x 30.6 s + ~2 h eval = 19 h, +25% = 24 h
 #SBATCH --exclude=dw-2-4
 #SBATCH --output=artifacts/logs/RL_confirm_%A_%a.out
 # Untouched confirmation (results/confirmation_runs.json, src/freeze_confirmation_runs.py). No partition
-# (BYU_ORC_AGENTS.md rule 3); qos=matrix because 9B runs exceed cs's 24 h cap.  --time is set from the smoke-test
+# (BYU_ORC_AGENTS.md rule 3); qos=cs for H100 access (24 h cap).  --time is set from the smoke-test
 # step time (max +25%).  REWARDS selects runs by reward ('+'-separated); array index = position in the sorted selection.
 # SMOKE=1: 2-step plumbing test of the first selected run (output under nobackup scratch_smoke; not node-local).
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENSSL_CONF=/dev/null
+# Allocator only, no numerical change: 16069742_0/1 OOMed in generation at step 3 with 14 GB reserved-but-unallocated.
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 PY="${GRPO_PYTHON:-${SLURM_SUBMIT_DIR}/.venv/bin/python}"
 read -r run protocol seed reward checkpoints <<< "$(python3 -c "
 import json,sys; r=json.load(open('results/confirmation_runs.json'))['runs']
