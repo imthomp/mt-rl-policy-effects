@@ -1,0 +1,4 @@
+[[exception]]
+check = "git.large"
+path = "artifacts/judge/judged_c5.jsonl"
+reason = "provenance for a reported result (secondary-judge outputs behind the C3-vs-C5 judge contrast in the ACL draft); kept tracked deliberately"
