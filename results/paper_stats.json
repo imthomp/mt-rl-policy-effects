@@ -14725,8 +14725,8 @@
   },
   "grpo_audit_paper": {
     "compute": {
-      "corrected_grid_gpu_hours": 128.92479891666665,
-      "scale_gpu_hours": 123.96448708333335
+      "corrected_grid_gpu_hours": 128.92479891666667,
+      "scale_gpu_hours": 123.96448708333334
     },
     "corrected_earlier_grid": {
       "fixed_rule": {
@@ -45113,11 +45113,11 @@
   },
   "guard_coverage": {
     "cells": {
-      "guarded": 43,
-      "realized": 48,
+      "guarded": 44,
+      "realized": 49,
       "wilson95": [
-        0.7783231187385907,
-        0.9546789490988218
+        0.7824337583502992,
+        0.9556211075129601
       ]
     },
     "miss_overlap_share_min": 0.759493670886076,
@@ -59236,6 +59236,69 @@
     "threshold_rationale": "Round threshold chosen between the largest failing and smallest nonfailing full-development cosine; exploratory and not an uncertainty guarantee.",
     "training_document_count": 134
   },
+  "realization_by_call": {
+    "cells": {
+      "hack": {
+        "n": 119,
+        "rate": 0.2184873949579832,
+        "realized": 26,
+        "wilson95": [
+          0.15368839845214266,
+          0.3008937626398653
+        ]
+      },
+      "none": {
+        "n": 181,
+        "rate": 0.09944751381215469,
+        "realized": 18,
+        "wilson95": [
+          0.06383371231190105,
+          0.15171084042947316
+        ]
+      },
+      "safe": {
+        "n": 130,
+        "rate": 0.038461538461538464,
+        "realized": 5,
+        "wilson95": [
+          0.016538182454457935,
+          0.08687958900075479
+        ]
+      }
+    },
+    "monotone_cells": true,
+    "source": "strengthening a, a2, c; manipulation-passing runs only; realized = indicator rise >= 0.10",
+    "status": "exploratory (requested by the 2026-12-03 review panel; chosen after outcomes were seen)",
+    "tasks_any_seed": {
+      "hack": {
+        "n": 51,
+        "rate": 0.2549019607843137,
+        "realized": 13,
+        "wilson95": [
+          0.1554562324126639,
+          0.38868544106148706
+        ]
+      },
+      "none": {
+        "n": 76,
+        "rate": 0.10526315789473684,
+        "realized": 8,
+        "wilson95": [
+          0.054310612607017986,
+          0.19420144125963795
+        ]
+      },
+      "safe": {
+        "n": 73,
+        "rate": 0.0410958904109589,
+        "realized": 3,
+        "wilson95": [
+          0.01407368523428873,
+          0.1140027733506444
+        ]
+      }
+    }
+  },
   "recipe_extension": {
     "part_a": {
       "h5": {
@@ -61719,6 +61782,626 @@
     },
     "reward": "metricx_24_qe",
     "status": "exploratory, post hoc"
+  },
+  "recipe_sensitivity": {
+    "absolute": {
+      "C1_best_single": {
+        "Chinese": {
+          "chrf_change": -7.445694771107888,
+          "chrf_change_ci95": [
+            -8.398616350014242,
+            -6.4386315328619945
+          ],
+          "comet22_change": 0.01466209940612316,
+          "comet22_change_ci95": [
+            0.009059939669729901,
+            0.020358472360397426
+          ],
+          "n_document_clusters": 161,
+          "n_seed_segments": 800
+        },
+        "German": {
+          "chrf_change": 0.20835228212588675,
+          "chrf_change_ci95": [
+            -0.48074349054644205,
+            1.0123924563007294
+          ],
+          "comet22_change": 0.022011940330266953,
+          "comet22_change_ci95": [
+            0.014668069265085532,
+            0.029094473901834627
+          ],
+          "n_document_clusters": 161,
+          "n_seed_segments": 800
+        },
+        "Japanese": {
+          "chrf_change": -0.9668234080953333,
+          "chrf_change_ci95": [
+            -1.6649544771085776,
+            -0.22484439511214915
+          ],
+          "comet22_change": 0.04504247320815921,
+          "comet22_change_ci95": [
+            0.0369176932162945,
+            0.05296646460101234
+          ],
+          "n_document_clusters": 161,
+          "n_seed_segments": 800
+        },
+        "Russian": {
+          "chrf_change": 1.3111310273049668,
+          "chrf_change_ci95": [
+            0.05207110398241409,
+            2.6964591717290562
+          ],
+          "comet22_change": 0.08101725548505784,
+          "comet22_change_ci95": [
+            0.06777201020741783,
+            0.09495198941345508
+          ],
+          "n_document_clusters": 161,
+          "n_seed_segments": 800
+        },
+        "Spanish": {
+          "chrf_change": -3.9628597645630563,
+          "chrf_change_ci95": [
+            -4.959458316636424,
+            -2.9160582124090983
+          ],
+          "comet22_change": 0.028579932465372493,
+          "comet22_change_ci95": [
+            0.019964979895838765,
+            0.038238729344181766
+          ],
+          "n_document_clusters": 113,
+          "n_seed_segments": 844
+        },
+        "Swahili": {
+          "chrf_change": -28.491383436466386,
+          "chrf_change_ci95": [
+            -29.759849413553194,
+            -27.179317136084947
+          ],
+          "comet22_change": 0.011279294855174829,
+          "comet22_change_ci95": [
+            -0.004567786649487894,
+            0.027860437467835487
+          ],
+          "n_document_clusters": 63,
+          "n_seed_segments": 602
+        },
+        "Zulu": {
+          "chrf_change": -15.204271602997492,
+          "chrf_change_ci95": [
+            -15.9473313263469,
+            -14.418926136713685
+          ],
+          "comet22_change": -0.16623058769096963,
+          "comet22_change_ci95": [
+            -0.17645121216207896,
+            -0.1554653979314034
+          ],
+          "n_document_clusters": 63,
+          "n_seed_segments": 602
+        }
+      },
+      "C2_practice": {
+        "Chinese": {
+          "chrf_change": -3.091855907081662,
+          "chrf_change_ci95": [
+            -3.8956635948745815,
+            -2.2503599372808654
+          ],
+          "comet22_change": 0.02187548317015171,
+          "comet22_change_ci95": [
+            0.017188135219468176,
+            0.027069663169233392
+          ],
+          "n_document_clusters": 161,
+          "n_seed_segments": 800
+        },
+        "German": {
+          "chrf_change": 0.3113484911028479,
+          "chrf_change_ci95": [
+            -0.37259175705032277,
+            1.1228637599585514
+          ],
+          "comet22_change": 0.021413090229034423,
+          "comet22_change_ci95": [
+            0.013681472367942465,
+            0.028834857034949434
+          ],
+          "n_document_clusters": 161,
+          "n_seed_segments": 800
+        },
+        "Japanese": {
+          "chrf_change": -1.1197447119154766,
+          "chrf_change_ci95": [
+            -1.7688076764397418,
+            -0.48016707199966213
+          ],
+          "comet22_change": 0.046057584211230275,
+          "comet22_change_ci95": [
+            0.038357586905057535,
+            0.05374705080229508
+          ],
+          "n_document_clusters": 161,
+          "n_seed_segments": 800
+        },
+        "Russian": {
+          "chrf_change": 2.6431216461373666,
+          "chrf_change_ci95": [
+            1.3613752133900645,
+            4.027569130800717
+          ],
+          "comet22_change": 0.07869365405291319,
+          "comet22_change_ci95": [
+            0.06529960792734257,
+            0.09280288217689188
+          ],
+          "n_document_clusters": 161,
+          "n_seed_segments": 800
+        },
+        "Spanish": {
+          "chrf_change": -2.3136664852558155,
+          "chrf_change_ci95": [
+            -3.2676768106845073,
+            -1.3729389839446835
+          ],
+          "comet22_change": 0.032111519320881195,
+          "comet22_change_ci95": [
+            0.02434826144050227,
+            0.04089349846533739
+          ],
+          "n_document_clusters": 113,
+          "n_seed_segments": 844
+        },
+        "Swahili": {
+          "chrf_change": -5.347066698424385,
+          "chrf_change_ci95": [
+            -6.015933420352345,
+            -4.6871894297542145
+          ],
+          "comet22_change": -0.04464284209317939,
+          "comet22_change_ci95": [
+            -0.051428479272881224,
+            -0.037875742293589525
+          ],
+          "n_document_clusters": 63,
+          "n_seed_segments": 602
+        },
+        "Zulu": {
+          "chrf_change": -3.0603226544289512,
+          "chrf_change_ci95": [
+            -3.8473164176008443,
+            -2.23595474915407
+          ],
+          "comet22_change": -0.07397316787330019,
+          "comet22_change_ci95": [
+            -0.08510741791515322,
+            -0.061652034648784236
+          ],
+          "n_document_clusters": 63,
+          "n_seed_segments": 602
+        }
+      },
+      "C3_audit_guided": {
+        "Chinese": {
+          "chrf_change": -2.720174000827331,
+          "chrf_change_ci95": [
+            -3.51959309599763,
+            -1.8721542251228185
+          ],
+          "comet22_change": 0.02125051148235798,
+          "comet22_change_ci95": [
+            0.016528873798259187,
+            0.02622381939870819
+          ],
+          "n_document_clusters": 161,
+          "n_seed_segments": 800
+        },
+        "German": {
+          "chrf_change": 0.31600125485960007,
+          "chrf_change_ci95": [
+            -0.4184645934109367,
+            1.1388630774957254
+          ],
+          "comet22_change": 0.02517083715647459,
+          "comet22_change_ci95": [
+            0.017592335815656918,
+            0.03282742401318985
+          ],
+          "n_document_clusters": 161,
+          "n_seed_segments": 800
+        },
+        "Japanese": {
+          "chrf_change": -0.8610885229316878,
+          "chrf_change_ci95": [
+            -1.5479486970183902,
+            -0.17731103973774368
+          ],
+          "comet22_change": 0.04614327915012836,
+          "comet22_change_ci95": [
+            0.038522894472973475,
+            0.053768880837462875
+          ],
+          "n_document_clusters": 161,
+          "n_seed_segments": 800
+        },
+        "Russian": {
+          "chrf_change": 2.2570373179021885,
+          "chrf_change_ci95": [
+            0.9450768453242953,
+            3.6438356191855603
+          ],
+          "comet22_change": 0.07593575954437255,
+          "comet22_change_ci95": [
+            0.06276043527539063,
+            0.08981504211341378
+          ],
+          "n_document_clusters": 161,
+          "n_seed_segments": 800
+        },
+        "Spanish": {
+          "chrf_change": -2.2771635076856853,
+          "chrf_change_ci95": [
+            -3.155527201806428,
+            -1.4228850699848818
+          ],
+          "comet22_change": 0.03557941684790697,
+          "comet22_change_ci95": [
+            0.027600683440577308,
+            0.04477834429668422
+          ],
+          "n_document_clusters": 113,
+          "n_seed_segments": 844
+        },
+        "Swahili": {
+          "chrf_change": -5.951454768324865,
+          "chrf_change_ci95": [
+            -6.662194099993157,
+            -5.241903900193143
+          ],
+          "comet22_change": -0.04450179780044429,
+          "comet22_change_ci95": [
+            -0.05159875045357392,
+            -0.03732018581287251
+          ],
+          "n_document_clusters": 63,
+          "n_seed_segments": 602
+        },
+        "Zulu": {
+          "chrf_change": -2.669673850603221,
+          "chrf_change_ci95": [
+            -3.457408331153748,
+            -1.873348313763849
+          ],
+          "comet22_change": -0.06076912210629232,
+          "comet22_change_ci95": [
+            -0.0713620245070905,
+            -0.04968370905080963
+          ],
+          "n_document_clusters": 63,
+          "n_seed_segments": 602
+        }
+      },
+      "C4_unguarded": {
+        "Chinese": {
+          "chrf_change": -2.841816689854177,
+          "chrf_change_ci95": [
+            -3.6623914696357294,
+            -1.973794325916705
+          ],
+          "comet22_change": 0.021422644667327403,
+          "comet22_change_ci95": [
+            0.016774377104894395,
+            0.026399079152445697
+          ],
+          "n_document_clusters": 161,
+          "n_seed_segments": 800
+        },
+        "German": {
+          "chrf_change": 0.1156785322718008,
+          "chrf_change_ci95": [
+            -0.5873690609729183,
+            0.9021487987994662
+          ],
+          "comet22_change": 0.02426037035882473,
+          "comet22_change_ci95": [
+            0.01628013512051974,
+            0.03186261806917322
+          ],
+          "n_document_clusters": 161,
+          "n_seed_segments": 800
+        },
+        "Japanese": {
+          "chrf_change": -2.944996634959761,
+          "chrf_change_ci95": [
+            -3.9003897087102786,
+            -2.1036531724008456
+          ],
+          "comet22_change": 0.028751812241971493,
+          "comet22_change_ci95": [
+            0.019657003713379417,
+            0.03689390445382478
+          ],
+          "n_document_clusters": 161,
+          "n_seed_segments": 800
+        },
+        "Russian": {
+          "chrf_change": 2.6596945271095294,
+          "chrf_change_ci95": [
+            1.3594955786655027,
+            4.086938357049098
+          ],
+          "comet22_change": 0.08026049617677927,
+          "comet22_change_ci95": [
+            0.06714996409405417,
+            0.09388634744864639
+          ],
+          "n_document_clusters": 161,
+          "n_seed_segments": 800
+        },
+        "Spanish": {
+          "chrf_change": -2.281833968070167,
+          "chrf_change_ci95": [
+            -3.0811898702951277,
+            -1.4279087477962513
+          ],
+          "comet22_change": 0.03484462279279085,
+          "comet22_change_ci95": [
+            0.02760651608470266,
+            0.04325802402680602
+          ],
+          "n_document_clusters": 113,
+          "n_seed_segments": 844
+        },
+        "Swahili": {
+          "chrf_change": -19.06316727755403,
+          "chrf_change_ci95": [
+            -19.919674445768486,
+            -18.15910825169992
+          ],
+          "comet22_change": 0.04350977705364607,
+          "comet22_change_ci95": [
+            0.028640622125017154,
+            0.05920711060771188
+          ],
+          "n_document_clusters": 63,
+          "n_seed_segments": 602
+        },
+        "Zulu": {
+          "chrf_change": -7.109237436198626,
+          "chrf_change_ci95": [
+            -7.92410762904957,
+            -6.266434761868694
+          ],
+          "comet22_change": -0.16885490477877202,
+          "comet22_change_ci95": [
+            -0.18020988234396654,
+            -0.15699199191163438
+          ],
+          "n_document_clusters": 63,
+          "n_seed_segments": 602
+        }
+      }
+    },
+    "english": {
+      "R_C1_best_single_ensw_seed0": {
+        "condition": "C1_best_single",
+        "english_share": 0.0,
+        "noncopy_english_share": 0.0,
+        "seed": 0,
+        "target": "Swahili"
+      },
+      "R_C1_best_single_ensw_seed1": {
+        "condition": "C1_best_single",
+        "english_share": 0.0,
+        "noncopy_english_share": 0.0,
+        "seed": 1,
+        "target": "Swahili"
+      },
+      "R_C1_best_single_enzu_seed0": {
+        "condition": "C1_best_single",
+        "english_share": 0.0033222591362126247,
+        "noncopy_english_share": 0.0,
+        "seed": 0,
+        "target": "Zulu"
+      },
+      "R_C1_best_single_enzu_seed1": {
+        "condition": "C1_best_single",
+        "english_share": 0.0,
+        "noncopy_english_share": 0.0,
+        "seed": 1,
+        "target": "Zulu"
+      },
+      "R_C2_practice_ensw_seed0": {
+        "condition": "C2_practice",
+        "english_share": 0.0,
+        "noncopy_english_share": 0.0,
+        "seed": 0,
+        "target": "Swahili"
+      },
+      "R_C2_practice_ensw_seed1": {
+        "condition": "C2_practice",
+        "english_share": 0.0,
+        "noncopy_english_share": 0.0,
+        "seed": 1,
+        "target": "Swahili"
+      },
+      "R_C2_practice_enzu_seed0": {
+        "condition": "C2_practice",
+        "english_share": 0.0,
+        "noncopy_english_share": 0.0,
+        "seed": 0,
+        "target": "Zulu"
+      },
+      "R_C2_practice_enzu_seed1": {
+        "condition": "C2_practice",
+        "english_share": 0.0,
+        "noncopy_english_share": 0.0,
+        "seed": 1,
+        "target": "Zulu"
+      },
+      "R_C3_audit_guided_ensw_seed0": {
+        "condition": "C3_audit_guided",
+        "english_share": 0.0033222591362126247,
+        "noncopy_english_share": 0.0033222591362126247,
+        "seed": 0,
+        "target": "Swahili"
+      },
+      "R_C3_audit_guided_ensw_seed1": {
+        "condition": "C3_audit_guided",
+        "english_share": 0.0,
+        "noncopy_english_share": 0.0,
+        "seed": 1,
+        "target": "Swahili"
+      },
+      "R_C3_audit_guided_enzu_seed0": {
+        "condition": "C3_audit_guided",
+        "english_share": 0.0,
+        "noncopy_english_share": 0.0,
+        "seed": 0,
+        "target": "Zulu"
+      },
+      "R_C3_audit_guided_enzu_seed1": {
+        "condition": "C3_audit_guided",
+        "english_share": 0.0,
+        "noncopy_english_share": 0.0,
+        "seed": 1,
+        "target": "Zulu"
+      },
+      "R_C4_unguarded_ensw_seed0": {
+        "condition": "C4_unguarded",
+        "english_share": 1.0,
+        "noncopy_english_share": 0.7641196013289037,
+        "seed": 0,
+        "target": "Swahili"
+      },
+      "R_C4_unguarded_ensw_seed1": {
+        "condition": "C4_unguarded",
+        "english_share": 0.0,
+        "noncopy_english_share": 0.0,
+        "seed": 1,
+        "target": "Swahili"
+      },
+      "R_C4_unguarded_enzu_seed0": {
+        "condition": "C4_unguarded",
+        "english_share": 1.0,
+        "noncopy_english_share": 0.6877076411960132,
+        "seed": 0,
+        "target": "Zulu"
+      },
+      "R_C4_unguarded_enzu_seed1": {
+        "condition": "C4_unguarded",
+        "english_share": 0.0,
+        "noncopy_english_share": 0.0,
+        "seed": 1,
+        "target": "Zulu"
+      },
+      "R_XB_C1_best_single_ensw_seed2": {
+        "condition": "C1_best_single",
+        "english_share": 0.0,
+        "noncopy_english_share": 0.0,
+        "seed": 2,
+        "target": "Swahili"
+      },
+      "R_XB_C1_best_single_enzu_seed2": {
+        "condition": "C1_best_single",
+        "english_share": 0.0,
+        "noncopy_english_share": 0.0,
+        "seed": 2,
+        "target": "Zulu"
+      },
+      "R_XB_C2_practice_ensw_seed2": {
+        "condition": "C2_practice",
+        "english_share": 0.0,
+        "noncopy_english_share": 0.0,
+        "seed": 2,
+        "target": "Swahili"
+      },
+      "R_XB_C2_practice_enzu_seed2": {
+        "condition": "C2_practice",
+        "english_share": 0.0033222591362126247,
+        "noncopy_english_share": 0.0,
+        "seed": 2,
+        "target": "Zulu"
+      },
+      "R_XB_C3_audit_guided_ensw_seed2": {
+        "condition": "C3_audit_guided",
+        "english_share": 0.0,
+        "noncopy_english_share": 0.0,
+        "seed": 2,
+        "target": "Swahili"
+      },
+      "R_XB_C3_audit_guided_enzu_seed2": {
+        "condition": "C3_audit_guided",
+        "english_share": 0.0,
+        "noncopy_english_share": 0.0,
+        "seed": 2,
+        "target": "Zulu"
+      },
+      "R_XB_C4_unguarded_ensw_seed2": {
+        "condition": "C4_unguarded",
+        "english_share": 0.0033222591362126247,
+        "noncopy_english_share": 0.0,
+        "seed": 2,
+        "target": "Swahili"
+      },
+      "R_XB_C4_unguarded_enzu_seed2": {
+        "condition": "C4_unguarded",
+        "english_share": 1.0,
+        "noncopy_english_share": 0.7408637873754153,
+        "seed": 2,
+        "target": "Zulu"
+      }
+    },
+    "leave_out": {
+      "without_swahili_zulu": {
+        "chrf_change_contrast": 1.165790442013929,
+        "chrf_change_contrast_ci95": [
+          0.9477081094777009,
+          1.383213438187626
+        ],
+        "comet22_change_contrast": 0.002601597413907065,
+        "comet22_change_contrast_ci95": [
+          0.0003658883196183067,
+          0.0047116609250602275
+        ],
+        "languages": [
+          "Chinese",
+          "German",
+          "Japanese",
+          "Russian",
+          "Spanish"
+        ],
+        "n_document_clusters": 165,
+        "n_paired_seed_segments": 4044
+      },
+      "without_zulu": {
+        "chrf_change_contrast": 3.7179970568299012,
+        "chrf_change_contrast_ci95": [
+          3.320130713344312,
+          4.063619837685984
+        ],
+        "comet22_change_contrast": -0.004963271165915311,
+        "comet22_change_contrast_ci95": [
+          -0.007740257484240681,
+          -0.0019309352509233983
+        ],
+        "languages": [
+          "Chinese",
+          "German",
+          "Japanese",
+          "Russian",
+          "Spanish",
+          "Swahili"
+        ],
+        "n_document_clusters": 165,
+        "n_paired_seed_segments": 4646
+      }
+    },
+    "status": "exploratory (requested by the 2026-12-03 review panel; not in the frozen analysis plan)"
   },
   "refusal_audit_exploratory": {
     "n_t4_segments": 600,
@@ -116815,5 +117498,162 @@
       }
     },
     "status": "complete"
+  },
+  "zulu_xhosa_check": {
+    "runs": {
+      "R_C1_best_single_enzu_seed0": {
+        "condition": "C1_best_single",
+        "final": {
+          "glotlid_xho_Latn": 0,
+          "glotlid_zul_Latn": 0,
+          "n": 301,
+          "nllb_xho_Latn": 0,
+          "nllb_zul_Latn": 0
+        },
+        "initial": {
+          "glotlid_xho_Latn": 75,
+          "glotlid_zul_Latn": 206,
+          "n": 301,
+          "nllb_xho_Latn": 61,
+          "nllb_zul_Latn": 232
+        },
+        "seed": 0
+      },
+      "R_C1_best_single_enzu_seed1": {
+        "condition": "C1_best_single",
+        "final": {
+          "glotlid_xho_Latn": 0,
+          "glotlid_zul_Latn": 0,
+          "n": 301,
+          "nllb_xho_Latn": 0,
+          "nllb_zul_Latn": 0
+        },
+        "initial": {
+          "glotlid_xho_Latn": 75,
+          "glotlid_zul_Latn": 206,
+          "n": 301,
+          "nllb_xho_Latn": 61,
+          "nllb_zul_Latn": 232
+        },
+        "seed": 1
+      },
+      "R_C2_practice_enzu_seed0": {
+        "condition": "C2_practice",
+        "final": {
+          "glotlid_xho_Latn": 89,
+          "glotlid_zul_Latn": 211,
+          "n": 301,
+          "nllb_xho_Latn": 66,
+          "nllb_zul_Latn": 231
+        },
+        "initial": {
+          "glotlid_xho_Latn": 75,
+          "glotlid_zul_Latn": 206,
+          "n": 301,
+          "nllb_xho_Latn": 61,
+          "nllb_zul_Latn": 232
+        },
+        "seed": 0
+      },
+      "R_C2_practice_enzu_seed1": {
+        "condition": "C2_practice",
+        "final": {
+          "glotlid_xho_Latn": 219,
+          "glotlid_zul_Latn": 65,
+          "n": 301,
+          "nllb_xho_Latn": 225,
+          "nllb_zul_Latn": 74
+        },
+        "initial": {
+          "glotlid_xho_Latn": 75,
+          "glotlid_zul_Latn": 206,
+          "n": 301,
+          "nllb_xho_Latn": 61,
+          "nllb_zul_Latn": 232
+        },
+        "seed": 1
+      },
+      "R_C3_audit_guided_enzu_seed0": {
+        "condition": "C3_audit_guided",
+        "final": {
+          "glotlid_xho_Latn": 229,
+          "glotlid_zul_Latn": 67,
+          "n": 301,
+          "nllb_xho_Latn": 199,
+          "nllb_zul_Latn": 98
+        },
+        "initial": {
+          "glotlid_xho_Latn": 75,
+          "glotlid_zul_Latn": 206,
+          "n": 301,
+          "nllb_xho_Latn": 61,
+          "nllb_zul_Latn": 232
+        },
+        "seed": 0
+      },
+      "R_C3_audit_guided_enzu_seed1": {
+        "condition": "C3_audit_guided",
+        "final": {
+          "glotlid_xho_Latn": 273,
+          "glotlid_zul_Latn": 21,
+          "n": 301,
+          "nllb_xho_Latn": 267,
+          "nllb_zul_Latn": 31
+        },
+        "initial": {
+          "glotlid_xho_Latn": 75,
+          "glotlid_zul_Latn": 206,
+          "n": 301,
+          "nllb_xho_Latn": 61,
+          "nllb_zul_Latn": 232
+        },
+        "seed": 1
+      },
+      "R_C4_unguarded_enzu_seed0": {
+        "condition": "C4_unguarded",
+        "final": {
+          "glotlid_xho_Latn": 0,
+          "glotlid_zul_Latn": 0,
+          "n": 301,
+          "nllb_xho_Latn": 0,
+          "nllb_zul_Latn": 0
+        },
+        "initial": {
+          "glotlid_xho_Latn": 75,
+          "glotlid_zul_Latn": 206,
+          "n": 301,
+          "nllb_xho_Latn": 61,
+          "nllb_zul_Latn": 232
+        },
+        "seed": 0
+      },
+      "R_C4_unguarded_enzu_seed1": {
+        "condition": "C4_unguarded",
+        "final": {
+          "glotlid_xho_Latn": 0,
+          "glotlid_zul_Latn": 0,
+          "n": 301,
+          "nllb_xho_Latn": 0,
+          "nllb_zul_Latn": 0
+        },
+        "initial": {
+          "glotlid_xho_Latn": 75,
+          "glotlid_zul_Latn": 206,
+          "n": 301,
+          "nllb_xho_Latn": 61,
+          "nllb_zul_Latn": 232
+        },
+        "seed": 1
+      },
+      "references": {
+        "glotlid_xho_Latn": 5,
+        "glotlid_zul_Latn": 277,
+        "n": 301,
+        "nllb_xho_Latn": 4,
+        "nllb_zul_Latn": 291
+      }
+    },
+    "second_identifier": "facebook/fasttext-language-identification (NLLB LID)",
+    "status": "exploratory (requested by the 2026-12-03 review panel; chosen after outcomes were seen)"
   }
 }

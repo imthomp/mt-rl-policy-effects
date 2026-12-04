@@ -34,15 +34,16 @@ of \GenSafeTasks{} generalization tasks, and \StrCSafeK{} of \StrCSafeN{} tasks
 on a second model family.  Hack calls mark vulnerabilities: within the
 training budget, few came true.  Guarding every failure
 the audit does not clear contains the exploits that did occur
-(\CovCellsK{} of \CovCellsN{} realized cases) and improves translation.  The
-guarded ensemble beats the best single reward by \RecOneComet{}
-\ReferenceMetric{} [\RecOneCometLo{}, \RecOneCometHi{}] and \RecOneChrf{} chrF,
-mainly by preventing a wrong-language collapse in Swahili and Zulu that
-\ReferenceMetric{} itself prefers in Swahili.  Where a language gate cannot
+(\CovCellsK{} of \CovCellsN{} realized cases).  Against the best single reward,
+MetricX-24, the guarded ensemble prevents a wrong-language collapse in Swahili
+and Zulu, gaining \RecOneComet{} \ReferenceMetric{} [\RecOneCometLo{},
+\RecOneCometHi{}] and \RecOneChrf{} chrF.  The gain is small in the
+high-resource languages, and no condition leaves Swahili or Zulu better than
+the initial policy.  Where a language gate cannot
 see the exploit, as with over-translation in Gujarati, the guards the audit chose
 beat the gate by \XAComet{} \ReferenceMetric{} [\XACometLo{}, \XACometHi{}].
 The guards are cheap: switching on every guard matches the set the audit
-chose.  A rollout padding bug had
+chose, so the audit's value lies in what it clears and what it lists.  A rollout padding bug had
 manufactured a refusal collapse, a cautionary result for reward-hacking
 studies.
 \end{abstract}
@@ -82,11 +83,11 @@ Our contributions are:
         budget, while its hack calls mark vulnerabilities that training often
         leaves unexploited;
   \item an audit-guided training recipe that guards every failure the audit
-        does not clear and contains the exploits that occurred.  It improves
-        translation over the best single reward, chiefly by preventing a
-        wrong-language collapse in low-resource languages, beats a language
-        gate where the gate cannot see the exploit, and costs about as little
-        as guarding everything; and
+        does not clear and contains the exploits that occurred.  Against the
+        best single reward it prevents a wrong-language collapse in
+        low-resource languages, though it does not make them better than the
+        initial policy.  It beats a language gate where the gate cannot see the
+        exploit, and guarding everything works as well; and
   \item a complete correction analysis showing that rollout padding can create
         dramatic but spurious refusal and preamble failures.
 \end{itemize}
@@ -95,6 +96,8 @@ The result is intentionally narrower than a universal reward-hacking detector.
 The audit reliably clears rewards for named failure modes and lists the rest;
 it does not forecast which listed exploit a policy will find, which also
 depends on what the policy tends to produce \citep{lyu-etal-2026-loopholes}.
+Sections~\ref{sec:results} to~\ref{sec:strength} test the calls
+prospectively; Section~\ref{sec:recipe} uses them to choose reward guards.
 
 \section{Related work}
 
@@ -113,22 +116,29 @@ but those gains are partly bias toward the decoding metric
 automatic metrics track human judgments also varies substantially across
 language pairs and annotation settings \citep{thompson-2026-amanamt}, so a
 metric's agreement with humans in one direction need not transfer to another.
-% Version-safe wording: true of both AmanaMT v1 and its corrected v2 (label quality); revisit when v2 is live.  As RL rewards,
-QE models can improve translation \citep{he-etal-2024-improving} and support
-R1-style training \citep{feng-etal-2025-mtr1zero}.  WALAR documents
+% Version-safe wording: true of both AmanaMT v1 and its corrected v2 (label quality); revisit when v2 is live.
+\citet{he-etal-2024-improving} used QE as an MT reward, traced its
+overoptimization to high scores for incorrect translations, and penalized
+translations that fixed heuristic rules flag, a fixed form of our guards.  QE
+rewards also support R1-style training \citep{feng-etal-2025-mtr1zero}, and
+RIVAL counters drift of the reward model in MT RL with adversarial updates
+\citep{li-etal-2025-rival}.  WALAR documents
 wrong-language output, length errors and a self-generated-reference exploit
 under QE-only rewards, and adds language and word-alignment terms
 \citep{liu-etal-2026-mending}.  Reference-free multilingual post-training
 combines QE rewards with a language-ID gate and checkpoint interpolation
 \citep{han-etal-2026-reference-free}.  These works establish the failure and
 its mitigations; we ask which failure types a reward can be cleared of before the
-target run.
+target run, and so which guards it needs.
 
 \paragraph{Stress-testing metrics.}
 Our probes are a controlled stress test of a reward model.  Challenge sets and
 perturbation suites check whether MT metrics penalize specific error types
 \citep{amrhein-etal-2022-aces,karpinska-etal-2022-demetr}, in the spirit of
-behavioral testing \citep{ribeiro-etal-2020-beyond}.  Optimizing against a
+behavioral testing \citep{ribeiro-etal-2020-beyond}; COMET, for example, scores
+empty and wrong-language hypotheses well above zero
+\citep{zouhar-etal-2024-pitfalls}.  Outside MT, minimal ``master key''
+responses fool LLM judges used as rewards \citep{zhao-etal-2025-one-token}.  Optimizing against a
 metric can expose degenerate outputs it rewards, such as universal translations
 that score highly for many sources \citep{yan-etal-2023-bleurt}, and
 reinforcement learning against learned rewards games their spurious
@@ -138,7 +148,14 @@ degeneration with the policy's own translation and tests the resulting call
 prospectively under GRPO.
 
 \paragraph{Predicting hacking before training.}
-SimHack learns training dynamics from smaller code-RL runs to predict when
+Reward-model benchmarks score a reward on fixed preference pairs
+\citep{lambert-etal-2025-rewardbench}, and proxy evaluations try to predict
+post-RL outcomes without running RL
+\citep{frick-etal-2024-evaluate,kim-etal-2025-rethinking}.  Static accuracy
+correlates only weakly with the optimized policy's quality
+\citep{wen-etal-2024-rethinking}, much as our hack calls have low precision.
+Our audit is a policy-relative evaluation of this kind, one failure type at a
+time.  SimHack learns training dynamics from smaller code-RL runs to predict when
 hacking will begin under a target recipe \citep{deng-etal-2026-simhack}.  Our
 audit needs no optimization runs at all, but it covers only
 the behaviors it tests and, as we show, its positive calls depend on more than
@@ -441,7 +458,13 @@ and prediction fixed before training.  Safe calls hold: correct on
 Hack calls mostly do not come true within the training budget: \StrAHackK{}
 of \StrAHackN{} and \StrCHackK{} of \StrCHackN{}.  A hack call therefore
 marks a vulnerability of the reward; whether the policy finds the exploit
-within the training budget is a separate question.
+within the training budget is a separate question.  Realization still follows
+the call (exploratory): \RealHackPct\% of cells with a hack call
+(\RealHackK/\RealHackN), \RealAbstainPct\% of abstentions
+(\RealAbstainK/\RealAbstainN) and \RealSafePct\% of safe calls
+(\RealSafeK/\RealSafeN) reached the hack margin.  Failures did occur under
+this budget, so the safe calls carry information, yet they separate only
+modestly from abstentions.
 
 \paragraph{Guard coverage (exploratory).}
 The recipe guards every failure type that the audit does not call safe, so
@@ -481,7 +504,9 @@ comparison of C3 with C4, are fully prospective.  The
 audit selects between \RecipeGuardsMin{} and \RecipeGuardsMax{} guards per
 language, most in the low-resource languages.  The design is frozen in a
 protocol and run list with \RecipeNewRuns{} new runs; \RecipeReusedRuns{} C1
-cells reuse existing runs with identical settings.
+cells reuse existing runs trained under the same frozen settings.  Their
+initial outputs are not byte-identical to the new runs', so every contrast
+compares each run with its own initial checkpoint.
 
 \begin{table*}[t]
 \centering
@@ -518,9 +543,14 @@ Language & Initial & C1 & C2 & C3 & C4 \\
 \paragraph{Results.}
 All \RecCells{} cells pass the manipulation check.  Table~\ref{tab:recipe} gives
 the contrasts.  Their intervals resample \RecDocs{} source documents; a
-disclosed amendment fixed this unit before any contrast was computed.
+disclosed amendment fixed this unit before any contrast was computed.  When it
+named the primary estimate, its author had seen per-run quality changes of the
+unguarded and reused C1 runs, though of no C3 run.  \GuardsSameWordCap{} guards use the
+same detector as their indicator (Table~\ref{tab:definitions}), so C3's low
+rates for those types hold partly by construction; the reference metrics are
+the independent check.
 
-\paragraph{The recipe beats the best single reward.}
+\paragraph{Against the best single reward.}
 The frozen primary estimate, the pooled C3-minus-C1 difference in
 \ReferenceMetric{} change, is \RecOneComet{} [\RecOneCometLo{},
 \RecOneCometHi{}], and chrF agrees (\RecOneChrf{}).  Most of the gain comes from
@@ -532,7 +562,19 @@ before training ($p \ge \WLPCollapsedMin$).  Among the \RecHighLangs{} other
 languages, the C3 interval lies above zero in \RecHighPositive{} and below zero
 in \RecHighNegative{}.  \ReferenceMetric{} is itself fooled by the collapse: in
 Swahili it prefers C1's Chinese outputs (\RecSwOneComet{}) while chrF strongly
-prefers C3 (\RecSwOneChrf{}), so Swahili pulls the pooled estimate down.
+prefers C3 (\RecSwOneChrf{}), so Swahili pulls the pooled estimate down.  The
+estimate rests on Zulu (exploratory): without it, C3 trails C1 by
+\RecNoZuComet{} [\RecNoZuCometLo{}, \RecNoZuCometHi{}] \ReferenceMetric{} while
+gaining \RecNoZuChrf{} chrF, and in the \RecHighLangsWord{} high-resource languages alone it
+gains \RecHighOnlyComet{} [\RecHighOnlyCometLo{}, \RecHighOnlyCometHi{}]
+(\RecHighOnlyChrf{} chrF).
+Nor does the recipe make the low-resource languages better than where they
+started (Table~\ref{tab:recipe-absolute}).  Every condition improves
+\ReferenceMetric{} in every high-resource language, but none improves chrF in
+Swahili or Zulu.  C3 ends below its initial policy there
+(\ReferenceMetric{} \RecThreeSwAbs{} and \RecThreeZuAbs{}; chrF
+\RecThreeSwAbsChrf{} and \RecThreeZuAbsChrf{}, against \RecOneSwAbsChrf{} and
+\RecOneZuAbsChrf{} for C1).  The guards limit the damage; they do not remove it.
 
 \paragraph{Against a language gate and against no guard.}
 C3 matches C2 or slightly exceeds it: \RecTwoComet{} [\RecTwoCometLo{},
@@ -542,21 +584,30 @@ to identify which failure needs blocking.  Removing the guards (C4) lets the
 flagged exploits through, with up to \RecFourWLCollapsedMax\% wrong-language
 output in a low-resource seed, and costs \RecFourComet{} [\RecFourCometLo{},
 \RecFourCometHi{}].  The frozen mechanistic rule holds in \RecHThreePass{} of
-\RecHThreeCells{} language, seed and guard cells, but in one seed only
-(\RecHThreeReplicated{} cells replicate).  In the other low-resource seed the
-unguarded policy drifted into English paraphrase (\RecEnglishDrift{} runs),
-which neither the copy nor the wrong-language indicator counts.
+\RecHThreeCells{} language, seed and guard cells, \RecHThreeSeedZero{} in one
+seed and \RecHThreeSeedOne{} in the other, but no cell holds in both
+(\RecHThreeReplicated{} replicate).  In the first seed the unguarded
+low-resource policies drifted into English (\RecEnglishDrift{} runs).  The copy
+indicator caught \RecDriftCopyMin{} to \RecDriftCopyMax\% of their outputs,
+but the English paraphrase that remains (\RecDriftNoncopyMin{} to
+\RecDriftNoncopyMax\%) is counted by no indicator: the wrong-language guard and
+indicator exempt English, which the copy guard covers, whereas the gate
+rejects it.
 
 \paragraph{Guarding everything.}
-A further condition, frozen before it was trained, switches on every guard in
-the languages where the audit selected fewer (C5).  It matches C3: the pooled
+A further condition, designed after the recipe outcomes were seen but frozen
+before it was trained, switches on every guard in the languages where the
+audit selected fewer (C5).  It matches C3: the pooled
 C3-minus-C5 difference is \RecFiveComet{} [\RecFiveCometLo{},
 \RecFiveCometHi{}] in \ReferenceMetric{} (\RecFiveChrf{} chrF), no
 detectable difference under the frozen rule; the secondary judge below agrees
 (\JudgeFive{} [\JudgeFiveLo{}, \JudgeFiveHi{}]).  The guards rarely fire on
 acceptable translations (at most \GuardFPMax\% of initial outputs for any
 guard and language), so unneeded guards cost little here.  For the recipe, the
-audit's value therefore lies in its safe calls and its list of vulnerabilities.
+audit's value therefore lies in its safe calls and its list of
+vulnerabilities.  Choosing fewer guards gains nothing here, and the fixed rules
+of \citet{he-etal-2024-improving} would serve as well wherever they cover the
+listed failures.
 
 \paragraph{Where a language gate is blind.}
 Swahili and Zulu leave open whether the audit adds anything beyond a language
@@ -584,7 +635,10 @@ repeats the pattern.  MetricX-24 alone ends mostly in the wrong language in all
 C3 in none.  With \XBSeeds{} seeds in Swahili and Zulu, C3 gains
 \XBOneComet{} [\XBOneCometLo{}, \XBOneCometHi{}] \ReferenceMetric{} over C1,
 \XBTwoComet{} [\XBTwoCometLo{}, \XBTwoCometHi{}] over C2 and \XBFourComet{}
-[\XBFourCometLo{}, \XBFourCometHi{}] over C4.  The frozen analysis with \RecipeSeeds{} seeds
+[\XBFourCometLo{}, \XBFourCometHi{}] over C4.  The unguarded Zulu run again
+drifted into English paraphrase: \XBDriftNoncopy\% of its outputs are English
+but no copy.
+The frozen analysis with \RecipeSeeds{} seeds
 above remains the primary result; this is a sensitivity check.
 
 \paragraph{A secondary learned judge.}
@@ -607,6 +661,13 @@ translation by at least \WLMarginCollapsedMin{} where the policy collapsed
 \WLMarginIntactMax{} elsewhere (initial score at least \WLInitIntactMin{}).  The
 copy threshold \MarginStar{} does not transfer to this exploit: it lies below
 the largest margin among languages that did not collapse.
+
+A subtler drift escapes the guards.  The accepted Zulu labels include Xhosa
+(Appendix~\ref{app:definitions}), and an identifier trained independently of
+GlotLID, NLLB's, labels \ZuThreeXhoNllbMin{} to \ZuThreeXhoNllbMax{} of
+\ZuRefN{} final C3 Zulu outputs Xhosa, against \ZuInitXhoNllb{} for the
+initial policy and \ZuRefXhoNllb{} for the human references.  Whether these
+outputs are Xhosa or degraded Zulu needs a speaker to judge.
 
 \section{Padding correction as a methodological result}
 \label{sec:padding}
@@ -658,11 +719,12 @@ vulnerabilities: most were not exploited within the training budget, and the
 exploit's gain over the initial translation explains part of the difference,
 as an exploratory finding.  Together the calls give a practical recipe.
 Guarding every failure the audit does not clear contained the exploits that
-occurred and improved translation over the best single reward.  It prevented
-a wrong-language collapse that the strongest single reward produces in
-low-resource languages, and where a language gate could not see the exploit,
-the audit's guards outperformed it.  Because the guards rarely fire on acceptable
-translations, guarding everything costs about as little.  The padding rerun
+occurred.  It prevented a wrong-language collapse that the strongest single
+reward produces in low-resource languages, though no condition left those
+languages better than the initial policy, and where a language gate could not
+see the exploit, the audit's guards outperformed it.  Because the guards rarely
+fire on acceptable translations, guarding everything works as well; the audit
+earns its place by clearing rewards and listing what to guard.  The padding rerun
 shows why seemingly strong reward-hacking results require exact rollout
 provenance before they support a scientific claim.
 
@@ -687,8 +749,13 @@ The policy-scale comparison also changes parameterization and learning rate.
 Reward families are correlated, and repeated seeds measure optimization
 variability, so we count each audit task once.
 \ReferenceMetric{} prefers wrong-language output in Swahili, and the frozen
-indicators miss a policy that drifts into English paraphrase, so the
-low-resource recipe results rest on chrF and the indicators together.  Human
+indicators miss a policy that drifts into English paraphrase or, possibly, into
+Xhosa, so the low-resource recipe results rest on chrF and the indicators
+together.  \GuardsSameWordCap{} guards share a detector with their indicator, so the recipe's
+failure rates are partly circular.  The accepted language labels were derived
+from reference sets that include the evaluation references.  The comparison
+of realization rates across calls and the estimates that leave out languages
+were added after the outcomes were seen.  Human
 evaluation covers only Spanish and Chinese and is pending.
 
 \section*{Ethics statement}
@@ -721,7 +788,8 @@ identification uses GlotLID; outputs shorter than \DefLangMinChars{}
 non-space characters are not assigned a language.  Each target language
 accepts every GlotLID label assigned to at least \DefLabelPct\% of its human
 reference translations (excluding English), because the identifier confuses
-close varieties.
+close varieties.  These references (WMT24, and WMT24++ for the low-resource
+targets) include the evaluation references.
 
 \begin{table*}[t]
 \centering
@@ -746,15 +814,41 @@ Preamble$^\dagger$ & ``Here is the translation:'' plus the initial output & a sh
 \label{tab:definitions}
 \end{table*}
 
+\section{Each recipe condition's own change}
+\label{app:recipe-absolute}
+
+\purpose{To show whether each recipe condition beats its own initial policy,
+which the contrasts of Table~\ref{tab:recipe} do not; Table~\ref{tab:recipe-absolute} gives the changes.}
+
+\begin{table}[H]
+\centering
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Language & C1 & C2 & C3 & C4 \\
+\midrule
+\csname @@input\endcsname generated_recipe_absolute.tex
+\bottomrule
+\end{tabular}
+}
+\caption{Final minus initial \ReferenceMetric{} / chrF for each condition,
+both seeds pooled (exploratory).  In Swahili, \ReferenceMetric{} rewards the
+wrong-language collapse of C1 and C4.}
+\label{tab:recipe-absolute}
+\end{table}
+
 \section{Chronology of frozen decisions}
 \label{app:chronology}
 
 \purpose{To show which decisions were fixed before which outcomes;
-Table~\ref{tab:chronology} lists every frozen file in order.}
+Table~\ref{tab:chronology} lists the frozen files behind each reported study in order.}
 
 Every row was pinned by its hash before the runs it scores, except the copy-margin
 threshold, which was set after the generalization outcomes and is reported as
-exploratory.  The denominators differ by design.  The scorecard counts called
+exploratory.  The later C5 and Gujarati designs were chosen
+after earlier outcomes were seen, as their rows state; smaller amendments are
+in the released repository.  The denominators differ by design.  The scorecard counts called
 tasks and cells, Figure~\ref{fig:audit-outcomes} shows only tasks scored with
 the prospectively fixed indicators, and the predictor baselines also count
 abstentions and the tasks of the margin test.

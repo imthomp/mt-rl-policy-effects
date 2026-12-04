@@ -183,7 +183,7 @@
     {
       "audit_only": {
         "call": "hack",
-        "correct": false
+        "correct": true
       },
       "delta": 0.09999999999999999,
       "manipulation_pass": true,

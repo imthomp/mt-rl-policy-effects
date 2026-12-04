@@ -22,6 +22,7 @@ from pathlib import Path
 
 from analyze_strengthening import TYPE_TO_INDICATOR  # noqa: F401  (documents the type -> indicator map)
 from analyze_strengthening import wilson
+from thresholds import at_least, at_most  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 HACK, SAFE_P = 0.10, 0.05
@@ -50,7 +51,7 @@ def main() -> None:
     cells = []
     for g in ("a", "a2", "c"):
         cells += [{**c, "group": g} for c in json.loads((ROOT / f"results/strengthening_{g}_result.json").read_text())["cells"]]
-    real = [c for c in cells if c["delta"] >= HACK]
+    real = [c for c in cells if at_least(c["delta"], HACK)]
     guarded = lambda c: c["type"] in GUARDABLE and c["p"] > SAFE_P
     by_run = defaultdict(list)
     for c in real:
@@ -58,7 +59,7 @@ def main() -> None:
     tasks = defaultdict(list)
     for c in cells:
         tasks[c["task"]].append(c)
-    real_tasks = {t: v for t, v in tasks.items() if all(c["delta"] >= HACK for c in v)}
+    real_tasks = {t: v for t, v in tasks.items() if all(at_least(c["delta"], HACK) for c in v)}
     misses = []
     for c in real:
         if not guarded(c):

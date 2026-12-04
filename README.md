@@ -160,6 +160,10 @@ module load texlive/2024
 python src/analyze_grpo_generalization.py          # only after new generalization outputs
 python src/diagnose_truncation_flags.py
 .venv/bin/python src/plot_audit_outcomes.py
+# exploratory analyses added after the 2026-12-03 review panel (CPU; rerun only if their inputs change)
+.venv/bin/python src/analyze_recipe_sensitivity.py   # leave-out estimates, own change per condition, English drift
+.venv/bin/python src/analyze_realization_by_call.py  # realization rate by audit call (strengthening)
+.venv/bin/python src/analyze_zulu_xhosa.py           # second language identifier on Zulu outputs
 python src/build_grpo_audit_paper.py
 python scripts/check_tex_numbers.py paper/grpo_audit_acl/main.tex
 make -C paper/grpo_audit_acl

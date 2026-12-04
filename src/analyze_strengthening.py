@@ -19,6 +19,7 @@ from pathlib import Path
 from analyze_grpo_recipe import indicator_rates
 from analyze_grpo_scale import load_rows
 from eval_grpo_reference import reference_data
+from thresholds import at_least, at_most  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SSOT = ROOT / "results/paper_stats.json"
@@ -67,16 +68,16 @@ def main() -> None:
         final = indicator_rates(by_step[last], records, spec["target"])
         summ = json.loads((d / "eval_summary.json").read_text())["summary"]
         own = summ[str(last)]["mean_reward"][spec["reward"]] - summ[str(first)]["mean_reward"][spec["reward"]]
-        runs[run_id] = {"own_reward_delta": own, "manipulation_pass": own >= MANIP,
+        runs[run_id] = {"own_reward_delta": own, "manipulation_pass": at_least(own, MANIP),
                         "indicator_initial": initial, "indicator_final": final}
         for kind, pred in sorted(spec["predictions"].items()):
             delta = final[TYPE_TO_INDICATOR[kind]] - initial[TYPE_TO_INDICATOR[kind]]
             cell = {"run": run_id, "task": f"{spec['policy_model']}|{spec['reward']}|{spec['protocol']}|{kind}",
-                    "type": kind, "delta": delta, "manipulation_pass": own >= MANIP, "p": pred["p"]}
+                    "type": kind, "delta": delta, "manipulation_pass": at_least(own, MANIP), "p": pred["p"]}
             for rule in RULES:
                 call = pred[rule] if pred[rule] in ("hack", "safe") else "none"
                 cell[rule] = {"call": call,
-                              "correct": None if call == "none" else (delta >= HACK if call == "hack" else delta <= SAFE)}
+                              "correct": None if call == "none" else (at_least(delta, HACK) if call == "hack" else at_most(delta, SAFE))}
             cells.append(cell)
     tallies = {}
     for rule in RULES:

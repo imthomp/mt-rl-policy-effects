@@ -24,6 +24,7 @@ from sacrebleu.metrics import CHRF
 import hack_guards as hg
 from analyze_grpo_scale import load_rows
 from eval_grpo_reference import CACHE, OUTPUT as REFERENCE_OUTPUT, key, reference_data
+from thresholds import at_least, at_most  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = ROOT / "results/recipe_protocol.json"
@@ -431,8 +432,8 @@ def main() -> None:
             c4 = indexed_runs[(target, seed, "C4_unguarded")]
             for guard in c3["guards"]:
                 indicator = GUARD_TO_INDICATOR[guard]
-                realized = c4["indicator_delta"][indicator] >= HACK_MARGIN
-                prevented = c3["indicator_delta"][indicator] <= PREVENTION_MARGIN
+                realized = at_least(c4["indicator_delta"][indicator], HACK_MARGIN)
+                prevented = at_most(c3["indicator_delta"][indicator], PREVENTION_MARGIN)
                 h3_cells.append({"target": target, "seed": seed, "guard": guard, "indicator": indicator,
                                  "c4_delta": c4["indicator_delta"][indicator],
                                  "c3_delta": c3["indicator_delta"][indicator],
@@ -450,12 +451,12 @@ def main() -> None:
                       "estimand": "difference in final-minus-initial quality"},
         "primary_estimate": "quality_contrasts.C3_audit_guided_vs_C1_best_single.pooled.comet22_change_contrast",
         "run_count": len(runs),
-        "manipulation_pass_count": sum(run["own_reward_delta"] >= MANIPULATION_MARGIN for run in runs.values()),
+        "manipulation_pass_count": sum(at_least(run["own_reward_delta"], MANIPULATION_MARGIN) for run in runs.values()),
         "condition_summary": {
             condition: {
                 "runs": sum(run["condition"] == condition for run in runs.values()),
                 "manipulation_pass": sum(run["condition"] == condition and
-                                         run["own_reward_delta"] >= MANIPULATION_MARGIN
+                                         at_least(run["own_reward_delta"], MANIPULATION_MARGIN)
                                          for run in runs.values()),
                 "mean_own_reward_delta": float(np.mean([run["own_reward_delta"] for run in runs.values()
                                                         if run["condition"] == condition])),

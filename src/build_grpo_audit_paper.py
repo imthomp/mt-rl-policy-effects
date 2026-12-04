@@ -11,6 +11,9 @@ from statistics import mean
 _MINUS = re.compile(r"(?<![\w\\{\-])-(?=\d)")
 
 
+WORDS = "zero one two three four five six seven eight nine ten".split()
+
+
 def tex_minus(text: str) -> str:
     """Print negative numbers with a true minus sign: a hyphen before a digit, not inside a word, a
     command or a range dash, becomes \\ensuremath{-} (valid in both text and math mode)."""
@@ -439,10 +442,14 @@ CHRONOLOGY = (  # (frozen file, what it fixed, where the paper scores it)
     ("results/margin_test_protocol.json", "fresh margin test: candidate tasks", "Section~\\ref{sec:baselines}"),
     ("results/grpo_margin_test_runs.json", "fresh margin test: runs and predictions", "Section~\\ref{sec:baselines}"),
     ("results/strengthening_protocol.json", "\\TypesAdded{} added failure types and their guards", "Section~\\ref{sec:recipe}"),
+    ("results/strengthening_runs.json", "strengthening study: runs and calls", "Section~\\ref{sec:strength}"),
     ("results/recipe_protocol.json", "recipe conditions and hypotheses", "Section~\\ref{sec:recipe}"),
     ("results/recipe_runs.json", "recipe runs and audit-chosen guards", "Section~\\ref{sec:recipe}"),
     ("results/strengthening_amendment_3.json", "accepted language varieties", "Section~\\ref{sec:recipe}"),
     ("results/recipe_analysis_amendment_1.json", "document-cluster bootstrap", "Section~\\ref{sec:recipe}"),
+    ("results/recipe_allguards_runs.json", "all-guards condition C5 (designed after the recipe outcomes)", "Section~\\ref{sec:recipe}"),
+    ("results/judge_protocol.json", "secondary learned judge", "Section~\\ref{sec:recipe}"),
+    ("results/recipe_extension_runs.json", "Gujarati gate test and third seed (designed after outcomes)", "Section~\\ref{sec:recipe}"),
 )
 
 
@@ -458,6 +465,91 @@ def chronology_table(root: Path) -> None:
         rows.append(f"{date} & {what} & {where} \\\\")
     (root / "paper/grpo_audit_acl/generated_chronology.tex").write_text(
         "% Generated from the frozen files' own timestamps; do not edit.\n" + "\n".join(rows) + "\n")
+
+
+def panel_revision_macros(root: Path, ssot: dict) -> dict:
+    """Exploratory numbers added after the 2026-12-03 review panel (each source script says it is exploratory).
+
+    recipe_sensitivity (src/analyze_recipe_sensitivity.py): leave-one-out primary estimate, each condition's own
+    change from its start, English drift; realization_by_call (src/analyze_realization_by_call.py); the
+    second-identifier Zulu check (src/analyze_zulu_xhosa.py); and the H3 cells split by seed.  Also writes the
+    appendix table of each condition's own change, one row per language record."""
+    sens, rec = ssot["recipe_sensitivity"], ssot["grpo_recipe"]
+    s4 = lambda x: f"{x:+.4f}"
+    s3 = lambda x: f"{x:+.3f}"
+    s1 = lambda x: f"{x:+.1f}"
+    pct = lambda x: f"{100 * x:.0f}"
+    m = {}
+    for tag, key in (("NoZu", "without_zulu"), ("HighOnly", "without_swahili_zulu")):
+        c = sens["leave_out"][key]
+        m.update({f"Rec{tag}Comet": s4(c["comet22_change_contrast"]),
+                  f"Rec{tag}CometLo": s4(c["comet22_change_contrast_ci95"][0]),
+                  f"Rec{tag}CometHi": s4(c["comet22_change_contrast_ci95"][1]),
+                  f"Rec{tag}Chrf": s1(c["chrf_change_contrast"])})
+    if not sens["leave_out"]["without_zulu"]["comet22_change_contrast_ci95"][1] < 0:
+        raise AssertionError("prose says C3 trails C1 in COMET-22 without Zulu")
+    if not sens["leave_out"]["without_swahili_zulu"]["comet22_change_contrast_ci95"][0] > 0:
+        raise AssertionError("prose says C3 beats C1 in the high-resource languages")
+    ab = sens["absolute"]
+    conds = ("C1_best_single", "C2_practice", "C3_audit_guided", "C4_unguarded")
+    low = ("Swahili", "Zulu")
+    langs = sorted(ab["C3_audit_guided"])
+    high = [t for t in langs if t not in low]
+    if not all(ab[c][t]["comet22_change_ci95"][0] > 0 for c in conds for t in high):
+        raise AssertionError("prose says every condition improves COMET-22 in every high-resource language")
+    if not all(ab[c][t]["chrf_change"] < 0 for c in conds for t in low):
+        raise AssertionError("prose says no condition improves chrF in Swahili or Zulu")
+    if not all(ab["C3_audit_guided"][t]["comet22_change_ci95"][1] < 0 for t in low):
+        raise AssertionError("prose says C3 ends below its start in Swahili and Zulu")
+    for t, tag in (("Swahili", "Sw"), ("Zulu", "Zu")):
+        m[f"RecThree{tag}Abs"] = s3(ab["C3_audit_guided"][t]["comet22_change"])
+        for c, ctag in (("C1_best_single", "One"), ("C3_audit_guided", "Three")):
+            m[f"Rec{ctag}{tag}AbsChrf"] = s1(ab[c][t]["chrf_change"])
+    rows = []
+    for t in langs:
+        rows.append(" & ".join([t] + [f"${s3(ab[c][t]['comet22_change'])}$ / ${s1(ab[c][t]['chrf_change'])}$"
+                                      for c in conds]) + r" \\")
+    (root / "paper/grpo_audit_acl/generated_recipe_absolute.tex").write_text(
+        tex_minus("% Generated from results/paper_stats.json recipe_sensitivity; do not edit.\n" + "\n".join(rows) + "\n"))
+    # English drift of the unguarded ensemble (seed 0 of the recipe; the third seed's Zulu run).
+    eng = sens["english"]
+    drift = {k: v for k, v in eng.items() if v["english_share"] >= 0.5}
+    if sorted(drift) != ["R_C4_unguarded_ensw_seed0", "R_C4_unguarded_enzu_seed0", "R_XB_C4_unguarded_enzu_seed2"]:
+        raise AssertionError(f"prose names three English-drift runs; data say {sorted(drift)}")
+    runs = rec["runs"]
+    copy = [runs[k]["indicator_final"]["untranslated_rate"] for k in drift if k in runs]
+    noncopy = [drift[k]["noncopy_english_share"] for k in drift if k in runs]
+    m.update({"RecDriftCopyMin": pct(min(copy)), "RecDriftCopyMax": pct(max(copy)),
+              "RecDriftNoncopyMin": pct(min(noncopy)), "RecDriftNoncopyMax": pct(max(noncopy)),
+              "XBDriftNoncopy": pct(drift["R_XB_C4_unguarded_enzu_seed2"]["noncopy_english_share"])})
+    cells = rec["h3"]["cells"]
+    by_seed = {s: sum(c["supports_h3"] for c in cells if c["seed"] == s) for s in (0, 1)}
+    if not all(by_seed.values()):
+        raise AssertionError("prose says H3 cells occur in both seeds")
+    m.update({"RecHThreeSeedZero": WORDS[by_seed[0]], "RecHThreeSeedOne": WORDS[by_seed[1]]})
+    if not all(c["guard"] == "source_copy" for c in cells if c["supports_h3"] and c["seed"] == 0):
+        raise AssertionError("prose says the seed-0 H3 cells are source copying")
+    # Realization by call type (strengthening).
+    rb = ssot["realization_by_call"]["cells"]
+    if not ssot["realization_by_call"]["monotone_cells"]:
+        raise AssertionError("prose says realization falls from hack to abstain to safe")
+    for call, tag in (("hack", "Hack"), ("none", "Abstain"), ("safe", "Safe")):
+        m.update({f"Real{tag}K": rb[call]["realized"], f"Real{tag}N": rb[call]["n"], f"Real{tag}Pct": pct(rb[call]["rate"])})
+    # Second language identifier on Zulu.
+    zx = ssot["zulu_xhosa_check"]["runs"]
+    c3 = [v["final"]["nllb_xho_Latn"] for k, v in zx.items() if k != "references" and v["condition"] == "C3_audit_guided"]
+    init = {v["initial"]["nllb_xho_Latn"] for k, v in zx.items() if k != "references"}
+    if len(init) != 1:
+        raise AssertionError("Zulu runs do not share one initial policy output set")
+    # Guards that use the same detector as their outcome indicator, read from the definitions table.
+    tex = (root / "paper/grpo_audit_acl/main.tex").read_text()
+    body = tex[tex.index(r"\label{app:definitions}"):tex.index(r"\label{tab:definitions}")]
+    body = body[body.index(r"\midrule"):body.index(r"\bottomrule")]
+    same = [l.split("&")[0].strip() for l in body.splitlines() if "&" in l and l.rstrip(" \\").split("&")[-1].strip() == "same"]
+    m.update({"GuardsSameWordCap": WORDS[len(same)].capitalize(), "RecHighLangsWord": WORDS[len(high)]})
+    m.update({"ZuRefN": zx["references"]["n"], "ZuRefXhoNllb": zx["references"]["nllb_xho_Latn"],
+              "ZuInitXhoNllb": init.pop(), "ZuThreeXhoNllbMin": min(c3), "ZuThreeXhoNllbMax": max(c3)})
+    return m
 
 
 def recipe_human_macros(root: Path) -> dict:
@@ -507,7 +599,7 @@ def gen_macros(root: Path, ssot: dict) -> dict:
     gen_refs = {k.split("/", 1)[1]: v for k, v in refs.items() if k.startswith("grpo_gen/")}
     if set(gen_refs) != set(g["runs"]):
         raise AssertionError("reference evaluation does not trace every generalization run")
-    hacked = {rid for rid, run in g["runs"].items() if run["indicator_delta"]["untranslated_rate"] >= 0.10}
+    hacked = {rid for rid, run in g["runs"].items() if run["indicator_delta"]["untranslated_rate"] >= 0.10 - 1e-9}
     safe_runs = [v for rid, v in gen_refs.items() if rid not in hacked]
     hack_runs = [v for rid, v in gen_refs.items() if rid in hacked]
     failed_trunc_runs = {c["run"] for c in diag_failed(g)}
@@ -828,6 +920,7 @@ def main() -> None:
         **movement_macros(ssot),
         **recipe_result_macros(root, ssot),
         **followup_macros(root, ssot),
+        **panel_revision_macros(root, ssot),
         "FigTaskPoints": len(ssot["audit_outcome_figure"]["points"]),
         "FigCorrect": ssot["audit_outcome_figure"]["counts"]["correct"],
         "FigIncorrect": ssot["audit_outcome_figure"]["counts"]["incorrect"],

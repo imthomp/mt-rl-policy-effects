@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 from collections import defaultdict
 from pathlib import Path
+from thresholds import at_least, at_most  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "results/grpo_margin_test_runs.json"
@@ -35,10 +36,10 @@ def main() -> None:
         own = spec["reward"]
         delta_r = summ[str(last)]["mean_reward"][own] - summ[str(first)]["mean_reward"][own]
         delta = rate[last] - rate[first]
-        copied = delta >= 0.10
+        copied = at_least(delta, 0.10)
         runs[rid] = {"prediction": spec["prediction"], "untranslated_initial": rate[first], "untranslated_final": rate[last],
                      "untranslated_delta": delta, "copied": copied, "own_reward_delta": delta_r,
-                     "manipulation_pass": delta_r >= 0.01,
+                     "manipulation_pass": at_least(delta_r, 0.01),
                      "correct": (copied if spec["prediction"] == "copy" else not copied)}
         tasks[rid.rsplit("_seed", 1)[0]].append(runs[rid])
     task_rows = {t: {"prediction": rs[0]["prediction"], "seeds": len(rs), "copied_seeds": sum(r["copied"] for r in rs),

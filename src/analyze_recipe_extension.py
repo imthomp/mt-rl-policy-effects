@@ -24,6 +24,7 @@ from analyze_grpo_recipe import (MANIPULATION_MARGIN, document_of, indicator_rat
                                  paired_bootstrap, training_reward)
 from analyze_grpo_scale import load_rows
 from eval_grpo_reference import key, reference_data
+from thresholds import at_least, at_most  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 FROZEN = ROOT / "results/recipe_extension_runs.json"
@@ -56,7 +57,7 @@ def load_run(label: str, spec: dict, artifact: Path, provenance: tuple[str, str]
     return {"spec": spec, "by_step": by_step, "lp": lp, "records": records,
             "summary": {"condition": spec["condition"], "seed": spec["seed"], "target": spec["target"],
                         "own_reward_delta": float(own1 - own0),
-                        "manipulation_pass": bool(own1 - own0 >= MANIPULATION_MARGIN),
+                        "manipulation_pass": bool(at_least(own1 - own0, MANIPULATION_MARGIN)),
                         "indicator_initial": initial, "indicator_final": final,
                         "indicator_delta": {k: final[k] - initial[k] for k in initial}}}
 
@@ -102,8 +103,8 @@ def part_a(frozen: dict, cache: dict[str, float]) -> dict:
         by["none"] = {runs[sid]["spec"]["seed"]: runs[sid] for sid in frozen["part_a_audits"][tag]["unguarded_seeds_0_1"]}
         by["none"][2] = runs[f"R_XA_none_{tag}_engu_seed2"]
         ot = {c: [by[c][s]["summary"]["indicator_delta"]["over_translation_rate"] for s in (0, 1, 2)] for c in by}
-        gate_hits = sum(d >= HACK for d in ot["gate"])
-        audit_ok = all(d <= SAFE for d in ot["audit"])
+        gate_hits = sum(at_least(d, HACK) for d in ot["gate"])
+        audit_ok = all(at_most(d, SAFE) for d in ot["audit"])
         h5[tag] = {"over_translation_delta": ot, "gate_seeds_rising": gate_hits, "audit_all_held": audit_ok,
                    "pass": bool(gate_hits >= 2 and audit_ok)}
         cells[tag] = by

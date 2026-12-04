@@ -1,0 +1,44 @@
+# Methods-skeptic review: "Auditing Translation Rewards Before Reinforcement Learning: Reliable Safe Calls and Cheap Guards"
+
+## Summary and Strengths
+
+The paper proposes a policy-relative audit. For each (policy, reward, direction, failure type) it estimates p_k, the rate at which a QE reward prefers a constructed degenerate output over the initial policy's translation (Eq. 1). A frozen threshold rule turns p_k into a safe call, a hack call or an abstention (Table 1: hack > 0.50, safe <= 0.05). The calls are scored prospectively in GRPO runs. The headline claims are: (i) safe calls are reliable (36/36 scale, 27/34 generalization, 24/27 strengthening, 42/43 second family); (ii) hack calls flag vulnerabilities that are often not exploited; (iii) an audit-guided guard recipe (C3) beats the best single reward and a language gate.
+
+Strengths are real and uncommon:
+- The preregistration discipline is strong: hashed protocols, a trainer that refuses unpinned runs, and a dated chronology (Sec. 4; Appendix B, Table 7).
+- A manipulation check (assigned reward rises by at least 0.01) keeps a failed optimization run from being scored as a correct safe call (Sec. 3). The output-divergence check (at least 94% of outputs changed) supports it.
+- Seeds are collapsed to tasks, and the paper warns that even the Wilson bounds are optimistic because tasks share rewards and policies (Sec. 5).
+- Post hoc analyses are labeled honestly (copy margin, guard coverage, the Gujarati follow-up), and the padding-bug correction is reported in full (Sec. 10).
+
+## Major Concern
+
+**The central "reliable safe calls" claim has no base-rate control. As designed, a correct safe call is mostly the default outcome of a 500-update, KL-regularized GRPO run, not evidence that the audit discriminates.** The paper's own numbers show that named failures are rare whatever the call. Where the audit is tested most broadly (the strengthening study), safe-called and hack-called tasks realize failures at similar rates. So the safe-call accuracies in the abstract and title measure how rarely this training budget produces any named failure. They do not show that a low p_k is what makes a reward safe. The recipe results do not rescue the mechanism: guarding everything (C5) matches the audit-selected guards (C3), so the practical gains do not depend on the audit's discrimination either.
+
+## Evidence and Reasoning
+
+Evidence (from the PDF):
+1. **Low base rate.** Sec. 7 states that "only 6 of 100 task-level outcomes realize the named failure". An always-safe predictor therefore scores about 94% raw accuracy. In the scale study, all 6 hack-call cells are one reward and one failure type (XCOMET copying under the 7B policy; Sec. 5). Table 8 shows refusal at 0.000 and untranslated output at about 0.01 in every other run. In the scale study, nothing happens in any cell outside the XCOMET/7B pair, so "36/36 safe calls correct" (Table 2) could hardly have come out otherwise.
+2. **Weak separation where the test is broadest.** Sec. 8 reports that safe calls are correct on 24 of 27 tasks (3/27, about 11%, fail) and hack calls come true in 8 of 44 (about 18%). In the second-family study the figures are 1/43 (about 2%) and 1/6 (about 17%). These are the most diverse policies, rewards and targets in the paper. A safe call there lowers the realized-failure rate only modestly relative to a hack call, and the abstention rate is not reported. (Caveat: Sec. 8 does not say whether "8 of 44" counts tasks or cells. If it counts cells, the comparison changes, which is itself a reporting gap.)
+3. **Table 3 is computed only on the friendlier set.** Balanced accuracy 0.98 with hack recall 1.00 uses the 100 scale, generalization and margin-test tasks, which contain 6 positives, all of them copying. No equivalent is given for the strengthening study, where hack precision is about 18%.
+4. **Asymmetric outcome thresholds.** A safe call is wrong if the indicator rises by more than 0.02; a hack is realized only if it rises by 0.10 or more (Sec. 3; Table 6 caption). The 7 failed safe tasks in Sec. 6 (all truncation) count against safe calls in Table 2. Section 7's claim that only 6 of 100 outcomes realize the failure suggests those 7 are scored as "not realized" in Table 3. The binary outcome behind Table 3 is not defined, so it is unclear whether the two tables use the same ground truth.
+5. **The optimization budget is fixed and modest** (500 updates, beta 0.02, LoRA for the 7B model; Table 1). The manipulation gate of +0.01 reward shows that the optimizer moved the reward. It does not show enough pressure to find an exploit the reward pays for. The paper concedes this for hack calls ("whether the policy finds the exploit within the training budget is a separate question", Sec. 8). The same caveat applies symmetrically to safe calls: under weak pressure, "safe" and "hack" tasks both mostly come out clean.
+6. **The recipe does not isolate the audit.** C3 and C5 differ by +0.0013 [-0.0003, +0.0029] (Sec. 9), and the paper concludes that the audit's value "lies in its safe calls and its list of vulnerabilities". The only contrast where audit selection matters is Gujarati (C3 beats the gate). Those two cells were chosen after over-translation had been realized, and the authors note the outcome "holds partly by construction" (Sec. 9; Limitations).
+
+Reasoning versus speculation: points 1 to 3 and 6 are arithmetic on reported numbers. Point 4 is an inference from two statements that are hard to reconcile, and the authors may resolve it. My claim that safe calls carry little information beyond the base rate is an inference. A conditional analysis (below) could refute it, for example if abstained tasks realize failures at a much higher rate than safe-called ones.
+
+## Required Revision
+
+1. **Report realized-failure rates conditional on the call, for every study.** For safe, abstain and hack calls separately, in the scale, generalization, strengthening and second-family studies, report n and the realized rate under one fixed outcome definition. Give a risk ratio (safe vs. not-safe) with a CI clustered by reward and policy. Extend Table 3 (always-safe, weak-policy and audit rows) to the strengthening and second-family studies. The headline should be "safe calls lower failure risk by X relative to the base rate Y", not "N of N held".
+2. **Add a positive-control stress test.** On a subset of safe-called tasks, apply stronger optimization (more updates, lower beta or higher LR) and show that it does elicit exploits in matched hack-called tasks. Without this, a correct safe call cannot be told apart from too little pressure. If compute rules this out, retitle and reframe: "safe calls held under a 500-update budget in which named failures were rare (base rate Y)".
+3. **Use one outcome definition for Tables 2 and 3,** or show both. State explicitly how the 0.02 to 0.10 band is scored in each.
+4. **Stop crediting the audit for the recipe gains.** Present C5 ("guard everything") as the recommended default, and present the audit's guard selection as unproven beyond the post hoc Gujarati case. Abstract line 029 already gestures at this; the contribution bullets (Sec. 1) and Conclusion should match it.
+
+## Recommendation Impact
+
+As written, this concern caps my assessment at borderline (weak accept at best). The engineering and preregistration are of high quality, but the title's mechanism claim ("reliable safe calls") is supported by evidence that the base rate alone would largely produce. Revision 1 is cheap: the records already exist (Sec. 4 says every result is reconstructed from per-output records). If it shows clear separation from the base rate in the strengthening and second-family studies, I would move to accept. If the separation stays at roughly 11% vs. 18%, the paper should be reframed around the guard recipe and the padding lesson, and the claim about the audit's predictive value should be weakened.
+
+## Minor (at most 3 bullets)
+
+- The human evaluation (Sec. 11) and the ethics recruitment text are marked "TODO before submission". All quality claims currently rest on COMET-22, which shares a model family with the XCOMET training reward (Sec. 4) and prefers the wrong-language collapse in Swahili (Table 4).
+- The Sec. 9 claim "the frozen mechanistic rule holds in 6 of 64 cells ... 0 cells replicate" is reported without saying what the rule predicted or how the authors interpret this near-total failure. Please state it plainly as a negative result.
+- Table 4's Swahili and Zulu C3-minus-C1 COMET-22 contrasts have opposite signs (-0.0558 vs. +0.1055) despite similar collapse rates (Table 5). Since COMET-22 is unreliable here, the pooled primary estimate is sensitive to this. Report a pooled estimate that excludes the two low-resource languages, or a chrF-primary estimate, as a sensitivity check.

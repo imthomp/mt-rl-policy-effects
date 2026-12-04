@@ -204,7 +204,11 @@ chrF, which the policy never sees.
 C3 beat C1 by \RecOneComet{} \ReferenceMetric{} [\RecOneCometLo{},
 \RecOneCometHi{}] and \RecOneChrf{} chrF, pooled over languages and seeds with
 document-level bootstrap intervals.  Figure~\ref{fig:story} shows where the
-gain comes from.  The audit had flagged MetricX-24 for wrong-language output,
+gain comes from, and it is narrow.  In the \RecHighLangsWord{} high-resource
+languages C3 gained only \RecHighOnlyComet{} over C1, and in Swahili and Zulu
+no design ended better than the starting policy: C3 lost \RecThreeSwAbsChrf{}
+and \RecThreeZuAbsChrf{} chrF there, against \RecOneSwAbsChrf{} and
+\RecOneZuAbsChrf{} for C1.  The guards limit the damage; they do not undo it.  The audit had flagged MetricX-24 for wrong-language output,
 and in Swahili and Zulu the policy found it: at least \RecOneWLCollapsedMin\%
 of final outputs were in another language, mostly Chinese, against at most
 \RecThreeWLMax\% under C3.  This collapse into the wrong language has been
@@ -268,7 +272,10 @@ prefers the wrong-language outputs in Swahili, so the low-resource results rest
 on chrF and the failure indicators together; a human evaluation is prepared but
 not yet run.  The Gujarati settings were chosen because over-translation had
 already appeared there, so they show that a language filter can be blind; they do
-not show how often.  C1 was chosen as the best single reward using earlier outcomes.
+not show how often.  C1 was chosen as the best single reward using earlier outcomes,
+and the all-guards comparison was designed after the main recipe results.
+Several guards use the same rule as the failure indicator they are scored by,
+so the guarded designs' low failure rates hold partly by construction.
 
 \bibliographystyle{plainnat}
 \bibliography{../grpo_audit_acl/references}

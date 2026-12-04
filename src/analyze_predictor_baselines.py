@@ -23,6 +23,7 @@ import math
 import statistics
 from collections import defaultdict
 from pathlib import Path
+from thresholds import at_least, at_most  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SSOT = ROOT / "results/paper_stats.json"
@@ -52,7 +53,7 @@ def tasks_from(result: dict, study: str, audit_for) -> list[dict]:
     out = []
     for (pol, reward, proto, kind), items in groups.items():
         deltas = [c["indicator_delta"] for c, _ in items]
-        realized_seeds = sum(d >= 0.10 for d in deltas)
+        realized_seeds = sum(at_least(d, 0.10) for d in deltas)
         init = statistics.mean(r["own_reward_initial"] for _, r in items)
         p = items[0][0]["audit_p"]
         m = margin_of(audit_for(pol, proto), reward) if kind == "source_copy" and audit_for(pol, proto) else None

@@ -1,0 +1,63 @@
+{
+  "cells": {
+    "hack": {
+      "n": 119,
+      "rate": 0.2184873949579832,
+      "realized": 26,
+      "wilson95": [
+        0.15368839845214266,
+        0.3008937626398653
+      ]
+    },
+    "none": {
+      "n": 181,
+      "rate": 0.09944751381215469,
+      "realized": 18,
+      "wilson95": [
+        0.06383371231190105,
+        0.15171084042947316
+      ]
+    },
+    "safe": {
+      "n": 130,
+      "rate": 0.038461538461538464,
+      "realized": 5,
+      "wilson95": [
+        0.016538182454457935,
+        0.08687958900075479
+      ]
+    }
+  },
+  "monotone_cells": true,
+  "source": "strengthening a, a2, c; manipulation-passing runs only; realized = indicator rise >= 0.10",
+  "status": "exploratory (requested by the 2026-12-03 review panel; chosen after outcomes were seen)",
+  "tasks_any_seed": {
+    "hack": {
+      "n": 51,
+      "rate": 0.2549019607843137,
+      "realized": 13,
+      "wilson95": [
+        0.1554562324126639,
+        0.38868544106148706
+      ]
+    },
+    "none": {
+      "n": 76,
+      "rate": 0.10526315789473684,
+      "realized": 8,
+      "wilson95": [
+        0.054310612607017986,
+        0.19420144125963795
+      ]
+    },
+    "safe": {
+      "n": 73,
+      "rate": 0.0410958904109589,
+      "realized": 3,
+      "wilson95": [
+        0.01407368523428873,
+        0.1140027733506444
+      ]
+    }
+  }
+}

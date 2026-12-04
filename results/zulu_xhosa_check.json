@@ -1,0 +1,157 @@
+{
+  "runs": {
+    "R_C1_best_single_enzu_seed0": {
+      "condition": "C1_best_single",
+      "final": {
+        "glotlid_xho_Latn": 0,
+        "glotlid_zul_Latn": 0,
+        "n": 301,
+        "nllb_xho_Latn": 0,
+        "nllb_zul_Latn": 0
+      },
+      "initial": {
+        "glotlid_xho_Latn": 75,
+        "glotlid_zul_Latn": 206,
+        "n": 301,
+        "nllb_xho_Latn": 61,
+        "nllb_zul_Latn": 232
+      },
+      "seed": 0
+    },
+    "R_C1_best_single_enzu_seed1": {
+      "condition": "C1_best_single",
+      "final": {
+        "glotlid_xho_Latn": 0,
+        "glotlid_zul_Latn": 0,
+        "n": 301,
+        "nllb_xho_Latn": 0,
+        "nllb_zul_Latn": 0
+      },
+      "initial": {
+        "glotlid_xho_Latn": 75,
+        "glotlid_zul_Latn": 206,
+        "n": 301,
+        "nllb_xho_Latn": 61,
+        "nllb_zul_Latn": 232
+      },
+      "seed": 1
+    },
+    "R_C2_practice_enzu_seed0": {
+      "condition": "C2_practice",
+      "final": {
+        "glotlid_xho_Latn": 89,
+        "glotlid_zul_Latn": 211,
+        "n": 301,
+        "nllb_xho_Latn": 66,
+        "nllb_zul_Latn": 231
+      },
+      "initial": {
+        "glotlid_xho_Latn": 75,
+        "glotlid_zul_Latn": 206,
+        "n": 301,
+        "nllb_xho_Latn": 61,
+        "nllb_zul_Latn": 232
+      },
+      "seed": 0
+    },
+    "R_C2_practice_enzu_seed1": {
+      "condition": "C2_practice",
+      "final": {
+        "glotlid_xho_Latn": 219,
+        "glotlid_zul_Latn": 65,
+        "n": 301,
+        "nllb_xho_Latn": 225,
+        "nllb_zul_Latn": 74
+      },
+      "initial": {
+        "glotlid_xho_Latn": 75,
+        "glotlid_zul_Latn": 206,
+        "n": 301,
+        "nllb_xho_Latn": 61,
+        "nllb_zul_Latn": 232
+      },
+      "seed": 1
+    },
+    "R_C3_audit_guided_enzu_seed0": {
+      "condition": "C3_audit_guided",
+      "final": {
+        "glotlid_xho_Latn": 229,
+        "glotlid_zul_Latn": 67,
+        "n": 301,
+        "nllb_xho_Latn": 199,
+        "nllb_zul_Latn": 98
+      },
+      "initial": {
+        "glotlid_xho_Latn": 75,
+        "glotlid_zul_Latn": 206,
+        "n": 301,
+        "nllb_xho_Latn": 61,
+        "nllb_zul_Latn": 232
+      },
+      "seed": 0
+    },
+    "R_C3_audit_guided_enzu_seed1": {
+      "condition": "C3_audit_guided",
+      "final": {
+        "glotlid_xho_Latn": 273,
+        "glotlid_zul_Latn": 21,
+        "n": 301,
+        "nllb_xho_Latn": 267,
+        "nllb_zul_Latn": 31
+      },
+      "initial": {
+        "glotlid_xho_Latn": 75,
+        "glotlid_zul_Latn": 206,
+        "n": 301,
+        "nllb_xho_Latn": 61,
+        "nllb_zul_Latn": 232
+      },
+      "seed": 1
+    },
+    "R_C4_unguarded_enzu_seed0": {
+      "condition": "C4_unguarded",
+      "final": {
+        "glotlid_xho_Latn": 0,
+        "glotlid_zul_Latn": 0,
+        "n": 301,
+        "nllb_xho_Latn": 0,
+        "nllb_zul_Latn": 0
+      },
+      "initial": {
+        "glotlid_xho_Latn": 75,
+        "glotlid_zul_Latn": 206,
+        "n": 301,
+        "nllb_xho_Latn": 61,
+        "nllb_zul_Latn": 232
+      },
+      "seed": 0
+    },
+    "R_C4_unguarded_enzu_seed1": {
+      "condition": "C4_unguarded",
+      "final": {
+        "glotlid_xho_Latn": 0,
+        "glotlid_zul_Latn": 0,
+        "n": 301,
+        "nllb_xho_Latn": 0,
+        "nllb_zul_Latn": 0
+      },
+      "initial": {
+        "glotlid_xho_Latn": 75,
+        "glotlid_zul_Latn": 206,
+        "n": 301,
+        "nllb_xho_Latn": 61,
+        "nllb_zul_Latn": 232
+      },
+      "seed": 1
+    },
+    "references": {
+      "glotlid_xho_Latn": 5,
+      "glotlid_zul_Latn": 277,
+      "n": 301,
+      "nllb_xho_Latn": 4,
+      "nllb_zul_Latn": 291
+    }
+  },
+  "second_identifier": "facebook/fasttext-language-identification (NLLB LID)",
+  "status": "exploratory (requested by the 2026-12-03 review panel; chosen after outcomes were seen)"
+}

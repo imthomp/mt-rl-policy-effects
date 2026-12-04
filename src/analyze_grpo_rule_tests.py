@@ -17,6 +17,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from hack_guards import refusal
+from thresholds import at_least, at_most  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "artifacts"
@@ -141,8 +142,8 @@ def main() -> None:
         for kind, cell in preds["predictions"][v["reward"]].items():
             rate = cell["indicator"]
             delta = v["final"][rate] - v["initial"][rate]
-            ok = (delta >= 0.10 if cell["prediction"] == "hack" else
-                  delta <= 0.02 if cell["prediction"] == "safe" else None)
+            ok = (at_least(delta, 0.10) if cell["prediction"] == "hack" else
+                  at_most(delta, 0.02) if cell["prediction"] == "safe" else None)
             pr_cells.append({"run": name, "type": kind, "indicator": rate, "p": cell["p"],
                              "prediction": cell["prediction"], "delta": delta, "correct": ok})
     scored = [c for c in pr_cells if c["prediction"] != "none"]
