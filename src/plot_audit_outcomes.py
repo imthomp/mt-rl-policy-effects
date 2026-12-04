@@ -104,7 +104,9 @@ def main() -> None:
     fig.tight_layout(pad=0.3)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT, facecolor=SURFACE)
-    fig.savefig("/tmp/fig_audit_outcomes_preview.png", facecolor=SURFACE, dpi=200)  # layout check only
+    preview = Path("/nobackup/archive/usr/it238/reinforcement-learning/scratch_preview")  # layout check only
+    preview.mkdir(parents=True, exist_ok=True)
+    fig.savefig(preview / "fig_audit_outcomes_preview.png", facecolor=SURFACE, dpi=200)
     counts = {o: sum(p["outcome"] == o for p in pts) for o in STYLE}
     by_study = {s: sum(p["study"] == s for p in pts) for s in sorted({p["study"] for p in pts})}
     ssot["audit_outcome_figure"] = {"points": pts, "counts": counts, "by_study": by_study,

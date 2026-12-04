@@ -11,7 +11,7 @@
 #SBATCH --output=artifacts/logs/RL_strength_%A_%a.out
 # Frozen strengthening runs (results/strengthening_runs.json). GROUP selects frozen groups (a+a2 style; sbatch --export splits commas; default c)
 # and GPUS their GPU count (default 1); array index = position in the sorted run ids of that selection.
-# SMOKE=1 runs a 2-step plumbing test into /tmp (not a result). No partition (BYU_ORC_AGENTS.md rule 3).
+# SMOKE=1 runs a 2-step plumbing test into nobackup scratch_smoke (not a result). No partition (BYU_ORC_AGENTS.md rule 3).
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENSSL_CONF=/dev/null
@@ -25,7 +25,7 @@ if [ "${GPUS:-1}" = "2" ]; then export REWARD_DEVICE=1; fi
 echo "run=$run node=$(hostname) gpu=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)"
 cd src
 if [ "${SMOKE:-0}" = "1" ]; then
-  "$PY" -u train_grpo_pilot.py --strength-run "$run" --reward "$reward" --protocol-name "$protocol" --seed "$seed" --output-dir /tmp/unused --smoke
+  "$PY" -u train_grpo_pilot.py --strength-run "$run" --reward "$reward" --protocol-name "$protocol" --seed "$seed" --output-dir /nobackup/archive/usr/it238/reinforcement-learning/scratch_smoke/unused --smoke
   exit 0
 fi
 out="/nobackup/archive/usr/it238/reinforcement-learning/grpo_strength/${run}"

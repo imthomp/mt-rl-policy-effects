@@ -22,7 +22,7 @@ from pathlib import Path
 
 from analyze_strengthening import TYPE_TO_INDICATOR  # noqa: F401  (documents the type -> indicator map)
 from analyze_strengthening import wilson
-from thresholds import at_least, at_most  # noqa: E402
+from thresholds import at_least  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 HACK, SAFE_P = 0.10, 0.05

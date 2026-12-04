@@ -5,7 +5,6 @@ from __future__ import annotations
 import hashlib
 import itertools
 import json
-import math
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -154,7 +153,6 @@ def main() -> None:
     calibration, policies, manifest, validated = validate(root)
     protocol = json.loads((root / "results/safe_pressure_protocol.json").read_text())
     arrays = validated["arrays"]
-    split = manifest["split"]
     contexts = arrays["evaluation_contexts"].tolist()
     systems = arrays["heldout_systems"].tolist()
 

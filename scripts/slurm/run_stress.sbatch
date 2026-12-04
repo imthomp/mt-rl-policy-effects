@@ -13,7 +13,7 @@
 # REWARDS selects runs by reward ('+'-separated, since sbatch --export splits commas; default metricx_24_qe); array index = position in the sorted
 # selection.  MetricX-24 runs: ~5 h train + ~2 h eval (submit with this file's 9 h).  XCOMET-XL / CometKiwi-23-XL
 # runs: ~20 h train + ~2 h eval, submit with --qos=matrix --time=27:00:00 (cs caps at 24 h).
-# SMOKE=1: 2-step plumbing test of the first selected run (output under nobackup scratch_smoke, never /tmp).
+# SMOKE=1: 2-step plumbing test of the first selected run (output under nobackup scratch_smoke; not node-local).
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENSSL_CONF=/dev/null

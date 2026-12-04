@@ -6,7 +6,6 @@ calibration segment allowlist. Evaluation-document outcomes remain sealed.
 
 from __future__ import annotations
 
-import argparse
 import itertools
 import json
 import math

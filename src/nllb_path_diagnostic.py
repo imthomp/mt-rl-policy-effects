@@ -81,7 +81,6 @@ def main() -> None:
     sp = spm.SentencePieceProcessor(model_file=str(sp_path))
     forced_id = tokenizer.convert_tokens_to_ids("deu_Latn")
     eos_id = tokenizer.eos_token_id
-    pad_id = tokenizer.pad_token_id
 
     def path_score(source: str, target_ids: list[int]) -> float:
         src = tokenizer(source, return_tensors="pt", truncation=True, max_length=256)

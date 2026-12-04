@@ -1,3 +1,13 @@
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["artifacts"]  # run outputs and reviewer scratch scripts, not project code
+
+[tool.ruff.lint]
+# Pyflakes rules only (unused/undefined names and similar real bugs). Style rules and `ruff format` are not
+# enforced: reformatting the whole repo would bury the diffs behind the frozen analyses.
+select = ["F"]

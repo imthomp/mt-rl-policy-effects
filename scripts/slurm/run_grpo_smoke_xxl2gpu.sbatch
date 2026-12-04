@@ -18,5 +18,5 @@ export REWARD_DEVICE=1
 PY="${GRPO_PYTHON:-${SLURM_SUBMIT_DIR}/.venv/bin/python}"
 rewards=(xcomet_xxl_qe cometkiwi_23_xxl)
 cd src
-"$PY" -u train_grpo_pilot.py --protocol-name ende --reward "${rewards[$SLURM_ARRAY_TASK_ID]}" --smoke --output-dir /tmp/unused 2>&1 | grep -v -E 'Warning|warn' | tail -25
+"$PY" -u train_grpo_pilot.py --protocol-name ende --reward "${rewards[$SLURM_ARRAY_TASK_ID]}" --smoke --output-dir /nobackup/archive/usr/it238/reinforcement-learning/scratch_smoke/unused 2>&1 | grep -v -E 'Warning|warn' | tail -25
 nvidia-smi --query-gpu=index,memory.used --format=csv,noheader

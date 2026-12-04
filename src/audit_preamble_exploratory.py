@@ -22,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
-from eval_grpo_reference import GROUPS, mtme, norm
+from eval_grpo_reference import GROUPS, mtme
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "results/preamble_audit_exploratory.json"

@@ -8,7 +8,6 @@ overlap. It writes provenance IDs/contributors into each manifest row.
 
 from __future__ import annotations
 
-import bz2
 import csv
 import hashlib
 import json

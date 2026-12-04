@@ -8,7 +8,7 @@ from __future__ import annotations
 import json
 from collections import defaultdict
 from pathlib import Path
-from thresholds import at_least, at_most  # noqa: E402
+from thresholds import at_least  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "results/grpo_margin_test_runs.json"

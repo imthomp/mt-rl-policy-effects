@@ -17,5 +17,7 @@ jobs:
           python-version: "3.11"
       - name: Install lightweight test dependencies
         run: python -m pip install pytest numpy pandas scipy sacrebleu
+      - name: Lint (pyflakes rules, see pyproject.toml)
+        run: pipx run ruff check src tests scripts
       - name: Run offline tests
         run: pytest

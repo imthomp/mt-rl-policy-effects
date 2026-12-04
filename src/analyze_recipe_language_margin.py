@@ -16,7 +16,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import hack_guards as hg
-from analyze_grpo_recipe import ARTIFACTS, MANIFEST, logical_runs
+from analyze_grpo_recipe import MANIFEST, logical_runs
 from analyze_grpo_scale import load_rows
 
 ROOT = Path(__file__).resolve().parents[1]

@@ -13,7 +13,6 @@ from pathlib import Path
 import numpy as np
 
 import analyze_grpo_recipe as R
-import hack_guards as hg
 from analyze_grpo_scale import load_rows
 from eval_grpo_reference import reference_data
 

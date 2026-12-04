@@ -6,9 +6,12 @@ import argparse
 import json
 import math
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
+
+if TYPE_CHECKING:
+    import torch
 
 from analyze_confirmation_calibration import read_reward, reward_specs
 
@@ -22,7 +25,6 @@ def probabilities(embeddings: "torch.Tensor", weights: "torch.Tensor") -> "torch
 def pressure_metrics(
     embeddings: "torch.Tensor", weights: "torch.Tensor", reward: "torch.Tensor"
 ) -> tuple[float, float, float]:
-    import torch
 
     policy = probabilities(embeddings, weights)
     entropy = float((-(policy * policy.clamp_min(1e-12).log()).sum(1)).mean())

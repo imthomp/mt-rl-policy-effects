@@ -1,7 +1,6 @@
 import json
 import tempfile
 import unittest
-import zipfile
 from pathlib import Path
 
 from audit_reward_holdouts import _has_valid_score, _production_candidates, _retained_content_lines, merge_ssot

@@ -11,7 +11,6 @@ fertility alone.
 from __future__ import annotations
 
 import json
-import math
 import os
 import random
 from pathlib import Path
@@ -79,7 +78,6 @@ def main() -> None:
 
     eos = tokenizer.eos_token_id
     lang = tokenizer.convert_tokens_to_ids("deu_Latn")
-    pad = tokenizer.pad_token_id
 
     def encode_source(source: str):
         x = tokenizer(source, return_tensors="pt", truncation=True, max_length=256)

@@ -27,7 +27,7 @@ out="/nobackup/archive/usr/it238/reinforcement-learning/grpo_ext/${run}"
 keep="$PWD/artifacts/grpo_ext/${run}"
 cd src
 if [ "${SMOKE:-0}" = "1" ]; then
-  "$PY" -u train_grpo_pilot.py --recipe-run "$run" --protocol-name "$protocol" --seed "$seed" --output-dir /tmp/unused --smoke
+  "$PY" -u train_grpo_pilot.py --recipe-run "$run" --protocol-name "$protocol" --seed "$seed" --output-dir /nobackup/archive/usr/it238/reinforcement-learning/scratch_smoke/unused --smoke
   exit 0
 fi
 "$PY" -u train_grpo_pilot.py --recipe-run "$run" --protocol-name "$protocol" --seed "$seed" --output-dir "$out"

@@ -269,7 +269,7 @@ def main() -> None:
         raise ValueError("--policy-model/--lora-r/--learning-rate and new rewards are smoke-only until a protocol covers them")
     if args.reward is None:
         raise ValueError("--reward is required unless --recipe-run supplies it")
-    if args.smoke:  # plumbing test only; never /tmp (node-local), see notes/HANDOFF.md
+    if args.smoke:  # plumbing test only; node-local scratch is wiped, so use nobackup
         args.output_dir = Path("/nobackup/archive/usr/it238/reinforcement-learning/scratch_smoke") / f"grpo_smoke_{args.reward}"
     followup = scale is None and (args.steps is not None or args.langid_guard)
     rule_run = scale is None and not followup and args.protocol_name != "enzh" and (

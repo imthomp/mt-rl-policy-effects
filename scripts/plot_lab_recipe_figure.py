@@ -3,7 +3,6 @@
 Reads results/grpo_recipe_result.json and per-run chrF from results/grpo_reference_eval.json. Writes figures/lab/recipe_wrong_language.{png,pdf}.
 Not a paper figure (paper numbers go through paper_stats.json).
 """
-import collections
 import json
 from pathlib import Path
 

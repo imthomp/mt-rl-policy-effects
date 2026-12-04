@@ -19,4 +19,4 @@ import json; r=json.load(open('results/grpo_scale_protocol.json'))['runs']; k=so
 print(k, r[k]['protocol'], r[k]['reward'], r[k]['seed'])")"
 echo "run=$run"
 cd src
-"$PY" -u train_grpo_pilot.py --smoke --scale-run "$run" --protocol-name "$protocol" --reward "$reward" --seed "$seed" --output-dir /tmp/ignored
+"$PY" -u train_grpo_pilot.py --smoke --scale-run "$run" --protocol-name "$protocol" --reward "$reward" --seed "$seed" --output-dir /nobackup/archive/usr/it238/reinforcement-learning/scratch_smoke/unused

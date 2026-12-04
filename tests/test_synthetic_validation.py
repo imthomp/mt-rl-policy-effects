@@ -28,7 +28,6 @@ from exact_same_string_harness import (
     enumerate_outcomes,
     monte_carlo_batch_gradients,
     score_sample,
-    sigmoid as vector_sigmoid,
 )
 
 
