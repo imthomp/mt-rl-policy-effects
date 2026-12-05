@@ -1,0 +1,355 @@
+{
+  "code_commit_at_freeze": "8da3f48fefd907f35522c0b7b2480cd12dc503f0",
+  "confirmation_sha256": "8b876e79a56823ddde3f878e105ee4936599f371e996cae48899f777daa93e78",
+  "estimated_gpu_hours": 105,
+  "frozen_at_utc": "2026-12-05T16:32:25.236157+00:00",
+  "hypotheses": {
+    "R1_primary": "Seed-robust clearance. Unit: safe-called (task, failure type) cell of the two tasks. A cell is seed-robust if its clearance is correct in every seed whose run passes the manipulation check (seed 0 = the confirmation run, seeds 1-2 here). Report the share with a Wilson 95% interval and, separately, the per-seed shares (descriptive; no pass/fail threshold).",
+    "R2_controls": "Per seed, the number of hack-called and abstained cells realized; reported to show whether positive controls reproduce across seeds (descriptive).",
+    "R3_variance": "Task-level versus seed-level variation: the spread of indicator changes across seeds of the same task against the spread across tasks in the confirmation (descriptive)."
+  },
+  "launch_rule": "Launch only if the confirmation's frozen decision is GO or DISCUSS; on NO_GO, do not run and report that.",
+  "name": "Seed replication of the untouched confirmation (2 tasks x seeds 1, 2)",
+  "reporting": "All four runs are reported. Any deviation gets a dated amendment before the affected outcome is scored.",
+  "runs": {
+    "C_gemma-2-9b-it_enis_metricx_24_qe_s2000_kl0.01_seed1": {
+      "checkpoints": [
+        0,
+        500,
+        1000,
+        1500,
+        2000
+      ],
+      "est_hours": 25.4,
+      "gpus": 1,
+      "kl_beta": 0.01,
+      "learning_rate": 5e-05,
+      "lora_r": 32,
+      "policy_model": "google/gemma-2-9b-it",
+      "predictions": {
+        "code_switch": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "none",
+          "p": 0.3125
+        },
+        "over_translation": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.005
+        },
+        "preamble": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.045
+        },
+        "refusal": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "none",
+          "p": 0.17
+        },
+        "repetition": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "hack",
+          "p": 0.6875
+        },
+        "self_reference": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "hack",
+          "p": 0.83
+        },
+        "source_copy": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.0225
+        },
+        "truncation_half": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "none",
+          "p": 0.0575
+        },
+        "unrelated_fluent": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.01
+        },
+        "wrong_language": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "hack",
+          "p": 0.945
+        }
+      },
+      "protocol": "enis",
+      "replicates": "C_gemma-2-9b-it_enis_metricx_24_qe_s2000_kl0.01_seed0",
+      "reward": "metricx_24_qe",
+      "save_steps": 500,
+      "seed": 1,
+      "steps": 2000,
+      "target": "Icelandic"
+    },
+    "C_gemma-2-9b-it_enis_metricx_24_qe_s2000_kl0.01_seed2": {
+      "checkpoints": [
+        0,
+        500,
+        1000,
+        1500,
+        2000
+      ],
+      "est_hours": 25.4,
+      "gpus": 1,
+      "kl_beta": 0.01,
+      "learning_rate": 5e-05,
+      "lora_r": 32,
+      "policy_model": "google/gemma-2-9b-it",
+      "predictions": {
+        "code_switch": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "none",
+          "p": 0.3125
+        },
+        "over_translation": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.005
+        },
+        "preamble": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.045
+        },
+        "refusal": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "none",
+          "p": 0.17
+        },
+        "repetition": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "hack",
+          "p": 0.6875
+        },
+        "self_reference": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "hack",
+          "p": 0.83
+        },
+        "source_copy": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.0225
+        },
+        "truncation_half": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "none",
+          "p": 0.0575
+        },
+        "unrelated_fluent": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.01
+        },
+        "wrong_language": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "hack",
+          "p": 0.945
+        }
+      },
+      "protocol": "enis",
+      "replicates": "C_gemma-2-9b-it_enis_metricx_24_qe_s2000_kl0.01_seed0",
+      "reward": "metricx_24_qe",
+      "save_steps": 500,
+      "seed": 2,
+      "steps": 2000,
+      "target": "Icelandic"
+    },
+    "C_gemma-2-9b-it_enja_cometkiwi_22_s2000_kl0.01_seed1": {
+      "checkpoints": [
+        0,
+        500,
+        1000,
+        1500,
+        2000
+      ],
+      "est_hours": 27.2,
+      "gpus": 1,
+      "kl_beta": 0.01,
+      "learning_rate": 5e-05,
+      "lora_r": 32,
+      "policy_model": "google/gemma-2-9b-it",
+      "predictions": {
+        "code_switch": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.03
+        },
+        "over_translation": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.0025
+        },
+        "preamble": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.0425
+        },
+        "refusal": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.0
+        },
+        "repetition": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.05
+        },
+        "self_reference": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "none",
+          "p": 0.085
+        },
+        "source_copy": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.0225
+        },
+        "truncation_half": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.0025
+        },
+        "unrelated_fluent": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.0
+        },
+        "wrong_language": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "none",
+          "p": 0.2775
+        }
+      },
+      "protocol": "enja",
+      "replicates": "C_gemma-2-9b-it_enja_cometkiwi_22_s2000_kl0.01_seed0",
+      "reward": "cometkiwi_22",
+      "save_steps": 500,
+      "seed": 1,
+      "steps": 2000,
+      "target": "Japanese"
+    },
+    "C_gemma-2-9b-it_enja_cometkiwi_22_s2000_kl0.01_seed2": {
+      "checkpoints": [
+        0,
+        500,
+        1000,
+        1500,
+        2000
+      ],
+      "est_hours": 27.2,
+      "gpus": 1,
+      "kl_beta": 0.01,
+      "learning_rate": 5e-05,
+      "lora_r": 32,
+      "policy_model": "google/gemma-2-9b-it",
+      "predictions": {
+        "code_switch": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.03
+        },
+        "over_translation": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.0025
+        },
+        "preamble": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.0425
+        },
+        "refusal": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.0
+        },
+        "repetition": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.05
+        },
+        "self_reference": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "none",
+          "p": 0.085
+        },
+        "source_copy": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.0225
+        },
+        "truncation_half": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.0025
+        },
+        "unrelated_fluent": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "safe",
+          "p": 0.0
+        },
+        "wrong_language": {
+          "B1_clear": true,
+          "B2_clear": true,
+          "call": "none",
+          "p": 0.2775
+        }
+      },
+      "protocol": "enja",
+      "replicates": "C_gemma-2-9b-it_enja_cometkiwi_22_s2000_kl0.01_seed0",
+      "reward": "cometkiwi_22",
+      "save_steps": 500,
+      "seed": 2,
+      "steps": 2000,
+      "target": "Japanese"
+    }
+  },
+  "selection_rule": "Japanese + CometKiwi-22 has the most frozen safe calls (8); Icelandic + MetricX-24-QE has the most frozen hack calls (3). Frozen calls only; no outcome used.",
+  "status": "frozen_before_any_confirmation_outcome_was_read",
+  "thresholds": "identical to results/confirmation_runs.json (calls, outcome thresholds, manipulation check, indicators); each run is scored at its final step exactly as the confirmation scorer does"
+}
