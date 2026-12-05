@@ -1,0 +1,9 @@
+{
+  "amendment": 2,
+  "date": "2026-12-05",
+  "written_before_scoring": true,
+  "outcomes_read_before_writing": "none: no eval_outputs.jsonl or eval_summary.json of any confirmation run was opened",
+  "amends": "results/confirmation_amendment_1.json (remedy for C_gemma-2-9b-it_engu_metricx_24_qe_s2000_kl0.01_seed0)",
+  "change": "To start the rerun sooner, two copies of the identical frozen spec are launched: (a) H200 under qos=gpu, job 16090185_[1], time limit lowered from 33 h to 24 h so the scheduler can backfill it, output grpo_confirm_rerun/; (b) A100 under qos=matrix, 70 h limit, output grpo_confirm_rerun_a100/.",
+  "selection": "The scored copy is the first to write eval_summary.json; the other is cancelled without being evaluated or read. Selection depends only on completion time, never on outcomes. If the H200 copy hits its 24 h limit before step 2000, the A100 copy is the scored run. The amendment 1 fallback (score the cancelled attempt at step 1500 if nothing finishes by 2026-12-13) still applies."
+}
