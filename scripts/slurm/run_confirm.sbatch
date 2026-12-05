@@ -31,7 +31,7 @@ if [ "${SMOKE:-0}" = "1" ]; then
     --output-dir /nobackup/archive/usr/it238/reinforcement-learning/scratch_smoke/unused --smoke
   exit 0
 fi
-out="/nobackup/archive/usr/it238/reinforcement-learning/grpo_confirm/${run}"
+out="${OUT_ROOT:-/nobackup/archive/usr/it238/reinforcement-learning/grpo_confirm}/${run}"  # OUT_ROOT: reruns (amendment 1)
 keep="$SLURM_SUBMIT_DIR/artifacts/grpo_confirm/${run}"
 "$PY" -u train_grpo_pilot.py --confirm-run "$run" --reward "$reward" --protocol-name "$protocol" --seed "$seed" --output-dir "$out"
 "$PY" -u eval_grpo_pilot.py --protocol-name "$protocol" --run-dir "$out" --checkpoints "$checkpoints"
