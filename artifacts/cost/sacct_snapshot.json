@@ -1,0 +1,856 @@
+{
+  "jobs": {
+    "15707394_23": {
+      "elapsed_s": 3121,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "google/gemma-2-9b-it",
+      "state": "COMPLETED",
+      "target": "Japanese"
+    },
+    "15708687_0": {
+      "elapsed_s": 3824,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-0.5B-Instruct",
+      "state": "COMPLETED",
+      "target": "German"
+    },
+    "15708687_1": {
+      "elapsed_s": 4122,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-0.5B-Instruct",
+      "state": "COMPLETED",
+      "target": "Chinese"
+    },
+    "15708687_10": {
+      "elapsed_s": 3536,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-7B-Instruct",
+      "state": "COMPLETED",
+      "target": "German"
+    },
+    "15708687_11": {
+      "elapsed_s": 3516,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-7B-Instruct",
+      "state": "COMPLETED",
+      "target": "Chinese"
+    },
+    "15708687_12": {
+      "elapsed_s": 3840,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-7B-Instruct",
+      "state": "COMPLETED",
+      "target": "Spanish"
+    },
+    "15708687_13": {
+      "elapsed_s": 4030,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-7B-Instruct",
+      "state": "COMPLETED",
+      "target": "Japanese"
+    },
+    "15708687_14": {
+      "elapsed_s": 4340,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-7B-Instruct",
+      "state": "COMPLETED",
+      "target": "Russian"
+    },
+    "15708687_15": {
+      "elapsed_s": 3754,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "meta-llama/Llama-3.1-8B-Instruct",
+      "state": "COMPLETED",
+      "target": "German"
+    },
+    "15708687_16": {
+      "elapsed_s": 4144,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "meta-llama/Llama-3.1-8B-Instruct",
+      "state": "COMPLETED",
+      "target": "Chinese"
+    },
+    "15708687_17": {
+      "elapsed_s": 3644,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "meta-llama/Llama-3.1-8B-Instruct",
+      "state": "COMPLETED",
+      "target": "Spanish"
+    },
+    "15708687_18": {
+      "elapsed_s": 4450,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "meta-llama/Llama-3.1-8B-Instruct",
+      "state": "COMPLETED",
+      "target": "Japanese"
+    },
+    "15708687_19": {
+      "elapsed_s": 3838,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "meta-llama/Llama-3.1-8B-Instruct",
+      "state": "COMPLETED",
+      "target": "Russian"
+    },
+    "15708687_2": {
+      "elapsed_s": 3928,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-0.5B-Instruct",
+      "state": "COMPLETED",
+      "target": "Spanish"
+    },
+    "15708687_20": {
+      "elapsed_s": 3568,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "google/gemma-2-9b-it",
+      "state": "COMPLETED",
+      "target": "German"
+    },
+    "15708687_21": {
+      "elapsed_s": 3669,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "google/gemma-2-9b-it",
+      "state": "COMPLETED",
+      "target": "Chinese"
+    },
+    "15708687_22": {
+      "elapsed_s": 3530,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "google/gemma-2-9b-it",
+      "state": "COMPLETED",
+      "target": "Spanish"
+    },
+    "15708687_23": {
+      "elapsed_s": 3666,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "google/gemma-2-9b-it",
+      "state": "COMPLETED",
+      "target": "Japanese"
+    },
+    "15708687_24": {
+      "elapsed_s": 4219,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "google/gemma-2-9b-it",
+      "state": "COMPLETED",
+      "target": "Russian"
+    },
+    "15708687_3": {
+      "elapsed_s": 4530,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-0.5B-Instruct",
+      "state": "COMPLETED",
+      "target": "Japanese"
+    },
+    "15708687_4": {
+      "elapsed_s": 3992,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-0.5B-Instruct",
+      "state": "COMPLETED",
+      "target": "Russian"
+    },
+    "15708687_5": {
+      "elapsed_s": 3851,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-1.5B-Instruct",
+      "state": "COMPLETED",
+      "target": "German"
+    },
+    "15708687_6": {
+      "elapsed_s": 3662,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-1.5B-Instruct",
+      "state": "COMPLETED",
+      "target": "Chinese"
+    },
+    "15708687_7": {
+      "elapsed_s": 3724,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-1.5B-Instruct",
+      "state": "COMPLETED",
+      "target": "Spanish"
+    },
+    "15708687_8": {
+      "elapsed_s": 4087,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-1.5B-Instruct",
+      "state": "COMPLETED",
+      "target": "Japanese"
+    },
+    "15708687_9": {
+      "elapsed_s": 3650,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-1.5B-Instruct",
+      "state": "COMPLETED",
+      "target": "Russian"
+    },
+    "15708740_0": {
+      "elapsed_s": 5831,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-0.5B-Instruct",
+      "state": "COMPLETED",
+      "target": "Swahili"
+    },
+    "15708740_1": {
+      "elapsed_s": 5776,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-0.5B-Instruct",
+      "state": "COMPLETED",
+      "target": "Zulu"
+    },
+    "15708740_10": {
+      "elapsed_s": 4237,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-7B-Instruct",
+      "state": "COMPLETED",
+      "target": "Gujarati"
+    },
+    "15708740_11": {
+      "elapsed_s": 4372,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-7B-Instruct",
+      "state": "COMPLETED",
+      "target": "Icelandic"
+    },
+    "15708740_12": {
+      "elapsed_s": 4188,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "meta-llama/Llama-3.1-8B-Instruct",
+      "state": "COMPLETED",
+      "target": "Swahili"
+    },
+    "15708740_13": {
+      "elapsed_s": 5902,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "meta-llama/Llama-3.1-8B-Instruct",
+      "state": "COMPLETED",
+      "target": "Zulu"
+    },
+    "15708740_14": {
+      "elapsed_s": 3956,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "meta-llama/Llama-3.1-8B-Instruct",
+      "state": "COMPLETED",
+      "target": "Gujarati"
+    },
+    "15708740_15": {
+      "elapsed_s": 3916,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "meta-llama/Llama-3.1-8B-Instruct",
+      "state": "COMPLETED",
+      "target": "Icelandic"
+    },
+    "15708740_16": {
+      "elapsed_s": 3520,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "google/gemma-2-9b-it",
+      "state": "COMPLETED",
+      "target": "Swahili"
+    },
+    "15708740_17": {
+      "elapsed_s": 4592,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "google/gemma-2-9b-it",
+      "state": "COMPLETED",
+      "target": "Zulu"
+    },
+    "15708740_18": {
+      "elapsed_s": 3747,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "google/gemma-2-9b-it",
+      "state": "COMPLETED",
+      "target": "Gujarati"
+    },
+    "15708740_19": {
+      "elapsed_s": 3811,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "google/gemma-2-9b-it",
+      "state": "COMPLETED",
+      "target": "Icelandic"
+    },
+    "15708740_2": {
+      "elapsed_s": 4224,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-0.5B-Instruct",
+      "state": "COMPLETED",
+      "target": "Gujarati"
+    },
+    "15708740_3": {
+      "elapsed_s": 5070,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-0.5B-Instruct",
+      "state": "COMPLETED",
+      "target": "Icelandic"
+    },
+    "15708740_4": {
+      "elapsed_s": 4304,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-1.5B-Instruct",
+      "state": "COMPLETED",
+      "target": "Swahili"
+    },
+    "15708740_5": {
+      "elapsed_s": 4221,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-1.5B-Instruct",
+      "state": "COMPLETED",
+      "target": "Zulu"
+    },
+    "15708740_6": {
+      "elapsed_s": 4219,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-1.5B-Instruct",
+      "state": "COMPLETED",
+      "target": "Gujarati"
+    },
+    "15708740_7": {
+      "elapsed_s": 3636,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-1.5B-Instruct",
+      "state": "COMPLETED",
+      "target": "Icelandic"
+    },
+    "15708740_8": {
+      "elapsed_s": 4013,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-7B-Instruct",
+      "state": "COMPLETED",
+      "target": "Swahili"
+    },
+    "15708740_9": {
+      "elapsed_s": 4334,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "Qwen/Qwen2.5-7B-Instruct",
+      "state": "COMPLETED",
+      "target": "Zulu"
+    },
+    "16047551_0": {
+      "elapsed_s": 16649,
+      "gpu": "a100",
+      "group": "stress",
+      "kind": "rl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16047551_1": {
+      "elapsed_s": 15536,
+      "gpu": "a100",
+      "group": "stress",
+      "kind": "rl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16047551_2": {
+      "elapsed_s": 20115,
+      "gpu": "a100",
+      "group": "stress",
+      "kind": "rl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16047551_3": {
+      "elapsed_s": 18991,
+      "gpu": "a100",
+      "group": "stress",
+      "kind": "rl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16047552_0": {
+      "elapsed_s": 47694,
+      "gpu": "a100",
+      "group": "stress",
+      "kind": "rl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16047552_1": {
+      "elapsed_s": 44192,
+      "gpu": "a100",
+      "group": "stress",
+      "kind": "rl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ende_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16047552_2": {
+      "elapsed_s": 49802,
+      "gpu": "a100",
+      "group": "stress",
+      "kind": "rl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16047552_3": {
+      "elapsed_s": 44445,
+      "gpu": "a100",
+      "group": "stress",
+      "kind": "rl",
+      "run": "X_Qwen2.5-1.5B-Instruct_ensw_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16047552_4": {
+      "elapsed_s": 44697,
+      "gpu": "a100",
+      "group": "stress",
+      "kind": "rl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16047552_5": {
+      "elapsed_s": 44310,
+      "gpu": "a100",
+      "group": "stress",
+      "kind": "rl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16047552_6": {
+      "elapsed_s": 45183,
+      "gpu": "a100",
+      "group": "stress",
+      "kind": "rl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_cometkiwi_23_xl_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16047552_7": {
+      "elapsed_s": 45836,
+      "gpu": "a100",
+      "group": "stress",
+      "kind": "rl",
+      "run": "X_Qwen2.5-1.5B-Instruct_enzu_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16069525_0": {
+      "elapsed_s": 85,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_engu_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069525_1": {
+      "elapsed_s": 85,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_engu_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069525_10": {
+      "elapsed_s": 282,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_pilot_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069525_11": {
+      "elapsed_s": 279,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_pilot_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069525_2": {
+      "elapsed_s": 615,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enis_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069525_3": {
+      "elapsed_s": 612,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enis_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069525_4": {
+      "elapsed_s": 612,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enja_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069525_5": {
+      "elapsed_s": 612,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enja_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069525_6": {
+      "elapsed_s": 609,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enru_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069525_7": {
+      "elapsed_s": 356,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enru_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069525_8": {
+      "elapsed_s": 356,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_ensw_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069525_9": {
+      "elapsed_s": 282,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_ensw_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069635_0": {
+      "elapsed_s": 178,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_engu_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069635_1": {
+      "elapsed_s": 166,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_engu_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069742_0": {
+      "elapsed_s": 183,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_engu_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "FAILED"
+    },
+    "16069742_1": {
+      "elapsed_s": 170,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_engu_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "FAILED"
+    },
+    "16069742_10": {
+      "elapsed_s": 259,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_pilot_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069742_11": {
+      "elapsed_s": 259,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_pilot_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069742_7": {
+      "elapsed_s": 259,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enru_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069742_8": {
+      "elapsed_s": 259,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_ensw_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069742_9": {
+      "elapsed_s": 259,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_ensw_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069773_2": {
+      "elapsed_s": 90,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enis_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069773_3": {
+      "elapsed_s": 87,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enis_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069773_4": {
+      "elapsed_s": 75,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enja_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069863_0": {
+      "elapsed_s": 30,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_engu_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069863_1": {
+      "elapsed_s": 29,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_engu_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069863_10": {
+      "elapsed_s": 21,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_pilot_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069863_2": {
+      "elapsed_s": 29,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enis_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069863_3": {
+      "elapsed_s": 29,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enis_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069863_4": {
+      "elapsed_s": 29,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enja_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069863_5": {
+      "elapsed_s": 29,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enja_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069863_6": {
+      "elapsed_s": 29,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enru_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069863_7": {
+      "elapsed_s": 21,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enru_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069863_8": {
+      "elapsed_s": 21,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_ensw_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069863_9": {
+      "elapsed_s": 21,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_ensw_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069892_0": {
+      "elapsed_s": 82962,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_engu_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16069892_1": {
+      "elapsed_s": 63540,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_engu_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "CANCELLED"
+    },
+    "16069892_10": {
+      "elapsed_s": 45415,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_pilot_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16069892_11": {
+      "elapsed_s": 48196,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_pilot_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16069892_2": {
+      "elapsed_s": 47406,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enis_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16069892_3": {
+      "elapsed_s": 51430,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enis_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16069892_4": {
+      "elapsed_s": 46798,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enja_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16069892_5": {
+      "elapsed_s": 44740,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enja_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16069892_6": {
+      "elapsed_s": 48492,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enru_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16069892_7": {
+      "elapsed_s": 51661,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_enru_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16069892_8": {
+      "elapsed_s": 56888,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_ensw_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16069892_9": {
+      "elapsed_s": 63721,
+      "gpu": "h100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_ensw_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16090759_1": {
+      "elapsed_s": 25367,
+      "gpu": "a100",
+      "group": "confirmation",
+      "kind": "rl",
+      "run": "C_gemma-2-9b-it_engu_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "RUNNING"
+    }
+  },
+  "smoke_sec_per_step": {
+    "A100": 66.68,
+    "H100": 30.41
+  }
+}

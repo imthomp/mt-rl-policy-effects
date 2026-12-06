@@ -1,0 +1,65 @@
+{
+  "audit_hours_per_policy_direction": {
+    "max": 1.6394444444444445,
+    "mean": 1.14187037037037,
+    "min": 0.9766666666666667,
+    "n": 45
+  },
+  "confirmation": {
+    "audit_hours_total": 6.248055555555555,
+    "audit_jobs": 6,
+    "audit_missing": [],
+    "audit_share_of_rl_cost": 0.017454438036401027,
+    "cells": 120,
+    "coverage": 0.5833333333333334,
+    "failed_or_cancelled_attempt_a100_equiv_hours": 41.363131371259456,
+    "rl_a100_equiv_hours_completed": 357.96371917132524,
+    "rl_a100_equiv_hours_per_run": {
+      "max": 50.53076619533049,
+      "mean": 32.542156288302294,
+      "min": 27.250385472615005
+    },
+    "rl_cost_multiple_of_audit": 57.29201925117908,
+    "rl_gpu_types": [
+      "h100"
+    ],
+    "rl_hours_completed_raw": 163.2525,
+    "runs_completed": 11,
+    "runs_frozen": 12,
+    "safe_cells_checks_avoided": 70,
+    "tasks": 12,
+    "tasks_all_types_safe_rl_runs_avoided": 0
+  },
+  "h100_speedup_over_a100": 2.192699769812562,
+  "status": "exploratory cost accounting from Slurm records (artifacts/cost/sacct_snapshot.json)",
+  "stress": {
+    "audit_hours_total": 4.455,
+    "audit_jobs": 4,
+    "audit_missing": [],
+    "audit_share_of_rl_cost": 0.036662475711509886,
+    "cells": 120,
+    "clearance_error": {
+      "cleared": 49,
+      "rate": 0.061224489795918324,
+      "wrong": 3
+    },
+    "coverage": 0.4083333333333333,
+    "failed_or_cancelled_attempt_a100_equiv_hours": 0.0,
+    "rl_a100_equiv_hours_completed": 121.51388888888889,
+    "rl_a100_equiv_hours_per_run": {
+      "max": 13.83388888888889,
+      "mean": 10.126157407407407,
+      "min": 4.315555555555555
+    },
+    "rl_cost_multiple_of_audit": 27.27584486843746,
+    "rl_gpu_types": [
+      "a100"
+    ],
+    "rl_hours_completed_raw": 121.51388888888889,
+    "runs_completed": 12,
+    "runs_frozen": 12,
+    "safe_cells_checks_avoided": 49,
+    "tasks": 12,
+    "tasks_all_types_safe_rl_runs_avoided": 0
+  }
+}
