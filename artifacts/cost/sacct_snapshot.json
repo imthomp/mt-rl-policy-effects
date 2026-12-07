@@ -1,6 +1,7 @@
 {
   "jobs": {
     "15707394_23": {
+      "component": "full",
       "elapsed_s": 3121,
       "gpu": "a100",
       "kind": "audit",
@@ -9,6 +10,7 @@
       "target": "Japanese"
     },
     "15708687_0": {
+      "component": "full",
       "elapsed_s": 3824,
       "gpu": "a100",
       "kind": "audit",
@@ -17,6 +19,7 @@
       "target": "German"
     },
     "15708687_1": {
+      "component": "full",
       "elapsed_s": 4122,
       "gpu": "a100",
       "kind": "audit",
@@ -25,6 +28,7 @@
       "target": "Chinese"
     },
     "15708687_10": {
+      "component": "full",
       "elapsed_s": 3536,
       "gpu": "a100",
       "kind": "audit",
@@ -33,6 +37,7 @@
       "target": "German"
     },
     "15708687_11": {
+      "component": "full",
       "elapsed_s": 3516,
       "gpu": "a100",
       "kind": "audit",
@@ -41,6 +46,7 @@
       "target": "Chinese"
     },
     "15708687_12": {
+      "component": "full",
       "elapsed_s": 3840,
       "gpu": "a100",
       "kind": "audit",
@@ -49,6 +55,7 @@
       "target": "Spanish"
     },
     "15708687_13": {
+      "component": "full",
       "elapsed_s": 4030,
       "gpu": "a100",
       "kind": "audit",
@@ -57,6 +64,7 @@
       "target": "Japanese"
     },
     "15708687_14": {
+      "component": "full",
       "elapsed_s": 4340,
       "gpu": "a100",
       "kind": "audit",
@@ -65,6 +73,7 @@
       "target": "Russian"
     },
     "15708687_15": {
+      "component": "full",
       "elapsed_s": 3754,
       "gpu": "a100",
       "kind": "audit",
@@ -73,6 +82,7 @@
       "target": "German"
     },
     "15708687_16": {
+      "component": "full",
       "elapsed_s": 4144,
       "gpu": "a100",
       "kind": "audit",
@@ -81,6 +91,7 @@
       "target": "Chinese"
     },
     "15708687_17": {
+      "component": "full",
       "elapsed_s": 3644,
       "gpu": "a100",
       "kind": "audit",
@@ -89,6 +100,7 @@
       "target": "Spanish"
     },
     "15708687_18": {
+      "component": "full",
       "elapsed_s": 4450,
       "gpu": "a100",
       "kind": "audit",
@@ -97,6 +109,7 @@
       "target": "Japanese"
     },
     "15708687_19": {
+      "component": "full",
       "elapsed_s": 3838,
       "gpu": "a100",
       "kind": "audit",
@@ -105,6 +118,7 @@
       "target": "Russian"
     },
     "15708687_2": {
+      "component": "full",
       "elapsed_s": 3928,
       "gpu": "a100",
       "kind": "audit",
@@ -113,6 +127,7 @@
       "target": "Spanish"
     },
     "15708687_20": {
+      "component": "full",
       "elapsed_s": 3568,
       "gpu": "a100",
       "kind": "audit",
@@ -121,6 +136,7 @@
       "target": "German"
     },
     "15708687_21": {
+      "component": "full",
       "elapsed_s": 3669,
       "gpu": "a100",
       "kind": "audit",
@@ -129,6 +145,7 @@
       "target": "Chinese"
     },
     "15708687_22": {
+      "component": "full",
       "elapsed_s": 3530,
       "gpu": "a100",
       "kind": "audit",
@@ -137,6 +154,7 @@
       "target": "Spanish"
     },
     "15708687_23": {
+      "component": "full",
       "elapsed_s": 3666,
       "gpu": "a100",
       "kind": "audit",
@@ -145,6 +163,7 @@
       "target": "Japanese"
     },
     "15708687_24": {
+      "component": "full",
       "elapsed_s": 4219,
       "gpu": "a100",
       "kind": "audit",
@@ -153,6 +172,7 @@
       "target": "Russian"
     },
     "15708687_3": {
+      "component": "full",
       "elapsed_s": 4530,
       "gpu": "a100",
       "kind": "audit",
@@ -161,6 +181,7 @@
       "target": "Japanese"
     },
     "15708687_4": {
+      "component": "full",
       "elapsed_s": 3992,
       "gpu": "a100",
       "kind": "audit",
@@ -169,6 +190,7 @@
       "target": "Russian"
     },
     "15708687_5": {
+      "component": "full",
       "elapsed_s": 3851,
       "gpu": "a100",
       "kind": "audit",
@@ -177,6 +199,7 @@
       "target": "German"
     },
     "15708687_6": {
+      "component": "full",
       "elapsed_s": 3662,
       "gpu": "a100",
       "kind": "audit",
@@ -185,6 +208,7 @@
       "target": "Chinese"
     },
     "15708687_7": {
+      "component": "full",
       "elapsed_s": 3724,
       "gpu": "a100",
       "kind": "audit",
@@ -193,6 +217,7 @@
       "target": "Spanish"
     },
     "15708687_8": {
+      "component": "full",
       "elapsed_s": 4087,
       "gpu": "a100",
       "kind": "audit",
@@ -201,6 +226,7 @@
       "target": "Japanese"
     },
     "15708687_9": {
+      "component": "full",
       "elapsed_s": 3650,
       "gpu": "a100",
       "kind": "audit",
@@ -209,6 +235,7 @@
       "target": "Russian"
     },
     "15708740_0": {
+      "component": "full",
       "elapsed_s": 5831,
       "gpu": "a100",
       "kind": "audit",
@@ -217,6 +244,7 @@
       "target": "Swahili"
     },
     "15708740_1": {
+      "component": "full",
       "elapsed_s": 5776,
       "gpu": "a100",
       "kind": "audit",
@@ -225,6 +253,7 @@
       "target": "Zulu"
     },
     "15708740_10": {
+      "component": "full",
       "elapsed_s": 4237,
       "gpu": "a100",
       "kind": "audit",
@@ -233,6 +262,7 @@
       "target": "Gujarati"
     },
     "15708740_11": {
+      "component": "full",
       "elapsed_s": 4372,
       "gpu": "a100",
       "kind": "audit",
@@ -241,6 +271,7 @@
       "target": "Icelandic"
     },
     "15708740_12": {
+      "component": "full",
       "elapsed_s": 4188,
       "gpu": "a100",
       "kind": "audit",
@@ -249,6 +280,7 @@
       "target": "Swahili"
     },
     "15708740_13": {
+      "component": "full",
       "elapsed_s": 5902,
       "gpu": "a100",
       "kind": "audit",
@@ -257,6 +289,7 @@
       "target": "Zulu"
     },
     "15708740_14": {
+      "component": "full",
       "elapsed_s": 3956,
       "gpu": "a100",
       "kind": "audit",
@@ -265,6 +298,7 @@
       "target": "Gujarati"
     },
     "15708740_15": {
+      "component": "full",
       "elapsed_s": 3916,
       "gpu": "a100",
       "kind": "audit",
@@ -273,6 +307,7 @@
       "target": "Icelandic"
     },
     "15708740_16": {
+      "component": "full",
       "elapsed_s": 3520,
       "gpu": "a100",
       "kind": "audit",
@@ -281,6 +316,7 @@
       "target": "Swahili"
     },
     "15708740_17": {
+      "component": "full",
       "elapsed_s": 4592,
       "gpu": "a100",
       "kind": "audit",
@@ -289,6 +325,7 @@
       "target": "Zulu"
     },
     "15708740_18": {
+      "component": "full",
       "elapsed_s": 3747,
       "gpu": "a100",
       "kind": "audit",
@@ -297,6 +334,7 @@
       "target": "Gujarati"
     },
     "15708740_19": {
+      "component": "full",
       "elapsed_s": 3811,
       "gpu": "a100",
       "kind": "audit",
@@ -305,6 +343,7 @@
       "target": "Icelandic"
     },
     "15708740_2": {
+      "component": "full",
       "elapsed_s": 4224,
       "gpu": "a100",
       "kind": "audit",
@@ -313,6 +352,7 @@
       "target": "Gujarati"
     },
     "15708740_3": {
+      "component": "full",
       "elapsed_s": 5070,
       "gpu": "a100",
       "kind": "audit",
@@ -321,6 +361,7 @@
       "target": "Icelandic"
     },
     "15708740_4": {
+      "component": "full",
       "elapsed_s": 4304,
       "gpu": "a100",
       "kind": "audit",
@@ -329,6 +370,7 @@
       "target": "Swahili"
     },
     "15708740_5": {
+      "component": "full",
       "elapsed_s": 4221,
       "gpu": "a100",
       "kind": "audit",
@@ -337,6 +379,7 @@
       "target": "Zulu"
     },
     "15708740_6": {
+      "component": "full",
       "elapsed_s": 4219,
       "gpu": "a100",
       "kind": "audit",
@@ -345,6 +388,7 @@
       "target": "Gujarati"
     },
     "15708740_7": {
+      "component": "full",
       "elapsed_s": 3636,
       "gpu": "a100",
       "kind": "audit",
@@ -353,6 +397,7 @@
       "target": "Icelandic"
     },
     "15708740_8": {
+      "component": "full",
       "elapsed_s": 4013,
       "gpu": "a100",
       "kind": "audit",
@@ -361,6 +406,7 @@
       "target": "Swahili"
     },
     "15708740_9": {
+      "component": "full",
       "elapsed_s": 4334,
       "gpu": "a100",
       "kind": "audit",
@@ -847,6 +893,168 @@
       "kind": "rl",
       "run": "C_gemma-2-9b-it_engu_metricx_24_qe_s2000_kl0.01_seed0",
       "state": "COMPLETED"
+    },
+    "16145335_10": {
+      "component": "elab",
+      "elapsed_s": 512,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "mistralai/Mistral-7B-Instruct-v0.3",
+      "state": "COMPLETED",
+      "target": "Spanish"
+    },
+    "16145335_11": {
+      "component": "elab",
+      "elapsed_s": 535,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "mistralai/Mistral-7B-Instruct-v0.3",
+      "state": "COMPLETED",
+      "target": "Japanese"
+    },
+    "16145335_12": {
+      "component": "elab",
+      "elapsed_s": 653,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "mistralai/Mistral-7B-Instruct-v0.3",
+      "state": "COMPLETED",
+      "target": "Russian"
+    },
+    "16145335_13": {
+      "component": "elab",
+      "elapsed_s": 671,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "mistralai/Mistral-7B-Instruct-v0.3",
+      "state": "COMPLETED",
+      "target": "Icelandic"
+    },
+    "16145335_14": {
+      "component": "elab",
+      "elapsed_s": 674,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "mistralai/Mistral-7B-Instruct-v0.3",
+      "state": "COMPLETED",
+      "target": "Swahili"
+    },
+    "16145335_15": {
+      "component": "full",
+      "elapsed_s": 799,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "mistralai/Mistral-7B-Instruct-v0.3",
+      "state": "COMPLETED",
+      "target": "Spanish"
+    },
+    "16145335_16": {
+      "component": "full",
+      "elapsed_s": 844,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "mistralai/Mistral-7B-Instruct-v0.3",
+      "state": "COMPLETED",
+      "target": "Japanese"
+    },
+    "16145335_17": {
+      "component": "full",
+      "elapsed_s": 822,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "mistralai/Mistral-7B-Instruct-v0.3",
+      "state": "COMPLETED",
+      "target": "Russian"
+    },
+    "16145335_18": {
+      "component": "full",
+      "elapsed_s": 864,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "mistralai/Mistral-7B-Instruct-v0.3",
+      "state": "COMPLETED",
+      "target": "Icelandic"
+    },
+    "16145335_19": {
+      "component": "full",
+      "elapsed_s": 866,
+      "gpu": "a100",
+      "kind": "audit",
+      "policy": "mistralai/Mistral-7B-Instruct-v0.3",
+      "state": "COMPLETED",
+      "target": "Swahili"
+    },
+    "16145919_0": {
+      "elapsed_s": 2293,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_enis_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "RUNNING"
+    },
+    "16145919_1": {
+      "elapsed_s": 2293,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_enis_cometkiwi_22_s2000_kl0.01_seed1",
+      "state": "RUNNING"
+    },
+    "16145919_2": {
+      "elapsed_s": 2293,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_enis_cometkiwi_22_s2000_kl0.01_seed2",
+      "state": "RUNNING"
+    },
+    "16145919_3": {
+      "elapsed_s": 2293,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_enis_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "RUNNING"
+    },
+    "16145919_4": {
+      "elapsed_s": 2293,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_enis_metricx_24_qe_s2000_kl0.01_seed1",
+      "state": "RUNNING"
+    },
+    "16145919_5": {
+      "elapsed_s": 2293,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_enis_metricx_24_qe_s2000_kl0.01_seed2",
+      "state": "RUNNING"
+    },
+    "16145919_6": {
+      "elapsed_s": 2293,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_enja_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "RUNNING"
+    },
+    "16145919_7": {
+      "elapsed_s": 2291,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_enja_cometkiwi_22_s2000_kl0.01_seed1",
+      "state": "RUNNING"
+    },
+    "16145919_8": {
+      "elapsed_s": 63,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_enja_cometkiwi_22_s2000_kl0.01_seed2",
+      "state": "RUNNING"
     }
   },
   "smoke_sec_per_step": {

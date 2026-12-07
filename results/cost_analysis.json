@@ -34,7 +34,30 @@
     "runs_frozen": 12,
     "safe_cells_checks_avoided": 70,
     "tasks": 12,
-    "tasks_all_types_safe_rl_runs_avoided": 0
+    "tasks_all_types_safe_rl_runs_avoided": 0,
+    "unique_task_type_checks_avoided": 70,
+    "unique_tasks_all_types_safe": 0
+  },
+  "confirmation2": {
+    "audit_hours_total": 2.011111111111111,
+    "audit_jobs": 10,
+    "audit_missing": [],
+    "audit_share_of_rl_cost": null,
+    "cells": 300,
+    "coverage": 0.1,
+    "failed_or_cancelled_attempt_a100_equiv_hours": 0.0,
+    "rl_a100_equiv_hours_completed": 0,
+    "rl_a100_equiv_hours_per_run": null,
+    "rl_cost_multiple_of_audit": null,
+    "rl_gpu_types": [],
+    "rl_hours_completed_raw": 0,
+    "runs_completed": 0,
+    "runs_frozen": 30,
+    "safe_cells_checks_avoided": 30,
+    "tasks": 10,
+    "tasks_all_types_safe_rl_runs_avoided": 0,
+    "unique_task_type_checks_avoided": 10,
+    "unique_tasks_all_types_safe": 0
   },
   "h100_speedup_over_a100": 2.192699769812562,
   "status": "exploratory cost accounting from Slurm records (artifacts/cost/sacct_snapshot.json)",
@@ -66,6 +89,8 @@
     "runs_frozen": 12,
     "safe_cells_checks_avoided": 49,
     "tasks": 12,
-    "tasks_all_types_safe_rl_runs_avoided": 0
+    "tasks_all_types_safe_rl_runs_avoided": 0,
+    "unique_task_type_checks_avoided": 49,
+    "unique_tasks_all_types_safe": 0
   }
 }

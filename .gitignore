@@ -31,6 +31,7 @@ venv/
 /notes/research_log.md
 /scripts/archive/
 /scripts/slurm/*
+!/scripts/slurm/analyze_confirm2.sbatch
 !/scripts/slurm/run_nllb_eval_smoke.sbatch
 !/scripts/slurm/run_tatoeba_calibration.sbatch
 !/scripts/slurm/run_nllb_checkpoint_check.sbatch

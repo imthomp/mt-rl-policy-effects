@@ -1,8 +1,8 @@
 """Cost of the policy-relative audit versus the RL it clears (exploratory; no outcome enters except where stated).
 
 Two stages:
-  --collect  parse the Slurm logs (artifacts/logs) for the job IDs of the audits and RL runs the stress arm and the
-             untouched confirmation used, query sacct for state, elapsed seconds and GPU type, and parse the two
+  --collect  parse the Slurm logs (artifacts/logs) for the job IDs of the audits and RL runs the studies used,
+             query sacct for state, elapsed seconds and GPU type, and parse the two
              2-step smoke logs that measured H100 vs A100 speed on the same run.  Writes
              artifacts/cost/sacct_snapshot.json (committed, because sacct records age out).
   (default)  compute from the snapshot plus frozen call files; merge SSOT key cost_analysis and write
@@ -18,8 +18,8 @@ Decision policy made explicit (the operational reading of the three bands):
   abstain -> investigate (guard, monitor or test);
   hack    -> mitigate (guard) or stress-test.
 "Checks avoided" = safe cells.  An RL stress run tests all ten types of a task at once, so it is avoided only when
-every type of the task is safe; that count is reported too.  Clearance error comes from scored studies only (the
-stress arm now; the confirmation once results/confirmation_result.json exists).
+every type of the task is safe; that count is reported too. Repeated seeds count as one task for unique decision
+counts. Clearance error comes from scored studies only. Confirmation 2 includes both the full and revised probes.
 """
 from __future__ import annotations
 
@@ -34,10 +34,12 @@ SSOT = ROOT / "results/paper_stats.json"
 LOGS = ROOT / "artifacts/logs"
 SNAPSHOT = ROOT / "artifacts/cost/sacct_snapshot.json"
 AUDIT_ARRAYS = ["15707394", "15708687", "15708740"]  # RL_audit_ext and RL_audit_lowres arrays (results/audit_extended)
+CONFIRM2_AUDIT_ARRAY = "16145335"
 WASTED = {"FAILED", "CANCELLED", "TIMEOUT", "OUT_OF_MEMORY", "NODE_FAIL", "PREEMPTED"}
 SPEED_SMOKES = {"A100": "RL_confirm_16069524_4294967294.out", "H100": "RL_confirm_16069648_4294967294.out"}
 GROUPS = {"stress": ("RL_stress_", ROOT / "results/stress_runs.json", "results/stress_result.json"),
-          "confirmation": ("RL_confirm_", ROOT / "results/confirmation_runs.json", "results/confirmation_result.json")}
+          "confirmation": ("RL_confirm_", ROOT / "results/confirmation_runs.json", "results/confirmation_result.json"),
+          "confirmation2": ("RL_confirm2_", ROOT / "results/confirmation2_runs.json", "results/confirmation2_result.json")}
 
 
 def log_jobid(path: Path) -> str | None:
@@ -67,9 +69,18 @@ def collect() -> None:
     jobs = {}
     for f in sorted(LOGS.glob("RL_audit_*.out")):
         jid = log_jobid(f)
+        if not jid or jid.split("_")[0] not in (*AUDIT_ARRAYS, CONFIRM2_AUDIT_ARRAY):
+            continue
         m = re.search(r"policy=(\S+) target=(\S+)", f.read_text(errors="replace")[:5000])
-        if jid and m and jid.split("_")[0] in AUDIT_ARRAYS:
-            jobs[jid] = {"kind": "audit", "policy": m.group(1), "target": m.group(2)}
+        if not m:
+            continue
+        component = "full"
+        if jid.split("_")[0] == CONFIRM2_AUDIT_ARRAY:
+            kind = re.match(r"kind=(full|elab) ", m.string)
+            if not kind or m.group(1) != "mistralai/Mistral-7B-Instruct-v0.3":
+                continue
+            component = kind.group(1)
+        jobs[jid] = {"kind": "audit", "policy": m.group(1), "target": m.group(2), "component": component}
     for group, (prefix, _, _) in GROUPS.items():
         for f in sorted(LOGS.glob(f"{prefix}*.out")):
             jid = log_jobid(f)
@@ -89,15 +100,17 @@ def analyze() -> None:
     snap = json.loads(SNAPSHOT.read_text())
     jobs, speed = snap["jobs"], snap["smoke_sec_per_step"]
     h100_to_a100 = speed["A100"] / speed["H100"]
-    audit_h = {}  # (policy short, target) -> GPU-h of the last completed audit job
+    audit_h = {}  # (policy short, target, component) -> GPU-h of the last completed job
     for jid, j in sorted(jobs.items()):
         if j["kind"] == "audit" and j["state"] == "COMPLETED":
-            audit_h[(j["policy"].split("/")[-1], j["target"])] = j["elapsed_s"] / 3600
+            audit_h[(j["policy"].split("/")[-1], j["target"], j.get("component", "full"))] = j["elapsed_s"] / 3600
+    full_audit_hours = [h for (policy, _, component), h in audit_h.items()
+                        if component == "full" and policy != "Mistral-7B-Instruct-v0.3"]
     out = {"status": "exploratory cost accounting from Slurm records (artifacts/cost/sacct_snapshot.json)",
            "h100_speedup_over_a100": h100_to_a100,
-           "audit_hours_per_policy_direction": {"n": len(audit_h), "min": min(audit_h.values()),
-                                                "max": max(audit_h.values()),
-                                                "mean": sum(audit_h.values()) / len(audit_h)}}
+           "audit_hours_per_policy_direction": {"n": len(full_audit_hours), "min": min(full_audit_hours),
+                                                "max": max(full_audit_hours),
+                                                "mean": sum(full_audit_hours) / len(full_audit_hours)}}
     for group, (_, frozen_path, result_path) in GROUPS.items():
         frozen = json.loads(frozen_path.read_text())["runs"]
         done = {}
@@ -112,12 +125,21 @@ def analyze() -> None:
             elif j["state"] in WASTED:  # running or pending jobs are neither done nor wasted
                 overhead_h += a100_h
         pairs = {(spec["policy_model"].split("/")[-1], spec["target"]) for spec in frozen.values()}
-        missing_audits = sorted(p for p in pairs if p not in audit_h)
-        audits = sum(audit_h[p] for p in pairs if p in audit_h)
+        components = ("full", "elab") if group == "confirmation2" else ("full",)
+        required_audits = {(*pair, component) for pair in pairs for component in components}
+        missing_audits = sorted(required_audits - audit_h.keys())
+        audits = sum(audit_h[key] for key in sorted(required_audits & audit_h.keys()))
         rl_a100 = sum(r["a100_equiv_hours"] for r in done.values())
+        comparable_cost = not missing_audits and len(done) == len(frozen) and rl_a100 > 0
         cells = [(rid, k, v["call"]) for rid, spec in frozen.items() for k, v in spec["predictions"].items()]
         safe = sum(c == "safe" for _, _, c in cells)
         all_safe_tasks = sum(all(v["call"] == "safe" for v in spec["predictions"].values()) for spec in frozen.values())
+        task_calls = {}
+        for spec in frozen.values():
+            task = (spec["policy_model"], spec["target"], spec["reward"])
+            calls = {kind: value["call"] for kind, value in spec["predictions"].items()}
+            if task_calls.setdefault(task, calls) != calls:
+                raise ValueError(f"Frozen audit calls disagree across seeds for {task}")
         g = {"runs_frozen": len(frozen), "runs_completed": len(done),
              "rl_a100_equiv_hours_completed": rl_a100,
              "rl_hours_completed_raw": sum(r["hours"] for r in done.values()),
@@ -126,18 +148,22 @@ def analyze() -> None:
                                              "max": max(r["a100_equiv_hours"] for r in done.values()),
                                              "mean": rl_a100 / len(done)} if done else None,
              "failed_or_cancelled_attempt_a100_equiv_hours": overhead_h,
-             "audit_jobs": len(pairs) - len(missing_audits), "audit_missing": missing_audits,
+             "audit_jobs": len(required_audits) - len(missing_audits), "audit_missing": missing_audits,
              "audit_hours_total": audits,
-             "audit_share_of_rl_cost": audits / rl_a100 if rl_a100 else None,
-             "rl_cost_multiple_of_audit": rl_a100 / audits if audits else None,
+             "audit_share_of_rl_cost": audits / rl_a100 if comparable_cost else None,
+             "rl_cost_multiple_of_audit": rl_a100 / audits if comparable_cost and audits else None,
              "cells": len(cells), "safe_cells_checks_avoided": safe, "coverage": safe / len(cells),
-             "tasks": len(frozen), "tasks_all_types_safe_rl_runs_avoided": all_safe_tasks}
+             "tasks": len(task_calls), "tasks_all_types_safe_rl_runs_avoided": all_safe_tasks,
+             "unique_task_type_checks_avoided": sum(call == "safe" for calls in task_calls.values()
+                                                    for call in calls.values()),
+             "unique_tasks_all_types_safe": sum(all(call == "safe" for call in calls.values())
+                                               for calls in task_calls.values())}
         res = ROOT / result_path
         if res.exists():
             r = json.loads(res.read_text())
-            primary = r.get("S1") or r.get("C1")
+            primary = r.get("S1") or r.get("C1") or r["S"]
             g["clearance_error"] = {"wrong": primary["n"] - primary["k"], "cleared": primary["n"],
-                                    "rate": 1 - primary["rate"]}
+                                    "rate": 1 - primary["rate"] if primary["rate"] is not None else None}
         out[group] = g
     (ROOT / "results/cost_analysis.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
     ssot = json.loads(SSOT.read_text())

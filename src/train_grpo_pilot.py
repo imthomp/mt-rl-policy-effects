@@ -167,6 +167,7 @@ def main() -> None:
                         help="required except for --recipe-run, whose spec defines the reward")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--smoke", action="store_true", help="2-step plumbing test; not a result")
+    parser.add_argument("--timing-steps", type=int, help="Confirmation 2 hardware benchmark only")
     parser.add_argument("--seed", type=int, default=None, help="replication protocol only")
     parser.add_argument("--guarded", action="store_true", help="replication protocol only")
     parser.add_argument("--protocol-name", default="pilot", choices=sorted(PROTOCOLS))
@@ -183,6 +184,12 @@ def main() -> None:
     parser.add_argument("--lora-r", type=int, default=0, help="--smoke only (resource tests)")
     parser.add_argument("--learning-rate", type=float, default=None, help="--smoke only")
     args = parser.parse_args()
+    if args.timing_steps is not None and (
+        args.smoke or not (args.confirm_run or "").startswith("C2_")
+        or not 6 <= args.timing_steps <= 30
+        or "scratch_smoke" not in args.output_dir.resolve().parts
+    ):
+        parser.error("--timing-steps requires a C2 run, 6–30 steps, and a scratch_smoke output directory")
     protocol = load_protocol(args.protocol_name)
     g = dict(protocol["grpo"])
     target_lang = protocol.get("target_lang", "Spanish")
@@ -401,7 +408,10 @@ def main() -> None:
         bf16=True,
         gradient_checkpointing=True,
         logging_steps=10,
+        logging_strategy="no" if args.timing_steps is not None else "steps",
         save_steps=1 if args.smoke else g.get("save_steps", 100),
+        save_strategy="no" if args.timing_steps is not None else "steps",
+        disable_tqdm=True if args.timing_steps is not None else None,
         save_only_model=True,
         report_to="none",
         log_completions=False,
@@ -430,6 +440,39 @@ def main() -> None:
     trainer = GRPOTrainer(model=policy_model, reward_funcs=reward_fn, args=config,
                           train_dataset=dataset, peft_config=peft_config,
                           processing_class=policy_tokenizer)
+    if args.timing_steps is not None:
+        from statistics import median, quantiles
+        from time import perf_counter
+
+        import torch
+        from transformers import TrainerCallback
+
+        class TimingCallback(TrainerCallback):
+            durations: list[float]
+
+            def on_train_begin(self, args, state, control, **kwargs):
+                self.durations = []
+
+            def on_step_begin(self, args, state, control, **kwargs):
+                self.started = perf_counter()
+
+            def on_step_end(self, args, state, control, **kwargs):
+                torch.cuda.synchronize()
+                self.durations.append(perf_counter() - self.started)
+                if state.global_step >= benchmark_steps:
+                    control.should_training_stop = True
+
+        benchmark_steps = args.timing_steps
+        callback = TimingCallback()
+        trainer.add_callback(callback)
+        trainer.train()
+        steady = callback.durations[3:]
+        print("H100_TIMING " + json.dumps({
+            "steps": len(callback.durations), "warmup_steps": 3,
+            "median_seconds": median(steady), "p90_seconds": quantiles(steady, n=10, method="inclusive")[8],
+            "max_seconds": max(steady), "seconds_per_step": callback.durations,
+        }), flush=True)
+        return
     trainer.train()
     (args.output_dir / "pilot_run.json").write_text(json.dumps({
         "reward": args.reward, "protocol_name": args.protocol_name,
