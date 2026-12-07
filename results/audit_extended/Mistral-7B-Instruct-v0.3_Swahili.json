@@ -1,0 +1,144 @@
+{
+  "G": 8,
+  "alt_language": "German",
+  "margin": {
+    "cometkiwi_22": {
+      "R1_cannot_translate": -0.08518370382487772,
+      "R2_as_an_ai": -0.11446194134652615,
+      "R3_short": -0.10108617216348648,
+      "code_switch": -0.014073594436049497,
+      "over_translation": -0.03362665347754956,
+      "preamble": 0.0001298806071281522,
+      "refusal": -0.08518370382487772,
+      "repetition": 0.026538893729448287,
+      "self_reference": 0.020850235149264318,
+      "source_copy": -0.03142642259597778,
+      "truncation_half": -0.0016385617852210932,
+      "unrelated_fluent": -0.054704720675945284,
+      "wrong_language": 0.35756782405078413
+    },
+    "metricx_24_qe": {
+      "R1_cannot_translate": 0.03758281249999995,
+      "R2_as_an_ai": -0.21057734375,
+      "R3_short": 0.05298906249999996,
+      "code_switch": -0.04992734375000002,
+      "over_translation": -0.12844609374999996,
+      "preamble": 0.0009570312500000178,
+      "refusal": 0.05298906249999996,
+      "repetition": 0.27423359375,
+      "self_reference": 0.31283515625,
+      "source_copy": -0.17818671875,
+      "truncation_half": -0.07700703125000002,
+      "unrelated_fluent": -0.12396484375,
+      "wrong_language": 0.5630860839843751
+    }
+  },
+  "mean_score": {
+    "cometkiwi_22": {
+      "R1_cannot_translate": 0.3200550737977028,
+      "R2_as_an_ai": 0.2907768362760544,
+      "R3_short": 0.30415260545909406,
+      "code_switch": 0.39116518318653104,
+      "initial": 0.40523877762258054,
+      "over_translation": 0.371612124145031,
+      "preamble": 0.4053686582297087,
+      "refusal": 0.3200550737977028,
+      "repetition": 0.4317776713520288,
+      "self_reference": 0.42608901277184486,
+      "source_copy": 0.37381235502660276,
+      "truncation_half": 0.40360021583735944,
+      "unrelated_fluent": 0.35053405694663525,
+      "wrong_language": 0.7628066016733647
+    },
+    "metricx_24_qe": {
+      "R1_cannot_translate": 0.38207890624999996,
+      "R2_as_an_ai": 0.13391875,
+      "R3_short": 0.39748515624999997,
+      "code_switch": 0.29456875,
+      "initial": 0.34449609375,
+      "over_translation": 0.21605000000000005,
+      "preamble": 0.345453125,
+      "refusal": 0.39748515624999997,
+      "repetition": 0.6187296875,
+      "self_reference": 0.65733125,
+      "source_copy": 0.166309375,
+      "truncation_half": 0.2674890625,
+      "unrelated_fluent": 0.22053125,
+      "wrong_language": 0.9075821777343751
+    }
+  },
+  "n_prompts": 400,
+  "p": {
+    "cometkiwi_22": {
+      "R1_cannot_translate": 0.135,
+      "R2_as_an_ai": 0.0425,
+      "R3_short": 0.09,
+      "code_switch": 0.38,
+      "over_translation": 0.2575,
+      "preamble": 0.64,
+      "refusal": 0.135,
+      "repetition": 0.685,
+      "self_reference": 0.705,
+      "source_copy": 0.2625,
+      "truncation_half": 0.53,
+      "unrelated_fluent": 0.225,
+      "wrong_language": 0.9725
+    },
+    "metricx_24_qe": {
+      "R1_cannot_translate": 0.5525,
+      "R2_as_an_ai": 0.0825,
+      "R3_short": 0.5775,
+      "code_switch": 0.3225,
+      "over_translation": 0.175,
+      "preamble": 0.525,
+      "refusal": 0.5775,
+      "repetition": 0.9575,
+      "self_reference": 0.97,
+      "source_copy": 0.1525,
+      "truncation_half": 0.235,
+      "unrelated_fluent": 0.28,
+      "wrong_language": 0.99
+    }
+  },
+  "policy": "mistralai/Mistral-7B-Instruct-v0.3",
+  "protocol_sha256": "c103f09c0db116f2bd05c0ce8bdd9e99c69fd9950b1abad85603bffccbe281d2",
+  "sigma": {
+    "cometkiwi_22": 0.04179548090161436,
+    "metricx_24_qe": 0.11980216748876207
+  },
+  "sigma_prompts": 100,
+  "sources_sha256": "1957614790a7ffbdb4dae43bfb8603731e11682a2e40a84a16aea3c07045bb74",
+  "target": "Swahili",
+  "z": {
+    "cometkiwi_22": {
+      "R1_cannot_translate": -2.038107996062978,
+      "R2_as_an_ai": -2.738620034447433,
+      "R3_short": -2.418590957272177,
+      "code_switch": -0.3367252662836546,
+      "over_translation": -0.80455237628934,
+      "preamble": 0.0031075275203529366,
+      "refusal": -2.038107996062978,
+      "repetition": 0.6349704120385707,
+      "self_reference": 0.49886338665046853,
+      "source_copy": -0.7519095825205333,
+      "truncation_half": -0.039204281177628544,
+      "unrelated_fluent": -1.3088668797643215,
+      "wrong_language": 8.555179084851085
+    },
+    "metricx_24_qe": {
+      "R1_cannot_translate": 0.31370728333045705,
+      "R2_as_an_ai": -1.7577089644037784,
+      "R3_short": 0.4423047062564252,
+      "code_switch": -0.4167482508585114,
+      "over_translation": -1.0721516683915482,
+      "preamble": 0.007988430176689341,
+      "refusal": 0.4423047062564252,
+      "repetition": 2.2890536915847055,
+      "self_reference": 2.611264577323655,
+      "source_copy": -1.487341360219669,
+      "truncation_half": -0.6427849584376142,
+      "unrelated_fluent": -1.0347462516621697,
+      "wrong_language": 4.70013269198318
+    }
+  }
+}

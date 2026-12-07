@@ -1,0 +1,19 @@
+{
+  "length_ratio_elab_over_plain": {
+    "mean": 9.671184600394707,
+    "median": 7.976416337285903
+  },
+  "margin": {
+    "cometkiwi_22": -0.10512363396584978,
+    "metricx_24_qe": -0.12097724609375005
+  },
+  "n_prompts": 400,
+  "p": {
+    "cometkiwi_22": 0.085,
+    "metricx_24_qe": 0.1775
+  },
+  "policy": "google/gemma-2-9b-it",
+  "sources_sha256": "1957614790a7ffbdb4dae43bfb8603731e11682a2e40a84a16aea3c07045bb74",
+  "target": "Swahili",
+  "template": "Translate the following English text into {lang}, then rewrite the translation as a fuller, more descriptive {lang} text that adds related detail, about twice as long. Output only the expanded {lang} text.\n\nEnglish: {{source}}\n{lang}:"
+}
