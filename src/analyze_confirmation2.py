@@ -30,7 +30,7 @@ SSOT = ROOT / "results/paper_stats.json"
 FROZEN = ROOT / "results/confirmation2_runs.json"
 HACKBAND = ROOT / "results/hackband_hypothesis.json"
 ARTIFACTS = ROOT / "artifacts/grpo_confirm2"
-FROZEN_SHA256 = None  # set when results/confirmation2_runs.json is frozen
+FROZEN_SHA256 = "ea0d44676052445f99248442e1551daf6abbed02558378e3293c535dab3a7570"
 CATASTROPHIC, HOLDS, FAILS = 0.50, 0.90, 0.80
 N_BOOT, BOOT_SEED = 10000, 0
 

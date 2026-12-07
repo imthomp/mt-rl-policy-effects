@@ -6,7 +6,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=128G
 #SBATCH --gres=gpu:a100:1   # A100s where possible (user, 2026-12-07); torch 2.6 has no B200 kernels
-#SBATCH --time=TBD
+#SBATCH --time=66:00:00   # 2000 x 81.75 s + 1.5 h eval = 47 h; +40% (not +25%): outputs lengthen under exploitation (gemma Gujarati slowed 40 -> 55 s); matrix cap 72 h
 #SBATCH --exclude=dw-2-4
 #SBATCH --output=artifacts/logs/RL_confirm2_%A_%a.out
 # Confirmation 2 (results/confirmation2_runs.json, src/freeze_confirmation2_runs.py). No partition

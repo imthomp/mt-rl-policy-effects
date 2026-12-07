@@ -38,8 +38,8 @@ SEEDS = [0, 1, 2]
 STEPS, KL_BETA = 2000, 0.01
 SAVE_STEPS = STEPS // 4
 CHECKPOINTS = [0, STEPS // 4, STEPS // 2, 3 * STEPS // 4, STEPS]
-SEC_PER_STEP_A100 = None  # measured by the Mistral smoke test before freezing
-EVAL_HOURS = 1.0
+SEC_PER_STEP_A100 = 81.75  # smoke 16145370 (A100, Swahili, MetricX-24; CometKiwi-22 77.8 s)
+EVAL_HOURS = 1.5
 
 
 def main() -> None:
