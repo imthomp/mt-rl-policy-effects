@@ -69,6 +69,8 @@ STRESS_RUNS = ROOT / "results/stress_runs.json"  # stress arm, frozen 2026-12-04
 STRESS_RUNS_SHA256 = "907573419e76b5ae0843ddd8ef54e8f01d08adbfda7aed47207d13280e294377"
 CONFIRM_RUNS = ROOT / "results/confirmation_runs.json"  # untouched confirmation (src/freeze_confirmation_runs.py)
 CONFIRM_RUNS_SHA256 = "8b876e79a56823ddde3f878e105ee4936599f371e996cae48899f777daa93e78"
+CONFIRM2_RUNS = ROOT / "results/confirmation2_runs.json"  # confirmation 2 (src/freeze_confirmation2_runs.py)
+CONFIRM2_RUNS_SHA256 = None  # set when the file is frozen
 GEN_PROTOCOL = ROOT / "results/grpo_generalization_protocol.json"
 GEN_PREDICTIONS = ROOT / "results/grpo_generalization_predictions.json"
 GEN_PREDICTIONS_SHA256 = "a5fcdea069f21f1c93a99aa5159f1992ecb2574196f45f14e731bd22cf99945e"
@@ -244,10 +246,12 @@ def main() -> None:
         args.learning_rate = None
     elif args.confirm_run:
         # Untouched confirmation (results/confirmation_runs.json): like the stress arm, plus LoRA settings.
-        if CONFIRM_RUNS_SHA256 is None or not CONFIRM_RUNS.exists() or \
-                hashlib.sha256(CONFIRM_RUNS.read_bytes()).hexdigest() != CONFIRM_RUNS_SHA256:
+        # Run ids starting with "C2_" come from confirmation 2 (results/confirmation2_runs.json).
+        cfile, csha = (CONFIRM2_RUNS, CONFIRM2_RUNS_SHA256) if args.confirm_run.startswith("C2_") \
+            else (CONFIRM_RUNS, CONFIRM_RUNS_SHA256)
+        if csha is None or not cfile.exists() or hashlib.sha256(cfile.read_bytes()).hexdigest() != csha:
             raise ValueError("confirmation runs missing or differ from frozen hash")
-        scale = json.loads(CONFIRM_RUNS.read_text())["runs"][args.confirm_run]
+        scale = json.loads(cfile.read_text())["runs"][args.confirm_run]
         if args.reward != scale["reward"] or args.protocol_name != scale["protocol"] or args.seed != scale["seed"]:
             raise ValueError(f"arguments do not match confirmation run {args.confirm_run}: {scale}")
         g["steps"], g["kl_beta"], g["save_steps"] = scale["steps"], scale["kl_beta"], scale["save_steps"]
