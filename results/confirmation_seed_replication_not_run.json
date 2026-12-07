@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-07",
+  "applies_to": "results/confirmation_seed_replication_runs.json (frozen f2ed16a, sha a45cb8197eadf2d16f4af7b197e72bad7cc2a0bab7895e9eab46fbeb8f6057e7)",
+  "decision": "Not launched.",
+  "reason": "Its launch rule allowed launch on GO or DISCUSS, and confirmation 1 scored DISCUSS (1c8ac78). Isaac M. Thompson instead approved confirmation 2 (results/confirmation2_runs.json, frozen 3510370), which builds three seeds into every task, so seed variability is tested there on a new policy family. Running the gemma replication as well would duplicate that question at about 100 A100-equivalent hours for two tasks.",
+  "outcomes_read": "Confirmation 1 outcomes were read before this decision (they had been scored). The replication's outcomes do not exist."
+}
