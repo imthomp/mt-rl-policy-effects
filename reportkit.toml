@@ -13,7 +13,7 @@ exclude = ["paper/grpo_audit_acl/generated_stats.tex", "paper/grpo_audit_acl/gen
 [hyphen]
 prefixes = ["en"]
 # Named concepts this paper defines once and then uses as names, plus standard field terms.
-allow = ["policy-relative", "reward-hacking", "wrong-language", "word-alignment", "copy-margin",
+allow = ["policy-relative", "hack-band", "reward-hacking", "wrong-language", "word-alignment", "copy-margin",
          "audit-guided", "reference-free", "square-root", "self-generated-reference", "low-resource",
          "source-copy", "preamble-stripped",
          # standard RL terms used in the class report (paper/class_report)

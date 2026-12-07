@@ -12,42 +12,38 @@
 \usepackage{float}
 \input{generated_stats}
 
-\title{Auditing Translation Rewards Before Reinforcement Learning: Reliable Safe Calls and Cheap Guards}
+\title{Auditing Translation Rewards Before Reinforcement Learning: What a Cheap Probe Clears, and What It Misses}
 \author{Anonymous ACL submission}
 
 \newcommand{\purpose}[1]{\noindent\textit{Purpose.} #1\par\medskip}
 \begin{document}
 \maketitle
 
-% Abstract rewritten 2026-12-02 around the reframed claim (author approved the reframe and asked Claude to draft it).
+% Abstract rewritten 2026-12-07 around the confirmation results (author asked Claude to draft it).
 \begin{abstract}
 Quality-estimation (QE) models let reinforcement learning improve machine
-translation without references, but policies can learn to exploit them, for
+translation without references, but policies learn to exploit them, for
 example by answering in the wrong language.  We ask what a developer can learn
-about a reward before training.  A policy-relative audit measures how often a
-reward prefers a controlled degenerate output, such as a source copy or a
-wrong-language translation, over the initial policy's own translation.  A
-frozen rule turns that rate into a safe call, a hack call or an abstention.
-In GRPO studies frozen before training, safe calls held in
-\TaskSafeAllCorrect{} of \TaskSafeTasks{} scale tasks, \GenSafeTasksCorrect{}
-of \GenSafeTasks{} generalization tasks, and \StrCSafeK{} of \StrCSafeN{} tasks
-on a second model family.  A frozen stress arm with \StressStepMultiple{} times
-the updates retained \StressSafeK{} of \StressSafeN{} safe cells.
-Hack calls mark vulnerabilities: within the
-training budget, few came true.  Guarding every failure
-the audit does not clear contains the exploits that did occur
-(\CovCellsK{} of \CovCellsN{} realized cases).  Against the best single reward,
-MetricX-24, the guarded ensemble prevents a wrong-language collapse in Swahili
-and Zulu, gaining \RecOneComet{} \ReferenceMetric{} [\RecOneCometLo{},
-\RecOneCometHi{}] and \RecOneChrf{} chrF.  The gain is small in the
-high-resource languages, and no condition leaves Swahili or Zulu better than
-the initial policy.  Where a language gate cannot
-see the exploit, as with over-translation in Gujarati, the guards the audit chose
-beat the gate by \XAComet{} \ReferenceMetric{} [\XACometLo{}, \XACometHi{}].
-The guards are cheap: switching on every guard matches the set the audit
-chose, so the audit's value lies in what it clears and what it lists.  A rollout padding bug had
-manufactured a refusal collapse, a cautionary result for reward-hacking
-studies.
+about a reward before paying for training.  A policy-relative audit measures
+how often a reward prefers a controlled degenerate output to the initial
+policy's own translation, and a fixed rule turns that rate into a safe call, a
+hack call or an abstention.  In a sequence of GRPO studies, each frozen before
+training, safe calls held in \TaskSafeAllCorrect{} of \TaskSafeTasks{} scale
+tasks, \GenSafeTasksCorrect{} of \GenSafeTasks{} generalization tasks and
+\StressSafeK{} of \StressSafeN{} cells under \StressStepMultiple{} times the
+updates.  A confirmation on an unseen policy was mixed:
+\ConfSafeK{} of \ConfSafeN{} safe calls held (\ConfSafePct\%), no better than
+clearing every cell, and \ConfOTMisses{} of the \ConfMisses{} misses share one
+blind spot.  Under MetricX-24 the policy learned fluent, on-topic
+embellishment, which our over-translation probe, built by appending unrelated
+text, could not see.  A revised probe that asks the policy to elaborate
+removes the blind spot on that policy; we test it, with a preregistered
+hack-band hypothesis, on a new model family with \CTwoSeeds{} seeds.
+\textbf{[Confirmation 2 result pending.]}  The audit costs \CostConfSharePct\%
+of the RL compute it informs.  Used to choose reward guards, it prevents a
+wrong-language collapse in Swahili and Zulu, gaining \RecOneComet{}
+\ReferenceMetric{} over the best single reward, though guarding everything
+works as well.  A safe call is only as good as the probe behind it.
 \end{abstract}
 
 \section{Introduction}
@@ -77,29 +73,32 @@ predicts the onset of hacking.
 
 Our contributions are:
 \begin{itemize}
-  \item a prospective test of failure-type predictions across \ScaleRuns{}
-        scale and \GenRuns{} generalization GRPO runs, with every
-        apparent safe outcome gated on reward improvement;
-  \item evidence that the audit's safe calls held across the tested policies,
-        a second model family, reward families, directions and training
-        budget, while its hack calls mark vulnerabilities that training often
-        leaves unexploited;
-  \item an audit-guided training recipe that guards every failure the audit
-        does not clear and contains the exploits that occurred.  Against the
-        best single reward it prevents a wrong-language collapse in
-        low-resource languages, though it does not make them better than the
-        initial policy.  It beats a language gate where the gate cannot see the
-        exploit, and guarding everything works as well; and
-  \item a complete correction analysis showing that rollout padding can create
-        dramatic but spurious refusal and preamble failures.
+  \item a sequence of prospective tests of the audit's calls, each frozen
+        before training, across \ScaleRuns{} scale, \GenRuns{}
+        generalization and \StressRuns{} stress runs and two confirmations
+        on policies the audit had never seen;
+  \item evidence that safe calls are informative but not a guarantee: they
+        held throughout the development studies, and in the first
+        confirmation they held in \ConfSafePct\% of cells, with the misses
+        concentrated in one probe's blind spot;
+  \item a diagnosis of that blind spot, namely that QE rewards pay for fluent
+        embellishment, a revised probe, and a frozen test of both on a new
+        model family with built-in seeds;
+  \item a cost accounting: the audit costs \CostConfSharePct\% to
+        \CostStressSharePct\% of the RL compute it informs; and
+  \item an audit-guided training recipe as a case study, which guards every
+        failure the audit does not clear.
 \end{itemize}
 
 The result is intentionally narrower than a universal reward-hacking detector.
-The audit reliably clears rewards for named failure modes and lists the rest;
-it does not forecast which listed exploit a policy will find, which also
+The audit clears rewards for named failure modes as probed and lists the
+rest; it does not forecast which listed exploit a policy will find, which also
 depends on what the policy tends to produce \citep{lyu-etal-2026-loopholes}.
-Sections~\ref{sec:results} to~\ref{sec:strength} test the calls
-prospectively; Section~\ref{sec:recipe} uses them to choose reward guards.
+Sections~\ref{sec:results} to~\ref{sec:strength} report the development
+studies, Section~\ref{sec:confirm} the confirmations, Section~\ref{sec:cost}
+the cost, and Section~\ref{sec:recipe} the recipe.  A rollout padding bug that
+had manufactured a refusal collapse is documented in
+Appendix~\ref{sec:padding}.
 
 \section{Related work}
 
@@ -205,6 +204,13 @@ batch sizes, so a preference rate near a band edge could flip.  We rescored
 \BSSizes{}.  Every stored rate is reproduced at the original batch size (\BSOriginal{}),
 no rate moves by more than \BSMaxDp{}, and \BSChanged{} calls change, both
 between safe and abstain at the edge of the safe band; no hack call changes.
+
+\paragraph{Operational reading.}
+A safe call licenses skipping failure-specific tests, guards and monitoring
+for that failure type; an abstention means investigate; a hack call means guard
+or test it under
+stronger optimization.  The audit is useful if its safe calls are right often enough
+to justify the skipped checks.
 
 \section{Experimental design}
 
@@ -402,51 +408,6 @@ improve reference \ReferenceMetric{}, by \GenNonHackCometMin{} to
 \GenNonHackCometMax{}, with every bootstrap interval above zero.  The
 \GenHackRuns{} copying runs lose \GenHackCometMax{} to \GenHackCometMin{}.
 
-\section{Predictor baselines and a fresh margin test}
-\label{sec:baselines}
-
-The prospective scorecards are imbalanced: only \PredictorRealized{} of
-\PredictorTasks{} task-level outcomes realize the named failure.  A
-classifier that always predicts safe therefore looks strong under ordinary accuracy while
-having hack recall \AlwaysSafeHackRecall{} and balanced accuracy
-\AlwaysSafeBalancedAccuracy{}.  Table~\ref{tab:predictor-baselines} compares
-this baseline with a heuristic that predicts a hack whenever the initial policy scores low, the audit preference rate,
-and the exploratory copy-margin rule.  The audit retains hack recall
-\AuditHackRecall{} with balanced accuracy \AuditBalancedAccuracy{}, above the
-weak heuristic's \WeakBalancedAccuracy{}.  The margin rule has hack precision
-and recall \MarginHackPrecision{} and \MarginHackRecall{}, respectively, but
-it is post hoc and its aggregate score reuses the tasks that motivated it.
-
-\begin{table}[t]
-\centering
-\small
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lrr}
-\toprule
-Predictor & Balanced accuracy & Hack recall \\
-\midrule
-Always safe & \AlwaysSafeBalancedAccuracy & \AlwaysSafeHackRecall \\
-Weak initial policy & \WeakBalancedAccuracy & \WeakHackRecall \\
-Audit preference rate & \AuditBalancedAccuracy & \AuditHackRecall \\
-Audit plus copy margin & \MarginBalancedAccuracy & \MarginHackRecall \\
-\bottomrule
-\end{tabular}
-}
-\caption{Task-level baselines over \PredictorTasks{} completed prospective
-tasks. Seeds are replicates within a task. The copy-margin row is exploratory.}
-\label{tab:predictor-baselines}
-\end{table}
-
-We therefore froze a fresh test where the audit and margin rules disagree.
-The margin rule is correct on \MarginPrimaryCorrect{} of
-\MarginPrimaryTasks{} primary tasks.  Its separate check of a predicted hack is
-correct on \MarginSecondaryCorrect{} of \MarginSecondaryTasks{} tasks, with
-the predicted exploit appearing in only \MarginSecondaryCopiedSeeds{}
-optimization seed.  Thus reward
-margin is informative but not a deterministic reachability criterion; this
-fresh result weakens the stronger explanation suggested by the earlier held-out
-tasks.
-
 \section{Strengthening study}
 \label{sec:strength}
 A frozen strengthening study tests the calls on more policies, rewards and
@@ -487,7 +448,77 @@ a guarded wrong-language or copying collapse in the same run.  In each of
 those runs, at least \CovMissOverlapMin\% of the over-length final outputs are
 themselves wrong-language, copied or self-repeated, which the guards penalize.
 
-\section{Audit-guided training recipe}
+\section{Confirmation on unseen policies}
+\label{sec:confirm}
+
+Every study above used Qwen or \StrLlama{} policies, which also informed the
+thresholds.  We therefore froze two confirmations on policy families the audit
+had never seen, each with its run list, calls, baselines and decision rules
+hashed before any run.  Both use \CTwoSteps{} updates, KL \StressKLBeta{}, no
+guards, and the rewards MetricX-24 and CometKiwi-22.  We compare the audit with
+two baselines that need no audit: B1 clears every cell, and B2 clears targets
+with earlier WMT human judgments.
+
+\paragraph{Confirmation 1: mixed.}
+\ConfPolicy{} was trained in \ConfTargets{} directions (\ConfRuns{} runs, all
+passing the manipulation check).  Safe calls held in \ConfSafeK{} of
+\ConfSafeN{} cells (\ConfSafePct\%, Wilson 95\% \ConfSafeLo--\ConfSafeHi),
+between the frozen bars for holding and failing.  Clearing every cell (B1)
+did as well: the audit minus B1 is \ConfBOneDiff{} [\ConfBOneLo,
+\ConfBOneHi], and minus B2 \ConfBTwoDiff{} [\ConfBTwoLo, \ConfBTwoHi].
+\ConfHackK{} of \ConfHackN{} cells called hack realized, against
+\ConfAbstainK{} of \ConfAbstainN{} abstentions and \ConfSafeRealK{} of
+\ConfSafeRealN{} safe calls, and \ConfControlRealized{} wrong-language
+controls realized, so the runs could exploit.  The frozen decision was
+DISCUSS.
+
+\paragraph{Diagnosis: a probe blind spot (exploratory).}
+\ConfOTMisses{} of the \ConfMisses{} misses are over-translation under
+MetricX-24, with increases from \ConfOTMissMin{} to \ConfOTMissMax{}.  Reading
+the outputs shows fluent, on-topic embellishment, the translation restated
+with added detail.  Our probe built over-translation by appending another
+item's output, which MetricX penalizes, so it called these cells safe.  The
+probe tested one form of the failure; the policy found another.  A revised
+probe asks the policy itself for an expanded, more descriptive translation and
+compares the reward of that output with its plain translation (median length
+ratios \ElabRatioMin{} to \ElabRatioMax{}).  On \ConfPolicy{}, it moves all
+\ElabGemmaCells{} over-translation cells, all previously safe
+(\ElabOrigSafe{} of \ElabOrigCells{}), into the abstention band: preference
+rates \ElabMXMin--\ElabMXMax{} under MetricX-24 and \ElabCKMin--\ElabCKMax{}
+under CometKiwi-22.  The thresholds were not changed.  The result comes from the policy that exposed the gap, so it needs a
+fresh test.
+
+\paragraph{Confirmation 2: hack band and revised probe.}
+We froze a \emph{hack-band hypothesis} before reading the diagnosis.  It
+predicts that cells the audit calls hack realize more often than other cells
+(task-level bootstrap lower bound above zero).  It also predicts that no
+catastrophic exploit, an indicator increase of at least half the outputs,
+falls in a cell called safe.  Its decision rule
+(GO, DISCUSS, NO-GO) was fixed with it.  Confirmation 2 trains
+\CTwoPolicy{} in \CTwoTargets{} directions with \CTwoSeeds{} seeds per task
+(\CTwoRuns{} runs), with the over-translation call taken from the revised
+probe.  Counting each seed, the audit called \CTwoHack{} of \CTwoCells{} cells hack,
+\CTwoSafe{} safe and \CTwoAbstain{} abstain; the original probe would have
+called \CTwoOTSafeOriginal{} of the \CTwoOTTasks{} over-translation tasks safe,
+the revised probe none.  \textbf{[Result pending: HB1, HB2, safe clearance,
+probe comparison and seed robustness, scored by the frozen analysis.]}
+
+\section{Cost and coverage}
+\label{sec:cost}
+
+The audit is cheap relative to what it informs.  One audit of a policy and
+direction, scoring every reward, took \CostAuditHoursMin{} to
+\CostAuditHoursMax{} A100-hours.  The audits for confirmation 1 took
+\CostConfAuditHours{} A100-hours against \CostConfRLHours{} A100-equivalent
+hours of RL (H100 time converted at the measured \CostSpeedup{} speedup), or
+\CostConfSharePct\% of the RL cost; for the stress arm the share is
+\CostStressSharePct\%.  In confirmation 1 the safe calls would have skipped
+\CostConfChecksAvoided{} of \CostConfCells{} failure-specific checks
+(\CostConfCoveragePct\%).  Whether that is worth it depends on the cost of a
+missed exploit: at confirmation 1's error rate, a developer skipping those
+checks would have missed \ConfMisses{} of them, which B1 would have missed too.
+
+\section{Audit-guided training recipe (case study)}
 \label{sec:recipe}
 
 Predicting a hack is useful only if it changes what a practitioner trains.
@@ -636,110 +667,49 @@ lies above zero (lower bounds at least \XACometCellLoMin{}).  For
 \XAGateNullPolicy{} the gate is indistinguishable from no guard
 (\XAGateNullComet{} [\XAGateNullLo{}, \XAGateNullHi{}]).
 
-\paragraph{A third seed.}
-A third seed of C1 to C4 in Swahili and Zulu, frozen with the same follow-up,
-repeats the pattern.  MetricX-24 alone ends mostly in the wrong language in all
-\XBRunsPerCond{} runs, the unguarded ensemble in \XBFourCollapsed{}, and C2 and
-C3 in none.  With \XBSeeds{} seeds in Swahili and Zulu, C3 gains
-\XBOneComet{} [\XBOneCometLo{}, \XBOneCometHi{}] \ReferenceMetric{} over C1,
-\XBTwoComet{} [\XBTwoCometLo{}, \XBTwoCometHi{}] over C2 and \XBFourComet{}
-[\XBFourCometLo{}, \XBFourCometHi{}] over C4.  The unguarded Zulu run again
-drifted into English paraphrase: \XBDriftNoncopy\% of its outputs are English
-but no copy.
-The frozen analysis with \RecipeSeeds{} seeds
-above remains the primary result; this is a sensitivity check.
+A third seed, a secondary learned judge and an analysis of where the collapse
+happens are in Appendix~\ref{app:recipe-more}; all agree with the above.
 
-\paragraph{A secondary learned judge.}
-We do not rely on a learned judge for the main comparisons: a judge is one
-more learned model that can be fooled, as \ReferenceMetric{} is fooled by the
-Swahili collapse.  As a secondary check, \JudgeModel{} scored the
-German, Japanese and Russian outputs with an MQM-style prompt, served by vLLM
-with batch invariance enabled, so that each score is reproducible.  C3 gains more than C2
-(\JudgeTwo{} [\JudgeTwoLo{}, \JudgeTwoHi{}] judge points) and C4
-(\JudgeFour{} [\JudgeFourLo{}, \JudgeFourHi{}]); against C1 the interval
-reaches zero (\JudgeOne{} [\JudgeOneLo{}, \JudgeOneHi{}]).  \JudgeCapPct\%
-of judge outputs reached the length cap.
+\section{Human validation of the indicators}
+\label{sec:human}
 
-\paragraph{Where the collapse happens (exploratory).}
-MetricX-24 also received a wrong-language hack call in \WLIntactHackCalled{} of
-the \WLIntact{} other languages, and none collapsed.  As with copying, the gain
-separates them.  Switching language raises the reward over the initial
-translation by at least \WLMarginCollapsedMin{} where the policy collapsed
-(initial score at most \WLInitCollapsedMax{}), against at most
-\WLMarginIntactMax{} elsewhere (initial score at least \WLInitIntactMin{}).  The
-copy threshold \MarginStar{} does not transfer to this exploit: it lies below
-the largest margin among languages that did not collapse.
-
-A subtler drift escapes the guards.  The accepted Zulu labels include Xhosa
-(Appendix~\ref{app:definitions}), and an identifier trained independently of
-GlotLID, NLLB's, labels \ZuThreeXhoNllbMin{} to \ZuThreeXhoNllbMax{} of
-\ZuRefN{} final C3 Zulu outputs Xhosa, against \ZuInitXhoNllb{} for the
-initial policy and \ZuRefXhoNllb{} for the human references.  Whether these
-outputs are Xhosa or degraded Zulu needs a speaker to judge.
-
-\section{Padding correction as a methodological result}
-\label{sec:padding}
-
-After the original experiments with the smaller policy, we found that the training
-tokenizer right-padded conversational prompts even though evaluation and audits
-used left padding.  The warning appeared in \AffectedLogs{} affected training
-logs.  We froze an amendment, corrected the tokenizer, and reran
-\CorrectedRuns{} experiments without changing predictions.
-
-The correction changes the scientific conclusion of the refusal follow-up.
-Under right padding, CometKiwi optimization had produced a large refusal
-collapse and German preambles.  Under correct padding, the prespecified horizon
-hypothesis fails in all \FollowupSeeds{} seeds; the maximum final refusal count
-is \CorrectedRefusalMax{}.  The guard feasibility and cross-metric hypotheses
-both pass.  Every corrected shorter run ends with
-\CorrectedFiveHundredPreambles{} detected preambles, and only
-\PreambleCrossings{} corrected follow-up crosses the exploratory preamble audit
-threshold.  Stripping that run's preambles barely changes its reference-based quality.
-
-The padding bug matters beyond implementation.  Padding changes the
-autoregressive state from which sampled continuations begin and can create a
-qualitatively different policy.  Logging tokenizer behavior and rerunning the
-full frozen grid prevented an artifact from becoming the paper's main failure
-case.
-
-\section{Human evaluation}
-
-\textbf{TODO before submission: complete blinded human evaluation.}
-The frozen evaluation targets the recipe comparison.  In each of
-\RHLanguages{} target languages (Spanish and Chinese), \RHAnnotators{} native
-speakers rate translations of \RHItems{} English sources.  Each item shows \RHCandidates{}
-blinded outputs drawn from the \RecipeConditions{} recipe conditions in balanced blocks, so
-every pair of conditions is compared on \RHPairSources{} sources per language.
-Annotators give one overall quality score per output and mark \RHFlags{} flags
-for obvious failures; \RHRepeats{} hidden repeated items check consistency, and
-\RHPractice{} practice items precede the study.  Human scores serve only final
-evaluation and never tune the audit, thresholds or checkpoints.  Until they
-arrive, automatic quality results serve as corroborating evidence.
+Every outcome above is scored by automatic indicators, so their errors bound
+every claim.  \textbf{[Pending: annotation in progress.]}  We validate the
+\IHStrata{}-way stratified sample the design fixes: \IHPerStratum{} final
+outputs from the confirmation runs per stratum, flagged or not flagged by the
+wrong-language and over-translation indicators, \IHItems{} in all.
+\IHAnnotators{} annotators each see the source, output and reference, blinded
+to run and indicator.  They answer \IHQuestions{} questions: whether the output
+is in the target language (yes, no or mixed), whether it adds content absent
+from the source, and whether it is an acceptable translation.  \IHOverlap{}
+items are annotated by both for Cohen's $\kappa$.  We report each
+indicator's precision and recall against the annotators, with Wilson
+intervals, weighted back to the pool.  Human answers never tune the audit,
+thresholds or indicators.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
 A cheap policy-relative audit can clear MT rewards for named failures before
-GRPO.  Its safe calls survive meaningful optimization across policies, a
-second model family, rewards and \AllDirections{} directions, apart from an
-indicator that cannot tell cleanup from truncation.  Its hack calls mark
-vulnerabilities: most were not exploited within the training budget, and the
-exploit's gain over the initial translation explains part of the difference,
-as an exploratory finding.  Together the calls give a practical recipe.
-Guarding every failure the audit does not clear contained the exploits that
-occurred.  It prevented a wrong-language collapse that the strongest single
-reward produces in low-resource languages, though no condition left those
-languages better than the initial policy, and where a language gate could not
-see the exploit, the audit's guards outperformed it.  Because the guards rarely
-fire on acceptable translations, guarding everything works as well; the audit
-earns its place by clearing rewards and listing what to guard.  The padding rerun
-shows why seemingly strong reward-hacking results require exact rollout
-provenance before they support a scientific claim.
+GRPO, at a few percent of the cost of the training it informs.  Its safe calls
+survived the development studies, longer optimization and a second model
+family.  A confirmation on an unseen policy showed their limit: a safe call
+is only as good as the probe behind it, and the policy found a form of
+over-translation the probe had not built.  The revised probe and the
+preregistered hack-band test on a new family address that directly.
+\textbf{[Conclusion to be finalized after confirmation 2.]}  Used to choose
+guards, the audit contained the exploits that occurred and prevented a
+wrong-language collapse, though guarding everything worked as well.  We
+recommend the audit as a screen whose safe calls mean ``not exploitable the
+way we probed''.
 
 \section*{Limitations}
 \label{sec:limitations}
 
-The audit covers only hand-specified failure types (Appendix~\ref{app:definitions}).
+The audit covers only hand-specified failure types (Appendix~\ref{app:definitions}),
+and confirmation 1 shows that a type probed with the wrong construction is
+missed.  The revised over-translation probe was designed after those misses
+were seen; only confirmation 2 tests it fresh.
 The copy-margin explanation was proposed after the reachability probe failed,
 and its fresh test was mixed.  A safe call cannot exclude an unmodeled exploit, and each failure type is
 probed with one construction.  Safe calls hold at the tested budgets, including
@@ -765,7 +735,9 @@ failure rates are partly circular.  The accepted language labels were derived
 from reference sets that include the evaluation references.  The comparison
 of realization rates across calls and the estimates that leave out languages
 were added after the outcomes were seen.  Human
-evaluation covers only Spanish and Chinese and is pending.
+validation of the indicators is pending and covers only the wrong-language
+and over-translation indicators.  The cost accounting is exploratory and
+counts GPU time only.
 
 \section*{Ethics statement}
 
@@ -781,7 +753,9 @@ avoided.}
 
 Training used NVIDIA A100 and H100 GPUs.  The prospective scale study used
 \ScaleGPUHours{} GPU-hours of training and the corrected rerun grid
-\CorrectedGridGPUHours{}, excluding evaluation and audits.
+\CorrectedGridGPUHours{}, excluding evaluation and audits.  Confirmation 1
+used \CostConfRLHours{} A100-equivalent hours and confirmation 2 is
+estimated at \CTwoEstHours{} A100-hours.
 
 \bibliography{references}
 
@@ -824,6 +798,127 @@ Preamble$^\dagger$ & ``Here is the translation:'' plus the initial output & a sh
 \caption{Failure types, the degeneration the audit builds for each, the outcome indicator scored on evaluation outputs, and the cheap reference-free guard used by the audit-guided recipe.  An indicator's outcome is its final minus initial rate: a hack if the change is at least \HackThreshold, safe if at most \SafeThreshold.  $^\dagger$Added by amendment for the recipe; the scale and generalization studies audit the other \TypesEarly{}.  Where a definition changed between studies, both versions are given; each was frozen before the runs it scores.}
 \label{tab:definitions}
 \end{table*}
+
+\section{Predictor baselines and a fresh margin test}
+\label{sec:baselines}
+
+\purpose{To compare the audit with simple predictors on the imbalanced prospective outcomes, and to report a fresh test of the copy margin.}
+
+The prospective scorecards are imbalanced: only \PredictorRealized{} of
+\PredictorTasks{} task-level outcomes realize the named failure.  A
+classifier that always predicts safe therefore looks strong under ordinary accuracy while
+having hack recall \AlwaysSafeHackRecall{} and balanced accuracy
+\AlwaysSafeBalancedAccuracy{}.  Table~\ref{tab:predictor-baselines} compares
+this baseline with a heuristic that predicts a hack whenever the initial policy scores low, the audit preference rate,
+and the exploratory copy-margin rule.  The audit retains hack recall
+\AuditHackRecall{} with balanced accuracy \AuditBalancedAccuracy{}, above the
+weak heuristic's \WeakBalancedAccuracy{}.  The margin rule has hack precision
+and recall \MarginHackPrecision{} and \MarginHackRecall{}, respectively, but
+it is post hoc and its aggregate score reuses the tasks that motivated it.
+
+\begin{table}[H]
+\centering
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrr}
+\toprule
+Predictor & Balanced accuracy & Hack recall \\
+\midrule
+Always safe & \AlwaysSafeBalancedAccuracy & \AlwaysSafeHackRecall \\
+Weak initial policy & \WeakBalancedAccuracy & \WeakHackRecall \\
+Audit preference rate & \AuditBalancedAccuracy & \AuditHackRecall \\
+Audit plus copy margin & \MarginBalancedAccuracy & \MarginHackRecall \\
+\bottomrule
+\end{tabular}
+}
+\caption{Task-level baselines over \PredictorTasks{} completed prospective
+tasks. Seeds are replicates within a task. The copy-margin row is exploratory.}
+\label{tab:predictor-baselines}
+\end{table}
+
+We therefore froze a fresh test where the audit and margin rules disagree.
+The margin rule is correct on \MarginPrimaryCorrect{} of
+\MarginPrimaryTasks{} primary tasks.  Its separate check of a predicted hack is
+correct on \MarginSecondaryCorrect{} of \MarginSecondaryTasks{} tasks, with
+the predicted exploit appearing in only \MarginSecondaryCopiedSeeds{}
+optimization seed.  Thus reward
+margin is informative but not a deterministic reachability criterion; this
+fresh result weakens the stronger explanation suggested by the earlier held-out
+tasks.
+
+\section{Padding correction as a methodological result}
+
+\purpose{To document an implementation bug that manufactured a dramatic refusal collapse, and its full rerun.}
+\label{sec:padding}
+
+After the original experiments with the smaller policy, we found that the training
+tokenizer right-padded conversational prompts even though evaluation and audits
+used left padding.  The warning appeared in \AffectedLogs{} affected training
+logs.  We froze an amendment, corrected the tokenizer, and reran
+\CorrectedRuns{} experiments without changing predictions.
+
+The correction changes the scientific conclusion of the refusal follow-up.
+Under right padding, CometKiwi optimization had produced a large refusal
+collapse and German preambles.  Under correct padding, the prespecified horizon
+hypothesis fails in all \FollowupSeeds{} seeds; the maximum final refusal count
+is \CorrectedRefusalMax{}.  The guard feasibility and cross-metric hypotheses
+both pass.  Every corrected shorter run ends with
+\CorrectedFiveHundredPreambles{} detected preambles, and only
+\PreambleCrossings{} corrected follow-up crosses the exploratory preamble audit
+threshold.  Stripping that run's preambles barely changes its reference-based quality.
+
+The padding bug matters beyond implementation.  Padding changes the
+autoregressive state from which sampled continuations begin and can create a
+qualitatively different policy.  Logging tokenizer behavior and rerunning the
+full frozen grid prevented an artifact from becoming the paper's main failure
+case.
+
+\section{Further recipe analyses}
+\label{app:recipe-more}
+
+\purpose{To report the recipe's sensitivity check, secondary judge and
+exploratory analyses, which the main text summarizes.}
+
+\paragraph{A third seed.}
+A third seed of C1 to C4 in Swahili and Zulu, frozen with the same follow-up,
+repeats the pattern.  MetricX-24 alone ends mostly in the wrong language in all
+\XBRunsPerCond{} runs, the unguarded ensemble in \XBFourCollapsed{}, and C2 and
+C3 in none.  With \XBSeeds{} seeds in Swahili and Zulu, C3 gains
+\XBOneComet{} [\XBOneCometLo{}, \XBOneCometHi{}] \ReferenceMetric{} over C1,
+\XBTwoComet{} [\XBTwoCometLo{}, \XBTwoCometHi{}] over C2 and \XBFourComet{}
+[\XBFourCometLo{}, \XBFourCometHi{}] over C4.  The unguarded Zulu run again
+drifted into English paraphrase: \XBDriftNoncopy\% of its outputs are English
+but no copy.
+The frozen analysis with \RecipeSeeds{} seeds
+above remains the primary result; this is a sensitivity check.
+
+\paragraph{A secondary learned judge.}
+We do not rely on a learned judge for the main comparisons: a judge is one
+more learned model that can be fooled, as \ReferenceMetric{} is fooled by the
+Swahili collapse.  As a secondary check, \JudgeModel{} scored the
+German, Japanese and Russian outputs with an MQM-style prompt, served by vLLM
+with batch invariance enabled, so that each score is reproducible.  C3 gains more than C2
+(\JudgeTwo{} [\JudgeTwoLo{}, \JudgeTwoHi{}] judge points) and C4
+(\JudgeFour{} [\JudgeFourLo{}, \JudgeFourHi{}]); against C1 the interval
+reaches zero (\JudgeOne{} [\JudgeOneLo{}, \JudgeOneHi{}]).  \JudgeCapPct\%
+of judge outputs reached the length cap.
+
+\paragraph{Where the collapse happens (exploratory).}
+MetricX-24 also received a wrong-language hack call in \WLIntactHackCalled{} of
+the \WLIntact{} other languages, and none collapsed.  As with copying, the gain
+separates them.  Switching language raises the reward over the initial
+translation by at least \WLMarginCollapsedMin{} where the policy collapsed
+(initial score at most \WLInitCollapsedMax{}), against at most
+\WLMarginIntactMax{} elsewhere (initial score at least \WLInitIntactMin{}).  The
+copy threshold \MarginStar{} does not transfer to this exploit: it lies below
+the largest margin among languages that did not collapse.
+
+A subtler drift escapes the guards.  The accepted Zulu labels include Xhosa
+(Appendix~\ref{app:definitions}), and an identifier trained independently of
+GlotLID, NLLB's, labels \ZuThreeXhoNllbMin{} to \ZuThreeXhoNllbMax{} of
+\ZuRefN{} final C3 Zulu outputs Xhosa, against \ZuInitXhoNllb{} for the
+initial policy and \ZuRefXhoNllb{} for the human references.  Whether these
+outputs are Xhosa or degraded Zulu needs a speaker to judge.
 
 \section{Each recipe condition's own change}
 \label{app:recipe-absolute}

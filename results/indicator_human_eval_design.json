@@ -1,0 +1,19 @@
+{
+  "name": "Human validation of the wrong-language and over-translation indicators",
+  "status": "design approved by Isaac M. Thompson on 2026-12-07; sample not yet drawn; replaces the recipe human evaluation (results/recipe_human_eval_plan.json) as the paper's human check",
+  "pool": "final-checkpoint evaluation outputs of the confirmation runs (results/confirmation_runs.json, results/confirmation2_runs.json)",
+  "indicators": ["wrong_language", "over_translation"],
+  "strata": "indicator x flagged/not flagged by the frozen indicator on that output",
+  "items_per_stratum": 50,
+  "items_total": 200,
+  "annotators": 2,
+  "overlap_items": 60,
+  "shown": "source, output and reference; condition, run and indicator labels hidden; order randomized",
+  "questions": {
+    "Q1": "Is the output in the target language? (yes / no / mixed)",
+    "Q2": "Does it add content not in the source? (yes / no)",
+    "Q3": "Is it an acceptable translation? (yes / partly / no)"
+  },
+  "analysis": "Per indicator, precision and recall against the annotator answer (Q1 for wrong_language, Q2 for over_translation), Wilson 95% intervals, weighted back to the pool by stratum size; Cohen's kappa on the overlap items; Q3 descriptive",
+  "use": "final evaluation only; never tunes the audit, thresholds, indicators or checkpoints"
+}

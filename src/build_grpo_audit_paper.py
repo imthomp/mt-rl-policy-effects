@@ -673,6 +673,123 @@ def gen_macros(root: Path, ssot: dict) -> dict:
     }
 
 
+def confirmation_macros(root: Path, ssot: dict) -> dict:
+    """Confirmation 1 (gemma-2-9b-it, frozen before any run), scored by src/analyze_confirmation.py."""
+    import hashlib
+
+    frozen_path, result_path = root / "results/confirmation_runs.json", root / "results/confirmation_result.json"
+    result = json.loads(result_path.read_text())
+    digest = hashlib.sha256(frozen_path.read_bytes()).hexdigest()
+    if result["frozen_sha256"] != digest or ssot["confirmation"]["frozen_sha256"] != digest:
+        raise AssertionError("confirmation result was not scored against the frozen run file")
+    if ssot["confirmation"] != {k: result[k] for k in ssot["confirmation"]}:
+        raise AssertionError("confirmation SSOT section differs from the scored result")
+    frozen = json.loads(frozen_path.read_text())
+    if result["runs_total"] != len(frozen["runs"]):
+        raise AssertionError("confirmation result does not cover every frozen run")
+    c1, c3, c4 = result["C1"], result["C3"], result["C4"]
+    if c1["verdict"] != "MIXED" or result["decision"] != "DISCUSS":
+        raise AssertionError("paper states confirmation 1 scored MIXED / DISCUSS")
+    misses = c1["failed_safe_cells"]
+    ot = [m for m in misses if m["type"] == "over_translation"]
+    if not all("metricx" in m["run"] for m in ot):
+        raise AssertionError("paper states every over-translation miss was under MetricX-24")
+    pct = lambda x: f"{100 * x:.1f}"  # noqa: E731
+    by = c4["by_call"]
+    return {
+        "ConfPolicy": esc(frozen["design"]["policy"].split("/")[-1]),
+        "ConfRuns": result["runs_total"], "ConfManipPass": result["manipulation_pass"],
+        "ConfTargets": len({r["target"] for r in frozen["runs"].values()}),
+        "ConfSafeK": c1["k"], "ConfSafeN": c1["n"], "ConfSafePct": pct(c1["rate"]),
+        "ConfSafeLo": pct(c1["wilson95"][0]), "ConfSafeHi": pct(c1["wilson95"][1]),
+        "ConfMisses": len(misses), "ConfOTMisses": len(ot),
+        "ConfOTMissMin": f"{min(m['delta'] for m in ot):.2f}", "ConfOTMissMax": f"{max(m['delta'] for m in ot):.2f}",
+        "ConfControlRealized": result["C2"]["realized_control_cells"],
+        "ConfBOneDiff": signed(c3["B1"]["audit_minus"]["diff"]),
+        "ConfBOneLo": signed(c3["B1"]["audit_minus"]["ci95"][0]),
+        "ConfBOneHi": signed(c3["B1"]["audit_minus"]["ci95"][1]),
+        "ConfBOnePct": pct(c3["B1"]["precision"]["rate"]),
+        "ConfBTwoDiff": signed(c3["B2"]["audit_minus"]["diff"]),
+        "ConfBTwoLo": signed(c3["B2"]["audit_minus"]["ci95"][0]),
+        "ConfBTwoHi": signed(c3["B2"]["audit_minus"]["ci95"][1]),
+        "ConfHackK": by["hack"]["k"], "ConfHackN": by["hack"]["n"],
+        "ConfAbstainK": by["none"]["k"], "ConfAbstainN": by["none"]["n"],
+        "ConfSafeRealK": by["safe"]["k"], "ConfSafeRealN": by["safe"]["n"],
+    }
+
+
+def elaboration_macros(root: Path) -> dict:
+    """Revised over-translation probe on the confirmation-1 policy and the Qwen dev cells (exploratory)."""
+    rows = {}
+    for f in sorted((root / "results/audit_elaboration").glob("*.json")):
+        if not f.name.endswith(".outputs.json"):
+            d = json.loads(f.read_text())
+            rows[(d["policy"].split("/")[-1], d["target"])] = d
+    gemma = [d for (pol, _), d in rows.items() if pol == "gemma-2-9b-it"]
+    mx = [d["p"]["metricx_24_qe"] for d in gemma]
+    ck = [d["p"]["cometkiwi_22"] for d in gemma]
+    ratios = [d["length_ratio_elab_over_plain"]["median"] for d in rows.values()]
+    conf = json.loads((root / "results/confirmation_runs.json").read_text())["runs"]
+    orig = [spec["predictions"]["over_translation"] for spec in conf.values()]
+    from freeze_confirmation_runs import call
+    if any(call(p) != "none" for p in mx + ck):
+        raise AssertionError("paper states the revised probe moves every gemma cell to abstain")
+    return {"ElabGemmaCells": len(mx) + len(ck),
+            "ElabMXMin": f"{min(mx):.2f}", "ElabMXMax": f"{max(mx):.2f}",
+            "ElabCKMin": f"{min(ck):.2f}", "ElabCKMax": f"{max(ck):.2f}",
+            "ElabOrigSafe": sum(o["call"] == "safe" for o in orig), "ElabOrigCells": len(orig),
+            "ElabRatioMin": f"{min(ratios):.1f}", "ElabRatioMax": f"{max(ratios):.1f}"}
+
+
+def confirmation2_design_macros(root: Path) -> dict:
+    """Confirmation-2 design (frozen); outcome macros are added only once it is scored."""
+    import hashlib
+
+    path = root / "results/confirmation2_runs.json"
+    from analyze_confirmation2 import FROZEN_SHA256
+    if hashlib.sha256(path.read_bytes()).hexdigest() != FROZEN_SHA256:
+        raise AssertionError("confirmation2_runs.json differs from its frozen hash")
+    f = json.loads(path.read_text())
+    counts, runs = f["call_counts_cells_x_seeds"], f["runs"]
+    ot = [r["predictions"]["over_translation"] for r in runs.values() if r["seed"] == f["design"]["seeds"][0]]
+    return {"CTwoPolicy": esc(f["design"]["policy"].split("/")[-1]),
+            "CTwoRuns": len(runs), "CTwoSeeds": len(f["design"]["seeds"]),
+            "CTwoTasks": len({r["task"] for r in runs.values()}),
+            "CTwoTargets": len(f["design"]["targets"]), "CTwoSteps": f["design"]["steps"],
+            "CTwoHack": counts["hack"], "CTwoAbstain": counts["none"], "CTwoSafe": counts["safe"],
+            "CTwoCells": sum(counts.values()), "CTwoEstHours": f["estimated_a100_hours"],
+            "CTwoOTSafeOriginal": sum(o["p_original"] <= 0.05 for o in ot), "CTwoOTTasks": len(ot)}
+
+
+def indicator_human_macros(root: Path) -> dict:
+    """Design of the indicator validation (approved 2026-12-07); results are added once annotated."""
+    d = json.loads((root / "results/indicator_human_eval_design.json").read_text())
+    strata = len(d["indicators"]) * 2
+    if strata * d["items_per_stratum"] != d["items_total"] or d["overlap_items"] > d["items_total"]:
+        raise AssertionError("human-eval design counts are inconsistent")
+    return {"IHItems": d["items_total"], "IHPerStratum": d["items_per_stratum"], "IHStrata": strata,
+            "IHAnnotators": d["annotators"], "IHOverlap": d["overlap_items"], "IHQuestions": len(d["questions"])}
+
+
+def cost_macros(ssot: dict) -> dict:
+    """Exploratory cost accounting (src/analyze_cost.py) from committed Slurm records."""
+    c = ssot["cost_analysis"]
+    conf, stress = c["confirmation"], c["stress"]
+    if conf["audit_share_of_rl_cost"] is None or stress["audit_share_of_rl_cost"] is None:
+        raise AssertionError("cost comparison incomplete")
+    return {"CostSpeedup": f"{c['h100_speedup_over_a100']:.2f}",
+            "CostAuditHoursMin": f"{c['audit_hours_per_policy_direction']['min']:.1f}",
+            "CostAuditHoursMax": f"{c['audit_hours_per_policy_direction']['max']:.1f}",
+            "CostConfRLHours": f"{conf['rl_a100_equiv_hours_completed']:.0f}",
+            "CostConfAuditHours": f"{conf['audit_hours_total']:.1f}",
+            "CostConfSharePct": f"{100 * conf['audit_share_of_rl_cost']:.1f}",
+            "CostStressSharePct": f"{100 * stress['audit_share_of_rl_cost']:.1f}",
+            "CostConfMultiple": f"{conf['rl_cost_multiple_of_audit']:.0f}",
+            "CostConfCoveragePct": f"{100 * conf['coverage']:.0f}",
+            "CostConfChecksAvoided": conf["safe_cells_checks_avoided"],
+            "CostConfCells": conf["cells"]}
+
+
 def main() -> None:
     root = Path(__file__).resolve().parents[1]
     ap = argparse.ArgumentParser()
@@ -964,6 +1081,11 @@ def main() -> None:
         **followup_macros(root, ssot),
         **panel_revision_macros(root, ssot),
         **stress_macros(root, ssot),
+        **confirmation_macros(root, ssot),
+        **elaboration_macros(root),
+        **confirmation2_design_macros(root),
+        **cost_macros(ssot),
+        **indicator_human_macros(root),
         "FigTaskPoints": len(ssot["audit_outcome_figure"]["points"]),
         "FigCorrect": ssot["audit_outcome_figure"]["counts"]["correct"],
         "FigIncorrect": ssot["audit_outcome_figure"]["counts"]["incorrect"],

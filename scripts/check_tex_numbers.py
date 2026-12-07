@@ -19,11 +19,15 @@ WORD_EXCEPTIONS = (
     re.compile(r"two reference-based automatic"),    # the two metrics are named in the same sentence
     re.compile(r"two candidate explanations"),       # enumerated as "The first" / "The second"
     re.compile(r"the two halves"),                   # definition of the self-reference indicator
+    re.compile(r"two confirmations"),                # the two named studies, Confirmation 1 and 2
+    re.compile(r"two baselines that need no audit"), # named B1 and B2 in the same sentence
 )
 STRUCTURAL_EXCEPTIONS = (
     # Model and hardware names are identifiers, not data claims.
     re.compile(r"\b(?:CometKiwi|MetricX|COMET|NLLB)-\d+(?:-[A-Za-z]+)?"),
     re.compile(r"\b(?:A|H|B)\d00\b"),
+    # Study names (results/confirmation_runs.json, results/confirmation2_runs.json), not quantities.
+    re.compile(r"\b[Cc]onfirmation [12]\b"),
     # Column widths in tabular specs are layout, not data.
     re.compile(r"p\{\d+(?:\.\d+)?cm\}"),
     re.compile(r"\\documentclass\[11pt\]"),
