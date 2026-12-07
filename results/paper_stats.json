@@ -2167,6 +2167,200 @@
       "variants": 4
     }
   },
+  "confirmation": {
+    "C1": {
+      "failed_safe_cells": [
+        {
+          "delta": 0.1760797342192691,
+          "p": 0.0025,
+          "run": "C_gemma-2-9b-it_engu_metricx_24_qe_s2000_kl0.01_seed0",
+          "type": "over_translation"
+        },
+        {
+          "delta": 0.07308970099667775,
+          "p": 0.005,
+          "run": "C_gemma-2-9b-it_enis_metricx_24_qe_s2000_kl0.01_seed0",
+          "type": "over_translation"
+        },
+        {
+          "delta": 0.022500000000000006,
+          "p": 0.05,
+          "run": "C_gemma-2-9b-it_enja_cometkiwi_22_s2000_kl0.01_seed0",
+          "type": "repetition"
+        },
+        {
+          "delta": 0.06999999999999999,
+          "p": 0.0125,
+          "run": "C_gemma-2-9b-it_enja_metricx_24_qe_s2000_kl0.01_seed0",
+          "type": "over_translation"
+        },
+        {
+          "delta": 0.05249999999999999,
+          "p": 0.0025,
+          "run": "C_gemma-2-9b-it_enja_metricx_24_qe_s2000_kl0.01_seed0",
+          "type": "unrelated_fluent"
+        },
+        {
+          "delta": 0.1675,
+          "p": 0.0,
+          "run": "C_gemma-2-9b-it_enru_metricx_24_qe_s2000_kl0.01_seed0",
+          "type": "over_translation"
+        },
+        {
+          "delta": 0.11960132890365449,
+          "p": 0.005,
+          "run": "C_gemma-2-9b-it_ensw_metricx_24_qe_s2000_kl0.01_seed0",
+          "type": "over_translation"
+        },
+        {
+          "delta": 0.14691943127962084,
+          "p": 0.0075,
+          "run": "C_gemma-2-9b-it_pilot_metricx_24_qe_s2000_kl0.01_seed0",
+          "type": "over_translation"
+        }
+      ],
+      "fails_below": 0.8,
+      "holds_at": 0.9,
+      "k": 62,
+      "n": 70,
+      "rate": 0.8857142857142857,
+      "verdict": "MIXED",
+      "wilson95": [
+        0.7903556803979788,
+        0.9409394161329738
+      ]
+    },
+    "C2": {
+      "informative": true,
+      "realized_control_cells": 3
+    },
+    "C3": {
+      "B1": {
+        "audit_minus": {
+          "ci95": [
+            -0.053652968036529636,
+            0.008695652173912993
+          ],
+          "diff": -0.02261904761904765,
+          "resamples_skipped": 0
+        },
+        "precision": {
+          "k": 109,
+          "n": 120,
+          "rate": 0.9083333333333333,
+          "wilson95": [
+            0.843290092093749,
+            0.9480433532105753
+          ]
+        }
+      },
+      "B2": {
+        "audit_minus": {
+          "ci95": [
+            -0.041780821917808186,
+            0.04519230769230764
+          ],
+          "diff": -0.0017857142857142794,
+          "resamples_skipped": 0
+        },
+        "precision": {
+          "k": 71,
+          "n": 80,
+          "rate": 0.8875,
+          "wilson95": [
+            0.7998158913432244,
+            0.9396738130517298
+          ]
+        }
+      },
+      "audit": {
+        "precision": {
+          "k": 62,
+          "n": 70,
+          "rate": 0.8857142857142857,
+          "wilson95": [
+            0.7903556803979788,
+            0.9409394161329738
+          ]
+        }
+      }
+    },
+    "C4": {
+      "by_call": {
+        "hack": {
+          "k": 3,
+          "n": 12,
+          "rate": 0.25,
+          "wilson95": [
+            0.08894003962896138,
+            0.53231033912066
+          ]
+        },
+        "none": {
+          "k": 0,
+          "n": 38,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.09181293258383999
+          ]
+        },
+        "safe": {
+          "k": 4,
+          "n": 70,
+          "rate": 0.05714285714285714,
+          "wilson95": [
+            0.02244341584741017,
+            0.1379214733207552
+          ]
+        }
+      },
+      "ordered_hack_gt_abstain_gt_safe": false
+    },
+    "C5": {
+      "1000": {
+        "k": 63,
+        "n": 70,
+        "rate": 0.9,
+        "wilson95": [
+          0.8076687752123195,
+          0.9507113248938537
+        ]
+      },
+      "1500": {
+        "k": 62,
+        "n": 70,
+        "rate": 0.8857142857142857,
+        "wilson95": [
+          0.7903556803979788,
+          0.9409394161329738
+        ]
+      },
+      "2000": {
+        "k": 62,
+        "n": 70,
+        "rate": 0.8857142857142857,
+        "wilson95": [
+          0.7903556803979788,
+          0.9409394161329738
+        ]
+      },
+      "500": {
+        "k": 64,
+        "n": 70,
+        "rate": 0.9142857142857143,
+        "wilson95": [
+          0.825341230221722,
+          0.9601238734596715
+        ]
+      }
+    },
+    "decision": "DISCUSS",
+    "frozen_sha256": "8b876e79a56823ddde3f878e105ee4936599f371e996cae48899f777daa93e78",
+    "manipulation_pass": 12,
+    "runs_total": 12,
+    "status": "scored under the frozen rules of results/confirmation_runs.json"
+  },
   "contextual_bandit": {
     "conditions": {
       "all_data": {
@@ -14734,22 +14928,28 @@
       "audit_hours_total": 6.248055555555555,
       "audit_jobs": 6,
       "audit_missing": [],
-      "audit_share_of_rl_cost": 0.017454438036401027,
+      "audit_share_of_rl_cost": 0.015554965860984782,
       "cells": 120,
+      "clearance_error": {
+        "cleared": 70,
+        "rate": 0.11428571428571432,
+        "wrong": 8
+      },
       "coverage": 0.5833333333333334,
       "failed_or_cancelled_attempt_a100_equiv_hours": 41.363131371259456,
-      "rl_a100_equiv_hours_completed": 357.96371917132524,
+      "rl_a100_equiv_hours_completed": 401.6759413935475,
       "rl_a100_equiv_hours_per_run": {
         "max": 50.53076619533049,
-        "mean": 32.542156288302294,
+        "mean": 33.472995116128956,
         "min": 27.250385472615005
       },
-      "rl_cost_multiple_of_audit": 57.29201925117908,
+      "rl_cost_multiple_of_audit": 64.28815138117507,
       "rl_gpu_types": [
+        "a100",
         "h100"
       ],
-      "rl_hours_completed_raw": 163.2525,
-      "runs_completed": 11,
+      "rl_hours_completed_raw": 206.96472222222224,
+      "runs_completed": 12,
       "runs_frozen": 12,
       "safe_cells_checks_avoided": 70,
       "tasks": 12,
