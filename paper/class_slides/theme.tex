@@ -1,0 +1,51 @@
+% Slide layout only (fonts, colours, templates); no data.  Numbers here are typographic dimensions.
+\usefonttheme{professionalfonts}
+\usepackage[sfdefault]{plex-sans}
+\usepackage[italic]{mathastext}
+
+\definecolor{navy}{HTML}{002E5D}
+\definecolor{ink}{HTML}{1F2328}
+\definecolor{accent}{HTML}{E5641F}
+\definecolor{mxblue}{HTML}{257DE0}
+\definecolor{good}{HTML}{2F7D3E}
+\definecolor{bad}{HTML}{C93A3A}
+\definecolor{soft}{HTML}{F3F4F6}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink, bg=white}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamercolor{item}{fg=accent}
+\setbeamercolor{enumerate item}{fg=accent}
+\setbeamerfont{enumerate item}{series=\bfseries}
+\setbeamertemplate{itemize items}{\raisebox{0.15em}{\scriptsize$\blacksquare$}}
+\setbeamertemplate{enumerate items}[default]
+\setbeamersize{text margin left=1.1cm, text margin right=1.1cm}
+
+% Frame title: small rubric tag (the current section), title in navy, short accent rule.
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.7em}%
+  {\tiny\bfseries\color{accent}\MakeUppercase{\insertsection}\par}%
+  \vspace{0.1em}%
+  {\large\bfseries\color{navy}\insertframetitle\par}%
+  \vspace{0.25em}{\color{accent}\rule{2.4em}{2pt}}\par}
+\setbeamertemplate{footline}{%
+  \hspace{1.1cm}{\tiny\color{gray}CS 401R \textbullet{} Isaac M. Thompson}\hfill
+  {\tiny\color{gray}\insertframenumber}\hspace{1.1cm}\vspace{0.7em}}
+
+% Title page on a navy canvas.
+\setbeamertemplate{title page}{%
+  \vspace*{2.2em}%
+  {\scriptsize\bfseries\color{accent}CS 401R REINFORCEMENT LEARNING \textbullet{} FINAL PROJECT\par}%
+  \vspace{1em}%
+  {\fontsize{28}{32}\selectfont\bfseries\color{white}\inserttitle\par}%
+  \vspace{0.6em}%
+  {\large\color{white!80!navy}\insertsubtitle\par}%
+  \vspace{1em}{\color{accent}\rule{3em}{3pt}}\par\vspace{1.4em}%
+  {\normalsize\color{white}\insertauthor\par}%
+  {\small\color{white!70!navy}\insertinstitute\par}}
+
+\newcommand{\hl}[1]{\textbf{\color{accent}#1}}
+\newcommand{\source}[1]{\vfill{\tiny\color{gray}Source: #1\par}\vspace{0.2em}}
+\newcommand{\bignum}[3]{\begin{minipage}[t]{\linewidth}\centering{\fontsize{30}{32}\selectfont\bfseries\color{#1}#2}\\[0.3em]{\small #3}\end{minipage}}
+\newcommand{\card}[3]{\begin{tikzpicture}\node[fill=#1!8, draw=#1, line width=0.8pt, rounded corners=3pt, text width=#2, inner sep=8pt, align=left]{#3};\end{tikzpicture}}

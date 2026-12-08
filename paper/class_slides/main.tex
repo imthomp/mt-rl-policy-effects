@@ -1,5 +1,4 @@
-\documentclass[aspectratio=169,11pt]{beamer}
-\usetheme{metropolis}
+\documentclass[aspectratio=169,10pt]{beamer}
 \usepackage{booktabs}
 \usepackage{amsmath}
 \usepackage{amssymb}
@@ -7,26 +6,11 @@
 \usepackage[utf8]{inputenc}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
-\metroset{progressbar=frametitle, numbering=fraction}
+\input{theme}
 % Every data-derived number comes from results/ through these generated files.
 \input{../grpo_audit_acl/generated_stats}
 \input{../class_report/generated_class}
 \input{generated_slides}
-
-\definecolor{ink}{HTML}{1F2328}
-\definecolor{accent}{HTML}{E5641F}
-\definecolor{mxblue}{HTML}{257DE0}
-\definecolor{good}{HTML}{2F7D3E}
-\definecolor{bad}{HTML}{C93A3A}
-\definecolor{soft}{HTML}{F3F4F6}
-\setbeamercolor{frametitle}{bg=ink}
-\setbeamercolor{progress bar}{fg=accent}
-\setbeamercolor{alerted text}{fg=accent}
-\setbeamerfont{frametitle}{size=\large}
-\newcommand{\hl}[1]{\textbf{\color{accent}#1}}
-\newcommand{\source}[1]{\vfill{\tiny\color{gray}Source: #1\par}}
-\newcommand{\bignum}[3]{\begin{minipage}[t]{\linewidth}\centering{\fontsize{30}{32}\selectfont\bfseries\color{#1}#2}\\[0.3em]{\small #3}\end{minipage}}
-\newcommand{\card}[3]{\begin{tikzpicture}\node[fill=#1!10, draw=#1, line width=1pt, rounded corners=4pt, text width=#2, inner sep=8pt, align=left]{#3};\end{tikzpicture}}
 
 \title{When RL Learns to Fool the Grader}
 \subtitle{Checking a translation reward \emph{before} training}
@@ -35,7 +19,10 @@
 \date{}
 
 \begin{document}
-\maketitle
+{\setbeamercolor{background canvas}{bg=navy}\setbeamertemplate{footline}{}
+\begin{frame}\titlepage\end{frame}}
+
+\section{Explain: the question}
 
 % ---------------------------------------------------------------- hook
 \begin{frame}{Reinforcement learning taught a translator to do this}
@@ -87,6 +74,37 @@
   \end{columns}
 \end{frame}
 
+\begin{frame}{The RL problem: writing a translation is an MDP with one reward at the end}
+  \centering
+  \begin{tikzpicture}[tok/.style={draw=navy, fill=soft, rounded corners=2pt, minimum width=1.5cm, minimum height=0.75cm, font=\small},
+                      arr/.style={-{Stealth[length=2.2mm]}, line width=0.9pt, color=navy}]
+    \node[tok] (t1) {Odio};
+    \node[tok, right=0.55cm of t1] (t2) {la};
+    \node[tok, right=0.55cm of t2] (t3) {lava};
+    \node[tok, right=0.55cm of t3] (t4) {\#templo\dots};
+    \node[tok, right=0.55cm of t4, fill=soft, draw=gray] (t5) {end};
+    \node[draw=accent, fill=accent!10, rounded corners=3pt, right=0.9cm of t5, font=\small, align=center, inner sep=6pt] (r) {grader's\\score $R$};
+    \draw[arr] (t1) -- (t2); \draw[arr] (t2) -- (t3); \draw[arr] (t3) -- (t4); \draw[arr] (t4) -- (t5);
+    \draw[arr, color=accent] (t5) -- (r);
+    \foreach \n in {t1,t2,t3,t4} \node[below=0.12cm of \n, font=\scriptsize, color=gray] {no reward};
+  \end{tikzpicture}\\[1em]
+  \raggedright\small
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \begin{itemize}
+      \item \textbf{State}: the English source + the words written so far
+      \item \textbf{Action}: the next word (token)
+      \item \textbf{Transition}: append it; deterministic
+      \item \textbf{Reward}: the grader's score, only at the end; no discount
+    \end{itemize}
+    \column{0.45\textwidth}
+    \card{navy}{0.92\linewidth}{\textbf{Course connection}\\[0.2em]
+      REINFORCE, baselines and GRPO (Lectures 6--8) and LLM post-training (Lecture 22).\\[0.3em]
+      The \textbf{assumption under study}: that the reward measures what we want.}
+  \end{columns}
+\end{frame}
+
+\section{Explain: the course idea}
 % ---------------------------------------------------------------- course idea
 \begin{frame}{Course idea: even a perfect gradient climbs the wrong hill}
   \begin{columns}[c]
@@ -130,6 +148,7 @@
   \centering So the question to ask about a grader is: \textbf{does it prefer the cheat to what my model writes now?}
 \end{frame}
 
+\section{Show: method and evidence}
 % ---------------------------------------------------------------- the audit
 \begin{frame}{My idea: test the grader with fake cheats before training}
   \small Take the model's own translations of \AuditPrompts{} sentences. For each kind of cheat, make a cheating version and count how often the grader prefers it.\\[0.6em]
@@ -153,7 +172,8 @@
     \node[font=\footnotesize, above, color=bad, align=center] at (0.75,0.55) {\textbf{risky} ($>\HackP$)\\add a guard};
     \node[font=\footnotesize, below=0.45cm] at (0.5,0) {how often the grader prefers the cheat};
   \end{tikzpicture}\\[0.4em]
-  \small Cost: \CostAuditHoursMin--\CostAuditHoursMax{} GPU-hours, about \CostConfSharePct--\CostStressSharePct\% of what the RL training costs.
+  \small \textbf{Measure:} share of ``safe'' predictions that still hold after training. \textbf{Baseline:} no check, i.e.\ treat every cheat as safe.\\
+  Cost: \CostAuditHoursMin--\CostAuditHoursMax{} GPU-hours, about \CostConfSharePct--\CostStressSharePct\% of what the RL training costs.
   \source{audit rule results/policy\_relative\_rule.json; cost from Slurm accounting}
 \end{frame}
 
@@ -190,7 +210,8 @@
   \begin{columns}[T]
     \column{0.28\textwidth}
     \vspace{0.6em}
-    \bignum{accent}{\ConfSafeK/\ConfSafeN}{``safe'' predictions held: no better than saying ``safe'' to everything}
+    \bignum{accent}{\ConfSafePct\%}{of ``safe'' predictions held}\\[0.8em]
+    \bignum{gray}{\ConfBOnePct\%}{baseline: call \emph{everything} safe}
     \column{0.7\textwidth}
     \ConfOTMisses{} of the \ConfMisses{} misses were the same cheat: \hl{writing too much.}\\[0.5em]
     \small
@@ -251,6 +272,18 @@
   \centering\small Finishes this week; it decides whether this becomes a conference paper.
 \end{frame}
 
+\section{Interpret: what it means}
+\begin{frame}{What this does \emph{not} show}
+  \begin{columns}[T]
+    \column{0.47\textwidth}
+    \card{gray}{0.92\linewidth}{\textbf{Only the cheats I thought of.} Each kind of cheat is tested one way; a check can't clear a cheat nobody imagined (the padding miss is exactly this).}\\[0.6em]
+    \card{gray}{0.92\linewidth}{\textbf{Automatic detectors.} ``Wrong language'' and ``too long'' are measured by rules, and the human check is still pending.}
+    \column{0.47\textwidth}
+    \card{gray}{0.92\linewidth}{\textbf{The fix is not yet tested fresh.} The ``elaborate'' check was designed after seeing the misses; the new-model run is the real test.}\\[0.6em]
+    \card{gray}{0.92\linewidth}{\textbf{Narrow setting.} A few open models (Qwen, Llama, Gemma, Mistral), one RL algorithm (GRPO), translation only, and a fixed training budget.}
+  \end{columns}
+\end{frame}
+
 % ---------------------------------------------------------------- lessons
 \begin{frame}{What to take away}
   \begin{enumerate}
@@ -270,6 +303,7 @@
   \end{enumerate}
 \end{frame}
 
+\section{Backup}
 \appendix
 \begin{frame}{Backup: when the cheat isn't about language, a language filter is blind}
   \begin{columns}[c]

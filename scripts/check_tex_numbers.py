@@ -57,6 +57,7 @@ STRUCTURAL_EXCEPTIONS = (
     re.compile(r"\\documentclass\[aspectratio=\d+,\d+pt\]\{beamer\}"),
     re.compile(r"\\newcommand\{\\(?:hl|source|bignum|card)\}\[\d\]\{.*\}"),
     re.compile(r"\bResult [12]:"),
+    re.compile(r"\bLectures? \d+(?:--\d+)?"),        # course lecture numbers (citations)
     re.compile(r"\\fontsize\{\d+\}\{\d+\}"),
     re.compile(r"\\definecolor\{\w+\}\{HTML\}\{[0-9A-Fa-f]{6}\}"),
     re.compile(r"\\setlength\{\\itemsep\}\{[\d.]+em\}"),
