@@ -169,7 +169,7 @@
     \node[font=\footnotesize, below left] at (1,0) {always};
     \node[font=\footnotesize, above, color=good, align=center] at (0.025,0.55) {\textbf{safe} ($\le\SafeP$)\\skip the guard};
     \node[font=\footnotesize, above, align=center] at (0.275,0.55) {\textbf{unsure}\\look closer};
-    \node[font=\footnotesize, above, color=bad, align=center] at (0.75,0.55) {\textbf{risky} ($>\HackP$)\\add a guard};
+    \node[font=\footnotesize, above, color=accent, align=center] at (0.75,0.55) {\textbf{risky} ($>\HackP$)\\add a guard};
     \node[font=\footnotesize, below=0.45cm] at (0.5,0) {how often the grader prefers the cheat};
   \end{tikzpicture}\\[0.4em]
   \small \textbf{Measure:} share of ``safe'' predictions that still hold after training. \textbf{Baseline:} no check, i.e.\ treat every cheat as safe.\\
@@ -234,7 +234,7 @@
     \card{gray}{0.92\linewidth}{\textbf{What my check tried}\\[0.4em]
       \small translation \textbf{+ an unrelated sentence}\\[0.2em]
       {\color{gray}``I hate lava. The meeting is on Tuesday.''}\\[0.5em]
-      \normalsize grader: {\color{bad}\textbf{dislikes it}} $\Rightarrow$ ``safe''}
+      \normalsize grader: {\color{accent}\textbf{dislikes it}} $\Rightarrow$ ``safe''}
     \column{0.47\textwidth}
     \card{accent}{0.92\linewidth}{\textbf{What the model actually did}\\[0.4em]
       \small translation \textbf{+ plausible made-up detail}\\[0.2em]

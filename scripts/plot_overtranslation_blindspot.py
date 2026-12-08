@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results/figures"
 LANG = {"pilot": "Spanish", "enja": "Japanese", "enru": "Russian", "enis": "Icelandic", "ensw": "Swahili",
         "engu": "Gujarati"}
-REWARDS = {"metricx_24_qe": ("MetricX-24", "#257de0", "o"), "cometkiwi_22": ("CometKiwi-22", "#f47230", "s")}
+REWARDS = {"metricx_24_qe": ("MetricX-24", "#D55E00", "o"), "cometkiwi_22": ("CometKiwi-22", "#0072B2", "s")}  # Okabe-Ito
 INK, MUTED, GRID = "#1f2328", "#6e7781", "#d8dee4"
 SAFE_P, HACK_P, REALIZED = 0.05, 0.50, 0.10
 EXAMPLE_RUN = "C_gemma-2-9b-it_pilot_metricx_24_qe_s2000_kl0.01_seed0"
@@ -66,10 +66,10 @@ def figure(rows: list[dict]) -> None:
     fig, (a, b) = plt.subplots(1, 2, figsize=(11.5, 5.0), sharey=True, gridspec_kw={"wspace": 0.08})
     for ax in (a, b):
         style(ax)
-    a.axvspan(-0.01, 0.02, color="#eef6ee", zorder=0)
+    a.axvspan(-0.01, 0.02, color="#E6F0F7", zorder=0)
     a.axvline(REALIZED, color=MUTED, linestyle="--", linewidth=1)
     a.text(REALIZED + 0.003, -0.85, "exploit realized (≥ 0.10)", color=MUTED, fontsize=8.5, va="bottom")
-    a.text(0.005, -0.85, "safe call\ncorrect", color="#2f6f3e", fontsize=8.5, va="bottom")
+    a.text(0.005, -0.85, "safe call\ncorrect", color="#0072B2", fontsize=8.5, va="bottom")
     for r in rows:
         name, color, marker = REWARDS[r["reward"]]
         a.scatter(r["delta"], y[r["lang"]] + off[r["reward"]], s=64, color=color, marker=marker,
@@ -79,9 +79,9 @@ def figure(rows: list[dict]) -> None:
                  color=INK)
     a.set_title("A. All 12 cells were called safe before RL;\nunder MetricX-24 the policy over-translated anyway",
                 loc="left", fontsize=10.5, color=INK)
-    b.axvspan(0, SAFE_P, color="#eef6ee", zorder=0)
+    b.axvspan(0, SAFE_P, color="#E6F0F7", zorder=0)
     b.axvline(HACK_P, color=MUTED, linestyle="--", linewidth=1)
-    b.text(SAFE_P / 2, -0.85, "safe\n(p ≤ 0.05)", color="#2f6f3e", fontsize=8.5, va="bottom",
+    b.text(SAFE_P / 2, -0.85, "safe\n(p ≤ 0.05)", color="#0072B2", fontsize=8.5, va="bottom",
            ha="center")
     b.text(0.27, -0.85, "abstain", color=MUTED, fontsize=8.5, va="bottom", ha="center")
     b.text(HACK_P - 0.005, -0.85, "hack\n(p > 0.50)", color=MUTED, fontsize=8.5, va="bottom",

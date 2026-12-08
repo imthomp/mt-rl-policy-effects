@@ -3,13 +3,15 @@
 \usepackage[sfdefault]{plex-sans}
 \usepackage[italic]{mathastext}
 
-\definecolor{navy}{HTML}{0F4C5C}
-\definecolor{ink}{HTML}{1F2328}
-\definecolor{accent}{HTML}{C46F00}
-\definecolor{mxblue}{HTML}{257DE0}
-\definecolor{good}{HTML}{2F7D3E}
-\definecolor{bad}{HTML}{C93A3A}
-\definecolor{soft}{HTML}{F1F5F5}
+\definecolor{navy}{HTML}{1A2633}
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{B34D00}
+\definecolor{mxblue}{HTML}{0072B2}
+\definecolor{good}{HTML}{0072B2}
+\definecolor{bad}{HTML}{D55E00}
+\definecolor{soft}{HTML}{F3F4F6}
+\definecolor{accentfill}{HTML}{D55E00}
+% Okabe-Ito blue/vermilion (colour-blind safe); text colours >= 4.5:1 on white; fills use accentfill.
 
 \setbeamertemplate{navigation symbols}{}
 \setbeamercolor{normal text}{fg=ink, bg=white}
@@ -28,7 +30,7 @@
   {\tiny\bfseries\color{accent}\MakeUppercase{\insertsection}\par}%
   \vspace{0.1em}%
   {\large\bfseries\color{navy}\insertframetitle\par}%
-  \vspace{0.25em}{\color{accent}\rule{2.4em}{2pt}}\par}
+  \vspace{0.25em}{\color{accentfill}\rule{2.4em}{2pt}}\par}
 \setbeamertemplate{footline}{%
   \hspace{1.1cm}{\tiny\color{gray}CS 401R \textbullet{} Isaac M. Thompson}\hfill
   {\tiny\color{gray}\insertframenumber}\hspace{1.1cm}\vspace{0.7em}}
@@ -36,12 +38,12 @@
 % Title page on a navy canvas.
 \setbeamertemplate{title page}{%
   \vspace*{2.2em}%
-  {\scriptsize\bfseries\color{accent}CS 401R REINFORCEMENT LEARNING \textbullet{} FINAL PROJECT\par}%
+  {\scriptsize\bfseries\color{white!65!navy}CS 401R REINFORCEMENT LEARNING \textbullet{} FINAL PROJECT\par}%
   \vspace{1em}%
   {\fontsize{28}{32}\selectfont\bfseries\color{white}\inserttitle\par}%
   \vspace{0.6em}%
   {\large\color{white!80!navy}\insertsubtitle\par}%
-  \vspace{1em}{\color{accent}\rule{3em}{3pt}}\par\vspace{1.4em}%
+  \vspace{1em}{\color{accentfill}\rule{3em}{3pt}}\par\vspace{1.4em}%
   {\normalsize\color{white}\insertauthor\par}%
   {\small\color{white!70!navy}\insertinstitute\par}}
 
