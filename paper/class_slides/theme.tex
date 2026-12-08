@@ -50,3 +50,23 @@
 \newcommand{\fixcard}[4]{\begin{tikzpicture}\node[fill=#1!8, draw=#1, line width=0.8pt, rounded corners=3pt, inner sep=8pt]{\begin{minipage}[t][#3][t]{#2}\raggedright #4\end{minipage}};\end{tikzpicture}}
 \newcommand{\bignum}[3]{\begin{minipage}[t]{\linewidth}\centering{\fontsize{30}{32}\selectfont\bfseries\color{#1}#2}\\[0.3em]{\small #3}\end{minipage}}
 \newcommand{\card}[3]{\begin{tikzpicture}\node[fill=#1!8, draw=#1, line width=0.8pt, rounded corners=3pt, text width=#2, inner sep=8pt, align=flush left]{#3};\end{tikzpicture}}
+
+% Phase divider: solid navy slide with the phase name, its question and the translator tested.  #4 holds \note{...}.
+\newcommand{\phaseslide}[4]{%
+  {\setbeamercolor{background canvas}{bg=navy}\setbeamertemplate{footline}{}
+  \begin{frame}
+    \vfill
+    {\fontsize{34}{38}\selectfont\bfseries\color{white}#1\par}\vspace{0.8em}
+    {\Large\color{white}#2\par}\vspace{0.6em}
+    {\large\color{white!70!navy}#3\par}
+    \vfill
+    #4
+  \end{frame}}}
+
+% Speaker-note pages: slide thumbnail on the left, notes in readable type on the right.
+\setbeamertemplate{note page}{%
+  \vspace*{0.8em}%
+  \begin{columns}[T]
+    \column{0.36\textwidth}\insertslideintonotes{0.33}
+    \column{0.6\textwidth}{\small\setlength{\itemsep}{0.3em}\insertnote}
+  \end{columns}}
