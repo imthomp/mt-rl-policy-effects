@@ -641,8 +641,12 @@ C3-minus-C5 difference is \RecFiveComet{} [\RecFiveCometLo{},
 \RecFiveCometHi{}] in \ReferenceMetric{} (\RecFiveChrf{} chrF), no
 detectable difference under the frozen rule; the secondary judge below agrees
 (\JudgeFive{} [\JudgeFiveLo{}, \JudgeFiveHi{}]).  The guards rarely fire on
-acceptable translations (at most \GuardFPMax\% of initial outputs for any
-guard and language), so unneeded guards cost little here.  For the recipe, the
+acceptable text.  Those the audit did not select fire on at most
+\GuardFPMax\% of initial outputs in these languages, and on human reference
+translations, where any firing is a false alarm, the full set fires on
+\GuardRefMin--\GuardRefMax\% of segments across \GuardRefLangs{} languages, at
+most \GuardRefLowMax\% in Swahili, Zulu and Gujarati (exploratory).  Unneeded
+guards therefore cost little here.  For the recipe, the
 audit's value therefore lies in its safe calls and its list of
 vulnerabilities.  Choosing fewer guards gains nothing here, and the fixed rules
 of \citet{he-etal-2024-improving} would serve as well wherever they cover the

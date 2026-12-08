@@ -771,6 +771,21 @@ def indicator_human_macros(root: Path) -> dict:
             "IHAnnotators": d["annotators"], "IHOverlap": d["overlap_items"], "IHQuestions": len(d["questions"])}
 
 
+def guard_false_alarm_macros(root: Path, ssot: dict) -> dict:
+    """Exploratory guard firing on human references (src/analyze_guard_false_alarms.py): any firing is a false alarm."""
+    g = ssot["guard_false_alarms"]
+    langs = g["languages"]
+    ref = {t: v["reference"]["any"] for t, v in langs.items()}
+    low = ("Swahili", "Zulu", "Gujarati")
+    if not all(t in ref for t in low):
+        raise AssertionError("paper names Swahili, Zulu and Gujarati among the reference false-alarm languages")
+    if set(g["guards"]) != set(json.loads((root / "results/recipe_allguards_runs.json").read_text())["all_guards"]):
+        raise AssertionError("false-alarm guard set differs from the C5 all-guards set")
+    return {"GuardRefLangs": len(ref), "GuardRefMin": f"{100 * min(ref.values()):.1f}",
+            "GuardRefMax": f"{100 * max(ref.values()):.1f}", "GuardRefMaxLang": max(ref, key=ref.get),
+            "GuardRefLowMax": f"{100 * max(ref[t] for t in low):.1f}"}
+
+
 def cost_macros(ssot: dict) -> dict:
     """Exploratory cost accounting (src/analyze_cost.py) from committed Slurm records."""
     c = ssot["cost_analysis"]
@@ -1085,6 +1100,7 @@ def main() -> None:
         **elaboration_macros(root),
         **confirmation2_design_macros(root),
         **cost_macros(ssot),
+        **guard_false_alarm_macros(root, ssot),
         **indicator_human_macros(root),
         "FigTaskPoints": len(ssot["audit_outcome_figure"]["points"]),
         "FigCorrect": ssot["audit_outcome_figure"]["counts"]["correct"],
