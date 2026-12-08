@@ -5,5 +5,6 @@ all:
 	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error main.tex
 notes: all
 	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -jobname=speaker_notes -usepretex='\def\NotesOnly{}' main.tex
+	cd ../.. && python3 scripts/export_speaker_notes.py
 scan:
 	cd ../.. && python3 scripts/check_tex_numbers.py paper/class_slides/main.tex
