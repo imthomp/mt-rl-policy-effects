@@ -151,7 +151,7 @@ def slide_assets(rows: list[dict]) -> None:
         xs = [i + (j - 0.5) * width for i in range(len(order))]
         ax.bar(xs, vals, width=width - 0.04, color=color, label=f"trained on {name}")
     ax.set_xticks(range(len(order)), order)
-    ax.set_ylabel("more over-long outputs\nafter RL (percentage points)")
+    ax.set_ylabel("increase in over-long outputs\n(percentage points)")
     ax.legend(frameon=False, loc="upper right")
     fig.tight_layout()
     fig.savefig(SLIDES / "fig_overlong_slide.pdf")

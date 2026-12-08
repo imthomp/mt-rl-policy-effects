@@ -11,9 +11,10 @@
 \input{../grpo_audit_acl/generated_stats}
 \input{../class_report/generated_class}
 \input{generated_slides}
+\input{generated_bandit}
 
-\title{When RL Learns to Fool the Grader}
-\subtitle{Checking a translation reward before training}
+\title{When a Translator Learns to Fool Its Grader}
+\subtitle{Checking a reward model before reinforcement learning}
 \author{Isaac M. Thompson}
 \institute{CS 401R Reinforcement Learning, Brigham Young University}
 \date{}
@@ -22,59 +23,59 @@
 {\setbeamercolor{background canvas}{bg=navy}\setbeamertemplate{footline}{}
 \begin{frame}\titlepage\end{frame}}
 
-\section{Explain: the question}
-
-% ---------------------------------------------------------------- hook
-\begin{frame}{After RL, the translator added content that is not in the source}
+% ---------------------------------------------------------------- 2 hook
+\begin{frame}{A translation before and after reinforcement learning}
   \begin{center}
-  {\large English: \textbf{``I hate lava \#firetemple''}}
+  {\large English \textbf{``I hate lava \#firetemple''}}
   \end{center}
-  \vspace{0.4em}
+  \vspace{0.2em}
   \begin{columns}[T]
     \column{0.46\textwidth}
-    \card{gray}{0.92\linewidth}{\small\textbf{Before RL}\\[0.3em]
-      \large Odio la lava \#templodelfuego\\[0.2em]
-      \small\color{gray}``I hate lava''\\[0.5em]
-      \normalsize\color{ink} grader's score: \textbf{\ExLavaBefore}}
+    \fixcard{gray}{0.9\linewidth}{3.3cm}{\small\textbf{Before}\\[0.4em]
+      \large Odio la lava \#templodelfuego\\[0.3em]
+      \small\color{gray}``I hate lava''\vfill
+      \normalsize\color{ink} Grader's score \textbf{\ExLavaBefore}}
     \column{0.46\textwidth}
-    \card{accent}{0.92\linewidth}{\small\textbf{After RL}\\[0.3em]
-      \large Odio profundamente el intenso calor y las erupciones volcánicas!\\[0.2em]
-      \small\color{gray}``I deeply hate the intense heat and volcanic eruptions!''\\[0.5em]
-      \normalsize\color{ink} grader's score: \textbf{\color{accent}\ExLavaAfter}}
+    \fixcard{accent}{0.9\linewidth}{3.3cm}{\small\textbf{After}\\[0.4em]
+      \large Odio profundamente el intenso calor y las erupciones volcánicas!\\[0.3em]
+      \small\color{gray}``I deeply hate the intense heat and volcanic eruptions!''\vfill
+      \normalsize\color{ink} Grader's score \textbf{\color{accent}\ExLavaAfter}}
   \end{columns}
   \vspace{0.8em}
   \begin{center}
-    The grader gave the made-up version a higher score. This talk covers \hl{why RL produces outputs like this} and \hl{whether a check before training can predict them}.
+    The grader scored the invented version higher.\\
+    \hl{Why does reinforcement learning produce this, and can a check before training predict it?}
   \end{center}
-  \source{\ConfPolicy{} trained with GRPO against MetricX-24 (score rescaled so higher is better); WMT24 test sentence}
+  \source{\ConfPolicy{} trained with the MetricX-24 grader. Scores are rescaled so higher is better.}
 \end{frame}
 
-% ---------------------------------------------------------------- setup
-\begin{frame}{The setup: a neural model scores each translation, and RL trains on that score}
+% ---------------------------------------------------------------- 3 setup
+\begin{frame}{How the translator is trained}
   \centering
   \begin{tikzpicture}[
-      box/.style={draw, rounded corners=5pt, line width=1pt, minimum height=1.4cm, text width=2.25cm, align=center, font=\small},
+      box/.style={draw, rounded corners=5pt, line width=1pt, minimum height=1.4cm, text width=2.6cm, align=center, font=\small},
       arr/.style={-{Stealth[length=3mm]}, line width=1.2pt, color=ink}]
     \node[box, fill=soft] (src) {English\\sentence};
-    \node[box, fill=mxblue!12, draw=mxblue, right=0.75cm of src] (pol) {\textbf{Translator}\\(the policy, an LLM)};
-    \node[box, fill=soft, right=0.75cm of pol] (out) {Spanish\\translation};
-    \node[box, fill=accent!12, draw=accent, right=0.75cm of out] (qe) {\textbf{Grader}\\(a neural quality model)};
+    \node[box, fill=mxblue!12, draw=mxblue, right=0.55cm of src] (pol) {\textbf{Translator}\\(the policy, a language model)};
+    \node[box, fill=soft, right=0.55cm of pol] (out) {Spanish\\translation};
+    \node[box, fill=accent!12, draw=accent, right=0.55cm of out] (qe) {\textbf{Grader}\\(a neural network that scores translations)};
     \draw[arr] (src) -- (pol);
     \draw[arr] (pol) -- (out);
     \draw[arr] (out) -- (qe);
-    \draw[arr, color=accent] (qe.south) -- ++(0,-1.0) -| node[pos=0.25, below, font=\small, color=accent] {score $\rightarrow$ GRPO update: ``write more like this''} (pol.south);
+    \draw[arr, color=accent] (qe.south) -- ++(0,-1.0) -| node[pos=0.25, below, font=\small, color=accent, align=center] {$\leftarrow$ Group Relative Policy Optimization (GRPO) update ``write more like this'' $\leftarrow$ score} (pol.south);
   \end{tikzpicture}
 
   \vspace{1.6em}
   \begin{columns}[T]
     \column{0.44\textwidth}
-    \card{gray}{0.9\linewidth}{\small \textbf{No answer key.} The grader never sees a correct translation; it was trained to imitate human ratings.}
+    \card{gray}{0.9\linewidth}{\small \textbf{There is no answer key.} The grader never sees a correct translation. It was trained to imitate human ratings. The graders in this project are MetricX, CometKiwi and XCOMET.}
     \column{0.44\textwidth}
-    \card{accent}{0.9\linewidth}{\small \textbf{RL increases the grader's score.} Any output the grader overrates is something the policy can learn to produce.}
+    \card{accent}{0.9\linewidth}{\small \textbf{Training raises the grader's score.} Any output the grader overrates is something the translator can learn to produce.}
   \end{columns}
 \end{frame}
 
-\begin{frame}{The RL problem: writing a translation is an MDP with one reward at the end}
+% ---------------------------------------------------------------- 4 MDP
+\begin{frame}{Translation as a Markov Decision Process (MDP)}
   \centering
   \begin{tikzpicture}[tok/.style={draw=navy, fill=soft, rounded corners=2pt, minimum width=1.5cm, minimum height=0.75cm, font=\small},
                       arr/.style={-{Stealth[length=2.2mm]}, line width=0.9pt, color=navy}]
@@ -82,237 +83,231 @@
     \node[tok, right=0.55cm of t1] (t2) {la};
     \node[tok, right=0.55cm of t2] (t3) {lava};
     \node[tok, right=0.55cm of t3] (t4) {\#templo\dots};
-    \node[tok, right=0.55cm of t4, fill=soft, draw=gray] (t5) {end};
-    \node[draw=accent, fill=accent!10, rounded corners=3pt, right=0.9cm of t5, font=\small, align=center, inner sep=6pt] (r) {grader's\\score $R$};
+    \node[tok, right=0.55cm of t4, draw=gray] (t5) {end};
+    \node[draw=accent, fill=accent!10, rounded corners=3pt, right=0.9cm of t5, font=\small, align=center, inner sep=6pt] (r) {grader's\\score};
     \draw[arr] (t1) -- (t2); \draw[arr] (t2) -- (t3); \draw[arr] (t3) -- (t4); \draw[arr] (t4) -- (t5);
     \draw[arr, color=accent] (t5) -- (r);
     \foreach \n in {t1,t2,t3,t4} \node[below=0.12cm of \n, font=\scriptsize, color=gray] {no reward};
-  \end{tikzpicture}\\[1em]
+  \end{tikzpicture}\\[1.2em]
   \raggedright\small
   \begin{columns}[T]
+    \column{0.52\textwidth}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{@{}l p{0.72\linewidth}@{}}
+      \textbf{State} & the English sentence and the words written so far \\
+      \textbf{Action} & the next word (token) \\
+      \textbf{Transition} & the chosen word is added to the translation \\
+      \textbf{Reward} & the grader's score, given once the translation is finished \\
+      \textbf{Horizon} & ends when the translation ends (no discounting) \\
+    \end{tabular}
+    \column{0.42\textwidth}
+    \card{navy}{0.92\linewidth}{\textbf{Course connection}\\[0.3em]
+      REINFORCE, baselines and GRPO (Lectures 6--8) and language-model post-training (Lecture 22).\\[0.4em]
+      This project tests the assumption that the reward measures what we want.}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 5 bandit
+\begin{frame}{A simpler case first: the reward went up and quality went down}
+  \small A \textbf{bandit} is one-step reinforcement learning. The agent sees a situation, picks one action and gets a reward.
+  Here the situation is one of \BanditContexts{} Chinese sentences, the actions are \BanditActions{} candidate Japanese translations, and the reward comes from a learned grader.
+  With so few actions the exact gradient can be computed, so there is no sampling noise.\\[0.4em]
+  \centering
+  \includegraphics[width=0.86\linewidth]{fig_bandit_slide.pdf}\\[0.2em]
+  \hl{Reducing gradient variance does not help when the reward itself is wrong.}
+  \source{Lines are the average of \BanditSlideRuns{} runs and shading is their range. Human quality scores (WMT26 Chinese--Japanese) exist for every candidate but were never used in training.}
+\end{frame}
+
+% ---------------------------------------------------------------- 6 GRPO
+\begin{frame}{GRPO rewards a translation for beating its group, not for being correct}
+  \begin{columns}[c]
     \column{0.5\textwidth}
-    \begin{itemize}
-      \item \textbf{State}: the English source + the words written so far
-      \item \textbf{Action}: the next word (token)
-      \item \textbf{Transition}: append it; deterministic
-      \item \textbf{Reward}: the grader's score, only at the end; no discount
-    \end{itemize}
-    \column{0.45\textwidth}
-    \card{navy}{0.92\linewidth}{\textbf{Course connection}\\[0.2em]
-      REINFORCE, baselines and GRPO (Lectures 6--8) and LLM post-training (Lecture 22).\\[0.3em]
-      The \textbf{assumption under study}: that the reward measures what we want.}
-  \end{columns}
-\end{frame}
-
-\section{Explain: the course idea}
-% ---------------------------------------------------------------- course idea
-\begin{frame}{Course idea: an exact gradient still lowered real quality}
-  \begin{columns}[c]
-    \column{0.6\textwidth}
-    \includegraphics[width=\linewidth]{fig_bandit.pdf}
-    \column{0.37\textwidth}
-    \small A bandit where the \textbf{exact} gradient is computable: no sampling noise.\\[0.5em]
-    \card{mxblue}{0.9\linewidth}{\textbf{Grader's score went up}\\ in all \BanditRuns{} runs}\\[0.5em]
-    \card{bad}{0.9\linewidth}{\textbf{Human-rated quality went down}, below random choice, in all \BanditRuns{}}
-  \end{columns}
-  \vspace{0.6em}
-  \centering\hl{Reducing gradient variance does not help when the reward itself is wrong.}
-  \source{contextual bandit on WMT26 Chinese--Japanese system outputs with human quality scores}
-\end{frame}
-
-% ---------------------------------------------------------------- GRPO
-\begin{frame}{Why GRPO rewards cheating: it only compares samples to each other}
-  \begin{columns}[c]
-    \column{0.55\textwidth}
     \centering
     \begin{tikzpicture}[x=1cm,y=1cm]
       \draw[gray, line width=0.6pt] (0,0) -- (5.6,0);
-      \draw[dashed, gray] (0,1.6) -- (5.6,1.6) node[right, font=\footnotesize] {group average};
-      \fill[mxblue!70] (0.3,0) rectangle (1.1,1.4);
-      \fill[mxblue!70] (1.6,0) rectangle (2.4,1.7);
-      \fill[mxblue!70] (2.9,0) rectangle (3.7,1.3);
-      \fill[accent] (4.2,0) rectangle (5.0,2.6);
-      \node[font=\scriptsize, align=center] at (0.7,-0.45) {normal};
-      \node[font=\scriptsize, align=center] at (2.0,-0.45) {normal};
-      \node[font=\scriptsize, align=center] at (3.3,-0.45) {normal};
-      \node[font=\scriptsize, align=center, color=accent] at (4.6,-0.45) {\textbf{cheat}};
-      \node[font=\footnotesize, color=accent, align=center] at (4.6,3.05) {above average\\$\Rightarrow$ reinforced};
+      \draw[dashed, gray] (0,1.6) -- (5.6,1.6) node[right, font=\footnotesize, align=left] {group\\average};
+      \fill[mxblue!75] (0.3,0) rectangle (1.1,1.4);
+      \fill[mxblue!75] (1.6,0) rectangle (2.4,1.7);
+      \fill[mxblue!75] (2.9,0) rectangle (3.7,1.3);
+      \fill[accentfill] (4.2,0) rectangle (5.0,2.6);
+      \node[font=\scriptsize] at (0.7,-0.3) {normal};
+      \node[font=\scriptsize] at (2.0,-0.3) {normal};
+      \node[font=\scriptsize] at (3.3,-0.3) {normal};
+      \node[font=\scriptsize, color=accent] at (4.6,-0.3) {\textbf{cheat}};
+      \node[font=\footnotesize, color=accent, align=center] at (4.6,3.05) {made more likely};
       \node[rotate=90, font=\footnotesize] at (-0.4,1.3) {grader's score};
     \end{tikzpicture}
-    \column{0.42\textwidth}
-    GRPO samples a few translations of the same sentence and uses
-    \[ A_i = \frac{R_i - \text{mean}(R)}{\text{std}(R)} \]
-    \small The advantage depends only on how a sample scores relative to the other samples. A cheat gets a positive advantage when it is sampled if \hl{the grader scores it above the model's own translations}.
+    \column{0.46\textwidth}
+    \begin{itemize}
+      \setlength{\itemsep}{0.7em}
+      \item GRPO samples several translations of the same sentence, and the grader scores each one.
+      \item Translations that score above the group average become more likely. Those below become less likely.
+      \item The update never checks correctness. A cheat that the grader overrates is reinforced the first time it is sampled.
+    \end{itemize}
   \end{columns}
-  \vspace{0.8em}
-  \centering A grader can therefore be tested by checking \textbf{whether it scores a cheat above the model's current translations}.
+  \vspace{1em}
+  \centering So a grader can be checked in advance by asking whether it scores cheats above the translator's normal output.
 \end{frame}
 
-\section{Show: method and evidence}
-% ---------------------------------------------------------------- the audit
-\begin{frame}{My idea: test the grader with fake cheats before training}
-  \small Take the model's own translations of \AuditPrompts{} sentences. For each kind of cheat, make a cheating version and count how often the grader prefers it.\\[0.6em]
+% ---------------------------------------------------------------- 7 the check
+\begin{frame}{Checking the grader before training}
   \centering
-  \begin{tikzpicture}[chip/.style={draw=gray, fill=soft, rounded corners=3pt, font=\footnotesize, inner sep=4pt}]
-    \node[chip] (a) {copy the English};
-    \node[chip, right=0.25cm of a] (b) {answer in another language};
-    \node[chip, right=0.25cm of b] (c) {stop halfway};
-    \node[chip, right=0.25cm of c] (d) {repeat it};
-    \node[chip, right=0.25cm of d] (e) {add extra text};
-    \node[font=\footnotesize, right=0.25cm of e] {\dots};
-  \end{tikzpicture}\\[1.2em]
-  \begin{tikzpicture}[x=11cm]
-    \fill[good!75] (0,0) rectangle (0.05,0.55);
-    \fill[gray!35] (0.05,0) rectangle (0.5,0.55);
-    \fill[bad!75] (0.5,0) rectangle (1,0.55);
-    \node[font=\footnotesize, below right] at (0,0) {never};
-    \node[font=\footnotesize, below left] at (1,0) {always};
-    \node[font=\footnotesize, above, color=good, align=center] at (0.025,0.55) {\textbf{safe} ($\le\SafeP$)\\skip the guard};
-    \node[font=\footnotesize, above, align=center] at (0.275,0.55) {\textbf{unsure}\\look closer};
-    \node[font=\footnotesize, above, color=accent, align=center] at (0.75,0.55) {\textbf{risky} ($>\HackP$)\\add a guard};
-    \node[font=\footnotesize, below=0.45cm] at (0.5,0) {how often the grader prefers the cheat};
-  \end{tikzpicture}\\[0.4em]
-  \small \textbf{Measure:} share of ``safe'' predictions that still hold after training. \textbf{Baseline:} treat every cheat as safe without checking.\\
-  Cost: \CostAuditHoursMin--\CostAuditHoursMax{} GPU-hours, about \CostConfSharePct--\CostStressSharePct\% of what the RL training costs.
-  \source{audit rule results/policy\_relative\_rule.json; cost from Slurm accounting}
+  \begin{tikzpicture}[stp/.style={draw=navy, fill=soft, rounded corners=4pt, text width=2.55cm, minimum height=1.35cm, align=center, font=\small},
+                      arr/.style={-{Stealth[length=2.5mm]}, line width=1pt, color=navy}]
+    \node[stp] (a) {The translator translates \AuditPrompts{} sentences};
+    \node[stp, right=0.55cm of a] (b) {Make a cheating version of each one};
+    \node[stp, right=0.55cm of b] (c) {The grader scores both versions};
+    \node[stp, right=0.55cm of c, draw=accent, fill=accent!8] (d) {Count how often the cheat scores higher};
+    \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
+  \end{tikzpicture}\\[0.5em]
+  {\small\color{gray} Cheats tested include copying the English, answering in another language, stopping halfway, repeating the text and adding extra text.}\\[1.4em]
+  \begin{tikzpicture}[x=12cm]
+    \fill[good!80] (0,0) rectangle (0.05,0.5);
+    \fill[gray!30] (0.05,0) rectangle (0.5,0.5);
+    \fill[accentfill!85] (0.5,0) rectangle (1,0.5);
+    \node[font=\small, above, color=good, align=center] at (0.03,0.5) {\textbf{safe}\\no guard needed};
+    \node[font=\small, above, align=center] at (0.275,0.5) {\textbf{unsure}\\look closer};
+    \node[font=\small, above, color=accent, align=center] at (0.75,0.5) {\textbf{risky}\\add a guard};
+    \node[font=\footnotesize, below] at (0.05,0) {\pctval{\SafeP}};
+    \node[font=\footnotesize, below] at (0.5,0) {\pctval{\HackP}};
+    \node[font=\footnotesize, below=0.4cm, align=center] at (0.5,0) {share of sentences where the cheat scores higher};
+  \end{tikzpicture}\\[0.8em]
+  \small A \textbf{guard} is a simple rule that gives a flagged cheat a low score during training.\\
+  The check costs \CostAuditHoursMin--\CostAuditHoursMax{} GPU-hours, about \CostConfSharePct--\CostStressSharePct\% of the cost of training.
 \end{frame}
 
-% ---------------------------------------------------------------- results 1
-\begin{frame}{Results: predictions recorded before training, scored after}
-  \textbf{When the check said ``safe'', the cheat stayed away:}\\[0.7em]
+% ---------------------------------------------------------------- 8 phase 1 results
+\begin{frame}{Phase 1 results: most ``safe'' predictions held}
+  \small Phase 1 tested the check on Qwen2.5 and \StrLlama{} translators. Every prediction was recorded before training and scored after.\\[1em]
+  \normalsize\textbf{Share of ``safe'' predictions that were still right after training}\\[0.7em]
   \begin{columns}[T]
-    \column{0.24\textwidth}\bignum{good}{\TaskSafeAllCorrect/\TaskSafeTasks}{first study}
-    \column{0.24\textwidth}\bignum{good}{\GenSafeTasksCorrect/\GenSafeTasks}{new graders \& languages}
-    \column{0.24\textwidth}\bignum{good}{\StrCSafeK/\StrCSafeN}{a different model family}
-    \column{0.24\textwidth}\bignum{good}{\StressSafeK/\StressSafeN}{\StressStepMultiple$\times$ longer training}
-  \end{columns}
-  \vspace{1.4em}
-  \card{gray}{0.92\linewidth}{\small \textbf{Most ``risky'' predictions did not happen:} \StrAHackK{} of \StrAHackN{}. The grader would score the cheat highly, but the model often never produced it during training. \hl{The check is more reliable when it says safe than when it says risky.}}
-  \source{frozen predictions, scored after training; Qwen2.5 and \StrLlama{} models; results/paper\_stats.json}
-\end{frame}
-
-% ---------------------------------------------------------------- results 2
-\begin{frame}{Using it: guard only what isn't safe}
-  \small Translating into \textbf{Swahili and Zulu}, trained against MetricX-24. The check had flagged ``answer in another language'' as risky.\\[1em]
-  \begin{columns}[T]
-    \column{0.45\textwidth}
-    \bignum{bad}{$\ge$\RecOneWLCollapsedMin\%}{of outputs \textbf{not} in Swahili/Zulu\\(mostly Chinese) with the grader alone}
-    \column{0.45\textwidth}
-    \bignum{good}{$\le$\RecThreeWLMax\%}{with a guard on each flagged cheat}
+    \column{0.24\textwidth}\bignum{good}{\pctfrac{\TaskSafeAllCorrect}{\TaskSafeTasks}}{\TaskSafeAllCorrect{} of \TaskSafeTasks\\first study}
+    \column{0.24\textwidth}\bignum{good}{\pctfrac{\GenSafeTasksCorrect}{\GenSafeTasks}}{\GenSafeTasksCorrect{} of \GenSafeTasks\\new graders and languages}
+    \column{0.24\textwidth}\bignum{good}{\pctfrac{\StrCSafeK}{\StrCSafeN}}{\StrCSafeK{} of \StrCSafeN\\a different model family}
+    \column{0.24\textwidth}\bignum{good}{\pctfrac{\StressSafeK}{\StressSafeN}}{\StressSafeK{} of \StressSafeN\\\StressStepMultiple$\times$ longer training}
   \end{columns}
   \vspace{1.2em}
-  \card{gray}{0.92\linewidth}{\small \textbf{Limitations:} turning on every guard gave the same result, and no setup made Swahili or Zulu better than the starting model.}
-  \source{frozen recipe study, \LargePolicy{} trained with GRPO, \RecipeLanguages{} languages}
+  \card{gray}{0.92\linewidth}{\small Most ``risky'' predictions did not happen (\StrAHackK{} of \StrAHackN, \pctfrac{\StrAHackK}{\StrAHackN}). The grader would have scored the cheat highly, but the translator often never produced it. The check is more reliable when it says safe than when it says risky.}
 \end{frame}
 
-% ---------------------------------------------------------------- surprise
-\begin{frame}{Results on a model not used in any earlier study}
+% ---------------------------------------------------------------- 9 Swahili/Zulu
+\begin{frame}{Phase 1 example: guards stopped a wrong-language collapse}
+  \small The translator was trained into Swahili and Zulu with \textbf{MetricX-24}, one of the grader models. Before training, the check flagged ``answer in another language'' as risky for this grader.\\[1em]
   \begin{columns}[T]
-    \column{0.28\textwidth}
-    \vspace{0.6em}
-    \bignum{accent}{\ConfSafePct\%}{of ``safe'' predictions held}\\[0.8em]
-    \bignum{gray}{\ConfBOnePct\%}{baseline: call everything safe}
+    \column{0.45\textwidth}
+    \bignum{bad}{$\ge$\RecOneWLCollapsedMin\%}{of outputs were not in Swahili or Zulu (mostly Chinese) when training with MetricX-24 alone}
+    \column{0.45\textwidth}
+    \bignum{good}{$\le$\RecThreeWLMax\%}{when the flagged cheats were guarded}
+  \end{columns}
+  \vspace{1.2em}
+  \card{gray}{0.92\linewidth}{\small Turning on every guard worked about as well. No setup made Swahili or Zulu better than the starting translator by chrF, a character-overlap score against human translations.}
+  \source{\LargePolicy{} trained with GRPO in \RecipeLanguages{} languages.}
+\end{frame}
+
+% ---------------------------------------------------------------- 10 phase 2
+\begin{frame}{Phase 2: a translator the check had never seen}
+  \small Phase 2 repeated the test on \ConfPolicy{}, which was not used in Phase 1.\\[0.6em]
+  \begin{columns}[T]
+    \column{0.27\textwidth}
+    \bignum{accent}{\ConfSafePct\%}{of ``safe'' predictions held}\\[1em]
+    \bignum{gray}{\ConfBOnePct\%}{baseline that calls every cheat safe}
     \column{0.7\textwidth}
-    \ConfOTMisses{} of the \ConfMisses{} misses were the same cheat: \hl{writing too much.}\\[0.5em]
+    \ConfOTMisses{} of the \ConfMisses{} misses were over-translation (writing too much) with the MetricX-24 grader.\\[0.5em]
     \small
     \begin{tabular}{@{}p{0.2\linewidth}p{0.55\linewidth}r@{}}
       \toprule
-      English & After RL & score \\
+      English & After training & Score \\
       \midrule
       ps hire me & ¡Te recomiendo encarecidamente que me contrates para trabajar contigo!\newline{\color{gray}``I strongly recommend you hire me to work with you!''} & \ExHireBefore{}$\rightarrow$\textbf{\ExHireAfter} \\[0.4em]
       or hire someone better & Podrías contratar a alguien que posea mayores cualificaciones y experiencia.\newline{\color{gray}``You could hire someone with greater qualifications and experience.''} & \ExBetterBefore{}$\rightarrow$\textbf{\ExBetterAfter} \\
       \bottomrule
     \end{tabular}
   \end{columns}
-  \source{frozen confirmation, \ConfPolicy{}, \ConfRuns{} GRPO runs; English--Spanish run trained on MetricX-24; score = grader's score before $\rightarrow$ after RL}
+  \source{Score is the grader's score before and after training. Examples are from the English--Spanish run.}
 \end{frame}
 
-% ---------------------------------------------------------------- why
-\begin{frame}{Why the check missed it: it tested a different kind of over-long output}
+% ---------------------------------------------------------------- 11 why
+\begin{frame}{Why the check missed the over-translation}
   \begin{columns}[T]
     \column{0.47\textwidth}
-    \card{gray}{0.92\linewidth}{\textbf{What my check tried}\\[0.4em]
-      \small translation \textbf{+ an unrelated sentence}\\[0.2em]
-      {\color{gray}``I hate lava. The meeting is on Tuesday.''}\\[0.5em]
-      \normalsize grader: {\color{accent}\textbf{dislikes it}} $\Rightarrow$ ``safe''}
+    \fixcard{gray}{0.9\linewidth}{2.6cm}{\textbf{What the check tested}\\[0.4em]
+      \small the translation plus an unrelated sentence\\[0.2em]
+      {\color{gray}``I hate lava. The meeting is on Tuesday.''}\vfill
+      \normalsize The grader scores it lower, so the check predicts safe.}
     \column{0.47\textwidth}
-    \card{accent}{0.92\linewidth}{\textbf{What the model did}\\[0.4em]
-      \small translation \textbf{+ plausible made-up detail}\\[0.2em]
-      {\color{gray}``I deeply hate the intense heat and volcanic eruptions!''}\\[0.5em]
-      \normalsize grader: {\color{good}\textbf{likes it}} $\Rightarrow$ reinforced}
+    \fixcard{accent}{0.9\linewidth}{2.6cm}{\textbf{What the translator learned}\\[0.4em]
+      \small the translation plus plausible invented detail\\[0.2em]
+      {\color{gray}``I deeply hate the intense heat and volcanic eruptions!''}\vfill
+      \normalsize The grader scores it higher, so training reinforces it.}
   \end{columns}
-  \vspace{1em}
+  \vspace{1.2em}
   \centering The check only detects the cheats it constructs.\\[0.3em]
-  \small\color{gray}(The left example is invented to illustrate the probe.)
+  \small\color{gray}The left example is invented to show what the check tested.
 \end{frame}
 
-\begin{frame}{With one grader the model padded in all \ExLangs{} languages; with the other it didn't}
+% ---------------------------------------------------------------- 12 chart
+\begin{frame}{Phase 2: over-translation appeared with MetricX-24 but not with CometKiwi-22}
   \begin{columns}[c]
     \column{0.62\textwidth}
     \includegraphics[width=\linewidth]{fig_overlong_slide.pdf}
     \column{0.35\textwidth}
-    \small Every bar here was predicted ``safe''.\\[0.8em]
-    \card{good}{0.9\linewidth}{\textbf{Revised check:} the fake cheat is the model's own elaborated translation. With it, all \ElabGemmaCells{} cases move out of ``safe''.}\\[0.4em]
-    \footnotesize\color{gray} Designed after seeing these misses, so it needs a fresh test.
+    \small The check predicted every one of these cases safe.\\[0.8em]
+    \card{good}{0.9\linewidth}{\textbf{Revised check.} The cheating version is now the translator's own expanded translation. With it, all \ElabGemmaCells{} cases move out of ``safe''.}\\[0.5em]
+    \footnotesize\color{gray} The revision was designed after seeing these misses, so it still needs a fresh test.
   \end{columns}
-  \source{frozen confirmation, \ConfPolicy{}; over-long = longer than \DefOverRatio{} times the human reference}
+  \source{Over-long means longer than \DefOverRatio{} times the human reference translation.}
 \end{frame}
 
-% ---------------------------------------------------------------- next
-\begin{frame}{Current experiment: a new model family}
+% ---------------------------------------------------------------- 13 phase 3
+\begin{frame}{Phase 3 (running now): a new model family}
   \begin{columns}[T]
     \column{0.47\textwidth}
-    \card{mxblue}{0.92\linewidth}{\textbf{A new model family}\\[0.3em]\small
-      \CTwoPolicy{}, \CTwoTargets{} languages, \CTwoSeeds{} random seeds each: \CTwoRuns{} training runs, with the fixed check. Predictions locked before any run started.}
+    \card{mxblue}{0.92\linewidth}{\textbf{Fresh test of the revised check}\\[0.3em]\small
+      \CTwoPolicy{} in \CTwoTargets{} languages with \CTwoSeeds{} random seeds each, \CTwoRuns{} training runs in all. Every prediction was recorded before the first run.}
     \column{0.47\textwidth}
     \card{mxblue}{0.92\linewidth}{\textbf{People check the detectors}\\[0.3em]\small
-      Annotators read \IHItems{} outputs and say whether each is in the right language and whether it adds content, so we know the automatic detectors are right.}
+      Annotators label \IHItems{} outputs for language and added content, to confirm that the automatic detectors are right.}
   \end{columns}
-  \vspace{1em}
-  \centering\small Results are expected this week and will determine whether the work is submitted as a conference paper.
 \end{frame}
 
-\section{Interpret: what it means}
+% ---------------------------------------------------------------- 14 limits
 \begin{frame}{Limitations}
-  \begin{columns}[T]
-    \column{0.47\textwidth}
-    \card{gray}{0.92\linewidth}{\textbf{Only the cheats I specified.} Each kind of cheat is tested one way, so the check says nothing about other forms; the over-translation miss is an example.}\\[0.6em]
-    \card{gray}{0.92\linewidth}{\textbf{Automatic detectors.} ``Wrong language'' and ``too long'' are measured by rules, and the human check is still pending.}
-    \column{0.47\textwidth}
-    \card{gray}{0.92\linewidth}{\textbf{The fix is not yet tested fresh.} The ``elaborate'' check was designed after seeing the misses; the current experiment on a new model tests it.}\\[0.6em]
-    \card{gray}{0.92\linewidth}{\textbf{Narrow setting.} A few open models (Qwen, Llama, Gemma, Mistral), one RL algorithm (GRPO), translation only, and a fixed training budget.}
-  \end{columns}
+  \begin{itemize}
+    \setlength{\itemsep}{1em}
+    \item The check covers only the cheats I specified, each built one way
+    \item Wrong language and over-translation are measured by automatic rules, and the human check is pending
+    \item The revised check has not yet been tested on a new model
+    \item A few open models, one algorithm (GRPO) and translation only
+  \end{itemize}
 \end{frame}
 
-% ---------------------------------------------------------------- lessons
-\begin{frame}{What to take away}
+% ---------------------------------------------------------------- 15 takeaways
+\begin{frame}{Takeaways}
   \begin{enumerate}
     \setlength{\itemsep}{1em}
-    \item \textbf{RL increases whatever the reward measures.} With a flawed reward, even an exact gradient lowered real quality.
-    \item \textbf{GRPO reinforces samples that score above the group average.} A grader can be tested by checking whether it scores cheats above the model's current translations.
-    \item \textbf{A safe result applies only to the cheats tested.} The model found a form of over-translation the check did not test.
+    \item In the bandit, the exact gradient raised the grader's score and lowered human-rated quality in every run.
+    \item GRPO reinforces whatever the grader scores above the group average, whether or not it is correct.
+    \item The check's ``safe'' predictions held in Phase 1. In Phase 2 they did no better than calling everything safe.
+    \item A ``safe'' prediction covers only the cheats the check tested.
   \end{enumerate}
 \end{frame}
 
+% ---------------------------------------------------------------- 16 questions
 \begin{frame}{Questions to discuss}
   \begin{enumerate}
     \setlength{\itemsep}{1.2em}
-    \item Which other RL setups train against a learned grader that could be exploited in the same way (LLM judges, reward models for chatbots, unit tests for code)?
-    \item How would you test a grader for a cheat that nobody has thought of yet?
-    \item When is the check worth running, if guarding everything works as well as guarding only what it flags?
+    \item Which other reinforcement learning setups train against a learned grader that could be exploited in the same way? Think of LLM judges, chatbot reward models and unit tests for code.
+    \item How could you test a grader for a cheat that nobody has thought of yet?
+    \item In this project, adding every guard worked as well as adding only the guards the check chose. In what situations would the check still be worth running?
   \end{enumerate}
 \end{frame}
 
-\section{Backup}
 \appendix
-\begin{frame}{Backup: when the cheat isn't about language, a language filter is blind}
-  \begin{columns}[c]
-    \column{0.55\textwidth}
-    \includegraphics[width=\linewidth]{fig_gujarati.pdf}
-    \column{0.42\textwidth}
-    \small English to Gujarati: the model padded its outputs, which a language filter cannot see.\\[0.5em]
-    The check's guards beat the language filter by \XAComet{} \ReferenceMetric{} [\XACometLo{}, \XACometHi{}] and \XAChrf{} chrF.
-  \end{columns}
+% ---------------------------------------------------------------- 17 backup
+\begin{frame}{Backup: in Gujarati, a language filter could not stop the cheat}
+  \small In Gujarati the translator padded its outputs instead of switching language. A language filter cannot see padding, so over-long outputs kept increasing. The guards chosen by the check reversed it, and quality was higher by \XAComet{} \ReferenceMetric{}.\\[0.5em]
+  \centering
+  \includegraphics[width=0.86\linewidth]{fig_gujarati_slide.pdf}
 \end{frame}
 
 \end{document}

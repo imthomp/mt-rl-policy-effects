@@ -59,6 +59,9 @@ STRUCTURAL_EXCEPTIONS = (
     re.compile(r"\bResult [12]:"),
     re.compile(r"\bLectures? \d+(?:--\d+)?"),        # course lecture numbers (citations)
     re.compile(r"\\fontsize\{\d+\}\{\d+\}"),
+    re.compile(r"\bPhase [123]\b"),                  # names of the talk's three study phases
+    re.compile(r"\\fixcard\{[^}]*\}\{[^}]*\}\{[\d.]+cm\}"),
+    re.compile(r"\\renewcommand\{\\arraystretch\}\{[\d.]+\}"),
     re.compile(r"\\definecolor\{\w+\}\{HTML\}\{[0-9A-Fa-f]{6}\}"),
     re.compile(r"\\setlength\{\\itemsep\}\{[\d.]+em\}"),
     re.compile(r"\\newcommand\{\\card\}\[\d\]\{.*\}"),
