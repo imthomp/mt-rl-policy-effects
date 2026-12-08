@@ -155,7 +155,12 @@ Generated from the \note{} blocks in main.tex by scripts/export_speaker_notes.py
 - Safe calls held in Phase 1. In Phase 2 they did no better than guessing: 88.6 percent against 90.8 percent.
 - A safe call covers only the cheats the check tested.
 
-## 21. Questions to discuss
+## 21. Any questions?: Isaac M. Thompson (divider slide)
+
+- Thank you. Any questions?
+- If nobody asks, move on to the discussion questions.
+
+## 22. Questions to discuss
 
 - Some questions to discuss.
 - Which other reinforcement learning setups train against a learned grader that could be exploited the same way? Maybe LLM judges, chatbot reward models, unit tests for code?
