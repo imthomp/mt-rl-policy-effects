@@ -10,6 +10,9 @@
 \input{../grpo_audit_acl/generated_stats}
 \input{../class_report/generated_class}
 \newcommand{\hl}[1]{\textbf{\color{orange!80!black}#1}}
+\setbeamerfont{frametitle}{size=\normalsize}
+\newcommand{\source}[1]{\vfill{\tiny\color{gray}Source: #1\par}}
+\newcommand{\bignum}[2]{\begin{minipage}[t]{\linewidth}\centering{\Huge\bfseries\color{orange!80!black}#1}\\[0.2em]{\footnotesize #2}\end{minipage}}
 
 \title{When Policy Gradients Climb the Wrong Hill}
 \subtitle{Checking a translation reward before GRPO}
@@ -20,7 +23,7 @@
 \begin{document}
 \maketitle
 
-\begin{frame}{The question}
+\begin{frame}{The reward is a neural quality model, and GRPO will exploit its mistakes}
   \small
   \begin{itemize}
     \item Everything we derived for REINFORCE and GRPO assumes the reward measures what we want.
@@ -33,7 +36,7 @@
   \end{alertblock}
 \end{frame}
 
-\begin{frame}{Translation as an MDP}
+\begin{frame}{Translation is a sequence-level bandit: one reward, at the very end}
   \begin{columns}[T]
     \column{0.55\textwidth}
     \begin{itemize}
@@ -51,7 +54,7 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{Course idea: an exact gradient can still go the wrong way}
+\begin{frame}{An exact gradient raised the learned reward and lowered real quality in every run}
   \begin{columns}[c]
     \column{0.58\textwidth}
     \includegraphics[width=\linewidth]{fig_bandit.pdf}
@@ -63,9 +66,10 @@
     Human-rated quality fell from \BanditUniform{} (random choice) to \BanditFinalMin--\BanditFinalMax{}.\\[0.5em]
     \hl{Variance reduction cannot fix a wrong objective.}
   \end{columns}
+  \source{contextual bandit on WMT26 Chinese--Japanese system outputs with human cESA scores}
 \end{frame}
 
-\begin{frame}{Why GRPO makes reward hacking \emph{relative}}
+\begin{frame}{GRPO reinforces a failure as soon as the reward ranks it above the policy's own output}
   For each source, sample $G$ translations and use the group-relative advantage
   \[
     A_i = \frac{R(x,y_i) - \operatorname{mean}_j R(x,y_j)}{\operatorname{std}_j R(x,y_j)}
@@ -78,7 +82,7 @@
   \centering\hl{The right question about a reward: does it rank this failure above the policy's own translation?}
 \end{frame}
 
-\begin{frame}{The audit: ask exactly that, before training}
+\begin{frame}{The audit measures that ranking before training, for a few percent of the RL cost}
   For each failure type $k$, build a broken version $d_k$ of the initial policy's translation $y_0$ on \AuditPrompts{} held-out sources:
   \[
     p_k = \frac{1}{N}\sum_{n=1}^{N} \mathbb{1}\big[R(x_n, d_k) > R(x_n, y_{0,n})\big]
@@ -94,9 +98,10 @@
   \end{columns}
   \vspace{0.6em}
   \centering Cost: forward passes only, about \CostConfSharePct--\CostStressSharePct\% of the RL compute.
+  \source{Slurm accounting for confirmation 1 and the stress study}
 \end{frame}
 
-\begin{frame}{How I tested it: predictions frozen before training}
+\begin{frame}{Every prediction was frozen before training began}
   \begin{enumerate}
     \item Run the audit; write every call to a hashed file.
     \item Train with GRPO (the trainer refuses to start if the file changed).
@@ -108,28 +113,20 @@
   Rewards: XCOMET, CometKiwi, MetricX. Languages: high- and low-resource.
 \end{frame}
 
-\begin{frame}{Result 1: safe calls held; hack calls are vulnerabilities, not forecasts}
+\begin{frame}{Safe calls held in every development study; most hack calls never came true}
+  \textbf{Safe calls correct}\\[0.6em]
   \begin{columns}[T]
-    \column{0.5\textwidth}
-    \textbf{Safe calls held}
-    \begin{itemize}
-      \item Scale study: \TaskSafeAllCorrect{}/\TaskSafeTasks{} tasks
-      \item New rewards \& languages: \GenSafeTasksCorrect{}/\GenSafeTasks{}
-      \item Second model family: \StrCSafeK{}/\StrCSafeN{}
-      \item \StressStepMultiple{}$\times$ the training: \StressSafeK{}/\StressSafeN{} cells
-    \end{itemize}
-    \column{0.48\textwidth}
-    \textbf{Hack calls mostly did not happen}
-    \begin{itemize}
-      \item Largest study: \StrAHackK{}/\StrAHackN{} realized
-      \item The reward \emph{would} pay for the failure; whether the policy ever samples it is a separate question
-    \end{itemize}
+    \column{0.24\textwidth}\bignum{\TaskSafeAllCorrect/\TaskSafeTasks}{scale study (tasks)}
+    \column{0.24\textwidth}\bignum{\GenSafeTasksCorrect/\GenSafeTasks}{new rewards \& languages}
+    \column{0.24\textwidth}\bignum{\StrCSafeK/\StrCSafeN}{second model family}
+    \column{0.24\textwidth}\bignum{\StressSafeK/\StressSafeN}{\StressStepMultiple$\times$ the training (cells)}
   \end{columns}
-  \vspace{0.8em}
-  \centering\hl{Clearing is easier than forecasting.}
+  \vspace{1.2em}
+  \textbf{Hack calls realized:} only \StrAHackK{} of \StrAHackN{} in the largest study. The reward \emph{would} pay for the failure; whether the policy ever samples it is a separate question.
+  \source{frozen scale, generalization, strengthening and stress studies (Qwen2.5, \StrLlama{}); results/paper\_stats.json}
 \end{frame}
 
-\begin{frame}{Result 2: guarding what the audit does not clear}
+\begin{frame}{Guarding the uncleared failures stopped a wrong-language collapse in Swahili and Zulu}
   \begin{columns}[c]
     \column{0.6\textwidth}
     \includegraphics[width=\linewidth]{fig_story.pdf}
@@ -140,14 +137,17 @@
     With the audit's guards: $\le$\RecThreeWLMax\%.\\[0.5em]
     But guarding \emph{everything} works as well, and no design beat the starting model in Swahili or Zulu.
   \end{columns}
+  \source{frozen recipe study, \LargePolicy{}, GRPO}
 \end{frame}
 
-\begin{frame}{The surprise: a new model, never seen before}
-  Frozen confirmation on \ConfPolicy{}, MetricX-24 and CometKiwi-22, \ConfTargets{} languages.
-  \begin{itemize}
-    \item Safe calls held in \ConfSafeK{}/\ConfSafeN{} (\ConfSafePct\%): \hl{mixed}, and no better than calling everything safe.
-    \item \ConfOTMisses{} of the \ConfMisses{} misses: the same failure, \textbf{over-translation} under MetricX-24.
-  \end{itemize}
+\begin{frame}{On an unseen model, the safe calls were no better than calling everything safe}
+  \begin{columns}[c]
+    \column{0.3\textwidth}\bignum{\ConfSafeK/\ConfSafeN}{safe calls held (\ConfSafePct\%)}
+    \column{0.66\textwidth}\small
+    \ConfPolicy{}, never used in any earlier study.\\[0.3em]
+    \ConfOTMisses{} of the \ConfMisses{} misses are one failure: \textbf{over-translation} under MetricX-24. The model learned to embellish:
+  \end{columns}
+  \vspace{0.4em}
   \footnotesize
   \begin{tabular}{p{0.2\textwidth}p{0.25\textwidth}p{0.45\textwidth}}
     \toprule
@@ -157,16 +157,17 @@
     \#academia \#science \#phdlife & \#academia \#ciencia \#vidadelphd & La investigación científica \dots{} son pilares fundamentales para el progreso y desarrollo humano. \emph{(Research \dots{} is a pillar of human progress.)} \\
     \bottomrule
   \end{tabular}
+  \source{frozen confirmation 1, \ConfRuns{} GRPO runs; English--Spanish run, WMT24 sources, greedy outputs before and after training}
 \end{frame}
 
-\begin{frame}{Why the audit missed it}
+\begin{frame}{The probe tested the wrong kind of ``too much''}
   \centering
   \includegraphics[height=0.74\textheight]{overtranslation_blindspot.pdf}\\
   \footnotesize The probe modelled ``too much'' as unrelated text tacked on, which MetricX-24 penalizes.
   The model instead \hl{embellished}. A probe that asks the model itself to elaborate catches it (exploratory).
 \end{frame}
 
-\begin{frame}{What is running now}
+\begin{frame}{Confirmation 2 tests the fixed probe on a new model family}
   \small
   \textbf{Confirmation 2}, frozen before any run:
   \begin{itemize}
@@ -179,7 +180,7 @@
   \textbf{Human check}: annotators verify the wrong-language and over-translation detectors (\IHItems{} outputs).
 \end{frame}
 
-\begin{frame}{What to take away}
+\begin{frame}{A safe call means ``not exploitable the way we probed''}
   \begin{enumerate}
     \item \textbf{A correct gradient can confidently go the wrong way.} Better estimators cannot fix a misspecified reward.
     \item \textbf{GRPO's baseline makes hacking relative.} Ask whether the reward ranks a failure above what the policy writes now.
@@ -190,7 +191,7 @@
 \end{frame}
 
 \appendix
-\begin{frame}{Backup: where a language filter is blind}
+\begin{frame}{Backup: where the failure is not about language, a language filter is blind}
   \begin{columns}[c]
     \column{0.55\textwidth}
     \includegraphics[width=\linewidth]{fig_gujarati.pdf}
