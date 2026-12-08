@@ -47,6 +47,6 @@
 \newcommand{\source}[1]{\vfill{\tiny\color{gray}#1\par}\vspace{0.2em}}
 \newcommand{\pctfrac}[2]{\pgfmathparse{round(100*#1/#2)}\pgfmathprintnumber[fixed,precision=0]{\pgfmathresult}\%}
 \newcommand{\pctval}[1]{\pgfmathparse{round(100*#1)}\pgfmathprintnumber[fixed,precision=0]{\pgfmathresult}\%}
-\newcommand{\fixcard}[4]{\begin{tikzpicture}\node[fill=#1!8, draw=#1, line width=0.8pt, rounded corners=3pt, inner sep=8pt]{\begin{minipage}[t][#3][t]{#2}#4\end{minipage}};\end{tikzpicture}}
+\newcommand{\fixcard}[4]{\begin{tikzpicture}\node[fill=#1!8, draw=#1, line width=0.8pt, rounded corners=3pt, inner sep=8pt]{\begin{minipage}[t][#3][t]{#2}\raggedright #4\end{minipage}};\end{tikzpicture}}
 \newcommand{\bignum}[3]{\begin{minipage}[t]{\linewidth}\centering{\fontsize{30}{32}\selectfont\bfseries\color{#1}#2}\\[0.3em]{\small #3}\end{minipage}}
-\newcommand{\card}[3]{\begin{tikzpicture}\node[fill=#1!8, draw=#1, line width=0.8pt, rounded corners=3pt, text width=#2, inner sep=8pt, align=left]{#3};\end{tikzpicture}}
+\newcommand{\card}[3]{\begin{tikzpicture}\node[fill=#1!8, draw=#1, line width=0.8pt, rounded corners=3pt, text width=#2, inner sep=8pt, align=flush left]{#3};\end{tikzpicture}}

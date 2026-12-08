@@ -56,16 +56,26 @@ def bandit() -> dict:
     if not ((proxy[:, -1] > proxy[:, 0]).all() and (human[:, -1] < uniform).all()):
         raise AssertionError("slide says every run raised the learned reward and ended below random choice")
     plt.rcParams.update({"font.size": 13})
-    fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.6))
-    for ax, data, color, title in ((axes[0], proxy, BLUE, "Grader's score (what is optimized)"),
-                                   (axes[1], human, VERM, "Human-rated quality (what we want)")):
-        style(ax)
-        ax.fill_between(steps, data.min(0), data.max(0), color=color, alpha=0.18, lw=0)
-        ax.plot(steps, data.mean(0), color=color, lw=2.6)
-        ax.set_title(title, loc="left", fontsize=13, color=INK)
-        ax.set_xlabel("gradient step", color=MUTED)
-    axes[1].axhline(uniform, color=MUTED, lw=1.2, ls="--")
-    axes[1].text(steps[-1], uniform - 1.5, "picking at random", ha="right", va="top", fontsize=11, color=MUTED)
+    # One panel, two y-axes coloured like their lines: the two quantities have different units.
+    fig, ax = plt.subplots(figsize=(6.2, 3.9))
+    style(ax)
+    ax2 = ax.twinx()
+    for a, data, color, label in ((ax, proxy, BLUE, "grader's score (optimized)"),
+                                  (ax2, human, VERM, "human-rated quality (never seen)")):
+        a.plot(steps, data.mean(0), color=color, lw=2.8)
+        a.text(steps[-1], data.mean(0)[-1] + (-0.02 if a is ax else 1.0), label, ha="right",
+               va="top" if a is ax else "bottom", fontsize=11, color=color)
+        a.tick_params(axis="y", colors=color, labelcolor=color, length=0)
+    ax2.axhline(uniform, color=VERM, lw=1.2, ls="--", alpha=0.7)
+    ax2.text(steps[-1] * 0.12, uniform + 0.6, "human quality of a random pick", ha="left", va="bottom",
+             fontsize=10, color=VERM)
+    ax2.set_ylim(top=uniform + 4)
+    ax.set_ylim(top=proxy.mean(0).max() * 1.4)  # keep the grader's line clear of the random-pick line
+    for side in ("top", "left", "right"):
+        ax2.spines[side].set_visible(False)
+    ax.set_ylabel("grader's score", color=BLUE)
+    ax2.set_ylabel("human-rated quality", color=VERM)
+    ax.set_xlabel("gradient step", color=MUTED)
     fig.tight_layout()
     fig.savefig(OUT / "fig_bandit_slide.pdf")
     plt.close(fig)
