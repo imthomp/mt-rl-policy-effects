@@ -558,19 +558,20 @@
 \begin{frame}{Questions to discuss}
   \large
   \begin{enumerate}
-    \setlength{\itemsep}{1.4em}
+    \setlength{\itemsep}{1.1em}
     \item Which other reinforcement learning setups train against a learned grader that could be exploited the same way?\\
       {\normalsize\color{gray}Maybe LLM judges, chatbot reward models, unit tests for code?}
-    \item How could you test a grader for a cheat that nobody has thought of yet?
-    \item Adding every guard worked as well as adding only the guards the check chose. When would the check still be worth running?
+    \item How could you test a grader for a cheat that nobody has thought of yet?\\
+      {\normalsize\color{gray}Maybe a short pilot training run, or letting a model search for outputs the grader overrates?}
+    \item Adding every guard worked as well as adding only the guards the check chose. When would the check still be worth running?\\
+      {\normalsize\color{gray}Maybe when guards are costly, when they hurt quality, or to know which failure to expect?}
   \end{enumerate}
 \note{
 \begin{itemize}
   \item Some questions to discuss.
   \item Which other reinforcement learning setups train against a learned grader that could be exploited the same way? Maybe LLM judges, chatbot reward models, unit tests for code?
-  \item How could you test a grader for a cheat that nobody has thought of yet?
-  \item Adding every guard worked as well as adding only the guards the check chose. When would the check still be worth running?
-  \item If the room is quiet on the last one: when guards are expensive, when they hurt quality on their own, or when you need to know which failure to expect.
+  \item How could you test a grader for a cheat that nobody has thought of yet? Maybe a short pilot training run, or letting a model search for outputs the grader overrates?
+  \item Adding every guard worked as well as adding only the guards the check chose. When would the check still be worth running? Maybe when guards are costly, when they hurt quality, or to know which failure to expect?
 \end{itemize}}
 \end{frame}
 

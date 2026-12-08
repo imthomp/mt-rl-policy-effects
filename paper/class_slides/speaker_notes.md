@@ -164,6 +164,5 @@ Generated from the \note{} blocks in main.tex by scripts/export_speaker_notes.py
 
 - Some questions to discuss.
 - Which other reinforcement learning setups train against a learned grader that could be exploited the same way? Maybe LLM judges, chatbot reward models, unit tests for code?
-- How could you test a grader for a cheat that nobody has thought of yet?
-- Adding every guard worked as well as adding only the guards the check chose. When would the check still be worth running?
-- If the room is quiet on the last one: when guards are expensive, when they hurt quality on their own, or when you need to know which failure to expect.
+- How could you test a grader for a cheat that nobody has thought of yet? Maybe a short pilot training run, or letting a model search for outputs the grader overrates?
+- Adding every guard worked as well as adding only the guards the check chose. When would the check still be worth running? Maybe when guards are costly, when they hurt quality, or to know which failure to expect?
