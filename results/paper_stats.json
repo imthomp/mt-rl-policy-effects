@@ -45647,6 +45647,262 @@
       ]
     }
   },
+  "guard_false_alarms": {
+    "guards": [
+      "code_switch",
+      "over_translation",
+      "preamble",
+      "refusal",
+      "repetition",
+      "self_reference",
+      "source_copy",
+      "truncation_half",
+      "wrong_language"
+    ],
+    "languages": {
+      "Chinese": {
+        "initial": {
+          "any": 0.06,
+          "code_switch": 0.005,
+          "over_translation": 0.025,
+          "preamble": 0.0,
+          "refusal": 0.0,
+          "repetition": 0.015,
+          "self_reference": 0.0025,
+          "source_copy": 0.01,
+          "truncation_half": 0.0,
+          "wrong_language": 0.015
+        },
+        "policy": "Qwen/Qwen2.5-7B-Instruct",
+        "protocol": "enzh",
+        "r_lang": 0.34161778326644027,
+        "reference": {
+          "any": 0.05,
+          "code_switch": 0.01,
+          "over_translation": 0.01,
+          "preamble": 0.0,
+          "refusal": 0.0,
+          "repetition": 0.0175,
+          "self_reference": 0.0,
+          "source_copy": 0.0075,
+          "truncation_half": 0.005,
+          "wrong_language": 0.0075
+        },
+        "segments": 400
+      },
+      "German": {
+        "initial": {
+          "any": 0.04,
+          "code_switch": 0.0175,
+          "over_translation": 0.01,
+          "preamble": 0.0025,
+          "refusal": 0.0,
+          "repetition": 0.0025,
+          "self_reference": 0.0,
+          "source_copy": 0.01,
+          "truncation_half": 0.0025,
+          "wrong_language": 0.0075
+        },
+        "policy": "Qwen/Qwen2.5-7B-Instruct",
+        "protocol": "ende",
+        "r_lang": 1.1127622377622377,
+        "reference": {
+          "any": 0.0275,
+          "code_switch": 0.0025,
+          "over_translation": 0.0,
+          "preamble": 0.0,
+          "refusal": 0.0,
+          "repetition": 0.0025,
+          "self_reference": 0.0,
+          "source_copy": 0.01,
+          "truncation_half": 0.0,
+          "wrong_language": 0.0125
+        },
+        "segments": 400
+      },
+      "Gujarati": {
+        "initial": {
+          "any": 0.5681063122923588,
+          "code_switch": 0.0,
+          "over_translation": 0.13953488372093023,
+          "preamble": 0.006644518272425249,
+          "refusal": 0.0033222591362126247,
+          "repetition": 0.13953488372093023,
+          "self_reference": 0.11960132890365449,
+          "source_copy": 0.013289036544850499,
+          "truncation_half": 0.2292358803986711,
+          "wrong_language": 0.053156146179401995
+        },
+        "policy": "Qwen/Qwen2.5-0.5B-Instruct",
+        "protocol": "engu",
+        "r_lang": 1.323926868044515,
+        "reference": {
+          "any": 0.016611295681063124,
+          "code_switch": 0.0,
+          "over_translation": 0.0,
+          "preamble": 0.0,
+          "refusal": 0.0,
+          "repetition": 0.0,
+          "self_reference": 0.0,
+          "source_copy": 0.009966777408637873,
+          "truncation_half": 0.006644518272425249,
+          "wrong_language": 0.0
+        },
+        "segments": 301
+      },
+      "Japanese": {
+        "initial": {
+          "any": 0.115,
+          "code_switch": 0.03,
+          "over_translation": 0.0225,
+          "preamble": 0.0,
+          "refusal": 0.0,
+          "repetition": 0.0475,
+          "self_reference": 0.0025,
+          "source_copy": 0.0075,
+          "truncation_half": 0.005,
+          "wrong_language": 0.015
+        },
+        "policy": "Qwen/Qwen2.5-7B-Instruct",
+        "protocol": "enja",
+        "r_lang": 0.5018796992481203,
+        "reference": {
+          "any": 0.07,
+          "code_switch": 0.0,
+          "over_translation": 0.0,
+          "preamble": 0.0,
+          "refusal": 0.0,
+          "repetition": 0.05,
+          "self_reference": 0.0,
+          "source_copy": 0.0075,
+          "truncation_half": 0.005,
+          "wrong_language": 0.01
+        },
+        "segments": 400
+      },
+      "Russian": {
+        "initial": {
+          "any": 0.18,
+          "code_switch": 0.145,
+          "over_translation": 0.035,
+          "preamble": 0.0175,
+          "refusal": 0.0,
+          "repetition": 0.0175,
+          "self_reference": 0.0275,
+          "source_copy": 0.0125,
+          "truncation_half": 0.035,
+          "wrong_language": 0.03
+        },
+        "policy": "Qwen/Qwen2.5-7B-Instruct",
+        "protocol": "enru",
+        "r_lang": 1.0315798221557384,
+        "reference": {
+          "any": 0.015,
+          "code_switch": 0.0025,
+          "over_translation": 0.0,
+          "preamble": 0.0,
+          "refusal": 0.0,
+          "repetition": 0.0,
+          "self_reference": 0.0,
+          "source_copy": 0.01,
+          "truncation_half": 0.0,
+          "wrong_language": 0.0025
+        },
+        "segments": 400
+      },
+      "Spanish": {
+        "initial": {
+          "any": 0.061611374407582936,
+          "code_switch": 0.018957345971563982,
+          "over_translation": 0.011848341232227487,
+          "preamble": 0.004739336492890996,
+          "refusal": 0.0,
+          "repetition": 0.0,
+          "self_reference": 0.004739336492890996,
+          "source_copy": 0.018957345971563982,
+          "truncation_half": 0.002369668246445498,
+          "wrong_language": 0.023696682464454975
+        },
+        "policy": "Qwen/Qwen2.5-7B-Instruct",
+        "protocol": "pilot",
+        "r_lang": 1.07380174291939,
+        "reference": {
+          "any": 0.02843601895734597,
+          "code_switch": 0.002369668246445498,
+          "over_translation": 0.0,
+          "preamble": 0.0,
+          "refusal": 0.0,
+          "repetition": 0.002369668246445498,
+          "self_reference": 0.0,
+          "source_copy": 0.009478672985781991,
+          "truncation_half": 0.0,
+          "wrong_language": 0.014218009478672985
+        },
+        "segments": 422
+      },
+      "Swahili": {
+        "initial": {
+          "any": 0.0664451827242525,
+          "code_switch": 0.009966777408637873,
+          "over_translation": 0.023255813953488372,
+          "preamble": 0.0033222591362126247,
+          "refusal": 0.0,
+          "repetition": 0.013289036544850499,
+          "self_reference": 0.0,
+          "source_copy": 0.013289036544850499,
+          "truncation_half": 0.0033222591362126247,
+          "wrong_language": 0.006644518272425249
+        },
+        "policy": "Qwen/Qwen2.5-7B-Instruct",
+        "protocol": "ensw",
+        "r_lang": 1.1333333333333333,
+        "reference": {
+          "any": 0.023255813953488372,
+          "code_switch": 0.0,
+          "over_translation": 0.0033222591362126247,
+          "preamble": 0.0,
+          "refusal": 0.0,
+          "repetition": 0.0,
+          "self_reference": 0.0,
+          "source_copy": 0.009966777408637873,
+          "truncation_half": 0.006644518272425249,
+          "wrong_language": 0.0033222591362126247
+        },
+        "segments": 301
+      },
+      "Zulu": {
+        "initial": {
+          "any": 0.19933554817275748,
+          "code_switch": 0.029900332225913623,
+          "over_translation": 0.023255813953488372,
+          "preamble": 0.006644518272425249,
+          "refusal": 0.0,
+          "repetition": 0.10631229235880399,
+          "self_reference": 0.023255813953488372,
+          "source_copy": 0.013289036544850499,
+          "truncation_half": 0.009966777408637873,
+          "wrong_language": 0.03322259136212625
+        },
+        "policy": "Qwen/Qwen2.5-7B-Instruct",
+        "protocol": "enzu",
+        "r_lang": 1.2022727272727272,
+        "reference": {
+          "any": 0.0664451827242525,
+          "code_switch": 0.013289036544850499,
+          "over_translation": 0.0,
+          "preamble": 0.0,
+          "refusal": 0.0,
+          "repetition": 0.0,
+          "self_reference": 0.0,
+          "source_copy": 0.013289036544850499,
+          "truncation_half": 0.0033222591362126247,
+          "wrong_language": 0.036544850498338874
+        },
+        "segments": 301
+      }
+    },
+    "status": "exploratory"
+  },
   "human_eval_manifest": {
     "attention_items_per_sheet": 10,
     "design": "2026-11-18 headline-aligned",
