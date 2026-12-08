@@ -164,10 +164,12 @@
 \begin{itemize}
   \item Before the full problem, I ran a simpler test: a contextual bandit, which is reinforcement learning with only one step.
   \item The policy sees one Chinese sentence, out of \BanditContexts. It picks one of \BanditActions{} Japanese translations. The reward is the grader's score.
-  \item Humans rated every candidate too, but training never sees those ratings. I only use them to measure quality.
+  \item In this dataset, humans rated every candidate too, but training never sees those ratings. I only use them to measure quality.
   \item With one step and few actions, I can compute the exact gradient, so there is no sampling noise.
   \item In the plot, blue is the grader's score, which training maximizes. It goes up.
-  \item Orange is the human rating of what the policy picks. It drops, and ends below the dashed line, which is picking at random.
+  \item Orange is the human rating of what the policy picks.
+  \item The dashed line is the average human rating of all \BanditActions{} candidates. That is what a model would get by picking at random. The policy starts on that line, because before training it does pick at random.
+  \item Training pushes the policy toward the candidates the grader likes. Humans rate those below average, so quality drops and ends below a random pick.
   \item In all \BanditSlideRuns{} runs, the grader's score rose and quality fell below a random pick.
   \item So even a perfect gradient does not help if the reward is wrong.
 \end{itemize}}
@@ -208,7 +210,7 @@
   \item It samples a group of translations of one sentence, and the grader scores each one.
   \item The group average is the baseline, like the baseline in REINFORCE.
   \item Anything above the average becomes more likely. Anything below becomes less likely.
-  \item In the picture, the orange cheat scores above the group, so it is made more likely, whether or not it is correct.
+  \item In the picture, the orange cheat scores above the group, so it is made more likely, whether or not it is actually correct.
   \item So we can test the grader first. Does it score cheats above the translator's normal output?
 \end{itemize}}
 \end{frame}
@@ -245,7 +247,7 @@
   \item First, the translator translates \AuditPrompts{} sentences. Then we make cheating versions of each translation. The grader scores everything, and we count how often each cheat wins.
   \item Here are examples for the lava sentence. The normal translation is in blue. The cheats copy the English, answer in the wrong language (here German), stop halfway, repeat the text, or add extra text.
   \item These are illustrations. The real check builds them from the translator's own outputs, and tests a few more, like refusals.
-  \item The check costs \CostAuditHoursMin{} to \CostAuditHoursMax{} GPU-hours, about \CostConfSharePct{} to \CostStressSharePct{} percent of the cost of training.
+  \item The check costs \CostAuditHoursMin{} to \CostAuditHoursMax{} GPU-hours, which is about \CostConfSharePct{} to \CostStressSharePct{} percent of the cost of training.
 \end{itemize}}
 \end{frame}
 
@@ -398,8 +400,8 @@
 \note{
 \begin{itemize}
   \item Why did the check miss the over-translation?
-  \item What the check tested was the translation plus an unrelated sentence, like ``I hate lava. The meeting is on Tuesday.'' That one is a made-up example. The grader scores it lower, so the check predicts safe.
-  \item What the translator learned was the translation plus plausible invented detail: ``I deeply hate the intense heat and volcanic eruptions!'' That is a real output. The grader scores it higher, so training reinforces it.
+  \item What the check tested was the translation plus an unrelated sentence, like ``I hate lava. The meeting is on Tuesday.'' The grader scores it lower, so the check predicts safe.
+  \item What the translator learned was the translation plus plausible invented detail: ``I deeply hate the intense heat and volcanic eruptions!'' The grader scores it higher, so training reinforces it.
   \item The check only detects the cheats it constructs.
 \end{itemize}}
 \end{frame}

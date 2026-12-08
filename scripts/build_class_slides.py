@@ -67,7 +67,7 @@ def bandit() -> dict:
                va="top" if a is ax else "bottom", fontsize=11, color=color)
         a.tick_params(axis="y", colors=color, labelcolor=color, length=0)
     ax2.axhline(uniform, color=VERM, lw=1.2, ls="--", alpha=0.7)
-    ax2.text(steps[-1] * 0.12, uniform + 0.6, "human quality of a random pick", ha="left", va="bottom",
+    ax2.text(steps[-1] * 0.12, uniform + 0.6, "average of all candidates = picking at random", ha="left", va="bottom",
              fontsize=10, color=VERM)
     ax2.set_ylim(top=uniform + 4)
     ax.set_ylim(top=proxy.mean(0).max() * 1.4)  # keep the grader's line clear of the random-pick line
