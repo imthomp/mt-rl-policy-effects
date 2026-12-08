@@ -55,8 +55,12 @@ STRUCTURAL_EXCEPTIONS = (
     re.compile(r"-?\d*\.?\d+\\(?:textwidth|linewidth|textheight)"),
     re.compile(r"\\\\\[-?\d*\.?\d+em\]"),
     re.compile(r"\\documentclass\[aspectratio=\d+,\d+pt\]\{beamer\}"),
-    re.compile(r"\\newcommand\{\\(?:hl|source|bignum)\}\[\d\]\{.*\}"),
+    re.compile(r"\\newcommand\{\\(?:hl|source|bignum|card)\}\[\d\]\{.*\}"),
     re.compile(r"\bResult [12]:"),
+    re.compile(r"\\fontsize\{\d+\}\{\d+\}"),
+    re.compile(r"\\definecolor\{\w+\}\{HTML\}\{[0-9A-Fa-f]{6}\}"),
+    re.compile(r"\\setlength\{\\itemsep\}\{[\d.]+em\}"),
+    re.compile(r"\\newcommand\{\\card\}\[\d\]\{.*\}"),
     # Class report (paper/class_report): style-file name, course number, model and dataset identifiers.
     re.compile(r"\\usepackage\[preprint\]\{neurips_\d+\}"),
     re.compile(r"CS 401R"),
@@ -72,8 +76,17 @@ STRUCTURAL_EXCEPTIONS = (
 
 def candidates(path: Path) -> list[str]:
     findings = []
+    in_tikz = False
     for line_number, raw_line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         line = re.split(r"(?<!\\)%", raw_line, maxsplit=1)[0]  # an escaped \% is text, not a comment
+        # TikZ drawing coordinates are layout, not data; node text inside a picture must still use macros,
+        # so a picture line is checked only after its coordinates, sizes and option values are removed.
+        if r"\begin{tikzpicture}" in line and not line.lstrip().startswith(r"\newcommand"):
+            in_tikz = True
+        if in_tikz:
+            line = re.sub(r"\([^()]*\)|\[[^\]]*\]|-?\d*\.?\d+(?:cm|mm|pt|em|ex)\b", "", line)
+        if r"\end{tikzpicture}" in raw_line or not in_tikz:
+            in_tikz = False
         stripped = line
         for pattern in STRUCTURAL_EXCEPTIONS:
             stripped = pattern.sub("", stripped)
