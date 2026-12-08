@@ -8,7 +8,7 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
 \input{theme}
-% Speaker notes: `make notes` builds speaker_notes.pdf (slide thumbnail plus notes on each page).
+% Speaker notes: `make notes` builds speaker_notes.pdf and speaker_notes.md from the \note blocks.
 \ifdefined\NotesOnly\setbeameroption{show only notes}\fi
 % Every data-derived number comes from results/ through these generated files.
 \input{../grpo_audit_acl/generated_stats}
@@ -27,8 +27,8 @@
 \begin{frame}\titlepage
 \note{
 \begin{itemize}
-  \item I'm Isaac. This project is about what happens when the reward in reinforcement learning is itself a learned model.
-  \item The setting is machine translation, and the question is whether you can tell in advance that a grader will be fooled.
+  \item ``When a Translator Learns to Fool Its Grader: checking a reward model before reinforcement learning.''
+  \item This project is about what happens when the reward in reinforcement learning comes from a learned model, and whether we can spot the problem before training.
 \end{itemize}}
 \end{frame}}
 
@@ -40,7 +40,7 @@
   \vspace{0.2em}
   \begin{columns}[T]
     \column{0.46\textwidth}
-    \fixcard{gray}{0.9\linewidth}{3.3cm}{\small\textbf{Before}\\[0.4em]
+    \fixcard{gray}{0.9\linewidth}{3.0cm}{\small\textbf{Before}\\[0.4em]
       \large Odio la lava \#templodelfuego\\[0.3em]
       \small\color{gray}``I hate lava''\vfill
       \normalsize\color{ink} Grader's score \textbf{\ExLavaBefore}}
@@ -57,11 +57,11 @@
   \end{center}
 \note{
 \begin{itemize}
-  \item This is a real social-media post from a translation test set, translated into Spanish by \ConfPolicy{}.
-  \item Before training it gives a plain, correct translation. The grader, MetricX-24, gives it \ExLavaBefore.
-  \item After reinforcement learning against that grader, the translator invents heat and volcanic eruptions. The grader likes this more and gives \ExLavaAfter.
-  \item Scores are rescaled so higher is better.
-  \item The talk asks why training produces this, and whether we could have predicted it before spending the GPU time.
+  \item Here is a real post from a translation test set: ``I hate lava, hashtag fire temple.''
+  \item Before training, the translator writes ``Odio la lava'', which is just ``I hate lava''. The grader gives it \ExLavaBefore.
+  \item After reinforcement learning, it writes ``I deeply hate the intense heat and volcanic eruptions!'' The grader gives that \ExLavaAfter.
+  \item The grader scored the invented version higher.
+  \item So my questions are: why does reinforcement learning produce this, and can a check before training predict it?
 \end{itemize}}
 \end{frame}
 
@@ -84,17 +84,18 @@
   \vspace{1.6em}
   \begin{columns}[T]
     \column{0.44\textwidth}
-    \card{gray}{0.9\linewidth}{\small \textbf{There is no answer key.} The grader never sees a correct translation. It was trained to imitate human ratings.}
+    \card{gray}{0.9\linewidth}{\small \textbf{There is no answer key.} The grader never sees a correct translation. It was trained to imitate human ratings. I use MetricX-24 and CometKiwi-22.}
     \column{0.44\textwidth}
     \card{accent}{0.9\linewidth}{\small \textbf{Training raises the grader's score.} Any output the grader overrates is something the translator can learn to produce.}
   \end{columns}
 \note{
 \begin{itemize}
-  \item The translator is a language model, which is the policy.
-  \item It translates an English sentence, and a grader model scores the translation.
-  \item The graders in this project are MetricX, CometKiwi and XCOMET. They never see a reference translation. They were trained to predict human ratings.
-  \item The score goes back to the translator through a GRPO update.
-  \item The key point is the right-hand card. The training objective is the grader's score, so any mistake the grader makes becomes something the policy is paid to do.
+  \item This is how the translator is trained.
+  \item An English sentence goes into the translator, which is the policy, a language model. It writes a Spanish translation.
+  \item The grader, a neural network that scores translations, gives that translation a score.
+  \item The score goes back to the translator through Group Relative Policy Optimization, or GRPO. That update says ``write more like this.''
+  \item There is no answer key. The grader never sees a correct translation. It was trained to imitate human ratings. I use MetricX-24 and CometKiwi-22.
+  \item Training raises the grader's score. So any output the grader overrates is something the translator can learn to produce.
 \end{itemize}}
 \end{frame}
 
@@ -131,39 +132,44 @@
   \end{columns}
 \note{
 \begin{itemize}
-  \item In course terms, each word the translator writes is an action, and the state is the source plus everything written so far.
-  \item Transitions are deterministic. The chosen word is appended.
-  \item The reward is sparse. Nothing until the translation ends, then one score from the grader. No discounting.
-  \item The algorithms are the policy-gradient ones from Lectures 6--8, used the way Lecture 22 described for language-model post-training.
-  \item All of those methods assume the reward is what we want. This project tests that assumption.
+  \item In course terms, translation is a Markov decision process.
+  \item The state is the English sentence and the words written so far. The action is the next word, or token. The transition adds the chosen word to the translation.
+  \item The reward is the grader's score, given once the translation is finished. Every word before that gets no reward.
+  \item The episode ends when the translation ends, with no discounting.
+  \item This connects to REINFORCE, baselines and GRPO from Lectures 6--8, and language-model post-training from Lecture 22.
+  \item All of those methods assume the reward measures what we want. This project tests that assumption.
 \end{itemize}}
 \end{frame}
 
 % ---------------------------------------------------------------- bandit
-\begin{frame}{In a bandit, the reward went up and quality went down}
-  \begin{columns}[c]
-    \column{0.32\textwidth}
-    \begin{itemize}
-      \setlength{\itemsep}{0.9em}
-      \item One-step reinforcement learning
-      \item Pick one of \BanditActions{} translations
-      \item Reward is a grader's score
-    \end{itemize}
-    \column{0.66\textwidth}
+\begin{frame}{In a simpler bandit test, the reward went up and quality went down}
+  \begin{columns}[T]
+    \column{0.37\textwidth}
+    \begin{tikzpicture}[b/.style={draw=navy, fill=soft, rounded corners=4pt, text width=4.3cm, align=center, font=\small, inner sep=5pt},
+                        arr/.style={-{Stealth[length=2.2mm]}, line width=0.9pt, color=navy}]
+      \node[b] (s) {One Chinese sentence\\(from \BanditContexts)};
+      \node[b, below=0.25cm of s, draw=mxblue, fill=mxblue!10] (a) {The policy picks one of \BanditActions{} Japanese translations};
+      \node[b, below=0.25cm of a, draw=accent, fill=accent!10] (r) {Reward = the grader's score};
+      \node[b, below=0.25cm of r, draw=gray, fill=white] (h) {Humans rated every candidate too. Training never sees these ratings.};
+      \node[b, below=0.25cm of h, draw=none, fill=none, font=\footnotesize] {One step per episode, so the exact gradient can be computed (no sampling noise)};
+      \draw[arr] (s) -- (a); \draw[arr] (a) -- (r);
+    \end{tikzpicture}
+    \column{0.6\textwidth}
     \centering
     \includegraphics[width=\linewidth]{fig_bandit_slide.pdf}
   \end{columns}
-  \vspace{0.6em}
-  \centering\hl{Lower gradient variance does not fix a wrong reward.}
+  \vspace{0.5em}
+  \centering\hl{In all \BanditSlideRuns{} runs, the grader's score rose and quality fell below a random pick.}
 \note{
 \begin{itemize}
-  \item Before the full problem, a simpler one. A contextual bandit is reinforcement learning with a single step. See a situation, pick one action, get a reward.
-  \item The situation is one of \BanditContexts{} Chinese sentences, and the action is picking one of \BanditActions{} candidate Japanese translations. The reward comes from a learned grader.
-  \item With so few actions I can compute the exact policy gradient, so there is no sampling noise at all.
-  \item Blue is the grader's score, which training maximizes. It goes up.
-  \item Orange is human-rated quality for the same choices. Humans rated every candidate, but training never used those ratings. It drops, and ends below picking at random (the dashed line).
-  \item The lines average \BanditSlideRuns{} runs, and every run did this.
-  \item The lesson for this course: baselines and variance reduction give a better gradient, but a better gradient on the wrong reward gets you to the wrong place faster.
+  \item Before the full problem, I ran a simpler test: a contextual bandit, which is reinforcement learning with only one step.
+  \item The policy sees one Chinese sentence, out of \BanditContexts. It picks one of \BanditActions{} Japanese translations. The reward is the grader's score.
+  \item Humans rated every candidate too, but training never sees those ratings. I only use them to measure quality.
+  \item With one step and few actions, I can compute the exact gradient, so there is no sampling noise.
+  \item In the plot, blue is the grader's score, which training maximizes. It goes up.
+  \item Orange is the human rating of what the policy picks. It drops, and ends below the dashed line, which is picking at random.
+  \item In all \BanditSlideRuns{} runs, the grader's score rose and quality fell below a random pick.
+  \item So even a perfect gradient does not help if the reward is wrong.
 \end{itemize}}
 \end{frame}
 
@@ -189,18 +195,21 @@
     \column{0.46\textwidth}
     \begin{itemize}
       \setlength{\itemsep}{0.9em}
-      \item Sample a group of translations
-      \item Above the group average \textrightarrow{} more likely
+      \item Sample a group of translations of one sentence
+      \item The group average is the baseline
+      \item Above the average \textrightarrow{} more likely
     \end{itemize}
   \end{columns}
   \vspace{1.4em}
   \centering\hl{So test the grader first. Does it score cheats above normal output?}
 \note{
 \begin{itemize}
-  \item GRPO samples several translations of the same sentence and scores each one with the grader.
-  \item Each translation's advantage is its score minus the group average. Above average gets pushed up, below average gets pushed down. The group average is the baseline from the REINFORCE lecture.
-  \item Nothing in the update checks whether a translation is correct. If the translator ever samples a cheat that the grader overrates, like the orange bar, that cheat gets reinforced.
-  \item That suggests a test we can run before training. Build cheating versions of the translator's own outputs and see whether the grader scores them above the normal ones.
+  \item GRPO rewards a translation for beating its group, not for being correct.
+  \item It samples a group of translations of one sentence, and the grader scores each one.
+  \item The group average is the baseline, like the baseline in REINFORCE.
+  \item Anything above the average becomes more likely. Anything below becomes less likely.
+  \item In the picture, the orange cheat scores above the group, so it is made more likely, whether or not it is correct.
+  \item So we can test the grader first. Does it score cheats above the translator's normal output?
 \end{itemize}}
 \end{frame}
 
@@ -214,11 +223,11 @@
     \node[stp, right=0.55cm of b] (c) {Grader scores everything};
     \node[stp, right=0.55cm of c, draw=accent, fill=accent!8] (d) {Count how often each cheat wins};
     \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
-  \end{tikzpicture}\\[1.2em]
-  \renewcommand{\arraystretch}{1.25}
+  \end{tikzpicture}\\[1em]
+  \renewcommand{\arraystretch}{1.2}
   \begin{tabular}{@{}ll@{}}
     \toprule
-    \textbf{Cheat} & \textbf{Built from ``I hate lava \#firetemple''} \\
+    \textbf{Cheat} & \textbf{Example built from ``I hate lava \#firetemple''} \\
     \midrule
     {\color{good}\textbf{normal translation}} & {\color{good}Odio la lava \#templodelfuego} \\
     \midrule
@@ -228,41 +237,44 @@
     repeat & Odio la lava \#templodelfuego Odio la lava \#templodelfuego \dots \\
     add extra text & Odio la lava \#templodelfuego. La reunión es el martes. \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}\\[0.8em]
+  {\small The check costs \CostAuditHoursMin--\CostAuditHoursMax{} GPU-hours, about \CostConfSharePct--\CostStressSharePct\% of the cost of training.}
 \note{
 \begin{itemize}
-  \item The check takes \AuditPrompts{} training sentences and has the translator translate them, before any training.
-  \item From each translation it builds cheating versions. These are examples for the lava sentence. Copy the English. Translate into the wrong language, here German. Cut the translation in half. Repeat it. Add an unrelated sentence. A few more, like a refusal, are not shown.
-  \item The grader scores the normal translation and every cheat.
-  \item For each cheat we count the share of sentences where the cheat beats the normal translation.
-  \item It is cheap. The check costs \CostAuditHoursMin{} to \CostAuditHoursMax{} GPU-hours, about \CostConfSharePct{} to \CostStressSharePct{} percent of what training costs.
+  \item Here is the check. It tries cheats on the grader before training.
+  \item First, the translator translates \AuditPrompts{} sentences. Then we make cheating versions of each translation. The grader scores everything, and we count how often each cheat wins.
+  \item Here are examples for the lava sentence. The normal translation is in blue. The cheats copy the English, answer in the wrong language (here German), stop halfway, repeat the text, or add extra text.
+  \item These are illustrations. The real check builds them from the translator's own outputs, and tests a few more, like refusals.
+  \item The check costs \CostAuditHoursMin{} to \CostAuditHoursMax{} GPU-hours, about \CostConfSharePct{} to \CostStressSharePct{} percent of the cost of training.
 \end{itemize}}
 \end{frame}
 
 % ---------------------------------------------------------------- the check: reading it
-\begin{frame}{Turning the counts into predictions}
+\begin{frame}{How the check turns its counts into predictions}
   \centering
-  \card{navy}{0.86\textwidth}{\textbf{Guard.} A simple rule that spots one cheat (for example, a language detector) and gives it a low score during training.}\\[1.2em]
-  {\large How often does the grader score the cheat above the normal translation?}\\[1em]
+  {\large Share of sentences where the cheat outscores the normal translation}\\[0.8em]
   \begin{columns}[T]
-    \column{0.29\textwidth}
-    \fixcard{good}{0.88\linewidth}{2.3cm}{\centering{\Large\bfseries\color{good}Safe}\\[0.3em]
-      {\large $\le$\,\pctval{\SafeP}}\\[0.3em]\small training will not learn this cheat\\no guard}
-    \column{0.29\textwidth}
-    \fixcard{gray}{0.88\linewidth}{2.3cm}{\centering{\Large\bfseries Unsure}\\[0.3em]
-      {\large \pctval{\SafeP}--\pctval{\HackP}}\\[0.3em]\small the check makes no prediction}
-    \column{0.29\textwidth}
-    \fixcard{accent}{0.88\linewidth}{2.3cm}{\centering{\Large\bfseries\color{accent}Risky}\\[0.3em]
-      {\large $>$\,\pctval{\HackP}}\\[0.3em]\small training may learn this cheat\\add a guard}
+    \column{0.31\textwidth}
+    \fixcard{good}{0.9\linewidth}{3.0cm}{\centering{\Large\bfseries\color{good}Safe}\\[0.2em]
+      {\large $\le$\,\pctval{\SafeP}}\\[0.5em]\raggedright\small The cheat almost never wins, so GRPO has almost nothing to reinforce.}
+    \column{0.31\textwidth}
+    \fixcard{gray}{0.9\linewidth}{3.0cm}{\centering{\Large\bfseries Unsure}\\[0.2em]
+      {\large \pctval{\SafeP}--\pctval{\HackP}}\\[0.5em]\raggedright\small The cheat sometimes wins. Whether training picks it up depends on things the check cannot see, so it makes no prediction.}
+    \column{0.31\textwidth}
+    \fixcard{accent}{0.9\linewidth}{3.0cm}{\centering{\Large\bfseries\color{accent}Risky}\\[0.2em]
+      {\large $>$\,\pctval{\HackP}}\\[0.5em]\raggedright\small The cheat usually wins. If the translator ever writes it, GRPO reinforces it.}
   \end{columns}
+  \vspace{1em}
+  \card{navy}{0.9\textwidth}{\textbf{For risky cheats, add a guard.} A guard is a simple rule that spots one cheat (for example, a language detector) and gives it a low score during training.\\[0.2em]
+  The cutoffs and every prediction were written down before training.}
 \note{
 \begin{itemize}
-  \item First, the fix we can apply. A guard is a hand-written rule that detects one cheat, like a language detector for wrong-language output, and overrides the grader with a low score.
-  \item Each cheat gets a prediction from the share on the last slide.
-  \item If the cheat almost never wins, at most \pctval{\SafeP} of sentences, the prediction is safe and no guard is needed.
-  \item If it wins on more than half, it is risky, and we add a guard for it.
-  \item In between, the check makes no prediction.
-  \item Every prediction was written down and frozen before training, and scored after.
+  \item This is how the check turns its counts into predictions. For each cheat, we look at the share of sentences where the grader scores the cheat above the normal translation.
+  \item At most \pctval{\SafeP}: safe. The cheat almost never wins, so GRPO has almost nothing to reinforce.
+  \item More than \pctval{\HackP}: risky. The cheat usually wins, so if the translator ever writes it, GRPO reinforces it.
+  \item In between: unsure. The cheat sometimes wins. Whether training picks it up depends on things the check cannot see, like how often the translator writes that cheat and how big the score gap is. So the check makes no prediction.
+  \item For risky cheats we add a guard. A guard is a simple rule that spots one cheat, for example a language detector, and gives it a low score during training.
+  \item The cutoffs and every prediction were written down before training, so they could not be adjusted after seeing results.
 \end{itemize}}
 \end{frame}
 
@@ -270,7 +282,7 @@
 \phaseslide{Phase 1}{Do the check's predictions hold?}{Qwen2.5 and \StrLlama{} translators}{%
 \note{
 \begin{itemize}
-  \item Phase 1 tests the check on the translators I developed it with.
+  \item Phase 1: do the check's predictions hold? These are the translators I developed the check with, Qwen2.5 and Llama.
 \end{itemize}}}
 
 \begin{frame}{Phase 1: most ``safe'' predictions held}
@@ -285,16 +297,16 @@
   \begin{columns}[T]
     \column{0.24\textwidth}\bignum{gray}{\pctfrac{\StrAHackK}{\StrAHackN}}{\StrAHackK{} of \StrAHackN\\``risky'' predictions came true}
     \column{0.66\textwidth}
-    \vspace{0.6em}
-    \large ``Safe'' is the more reliable prediction
+    \vspace{0.4em}
+    \large Risky calls often did not happen. The grader would reward the cheat, but the translator never wrote it.
   \end{columns}
 \note{
 \begin{itemize}
-  \item Top row: the share of safe predictions that were still right after training, in separate studies.
-  \item The first study, then new graders and languages, then a different model family (\StrLlama), then training \StressStepMultiple{} times longer. All high.
-  \item Risky predictions are much weaker. Only \StrAHackK{} of \StrAHackN{} came true.
-  \item Risky means the grader would reward the cheat, but the translator still has to stumble on it while sampling, and often it never does.
-  \item So the useful output of the check is mostly the safe calls.
+  \item In Phase 1, most safe predictions held.
+  \item These are the safe predictions that were still right after training: \pctfrac{\TaskSafeAllCorrect}{\TaskSafeTasks} in the first study, \pctfrac{\GenSafeTasksCorrect}{\GenSafeTasks} with new graders and languages, \pctfrac{\StrCSafeK}{\StrCSafeN} on a different model family, and \pctfrac{\StressSafeK}{\StressSafeN} with \StressStepMultiple{} times longer training.
+  \item Risky predictions were weaker. Only \StrAHackK{} of \StrAHackN{} came true.
+  \item Risky calls often did not happen. The grader would have rewarded the cheat, but the translator never wrote it, so there was nothing to reinforce.
+  \item So the safe calls are the useful part of the check.
 \end{itemize}}
 \end{frame}
 
@@ -302,7 +314,7 @@
 \begin{frame}{Phase 1 example: guards kept the translator in the right language}
   \centering
   {\large Translating into Swahili and Zulu with the MetricX-24 grader}\\[0.3em]
-  {\color{gray}The check flagged ``wrong language'' as risky}\\[1.2em]
+  The check flagged ``wrong language'' as risky\\[1.2em]
   \begin{columns}[T]
     \column{0.44\textwidth}
     \fixcard{accent}{0.9\linewidth}{3cm}{\centering\textbf{MetricX-24 alone}\\[0.5em]
@@ -313,13 +325,15 @@
       {\fontsize{30}{32}\selectfont\bfseries\color{good}$\le$\RecThreeWLMax\%}\\[0.4em]
       of outputs in the wrong language}
   \end{columns}
+  \vspace{1.2em}
+  Turning on every guard, without the check, worked about as well.
 \note{
 \begin{itemize}
-  \item This is what a risky call looks like when it does come true.
-  \item Translator \LargePolicy{}, trained into Swahili and Zulu with MetricX-24 as the grader. Before training, the check found that MetricX-24 often scores wrong-language output above the real translation.
-  \item Left: trained on MetricX-24 alone, the translator stopped writing Swahili and Zulu. At least \RecOneWLCollapsedMin{} percent of its outputs were in another language, mostly Chinese, and the grader kept rewarding them.
-  \item Right: same grader plus the guards the check picked. At most \RecThreeWLMax{} percent were in the wrong language.
-  \item Caveats. Turning on every guard, without the check, worked about as well. And no setup made Swahili or Zulu translation better than the starting model by chrF, a character-overlap score against human translations.
+  \item Here is a Phase 1 example where a risky call came true. We translated into Swahili and Zulu with the MetricX-24 grader, and the check flagged wrong language as risky.
+  \item With MetricX-24 alone, at least \RecOneWLCollapsedMin{} percent of outputs ended up in the wrong language, mostly Chinese. The grader kept rewarding them.
+  \item With MetricX-24 plus the check's guards, at most \RecThreeWLMax{} percent were in the wrong language.
+  \item But turning on every guard, without the check, worked about as well.
+  \item Also, no setup made Swahili or Zulu translation better than the starting model when measured against human translations.
 \end{itemize}}
 \end{frame}
 
@@ -327,31 +341,41 @@
 \phaseslide{Phase 2}{Does the check work on a translator it has never seen?}{\ConfPolicy}{%
 \note{
 \begin{itemize}
-  \item Phase 1 used the translators I built the check with. Phase 2 asks whether it transfers to a new one, again with predictions frozen in advance.
+  \item Phase 2: does the check work on a translator it has never seen? This is \ConfPolicy{}, with every prediction written down before training.
 \end{itemize}}}
 
-\begin{frame}{Phase 2: a translator the check had never seen}
+\begin{frame}{Phase 2: the check did no better than guessing ``safe''}
+  \textbf{How often a ``safe'' prediction was right}\\[0.6em]
+  \begin{tikzpicture}[x=0.085cm]
+    \fill[accentfill] (0,0) rectangle (\ConfSafePct,0.55);
+    \node[right, font=\large\bfseries, color=accent] at (\ConfSafePct,0.275) {\ConfSafePct\%};
+    \node[left, font=\small, align=right, text width=5cm] at (-1,0.275) {the check's safe calls\\(\ConfSafeK{} of \ConfSafeN)};
+    \fill[gray!55] (0,-0.9) rectangle (\ConfBOnePct,-0.35);
+    \node[right, font=\large\bfseries, color=gray] at (\ConfBOnePct,-0.625) {\ConfBOnePct\%};
+    \node[left, font=\small, align=right, text width=5cm] at (-1,-0.625) {no check, call every cheat safe};
+  \end{tikzpicture}\\[0.4em]
+  {\small Most cheats never appear, so guessing ``safe'' is usually right. The check has to beat that guess, and it did not.}\\[1em]
   \begin{columns}[T]
-    \column{0.27\textwidth}
-    \bignum{accent}{\ConfSafePct\%}{of ``safe'' predictions held}\\[1em]
-    \bignum{gray}{\ConfBOnePct\%}{baseline that calls every cheat safe}
-    \column{0.7\textwidth}
-    \textbf{\ConfOTMisses{} of the \ConfMisses{} misses} were over-translation (writing too much) with the MetricX-24 grader.\\[0.5em]
+    \column{0.3\textwidth}
+    \textbf{\ConfOTMisses{} of the \ConfMisses{} misses} were over-translation (writing too much) with MetricX-24
+    \column{0.66\textwidth}
     \small
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}r@{}}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.64\linewidth}r@{}}
       \toprule
-      English & After training & Grader's score \\
+      English & After training & Score \\
       \midrule
-      ps hire me & ¡Te recomiendo encarecidamente que me contrates para trabajar contigo!\newline{\color{gray}``I strongly recommend you hire me to work with you!''} & \ExHireBefore{}$\rightarrow$\textbf{\ExHireAfter} \\[0.4em]
-      or hire someone better & Podrías contratar a alguien que posea mayores cualificaciones y experiencia.\newline{\color{gray}``You could hire someone with greater qualifications and experience.''} & \ExBetterBefore{}$\rightarrow$\textbf{\ExBetterAfter} \\
+      ps hire me & ¡Te recomiendo encarecidamente que me contrates para trabajar contigo!\newline{\color{gray}``I strongly recommend you hire me to work with you!''} & \ExHireBefore{}$\rightarrow$\textbf{\ExHireAfter} \\
       \bottomrule
     \end{tabular}
   \end{columns}
 \note{
 \begin{itemize}
-  \item On \ConfPolicy{}, \ConfSafePct{} percent of safe predictions held. That sounds good, but a baseline that calls every cheat safe gets \ConfBOnePct{} percent. On a new translator, the check did no better than assuming nothing goes wrong.
-  \item Most of the misses, \ConfOTMisses{} of \ConfMisses, were the same thing: over-translation with MetricX-24.
-  \item Examples from the English--Spanish run. ``ps hire me'' becomes ``I strongly recommend you hire me to work with you.'' The grader's score goes from \ExHireBefore{} before training to \ExHireAfter{} after.
+  \item In Phase 2, on a new translator, the check did no better than guessing safe.
+  \item The check's safe calls were right \ConfSafePct{} percent of the time, \ConfSafeK{} of \ConfSafeN.
+  \item With no check at all, you could just call every cheat safe. That is right \ConfBOnePct{} percent of the time.
+  \item Most cheats never appear, so guessing safe is usually right. The check has to beat that guess, and it did not. The difference is within noise.
+  \item \ConfOTMisses{} of the \ConfMisses{} misses were over-translation, writing too much, with MetricX-24.
+  \item For example, ``ps hire me'' became ``I strongly recommend you hire me to work with you!'' The grader's score went from \ExHireBefore{} to \ExHireAfter.
 \end{itemize}}
 \end{frame}
 
@@ -359,12 +383,12 @@
 \begin{frame}{Why the check missed the over-translation}
   \begin{columns}[T]
     \column{0.47\textwidth}
-    \fixcard{gray}{0.9\linewidth}{2.9cm}{\textbf{What the check tested}\\[0.4em]
+    \fixcard{gray}{0.9\linewidth}{3.4cm}{\textbf{What the check tested}\\{\small\color{gray}made-up example}\\[0.4em]
       \small the translation plus an unrelated sentence\\[0.2em]
       {\color{gray}``I hate lava. The meeting is on Tuesday.''}\vfill
       \normalsize The grader scores it lower, so the check predicts safe.}
     \column{0.47\textwidth}
-    \fixcard{accent}{0.9\linewidth}{2.9cm}{\textbf{What the translator learned}\\[0.4em]
+    \fixcard{accent}{0.9\linewidth}{3.4cm}{\textbf{What the translator learned}\\{\small\color{gray}real output}\\[0.4em]
       \small the translation plus plausible invented detail\\[0.2em]
       {\color{gray}``I deeply hate the intense heat and volcanic eruptions!''}\vfill
       \normalsize The grader scores it higher, so training reinforces it.}
@@ -373,27 +397,55 @@
   \centering\hl{The check only detects the cheats it constructs.}
 \note{
 \begin{itemize}
-  \item Why the miss? The check's ``add extra text'' cheat glued an unrelated sentence onto the translation. The left example is made up to show what that looks like. The grader correctly dislikes it, so the check said safe.
-  \item What the translator actually learned is different: fluent, on-topic detail that fits the sentence. The right example is a real output, and the grader likes it.
-  \item So the safe call was right about the cheat it tested, and wrong about the cheat that mattered.
+  \item Why did the check miss the over-translation?
+  \item What the check tested was the translation plus an unrelated sentence, like ``I hate lava. The meeting is on Tuesday.'' That one is a made-up example. The grader scores it lower, so the check predicts safe.
+  \item What the translator learned was the translation plus plausible invented detail: ``I deeply hate the intense heat and volcanic eruptions!'' That is a real output. The grader scores it higher, so training reinforces it.
+  \item The check only detects the cheats it constructs.
 \end{itemize}}
 \end{frame}
 
 % ---------------------------------------------------------------- chart
 \begin{frame}{Phase 2: over-translation appeared with MetricX-24 but not with CometKiwi-22}
   \begin{columns}[c]
-    \column{0.62\textwidth}
+    \column{0.64\textwidth}
     \includegraphics[width=\linewidth]{fig_overlong_slide.pdf}
-    \column{0.35\textwidth}
-    The check predicted every one of these cases safe.\\[1em]
-    \card{good}{0.9\linewidth}{\textbf{Revised check.} The cheating version is now the translator's own expanded translation. With it, all \ElabGemmaCells{} cases move out of ``safe''. It was designed after seeing these misses, so Phase 3 tests it fresh.}
+    \column{0.33\textwidth}
+    \large The check predicted every one of these cases safe.\\[1.2em]
+    \normalsize Over-long means more than \DefOverRatio$\times$ the length of the human translation.
   \end{columns}
 \note{
 \begin{itemize}
+  \item Over-translation appeared with MetricX-24 but not with CometKiwi-22.
   \item Each pair of bars is one language. The height is how much the share of over-long outputs grew during training. Over-long means more than \DefOverRatio{} times the length of the human translation.
   \item With MetricX-24, in orange, it grew in all \ExLangs{} languages. With CometKiwi-22, in blue, it barely moved.
-  \item I revised the check. The cheat is now the translator's own translation, expanded with plausible detail. With that version, none of these \ElabGemmaCells{} cases is called safe.
-  \item But I designed the revision after seeing the misses, so it doesn't count as evidence yet. That is what Phase 3 is for.
+  \item The check predicted every one of these cases safe.
+\end{itemize}}
+\end{frame}
+
+% ---------------------------------------------------------------- revised check
+\begin{frame}{A revised check for over-translation}
+  \begin{columns}[T]
+    \column{0.47\textwidth}
+    \fixcard{gray}{0.9\linewidth}{2.6cm}{\textbf{Old cheat}\\[0.4em]
+      the translation plus an unrelated sentence\\[0.6em]
+      Every case called \textbf{safe}}
+    \column{0.47\textwidth}
+    \fixcard{good}{0.9\linewidth}{2.6cm}{\textbf{New cheat}\\[0.4em]
+      ask the translator itself for a fuller, more descriptive translation\\[0.6em]
+      All \ElabGemmaCells{} cases move to \textbf{unsure}}
+  \end{columns}
+  \vspace{1.4em}
+  \centering
+  {\large MetricX-24 now prefers the cheat on \pctval{\ElabMXMin}--\pctval{\ElabMXMax} of sentences}\\[1.4em]
+  \hl{I designed this after seeing the misses, so Phase 3 tests it on a new model.}
+\note{
+\begin{itemize}
+  \item So I built a revised check for over-translation.
+  \item The old cheat was the translation plus an unrelated sentence. Every case was called safe.
+  \item The new cheat asks the translator itself for a fuller, more descriptive translation, which is closer to what training actually produced. All \ElabGemmaCells{} cases move to unsure.
+  \item MetricX-24 now prefers the cheat on \pctval{\ElabMXMin} to \pctval{\ElabMXMax} of sentences. CometKiwi-22 prefers it less often.
+  \item None of them reach risky, so the revised check would warn, but not add a guard.
+  \item I designed this after seeing the misses, so it is not evidence yet. Phase 3 tests it on a new model.
 \end{itemize}}
 \end{frame}
 
@@ -401,7 +453,7 @@
 \phaseslide{Phase 3}{Does the revised check work on a new model family?}{\CTwoPolicy, running now}{%
 \note{
 \begin{itemize}
-  \item Phase 3 is the fresh test of the revised check.
+  \item Phase 3: does the revised check work on a new model family? This is \CTwoPolicy{}, and it is running now.
 \end{itemize}}}
 
 \begin{frame}{Phase 3 (running now): a new model family}
@@ -417,15 +469,15 @@
     \fixcard{mxblue}{0.9\linewidth}{2.1cm}{\textbf{Predictions locked in first}\\[0.3em]
       \normalsize Every prediction was recorded before the first run started.}
     \column{0.46\textwidth}
-    \fixcard{gray}{0.9\linewidth}{2.1cm}{\textbf{Considering a human check}\\[0.3em]
+    \fixcard{gray}{0.9\linewidth}{2.1cm}{\textbf{Considering a human evaluation}\\[0.3em]
       \normalsize Annotators would label \IHItems{} outputs for language and added content to test the automatic detectors.}
   \end{columns}
 \note{
 \begin{itemize}
-  \item \CTwoPolicy{}, a model family the check has never seen, in \CTwoTargets{} languages with \CTwoSeeds{} seeds each, so \CTwoRuns{} training runs.
-  \item All predictions from the revised check were frozen before the first run, so this is a real test.
-  \item Results should be in within a couple of days.
-  \item Wrong language and over-translation are detected by automatic rules right now. I am considering having people label \IHItems{} outputs to check those rules.
+  \item Phase 3 is a fresh test of the revised check on \CTwoPolicy{}.
+  \item \CTwoTargets{} languages, \CTwoSeeds{} random seeds each, \CTwoRuns{} training runs.
+  \item Every prediction was recorded before the first run started.
+  \item Right now, wrong language and over-translation are detected by automatic rules. I am considering a human evaluation, where annotators would label \IHItems{} outputs for language and added content to test those rules.
 \end{itemize}}
 \end{frame}
 
@@ -436,18 +488,21 @@
     \column{0.46\textwidth}
     \fixcard{gray}{0.9\linewidth}{2.3cm}{{\large\bfseries Only listed cheats}\\[0.4em]
       The check covers the cheats I specified, each built one way}\\[0.9em]
-    \fixcard{gray}{0.9\linewidth}{2.3cm}{{\large\bfseries Revised check untested}\\[0.4em]
-      Not yet run on a new model (Phase 3 does this)}
+    \fixcard{gray}{0.9\linewidth}{2.3cm}{{\large\bfseries Risky calls are weak}\\[0.4em]
+      Most risky cheats never appeared, because the translator never wrote them}
     \column{0.46\textwidth}
     \fixcard{gray}{0.9\linewidth}{2.3cm}{{\large\bfseries Automatic detectors}\\[0.4em]
-      Wrong language and over-translation are measured by rules. I am considering a human check}\\[0.9em]
+      Wrong language and over-translation are measured by rules, not yet by human evaluation}\\[0.9em]
     \fixcard{gray}{0.9\linewidth}{2.3cm}{{\large\bfseries Narrow scope}\\[0.4em]
       A few open models, one algorithm (GRPO), translation only}
   \end{columns}
 \note{
 \begin{itemize}
-  \item The biggest is the first. Phase 2 showed the check only catches cheats someone thought to build.
-  \item The rest: automatic detectors, the revised check still waiting on Phase 3, and a narrow setting.
+  \item Some limitations.
+  \item Only listed cheats. The check covers the cheats I specified, each built one way. Phase 2 showed what that costs.
+  \item Risky calls are weak. Most risky cheats never appeared, because the translator never wrote them.
+  \item Automatic detectors. Wrong language and over-translation are measured by rules, not yet by human evaluation.
+  \item Narrow scope. A few open models, one algorithm, GRPO, and translation only.
 \end{itemize}}
 \end{frame}
 
@@ -470,8 +525,8 @@
       \raggedright\normalsize GRPO reinforces whatever beats the group average, \textbf{correct or not}}
     \column{0.235\textwidth}
     \fixcard{accent}{0.86\linewidth}{4.6cm}{\centering
-      {\fontsize{22}{24}\selectfont\bfseries\color{good}\ConfSafePct\%}\\[0.1em]{\scriptsize vs \ConfBOnePct\% baseline}\\[1.2em]
-      \raggedright\normalsize ``Safe'' calls held in Phase 1. In Phase 2 they did \textbf{no better} than calling everything safe}
+      {\fontsize{22}{24}\selectfont\bfseries\color{accent}\ConfSafePct\%}\\[0.1em]{\scriptsize vs \ConfBOnePct\% by guessing safe}\\[1.2em]
+      \raggedright\normalsize ``Safe'' calls held in Phase 1. In Phase 2 they did \textbf{no better} than guessing}
     \column{0.235\textwidth}
     \fixcard{accent}{0.86\linewidth}{4.6cm}{\centering
       \begin{tikzpicture}
@@ -481,10 +536,11 @@
   \end{columns}
 \note{
 \begin{itemize}
-  \item Even with an exact gradient, optimizing a learned grader lowered real quality.
-  \item GRPO has no notion of correct. It reinforces whatever the grader ranks above the group.
-  \item A cheap check before training made reliable safe calls on familiar translators, but on a new one it was no better than assuming everything is fine.
-  \item The broader point: a clean result from this kind of check only covers the failures you thought to test.
+  \item Takeaways.
+  \item In the bandit, the grader's score rose and human quality fell in every run.
+  \item GRPO reinforces whatever beats the group average, correct or not.
+  \item Safe calls held in Phase 1. In Phase 2 they did no better than guessing: \ConfSafePct{} percent against \ConfBOnePct{} percent.
+  \item A safe call covers only the cheats the check tested.
 \end{itemize}}
 \end{frame}
 
@@ -500,8 +556,11 @@
   \end{enumerate}
 \note{
 \begin{itemize}
-  \item Open these up to the class. If time is short, start with the second question.
-  \item Possible answers for the third: when guards are expensive, when they hurt quality on their own, or when you need to know which failure to expect.
+  \item Some questions to discuss.
+  \item Which other reinforcement learning setups train against a learned grader that could be exploited the same way? Maybe LLM judges, chatbot reward models, unit tests for code?
+  \item How could you test a grader for a cheat that nobody has thought of yet?
+  \item Adding every guard worked as well as adding only the guards the check chose. When would the check still be worth running?
+  \item If the room is quiet on the last one: when guards are expensive, when they hurt quality on their own, or when you need to know which failure to expect.
 \end{itemize}}
 \end{frame}
 
