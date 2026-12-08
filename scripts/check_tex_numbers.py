@@ -51,6 +51,12 @@ STRUCTURAL_EXCEPTIONS = (
     re.compile(r"Wilson 95\\%"),
     # Table padding is a typographic dimension, not a data-derived claim.
     re.compile(r"\\setlength\{\\tabcolsep\}\{\d+(?:\.\d+)?pt\}"),
+    # Slide layout (paper/class_slides): widths, spacing, aspect ratio, colour mix and frame titles are typography.
+    re.compile(r"-?\d*\.?\d+\\(?:textwidth|linewidth)"),
+    re.compile(r"\\\\\[-?\d*\.?\d+em\]"),
+    re.compile(r"\\documentclass\[aspectratio=\d+,\d+pt\]\{beamer\}"),
+    re.compile(r"\\newcommand\{\\hl\}\[1\]\{.*\}"),
+    re.compile(r"\bResult [12]:"),
     # Class report (paper/class_report): style-file name, course number, model and dataset identifiers.
     re.compile(r"\\usepackage\[preprint\]\{neurips_\d+\}"),
     re.compile(r"CS 401R"),

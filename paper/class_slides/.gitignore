@@ -1,0 +1,10 @@
+fig_*.pdf
+overtranslation_blindspot.pdf
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.fls
+*.fdb_latexmk

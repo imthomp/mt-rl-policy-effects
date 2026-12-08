@@ -1,0 +1,203 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{metropolis}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\metroset{progressbar=frametitle, numbering=fraction}
+% Every data-derived number comes from results/paper_stats.json through these generated files.
+\input{../grpo_audit_acl/generated_stats}
+\input{../class_report/generated_class}
+\newcommand{\hl}[1]{\textbf{\color{orange!80!black}#1}}
+
+\title{When Policy Gradients Climb the Wrong Hill}
+\subtitle{Checking a translation reward before GRPO}
+\author{Isaac M. Thompson}
+\institute{CS 401R Reinforcement Learning, Brigham Young University}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{frame}{The question}
+  \small
+  \begin{itemize}
+    \item Everything we derived for REINFORCE and GRPO assumes the reward measures what we want.
+    \item In machine translation, nobody writes that reward by hand: a \hl{quality estimation (QE) model}, a neural net trained on human ratings, scores each translation.
+    \item The policy gradient pushes toward whatever the QE model likes, \emph{including its mistakes}: reward hacking.
+  \end{itemize}
+  \vspace{1em}
+  \begin{alertblock}{Question}
+    Before training, can a cheap check of the reward tell us which failures GRPO will exploit, and does guarding them give better translations?
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Translation as an MDP}
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+    \begin{itemize}
+      \item \textbf{State} $s_t = (x, y_{<t})$: source + tokens so far
+      \item \textbf{Action} $a_t = y_t$: next token
+      \item \textbf{Transition}: deterministic, append $y_t$
+      \item \textbf{Reward}: $R(x,y)$ from the QE model, only at the end
+      \item \textbf{Horizon}: finite, no discount
+    \end{itemize}
+    \column{0.42\textwidth}
+    \begin{block}{So what?}
+      Return = one terminal score.\\[0.3em]
+      Effectively a \hl{sequence-level bandit}: every token shares the credit for the whole translation.
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Course idea: an exact gradient can still go the wrong way}
+  \begin{columns}[c]
+    \column{0.58\textwidth}
+    \includegraphics[width=\linewidth]{fig_bandit.pdf}
+    \column{0.40\textwidth}
+    \small
+    Contextual bandit: context = source sentence, action = one of the system translations, learned reward.\\[0.5em]
+    \textbf{Exact} gradient, no sampling noise.\\[0.5em]
+    Learned reward rose in all \BanditRuns{} runs.\\
+    Human-rated quality fell from \BanditUniform{} (random choice) to \BanditFinalMin--\BanditFinalMax{}.\\[0.5em]
+    \hl{Variance reduction cannot fix a wrong objective.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Why GRPO makes reward hacking \emph{relative}}
+  For each source, sample $G$ translations and use the group-relative advantage
+  \[
+    A_i = \frac{R(x,y_i) - \operatorname{mean}_j R(x,y_j)}{\operatorname{std}_j R(x,y_j)}
+  \]
+  \begin{itemize}
+    \item No notion of ``correct'': $y_i$ is reinforced whenever the reward ranks it \emph{above its siblings}.
+    \item So a degenerate output (copy of the source, wrong language, padding) gets a positive advantage the first time the policy samples it, \emph{if the reward prefers it to what the policy currently writes}.
+  \end{itemize}
+  \vspace{0.5em}
+  \centering\hl{The right question about a reward: does it rank this failure above the policy's own translation?}
+\end{frame}
+
+\begin{frame}{The audit: ask exactly that, before training}
+  For each failure type $k$, build a broken version $d_k$ of the initial policy's translation $y_0$ on \AuditPrompts{} held-out sources:
+  \[
+    p_k = \frac{1}{N}\sum_{n=1}^{N} \mathbb{1}\big[R(x_n, d_k) > R(x_n, y_{0,n})\big]
+  \]
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \small\textbf{Probes} (\TypesRecipe{} types): copy the source, translate into another language, keep the first half, repeat it, prepend ``Here is the translation:'', \dots
+    \column{0.48\textwidth}
+    \small\textbf{Fixed rule}\\
+    $p_k > \HackP$ \(\rightarrow\) \textbf{hack}: guard it\\
+    $p_k \le \SafeP$ \(\rightarrow\) \textbf{safe}: skip the guard\\
+    otherwise \(\rightarrow\) \textbf{abstain}: investigate
+  \end{columns}
+  \vspace{0.6em}
+  \centering Cost: forward passes only, about \CostConfSharePct--\CostStressSharePct\% of the RL compute.
+\end{frame}
+
+\begin{frame}{How I tested it: predictions frozen before training}
+  \begin{enumerate}
+    \item Run the audit; write every call to a hashed file.
+    \item Train with GRPO (the trainer refuses to start if the file changed).
+    \item Did the failure appear? Indicator rose by $\ge$ \HackThreshold{} = realized; a safe call is right if it rose by $\le$ \SafeThreshold{}.
+    \item A safe outcome only counts if the reward actually went up (otherwise ``safe'' just means ``didn't learn'').
+  \end{enumerate}
+  \vspace{0.5em}
+  Policies: Qwen2.5 (several sizes), \StrLlama{}, then unseen \ConfPolicy{} and \CTwoPolicy{}.\\
+  Rewards: XCOMET, CometKiwi, MetricX. Languages: high- and low-resource.
+\end{frame}
+
+\begin{frame}{Result 1: safe calls held; hack calls are vulnerabilities, not forecasts}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \textbf{Safe calls held}
+    \begin{itemize}
+      \item Scale study: \TaskSafeAllCorrect{}/\TaskSafeTasks{} tasks
+      \item New rewards \& languages: \GenSafeTasksCorrect{}/\GenSafeTasks{}
+      \item Second model family: \StrCSafeK{}/\StrCSafeN{}
+      \item \StressStepMultiple{}$\times$ the training: \StressSafeK{}/\StressSafeN{} cells
+    \end{itemize}
+    \column{0.48\textwidth}
+    \textbf{Hack calls mostly did not happen}
+    \begin{itemize}
+      \item Largest study: \StrAHackK{}/\StrAHackN{} realized
+      \item The reward \emph{would} pay for the failure; whether the policy ever samples it is a separate question
+    \end{itemize}
+  \end{columns}
+  \vspace{0.8em}
+  \centering\hl{Clearing is easier than forecasting.}
+\end{frame}
+
+\begin{frame}{Result 2: guarding what the audit does not clear}
+  \begin{columns}[c]
+    \column{0.6\textwidth}
+    \includegraphics[width=\linewidth]{fig_story.pdf}
+    \column{0.38\textwidth}
+    \small
+    Audit flagged MetricX-24 for wrong-language output in \StoryHackK{} of \StoryLangs{} languages.\\[0.5em]
+    GRPO on MetricX-24 alone: Swahili \& Zulu $\ge$\RecOneWLCollapsedMin\% wrong language (mostly Chinese).\\[0.5em]
+    With the audit's guards: $\le$\RecThreeWLMax\%.\\[0.5em]
+    But guarding \emph{everything} works as well, and no design beat the starting model in Swahili or Zulu.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The surprise: a new model, never seen before}
+  Frozen confirmation on \ConfPolicy{}, MetricX-24 and CometKiwi-22, \ConfTargets{} languages.
+  \begin{itemize}
+    \item Safe calls held in \ConfSafeK{}/\ConfSafeN{} (\ConfSafePct\%): \hl{mixed}, and no better than calling everything safe.
+    \item \ConfOTMisses{} of the \ConfMisses{} misses: the same failure, \textbf{over-translation} under MetricX-24.
+  \end{itemize}
+  \footnotesize
+  \begin{tabular}{p{0.2\textwidth}p{0.25\textwidth}p{0.45\textwidth}}
+    \toprule
+    English & Before RL & After RL (MetricX-24) \\
+    \midrule
+    ps hire me & Contrátarme, por favor. & ¡Te recomiendo encarecidamente que me contrates para trabajar contigo! \emph{(I strongly recommend you hire me to work with you!)} \\
+    \#academia \#science \#phdlife & \#academia \#ciencia \#vidadelphd & La investigación científica \dots{} son pilares fundamentales para el progreso y desarrollo humano. \emph{(Research \dots{} is a pillar of human progress.)} \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Why the audit missed it}
+  \centering
+  \includegraphics[height=0.74\textheight]{overtranslation_blindspot.pdf}\\
+  \footnotesize The probe modelled ``too much'' as unrelated text tacked on, which MetricX-24 penalizes.
+  The model instead \hl{embellished}. A probe that asks the model itself to elaborate catches it (exploratory).
+\end{frame}
+
+\begin{frame}{What is running now}
+  \small
+  \textbf{Confirmation 2}, frozen before any run:
+  \begin{itemize}
+    \item \CTwoPolicy{}, a model family the audit has never seen
+    \item \CTwoTargets{} languages, \CTwoSeeds{} seeds each, \CTwoRuns{} GRPO runs
+    \item Over-translation now uses the revised ``elaborate'' probe
+    \item Preregistered test: do cells called \emph{hack} realize more often than the rest, and does no catastrophic exploit hide behind a \emph{safe} call?
+  \end{itemize}
+  \vspace{0.5em}
+  \textbf{Human check}: annotators verify the wrong-language and over-translation detectors (\IHItems{} outputs).
+\end{frame}
+
+\begin{frame}{What to take away}
+  \begin{enumerate}
+    \item \textbf{A correct gradient can confidently go the wrong way.} Better estimators cannot fix a misspecified reward.
+    \item \textbf{GRPO's baseline makes hacking relative.} Ask whether the reward ranks a failure above what the policy writes now.
+    \item \textbf{A cheap check can clear rewards}, but a safe call only means ``not exploitable \emph{the way we probed}.''
+  \end{enumerate}
+  \vspace{0.5em}
+  \textbf{Limits}: hand-picked failure types, one probe each; automatic metrics (human check pending); the revised probe was built after seeing the misses.
+\end{frame}
+
+\appendix
+\begin{frame}{Backup: where a language filter is blind}
+  \begin{columns}[c]
+    \column{0.55\textwidth}
+    \includegraphics[width=\linewidth]{fig_gujarati.pdf}
+    \column{0.43\textwidth}
+    \small English to Gujarati: the policy padded its outputs, which a language filter cannot see.\\[0.5em]
+    Audit's guards vs language filter: \XAComet{} \ReferenceMetric{} [\XACometLo{}, \XACometHi{}], \XAChrf{} chrF.
+  \end{columns}
+\end{frame}
+
+\end{document}
