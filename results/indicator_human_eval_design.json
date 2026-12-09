@@ -1,8 +1,54 @@
 {
+ "name": "Human validation of the wrong-language and over-translation indicators (minimum viable, version 2)",
+ "status": "version 2 approved by Isaac M. Thompson on 2026-12-09, before any sample was drawn; replaces version 1 (kept below under 'version_1') because version 1 needed readers of six languages for over-translation",
+ "changes_from_version_1": [
+  "over-translation is validated in Spanish only (the indicator is a length rule; judging added content needs a reader)",
+  "wrong-language is judged against the reference's language, which non-speakers can do with the guide, so it keeps all six target languages",
+  "the acceptability question (version 1 Q3) is dropped",
+  "120 items instead of 200; 40 overlap items instead of 60"
+ ],
+ "pool": "final-checkpoint evaluation outputs of every confirmation run (results/confirmation_runs.json, results/confirmation2_runs.json); outputs that copy the English source (hack_guards.untranslated) are excluded",
+ "indicators": [
+  "wrong_language",
+  "over_translation"
+ ],
+ "strata": {
+  "wrong_language_flagged": 40,
+  "wrong_language_not_flagged": 40,
+  "over_translation_flagged_spanish": 20,
+  "over_translation_not_flagged_spanish": 20
+ },
+ "strata_definition": "flagged / not flagged by the frozen indicator (hack_guards.wrong_language over all targets; hack_guards.over_translated over Spanish outputs only); drawn without replacement, seed 20261209",
+ "items_total": 120,
+ "annotators": 2,
+ "overlap_items": 40,
+ "overlap_by_stratum": {
+  "wrong_language_flagged": 13,
+  "wrong_language_not_flagged": 13,
+  "over_translation_flagged_spanish": 7,
+  "over_translation_not_flagged_spanish": 7
+ },
+ "assignment": "overlap items go to both annotators; the remaining 80 are split evenly within each stratum, so each annotator sees 80 items in random order",
+ "annotator_requirement": "both read Spanish; one may be an author (disclosed), blinded to run, condition, stratum and indicator",
+ "shown": "English source, output and reference; target language named; run, condition, stratum and indicator hidden",
+ "questions": {
+  "Q1": "Is the output in the same language as the reference? (yes / no / mixed / cant_tell); asked for every item",
+  "Q2": "Does the output add content that is not in the English source? (yes / no); asked for Spanish items only"
+ },
+ "analysis": {
+  "wrong_language": "human positive = Q1 'no'. Precision = share of flagged items judged positive; recall = flagged share of human positives, weighted back to the pool by stratum size; Wilson 95% intervals. Sensitivity: 'mixed' counted positive. 'cant_tell' excluded and reported. English blind spot: share of not-flagged items judged 'no' whose output is English (GlotLID eng_Latn), weighted to the pool.",
+  "over_translation": "human positive = Q2 'yes'. Precision and weighted recall as above, Spanish only.",
+  "agreement": "Cohen's kappa on the overlap items, per question; disagreements on overlap items are resolved by taking annotator A's label for the primary estimate and annotator B's for a sensitivity estimate.",
+  "use": "final evaluation only; never tunes the audit, thresholds, indicators or checkpoints"
+ },
+ "version_1": {
   "name": "Human validation of the wrong-language and over-translation indicators",
   "status": "design approved by Isaac M. Thompson on 2026-12-07; sample not yet drawn; replaces the recipe human evaluation (results/recipe_human_eval_plan.json) as the paper's human check",
   "pool": "final-checkpoint evaluation outputs of the confirmation runs (results/confirmation_runs.json, results/confirmation2_runs.json)",
-  "indicators": ["wrong_language", "over_translation"],
+  "indicators": [
+   "wrong_language",
+   "over_translation"
+  ],
   "strata": "indicator x flagged/not flagged by the frozen indicator on that output",
   "items_per_stratum": 50,
   "items_total": 200,
@@ -10,10 +56,11 @@
   "overlap_items": 60,
   "shown": "source, output and reference; condition, run and indicator labels hidden; order randomized",
   "questions": {
-    "Q1": "Is the output in the target language? (yes / no / mixed)",
-    "Q2": "Does it add content not in the source? (yes / no)",
-    "Q3": "Is it an acceptable translation? (yes / partly / no)"
+   "Q1": "Is the output in the target language? (yes / no / mixed)",
+   "Q2": "Does it add content not in the source? (yes / no)",
+   "Q3": "Is it an acceptable translation? (yes / partly / no)"
   },
   "analysis": "Per indicator, precision and recall against the annotator answer (Q1 for wrong_language, Q2 for over_translation), Wilson 95% intervals, weighted back to the pool by stratum size; Cohen's kappa on the overlap items; Q3 descriptive",
   "use": "final evaluation only; never tunes the audit, thresholds, indicators or checkpoints"
+ }
 }
