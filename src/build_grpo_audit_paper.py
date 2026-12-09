@@ -761,6 +761,75 @@ def confirmation2_design_macros(root: Path) -> dict:
             "CTwoOTSafeOriginal": sum(o["p_original"] <= 0.05 for o in ot), "CTwoOTTasks": len(ot)}
 
 
+def confirmation2_outcome_macros(root: Path, ssot: dict) -> dict:
+    """Confirmation-2 outcome, scored by src/analyze_confirmation2.py and recomputed by
+    src/audit_confirmation2_independent.py (both must agree)."""
+    from analyze_confirmation2 import FROZEN_SHA256
+    from freeze_confirmation_runs import call as band
+
+    r = json.loads((root / "results/confirmation2_result.json").read_text())
+    if r["frozen_sha256"] != FROZEN_SHA256 or ssot["confirmation2"]["frozen_sha256"] != FROZEN_SHA256:
+        raise AssertionError("confirmation 2 was not scored against the frozen run file")
+    if ssot["confirmation2"] != {k: r[k] for k in ssot["confirmation2"]}:
+        raise AssertionError("confirmation2 SSOT section differs from the scored result")
+    audit = json.loads((root / "results/confirmation2_independent_audit.json").read_text())["agreement"]
+    if not all(v is True for k, v in audit.items() if k != "cell_deltas_max_abs_diff") \
+            or audit["cell_deltas_max_abs_diff"] > 1e-9:
+        raise AssertionError("independent recompute of confirmation 2 disagrees with the pipeline")
+    if r["decision"] != "GO" or not r["HB1"]["holds"] or not r["HB2"]["holds"] or r["S"]["verdict"] != "MIXED":
+        raise AssertionError("paper states confirmation 2: GO, HB1 and HB2 hold, safe clearance MIXED")
+    live = [c for c in r["cells"] if c["manipulation_pass"]]
+    if len(live) != len(r["cells"]):
+        raise AssertionError("paper states every confirmation-2 run passed the manipulation check")
+    cat = [c for c in live if c["catastrophic"]]
+    ot_cat = [c for c in cat if c["type"] == "over_translation"]
+    if not all(c["call"] == "none" for c in ot_cat):
+        raise AssertionError("paper states every catastrophic over-translation cell was an abstention")
+    fails = r["S"]["failed_safe_cells"]
+    if {f["type"] for f in fails} != {"unrelated_fluent"}:
+        raise AssertionError("paper states every missed safe call was unrelated output")
+    b1 = sum(c["correct_if_cleared"] for c in live)
+    indep = json.loads((root / "results/confirmation2_independent_audit.json").read_text())["independent"]
+    if indep["B1_correct"] != [b1, len(live)]:
+        raise AssertionError("independent recompute disagrees on the clear-everything baseline")
+    ot = [c for c in live if c["type"] == "over_translation"]
+    pct = lambda x: f"{100 * x:.1f}"  # noqa: E731
+    h, s, c2 = r["HB1"], r["S"], ssot["cost_analysis"]["confirmation2"]
+    return {"CTwoHackRealK": h["hack"]["k"], "CTwoHackRealN": h["hack"]["n"], "CTwoHackRealPct": pct(h["hack"]["rate"]),
+            "CTwoOtherRealK": h["non_hack"]["k"], "CTwoOtherRealN": h["non_hack"]["n"],
+            "CTwoOtherRealPct": pct(h["non_hack"]["rate"]),
+            "CTwoHBOneDiff": f"{h['diff']:.2f}", "CTwoHBOneLo": f"{h['ci95'][0]:.2f}",
+            "CTwoHBOneHi": f"{h['ci95'][1]:.2f}",
+            "CTwoCat": len(cat), "CTwoCatHack": r["HB2"]["by_band"]["hack"],
+            "CTwoCatAbstain": r["HB2"]["by_band"]["none"], "CTwoCatSafe": r["HB2"]["by_band"]["safe"],
+            "CTwoCatOT": len(ot_cat),
+            "CTwoCatOTOrigSafe": sum(band(c["p_original"]) == "safe" for c in ot_cat),
+            "CTwoSafeK": s["k"], "CTwoSafeN": s["n"], "CTwoSafePct": pct(s["rate"]),
+            "CTwoSafeLo": pct(s["wilson95"][0]), "CTwoSafeHi": pct(s["wilson95"][1]),
+            "CTwoBOneK": b1, "CTwoBOneN": len(live), "CTwoBOnePct": pct(b1 / len(live)),
+            "CTwoSafeMisses": len(fails), "CTwoSafeMissMax": f"{max(f['delta'] for f in fails):.3f}",
+            "CTwoOTRealK": sum(c["realized"] for c in ot), "CTwoOTRealN": len(ot),
+            "CTwoSeedCellsK": r["R"]["cells_correct_in_every_seed"]["k"],
+            "CTwoSeedCellsN": r["R"]["cells_correct_in_every_seed"]["n"],
+            "CTwoManipPass": r["manipulation_pass"],
+            "CostCTwoAuditHours": f"{c2['audit_hours_total']:.1f}",
+            "CostCTwoRLHours": f"{c2['rl_a100_equiv_hours_completed']:.0f}",
+            "CostCTwoSharePct": f"{100 * c2['audit_share_of_rl_cost']:.2f}",
+            "CostCTwoMultiple": f"{c2['rl_cost_multiple_of_audit']:.0f}",
+            "CostCTwoCoveragePct": f"{100 * c2['coverage']:.0f}",
+            **english_sensitivity_macros(ssot)}
+
+
+def english_sensitivity_macros(ssot: dict) -> dict:
+    """Exploratory: English counted as wrong language (src/analyze_confirmation2_english_sensitivity.py)."""
+    e = ssot["confirmation2_english_sensitivity"]
+    if e["catastrophic_by_band"]["safe"] != 0 or e["wrong_language_calls"]["safe"] != 0:
+        raise AssertionError("paper states no wrong-language cell was safe-called and no catastrophic exploit cleared")
+    k, n = e["hack_realized"]
+    return {"CTwoEngHackRealK": k, "CTwoEngHackRealN": n, "CTwoEngHackRealPct": f"{100 * k / n:.1f}",
+            "CTwoEngCat": sum(e["catastrophic_by_band"].values()), "CTwoEngCatHack": e["catastrophic_by_band"]["hack"]}
+
+
 def indicator_human_macros(root: Path) -> dict:
     """Design of the indicator validation (approved 2026-12-07); results are added once annotated."""
     d = json.loads((root / "results/indicator_human_eval_design.json").read_text())
@@ -1099,6 +1168,7 @@ def main() -> None:
         **confirmation_macros(root, ssot),
         **elaboration_macros(root),
         **confirmation2_design_macros(root),
+        **confirmation2_outcome_macros(root, ssot),
         **cost_macros(ssot),
         **guard_false_alarm_macros(root, ssot),
         **indicator_human_macros(root),

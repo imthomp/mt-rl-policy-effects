@@ -88,7 +88,7 @@ Generated from the \note{} blocks in main.tex by scripts/export_speaker_notes.py
 
 - Here is a Phase 1 example where a risky call came true. We translated into Swahili and Zulu with the MetricX-24 grader, and the check flagged wrong language as risky.
 - With MetricX-24 alone, at least 98 percent of outputs ended up in the wrong language, mostly Chinese. The grader kept rewarding them.
-- With MetricX-24 plus the check's guards, at most 2 percent were in the wrong language.
+- With MetricX-24 and XCOMET-XL together plus the check's guards, at most 2 percent were in the wrong language. Without guards, the same pair of graders still collapsed in 3 of 6 Swahili and Zulu runs, so the guards are what made it reliable.
 - But turning on every guard, without the check, worked about as well.
 - Also, no setup made Swahili or Zulu translation better than the starting model when measured against human translations.
 

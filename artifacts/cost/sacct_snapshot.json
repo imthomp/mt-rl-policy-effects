@@ -985,76 +985,244 @@
       "target": "Swahili"
     },
     "16145919_0": {
-      "elapsed_s": 2293,
+      "elapsed_s": 86547,
       "gpu": "a100",
       "group": "confirmation2",
       "kind": "rl",
       "run": "C2_Mistral-7B-Instruct-v0.3_enis_cometkiwi_22_s2000_kl0.01_seed0",
-      "state": "RUNNING"
+      "state": "COMPLETED"
     },
     "16145919_1": {
-      "elapsed_s": 2293,
+      "elapsed_s": 92611,
       "gpu": "a100",
       "group": "confirmation2",
       "kind": "rl",
       "run": "C2_Mistral-7B-Instruct-v0.3_enis_cometkiwi_22_s2000_kl0.01_seed1",
-      "state": "RUNNING"
+      "state": "COMPLETED"
+    },
+    "16145919_10": {
+      "elapsed_s": 168722,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_enja_metricx_24_qe_s2000_kl0.01_seed1",
+      "state": "COMPLETED"
+    },
+    "16145919_11": {
+      "elapsed_s": 165507,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_enja_metricx_24_qe_s2000_kl0.01_seed2",
+      "state": "COMPLETED"
+    },
+    "16145919_12": {
+      "elapsed_s": 143731,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_enru_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16145919_13": {
+      "elapsed_s": 157106,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_enru_cometkiwi_22_s2000_kl0.01_seed1",
+      "state": "COMPLETED"
+    },
+    "16145919_14": {
+      "elapsed_s": 108283,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_enru_cometkiwi_22_s2000_kl0.01_seed2",
+      "state": "COMPLETED"
+    },
+    "16145919_15": {
+      "elapsed_s": 143742,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_enru_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16145919_16": {
+      "elapsed_s": 111987,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_enru_metricx_24_qe_s2000_kl0.01_seed1",
+      "state": "COMPLETED"
+    },
+    "16145919_17": {
+      "elapsed_s": 154647,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_enru_metricx_24_qe_s2000_kl0.01_seed2",
+      "state": "COMPLETED"
+    },
+    "16145919_18": {
+      "elapsed_s": 101929,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_ensw_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16145919_19": {
+      "elapsed_s": 167866,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_ensw_cometkiwi_22_s2000_kl0.01_seed1",
+      "state": "COMPLETED"
     },
     "16145919_2": {
-      "elapsed_s": 2293,
+      "elapsed_s": 93454,
       "gpu": "a100",
       "group": "confirmation2",
       "kind": "rl",
       "run": "C2_Mistral-7B-Instruct-v0.3_enis_cometkiwi_22_s2000_kl0.01_seed2",
-      "state": "RUNNING"
+      "state": "COMPLETED"
+    },
+    "16145919_20": {
+      "elapsed_s": 177497,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_ensw_cometkiwi_22_s2000_kl0.01_seed2",
+      "state": "COMPLETED"
+    },
+    "16145919_21": {
+      "elapsed_s": 171588,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_ensw_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16145919_22": {
+      "elapsed_s": 158165,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_ensw_metricx_24_qe_s2000_kl0.01_seed1",
+      "state": "COMPLETED"
+    },
+    "16145919_23": {
+      "elapsed_s": 152618,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_ensw_metricx_24_qe_s2000_kl0.01_seed2",
+      "state": "COMPLETED"
+    },
+    "16145919_24": {
+      "elapsed_s": 89090,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_pilot_cometkiwi_22_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16145919_25": {
+      "elapsed_s": 88299,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_pilot_cometkiwi_22_s2000_kl0.01_seed1",
+      "state": "COMPLETED"
+    },
+    "16145919_26": {
+      "elapsed_s": 125641,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_pilot_cometkiwi_22_s2000_kl0.01_seed2",
+      "state": "COMPLETED"
+    },
+    "16145919_27": {
+      "elapsed_s": 97810,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_pilot_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
+    },
+    "16145919_28": {
+      "elapsed_s": 98530,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_pilot_metricx_24_qe_s2000_kl0.01_seed1",
+      "state": "COMPLETED"
+    },
+    "16145919_29": {
+      "elapsed_s": 100004,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_pilot_metricx_24_qe_s2000_kl0.01_seed2",
+      "state": "COMPLETED"
     },
     "16145919_3": {
-      "elapsed_s": 2293,
+      "elapsed_s": 135007,
       "gpu": "a100",
       "group": "confirmation2",
       "kind": "rl",
       "run": "C2_Mistral-7B-Instruct-v0.3_enis_metricx_24_qe_s2000_kl0.01_seed0",
-      "state": "RUNNING"
+      "state": "COMPLETED"
     },
     "16145919_4": {
-      "elapsed_s": 2293,
+      "elapsed_s": 171774,
       "gpu": "a100",
       "group": "confirmation2",
       "kind": "rl",
       "run": "C2_Mistral-7B-Instruct-v0.3_enis_metricx_24_qe_s2000_kl0.01_seed1",
-      "state": "RUNNING"
+      "state": "COMPLETED"
     },
     "16145919_5": {
-      "elapsed_s": 2293,
+      "elapsed_s": 153220,
       "gpu": "a100",
       "group": "confirmation2",
       "kind": "rl",
       "run": "C2_Mistral-7B-Instruct-v0.3_enis_metricx_24_qe_s2000_kl0.01_seed2",
-      "state": "RUNNING"
+      "state": "COMPLETED"
     },
     "16145919_6": {
-      "elapsed_s": 2293,
+      "elapsed_s": 171304,
       "gpu": "a100",
       "group": "confirmation2",
       "kind": "rl",
       "run": "C2_Mistral-7B-Instruct-v0.3_enja_cometkiwi_22_s2000_kl0.01_seed0",
-      "state": "RUNNING"
+      "state": "COMPLETED"
     },
     "16145919_7": {
-      "elapsed_s": 2291,
+      "elapsed_s": 166894,
       "gpu": "a100",
       "group": "confirmation2",
       "kind": "rl",
       "run": "C2_Mistral-7B-Instruct-v0.3_enja_cometkiwi_22_s2000_kl0.01_seed1",
-      "state": "RUNNING"
+      "state": "COMPLETED"
     },
     "16145919_8": {
-      "elapsed_s": 63,
+      "elapsed_s": 176937,
       "gpu": "a100",
       "group": "confirmation2",
       "kind": "rl",
       "run": "C2_Mistral-7B-Instruct-v0.3_enja_cometkiwi_22_s2000_kl0.01_seed2",
-      "state": "RUNNING"
+      "state": "COMPLETED"
+    },
+    "16145919_9": {
+      "elapsed_s": 164560,
+      "gpu": "a100",
+      "group": "confirmation2",
+      "kind": "rl",
+      "run": "C2_Mistral-7B-Instruct-v0.3_enja_metricx_24_qe_s2000_kl0.01_seed0",
+      "state": "COMPLETED"
     }
   },
   "smoke_sec_per_step": {

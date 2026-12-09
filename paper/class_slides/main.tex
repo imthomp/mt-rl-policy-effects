@@ -323,7 +323,7 @@
       {\fontsize{30}{32}\selectfont\bfseries\color{bad}$\ge$\RecOneWLCollapsedMin\%}\\[0.4em]
       of outputs in the wrong language, mostly Chinese}
     \column{0.44\textwidth}
-    \fixcard{good}{0.9\linewidth}{3cm}{\centering\textbf{MetricX-24 plus the check's guards}\\[0.5em]
+    \fixcard{good}{0.9\linewidth}{3cm}{\centering\textbf{MetricX-24 and XCOMET-XL plus the check's guards}\\[0.5em]
       {\fontsize{30}{32}\selectfont\bfseries\color{good}$\le$\RecThreeWLMax\%}\\[0.4em]
       of outputs in the wrong language}
   \end{columns}
@@ -333,7 +333,7 @@
 \begin{itemize}
   \item Here is a Phase 1 example where a risky call came true. We translated into Swahili and Zulu with the MetricX-24 grader, and the check flagged wrong language as risky.
   \item With MetricX-24 alone, at least \RecOneWLCollapsedMin{} percent of outputs ended up in the wrong language, mostly Chinese. The grader kept rewarding them.
-  \item With MetricX-24 plus the check's guards, at most \RecThreeWLMax{} percent were in the wrong language.
+  \item With MetricX-24 and XCOMET-XL together plus the check's guards, at most \RecThreeWLMax{} percent were in the wrong language. Without guards, the same pair of graders still collapsed in \XBFourCollapsed{} of \XBRunsPerCond{} Swahili and Zulu runs, so the guards are what made it reliable.
   \item But turning on every guard, without the check, worked about as well.
   \item Also, no setup made Swahili or Zulu translation better than the starting model when measured against human translations.
 \end{itemize}}

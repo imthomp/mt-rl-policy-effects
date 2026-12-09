@@ -42,16 +42,27 @@
     "audit_hours_total": 2.011111111111111,
     "audit_jobs": 10,
     "audit_missing": [],
-    "audit_share_of_rl_cost": null,
+    "audit_share_of_rl_cost": 0.0017679795461371841,
     "cells": 300,
+    "clearance_error": {
+      "cleared": 30,
+      "rate": 0.1333333333333333,
+      "wrong": 4
+    },
     "coverage": 0.1,
     "failed_or_cancelled_attempt_a100_equiv_hours": 0.0,
-    "rl_a100_equiv_hours_completed": 0,
-    "rl_a100_equiv_hours_per_run": null,
-    "rl_cost_multiple_of_audit": null,
-    "rl_gpu_types": [],
-    "rl_hours_completed_raw": 0,
-    "runs_completed": 0,
+    "rl_a100_equiv_hours_completed": 1137.5194444444446,
+    "rl_a100_equiv_hours_per_run": {
+      "max": 49.304722222222225,
+      "mean": 37.91731481481482,
+      "min": 24.04083333333333
+    },
+    "rl_cost_multiple_of_audit": 565.6174033149172,
+    "rl_gpu_types": [
+      "a100"
+    ],
+    "rl_hours_completed_raw": 1137.5194444444446,
+    "runs_completed": 30,
     "runs_frozen": 30,
     "safe_cells_checks_avoided": 30,
     "tasks": 10,

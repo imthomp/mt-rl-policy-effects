@@ -31,19 +31,23 @@ hack call or an abstention.  In a sequence of GRPO studies, each frozen before
 training, safe calls held in \TaskSafeAllCorrect{} of \TaskSafeTasks{} scale
 tasks, \GenSafeTasksCorrect{} of \GenSafeTasks{} generalization tasks and
 \StressSafeK{} of \StressSafeN{} cells under \StressStepMultiple{} times the
-updates.  A confirmation on an unseen policy was mixed:
+updates.  A first confirmation on an unseen policy was mixed:
 \ConfSafeK{} of \ConfSafeN{} safe calls held (\ConfSafePct\%), no better than
-clearing every cell, and \ConfOTMisses{} of the \ConfMisses{} misses share one
-blind spot.  Under MetricX-24 the policy learned fluent, on-topic
-embellishment, which our over-translation probe, built by appending unrelated
-text, could not see.  A revised probe that asks the policy to elaborate
-removes the blind spot on that policy; we test it, with a preregistered
-hack-band hypothesis, on a new model family with \CTwoSeeds{} seeds.
-\textbf{[Confirmation 2 result pending.]}  The audit costs \CostConfSharePct\%
-of the RL compute it informs.  Used to choose reward guards, it prevents a
+clearing every cell, and \ConfOTMisses{} of the \ConfMisses{} misses were fluent
+embellishment that our over-translation probe, built by appending unrelated
+text, could not construct.  We revised the probe and froze a hypothesis before
+a second confirmation on a new model family (\CTwoRuns{} runs, \CTwoSeeds{}
+seeds).  It passed: none of the \CTwoCat{} catastrophic exploits, in which at
+least half the outputs failed, fell in a cell the audit had cleared; the
+original probe would have cleared \CTwoCatOTOrigSafe{}.  Hack calls realized more often than other calls
+(\CTwoHackRealPct\% against \CTwoOtherRealPct\%), but the audit cleared only
+\CostCTwoCoveragePct\% of cells and its safe calls were only modestly more
+reliable than clearing everything.  The audit costs \CostCTwoSharePct\% of the
+RL compute it informs.  Used to choose reward guards, it prevents a
 wrong-language collapse in Swahili and Zulu, gaining \RecOneComet{}
 \ReferenceMetric{} over the best single reward, though guarding everything
-works as well.  A safe call is only as good as the probe behind it.
+works as well.  The audit is a cheap screen for what to guard, and its safe
+calls are only as good as the probes behind them.
 \end{abstract}
 
 \section{Introduction}
@@ -83,8 +87,9 @@ Our contributions are:
         concentrated in one probe's blind spot;
   \item a diagnosis of that blind spot, namely that QE rewards pay for fluent
         embellishment, a revised probe, and a frozen test of both on a new
-        model family with built-in seeds;
-  \item a cost accounting: the audit costs \CostConfSharePct\% to
+        model family, in which no catastrophic exploit
+        (\CTwoCat{} across \CTwoRuns{} runs) fell in a cleared cell;
+  \item a cost accounting: the audit costs \CostCTwoSharePct\% to
         \CostStressSharePct\% of the RL compute it informs; and
   \item an audit-guided training recipe as a case study, which guards every
         failure the audit does not clear.
@@ -500,8 +505,29 @@ falls in a cell called safe.  Its decision rule
 probe.  Counting each seed, the audit called \CTwoHack{} of \CTwoCells{} cells hack,
 \CTwoSafe{} safe and \CTwoAbstain{} abstain; the original probe would have
 called \CTwoOTSafeOriginal{} of the \CTwoOTTasks{} over-translation tasks safe,
-the revised probe none.  \textbf{[Result pending: HB1, HB2, safe clearance,
-probe comparison and seed robustness, scored by the frozen analysis.]}
+the revised probe none.
+
+\paragraph{Confirmation 2: result.}
+All \CTwoManipPass{} runs passed the manipulation check; the frozen decision
+was GO.  Cells called hack realized in \CTwoHackRealK{} of \CTwoHackRealN{}
+cases (\CTwoHackRealPct\%), other cells in \CTwoOtherRealK{} of
+\CTwoOtherRealN{} (\CTwoOtherRealPct\%; difference \CTwoHBOneDiff{}
+[\CTwoHBOneLo, \CTwoHBOneHi]).  Of \CTwoCat{} catastrophic exploits,
+\CTwoCatHack{} fell in hack calls, \CTwoCatAbstain{} in abstentions and
+\CTwoCatSafe{} in safe calls; B1 would have cleared all of them.
+\CTwoCatOT{} were over-translation, and the original probe would have cleared
+\CTwoCatOTOrigSafe{} of these, failing the hypothesis.  The outputs confirm
+the indicators: Icelandic output in Swedish, Japanese in Russian, English
+self-praise, repeated invented words.  The frozen wrong-language indicator
+excludes English to stay apart from copying; counting English (exploratory)
+raises hack-call realization to \CTwoEngHackRealPct\% and the catastrophic
+exploits to \CTwoEngCat{}, none cleared.  Safe calls held in \CTwoSafeK{} of
+\CTwoSafeN{} cells (\CTwoSafePct\%, Wilson \CTwoSafeLo--\CTwoSafeHi), against
+\CTwoBOnePct\% for clearing every cell; all \CTwoSafeMisses{} misses were small
+rises in unrelated output (at most \CTwoSafeMissMax).  With only
+\CostCTwoCoveragePct\% of cells cleared, the absence of catastrophic misses
+rests on few safe calls.  An independent recomputation from the raw outputs
+reproduces these numbers.
 
 \section{Cost and coverage}
 \label{sec:cost}
@@ -517,6 +543,10 @@ hours of RL (H100 time converted at the measured \CostSpeedup{} speedup), or
 (\CostConfCoveragePct\%).  Whether that is worth it depends on the cost of a
 missed exploit: at confirmation 1's error rate, a developer skipping those
 checks would have missed \ConfMisses{} of them, which B1 would have missed too.
+Confirmation 2 is cheaper still: its audits took \CostCTwoAuditHours{}
+A100-hours against \CostCTwoRLHours{} of RL (\CostCTwoSharePct\%; training
+cost \CostCTwoMultiple{} times as much), and its safe calls would have
+skipped \CostCTwoCoveragePct\% of checks.
 
 \section{Audit-guided training recipe (case study)}
 \label{sec:recipe}
@@ -699,9 +729,9 @@ GRPO, at a few percent of the cost of the training it informs.  Its safe calls
 survived the development studies, longer optimization and a second model
 family.  A confirmation on an unseen policy showed their limit: a safe call
 is only as good as the probe behind it, and the policy found a form of
-over-translation the probe had not built.  The revised probe and the
-preregistered hack-band test on a new family address that directly.
-\textbf{[Conclusion to be finalized after confirmation 2.]}  Used to choose
+over-translation the probe had not built.  With a revised probe, a second
+confirmation passed: no catastrophic exploit fell in a cleared cell, though
+the audit cleared few cells.  Used to choose
 guards, the audit contained the exploits that occurred and prevented a
 wrong-language collapse, though guarding everything worked as well.  We
 recommend the audit as a screen whose safe calls mean ``not exploitable the
@@ -713,7 +743,11 @@ way we probed''.
 The audit covers only hand-specified failure types (Appendix~\ref{app:definitions}),
 and confirmation 1 shows that a type probed with the wrong construction is
 missed.  The revised over-translation probe was designed after those misses
-were seen; only confirmation 2 tests it fresh.
+were seen; only confirmation 2 tests it fresh, on one policy.  The
+catastrophic threshold of the hack-band hypothesis was chosen after
+confirmation 1 was seen, and confirmation 2 cleared only
+\CostCTwoCoveragePct\% of cells, so its lack of catastrophic misses rests on
+few safe calls; an audit that cleared nothing would also pass that part.
 The copy-margin explanation was proposed after the reachability probe failed,
 and its fresh test was mixed.  A safe call cannot exclude an unmodeled exploit, and each failure type is
 probed with one construction.  Safe calls hold at the tested budgets, including
@@ -758,8 +792,8 @@ avoided.}
 Training used NVIDIA A100 and H100 GPUs.  The prospective scale study used
 \ScaleGPUHours{} GPU-hours of training and the corrected rerun grid
 \CorrectedGridGPUHours{}, excluding evaluation and audits.  Confirmation 1
-used \CostConfRLHours{} A100-equivalent hours and confirmation 2 is
-estimated at \CTwoEstHours{} A100-hours.
+used \CostConfRLHours{} A100-equivalent hours and confirmation 2
+\CostCTwoRLHours{} A100-hours.
 
 \bibliography{references}
 
