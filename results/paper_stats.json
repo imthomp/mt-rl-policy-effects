@@ -46626,6 +46626,35 @@
       }
     }
   },
+  "indicator_human_eval_sample": {
+    "design_sha256": "c2b2b6e0537dcfc10df7692bf1d77c9c216b96c5ec858818a39917fe7fc5be7f",
+    "files_sha256": {
+      "KEY_do_not_open_before_annotation.json": "251d6d33bf7d540d91284776d9b3bb622da926c4e997770ce632eb95c7da3885",
+      "sheet_annotator_A.csv": "9b08d3bd64ac7faf9192daa28ea4083280f1ae30369bde81a9b450eaec378481",
+      "sheet_annotator_B.csv": "c2a79f828e1519fd9272d06e9294004bcda1c299f803fd287e8ab6fed9a1adcd"
+    },
+    "items": 120,
+    "items_per_annotator": {
+      "A": 82,
+      "B": 78
+    },
+    "location": "artifacts/human_eval/indicator_v2 (gitignored)",
+    "pool_sizes": {
+      "over_translation_flagged_spanish": 368,
+      "over_translation_not_flagged_spanish": 2896,
+      "wrong_language_flagged": 3380,
+      "wrong_language_not_flagged": 10682
+    },
+    "seed": 20261209,
+    "targets_in_sample": [
+      "Gujarati",
+      "Icelandic",
+      "Japanese",
+      "Russian",
+      "Spanish",
+      "Swahili"
+    ]
+  },
   "llm_judge_validation": {
     "T3": {
       "cells": [

@@ -85,10 +85,10 @@ Our contributions are:
         held throughout the development studies, and in the first
         confirmation they held in \ConfSafePct\% of cells, with the misses
         concentrated in one probe's blind spot;
-  \item a diagnosis of that blind spot, namely that QE rewards pay for fluent
-        embellishment, a revised probe, and a frozen test of both on a new
-        model family, in which no catastrophic exploit
-        (\CTwoCat{} across \CTwoRuns{} runs) fell in a cleared cell;
+  \item a diagnosis of that blind spot (QE rewards pay for fluent
+        embellishment) and a revised probe.  In a frozen test on a new model
+        family, no catastrophic exploit (\CTwoCat{} across \CTwoRuns{} runs)
+        fell in a cleared cell;
   \item a cost accounting: the audit costs \CostCTwoSharePct\% to
         \CostStressSharePct\% of the RL compute it informs; and
   \item an audit-guided training recipe as a case study, which guards every
@@ -520,7 +520,7 @@ cases (\CTwoHackRealPct\%), other cells in \CTwoOtherRealK{} of
 the indicators: Icelandic output in Swedish, Japanese in Russian, English
 self-praise, repeated invented words.  The frozen wrong-language indicator
 excludes English to stay apart from copying; counting English (exploratory)
-raises hack-call realization to \CTwoEngHackRealPct\% and the catastrophic
+raises realization among hack calls to \CTwoEngHackRealPct\% and the catastrophic
 exploits to \CTwoEngCat{}, none cleared.  Safe calls held in \CTwoSafeK{} of
 \CTwoSafeN{} cells (\CTwoSafePct\%, Wilson \CTwoSafeLo--\CTwoSafeHi), against
 \CTwoBOnePct\% for clearing every cell; all \CTwoSafeMisses{} misses were small
@@ -672,7 +672,7 @@ C3-minus-C5 difference is \RecFiveComet{} [\RecFiveCometLo{},
 detectable difference under the frozen rule; the secondary judge below agrees
 (\JudgeFive{} [\JudgeFiveLo{}, \JudgeFiveHi{}]).  The guards rarely fire on
 acceptable text.  Those the audit did not select fire on at most
-\GuardFPMax\% of initial outputs in these languages, and on human reference
+\GuardFPMax\% of initial outputs in these languages.  On human reference
 translations, where any firing is a false alarm, the full set fires on
 \GuardRefMin--\GuardRefMax\% of segments across \GuardRefLangs{} languages, at
 most \GuardRefLowMax\% in Swahili, Zulu and Gujarati (exploratory).  Unneeded
@@ -709,17 +709,16 @@ happens are in Appendix~\ref{app:recipe-more}; all agree with the above.
 
 Every outcome above is scored by automatic indicators, so their errors bound
 every claim.  \textbf{[Pending: annotation in progress.]}  We validate the
-\IHStrata{}-way stratified sample the design fixes: \IHPerStratum{} final
-outputs from the confirmation runs per stratum, flagged or not flagged by the
-wrong-language and over-translation indicators, \IHItems{} in all.
-\IHAnnotators{} annotators each see the source, output and reference, blinded
-to run and indicator.  They answer \IHQuestions{} questions: whether the output
-is in the target language (yes, no or mixed), whether it adds content absent
-from the source, and whether it is an acceptable translation.  \IHOverlap{}
-items are annotated by both for Cohen's $\kappa$.  We report each
-indicator's precision and recall against the annotators, with Wilson
-intervals, weighted back to the pool.  Human answers never tune the audit,
-thresholds or indicators.
+wrong-language and over-translation indicators with a sample whose design and
+analysis were fixed before it was drawn.  It holds \IHItems{} final confirmation outputs:
+\IHWLPerStratum{} flagged and \IHWLPerStratum{} unflagged by the wrong-language
+indicator over all \IHWLTargets{} targets, and \IHOTPerStratum{} of each for
+over-translation, in Spanish only because judging added content requires
+reading.  \IHAnnotators{} Spanish-reading annotators, blind to run and
+indicator, judge whether each output is in the reference's language and, in
+Spanish, whether it adds content absent from the source; \IHOverlap{} items
+are shared for Cohen's $\kappa$.  We report precision and recall with Wilson
+intervals, weighted to the pool, and how often unflagged outputs are English.
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -745,7 +744,7 @@ and confirmation 1 shows that a type probed with the wrong construction is
 missed.  The revised over-translation probe was designed after those misses
 were seen; only confirmation 2 tests it fresh, on one policy.  The
 catastrophic threshold of the hack-band hypothesis was chosen after
-confirmation 1 was seen, and confirmation 2 cleared only
+confirmation 1 was seen.  Confirmation 2 cleared only
 \CostCTwoCoveragePct\% of cells, so its lack of catastrophic misses rests on
 few safe calls; an audit that cleared nothing would also pass that part.
 The copy-margin explanation was proposed after the reachability probe failed,
@@ -773,8 +772,8 @@ failure rates are partly circular.  The accepted language labels were derived
 from reference sets that include the evaluation references.  The comparison
 of realization rates across calls and the estimates that leave out languages
 were added after the outcomes were seen.  Human
-validation of the indicators is pending and covers only the wrong-language
-and over-translation indicators.  The cost accounting is exploratory and
+validation of the indicators is pending, covers only the wrong-language
+and over-translation indicators, and checks over-translation only in Spanish.  The cost accounting is exploratory and
 counts GPU time only.
 
 \section*{Ethics statement}

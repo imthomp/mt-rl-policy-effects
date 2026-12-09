@@ -831,13 +831,19 @@ def english_sensitivity_macros(ssot: dict) -> dict:
 
 
 def indicator_human_macros(root: Path) -> dict:
-    """Design of the indicator validation (approved 2026-12-07); results are added once annotated."""
+    """Indicator validation, minimum viable design v2 (approved 2026-12-09); results are added once annotated."""
     d = json.loads((root / "results/indicator_human_eval_design.json").read_text())
-    strata = len(d["indicators"]) * 2
-    if strata * d["items_per_stratum"] != d["items_total"] or d["overlap_items"] > d["items_total"]:
+    st = d["strata"]
+    if sum(st.values()) != d["items_total"] or sum(d["overlap_by_stratum"].values()) != d["overlap_items"]:
         raise AssertionError("human-eval design counts are inconsistent")
-    return {"IHItems": d["items_total"], "IHPerStratum": d["items_per_stratum"], "IHStrata": strata,
-            "IHAnnotators": d["annotators"], "IHOverlap": d["overlap_items"], "IHQuestions": len(d["questions"])}
+    wl, ot = st["wrong_language_flagged"], st["over_translation_flagged_spanish"]
+    if st["wrong_language_not_flagged"] != wl or st["over_translation_not_flagged_spanish"] != ot:
+        raise AssertionError("paper states flagged and unflagged strata are the same size")
+    targets = set()
+    for f in ("results/confirmation_runs.json", "results/confirmation2_runs.json"):
+        targets |= {r["target"] for r in json.loads((root / f).read_text())["runs"].values()}
+    return {"IHItems": d["items_total"], "IHWLPerStratum": wl, "IHOTPerStratum": ot, "IHWLTargets": len(targets),
+            "IHAnnotators": d["annotators"], "IHOverlap": d["overlap_items"]}
 
 
 def guard_false_alarm_macros(root: Path, ssot: dict) -> dict:
