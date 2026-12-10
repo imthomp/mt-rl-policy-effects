@@ -1,0 +1,28 @@
+% DRAFT for Isaac to rewrite (2026-12-10, after the mock ARR panel).  Not \input anywhere; main.tex is unchanged.
+% Leads with what the audit discovers, demotes the recipe gain, and puts the confirmation-2 caveats up front.
+% Uses the existing macros, so it can be pasted into main.tex as is.  The anchor sentence uses the 2026-12-10 ablation.
+\begin{abstract}
+Quality-estimation (QE) rewards let reinforcement learning improve machine
+translation without references, but policies learn to exploit them.  A
+developer needs to know which exploits a reward admits before paying for
+training.  We propose a policy-relative audit.  For each named failure type, it
+measures how often the reward prefers a controlled degenerate output to the
+initial policy's own translation.  A fixed rule turns that rate into a safe
+call, a hack call or an abstention.  Every failure the audit does not clear
+becomes a guard.  We test the audit in GRPO studies frozen before training and
+in two confirmations on model families it had never seen.  In the second
+(\CTwoPolicy{}, \CTwoRuns{} runs), \CTwoCatUnseen{} catastrophic exploits were
+of types the first confirmation never produced, most of them a policy repeating
+its own output.  The audit had called \CTwoCatUnseenHack{} of them hack, and no
+catastrophic exploit fell in a cell it cleared.  Hack calls realized more often
+than other calls (\CTwoHackRealPct\% against \CTwoOtherRealPct\%).
+Anchoring on the policy matters: a fixed strong system as the anchor would
+have cleared \AnchTwoCatSafe{} of those catastrophes.  Safe calls are the audit's
+weak side.  It clears few cells (\CostCTwoCoveragePct\%), and its safe calls
+were only modestly more reliable than clearing everything; the first
+confirmation exposed a form of over-translation its probe could not build.  The audit
+costs \CostCTwoSharePct\% to \CostStressSharePct\% of the RL compute it informs.
+Guarding what it lists prevents a wrong-language collapse in Swahili and Zulu,
+though guarding every known failure works as well: the audit's role is to find
+the failures worth guarding before any training run shows them.
+\end{abstract}

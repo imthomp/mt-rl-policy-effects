@@ -66,3 +66,12 @@ Done (text, every number via macros, gates clean, body ends p.8):
 - Stress-arm 0.945 miss described as a copying collapse (96% copies) that the length rule flags; copying was hack-called.
 - Conclusion rewritten around discovery; the intro roadmap sentence was cut for space.
 Still open: the framing items, the experiments and the Isaac-only list above.
+
+## Anchor ablation (domain M2), run 2026-12-10, pre-registered in 4c32037
+Anchor = NLLB-200-3.3B translations of the 400 audit prompts (no human references exist for audit prompts).
+Primary (pooled AUC, task bootstrap): policy-relative 0.72 vs anchor 0.65, +0.07 [+0.02, +0.14] -> "adds value".
+Exploratory, reported alongside it: within confirmation 1 the anchor ranks better (-0.11 [-0.22, -0.01], 7 realized);
+within confirmation 2 there is no difference (+0.03 [-0.04, +0.11]). The pooled gain is between-policy: Mistral is the weaker
+translator (mean policy-relative p 0.33 vs 0.15) and exploited more. Under the frozen thresholds the anchor would have cleared
+55% of confirmation-2 cells, including 3 catastrophic exploits (HB2 fails), with 3/15 hack calls realized.
+In the paper as "Is the policy anchor needed?" (sec:confirm). Guard coverage moved to an appendix for space.

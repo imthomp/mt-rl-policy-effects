@@ -817,7 +817,7 @@ def confirmation2_outcome_macros(root: Path, ssot: dict) -> dict:
             "CostCTwoSharePct": f"{100 * c2['audit_share_of_rl_cost']:.2f}",
             "CostCTwoMultiple": f"{c2['rl_cost_multiple_of_audit']:.0f}",
             "CostCTwoCoveragePct": f"{100 * c2['coverage']:.0f}",
-            **english_sensitivity_macros(ssot), **panel_check_macros(ssot)}
+            **english_sensitivity_macros(ssot), **panel_check_macros(ssot), **anchor_macros(ssot)}
 
 
 def panel_check_macros(ssot: dict) -> dict:
@@ -835,6 +835,30 @@ def panel_check_macros(ssot: dict) -> dict:
             "CTwoCatUnseen": p["catastrophic_unseen_type"], "CTwoCatUnseenHack": p["catastrophic_unseen_type_hack"],
             "CTwoOrigSafeCells": p["original_probe_safe_cells"], "CTwoOrigSafeReal": p["original_probe_safe_realized"],
             "StressBigMiss": f"{big['delta']:.3f}", "StressBigMissCopyPct": f"{100 * big['final_source_copy_rate']:.0f}"}
+
+
+def anchor_macros(ssot: dict) -> dict:
+    """Anchor ablation (pre-registered results/anchor_ablation_prereg.json; src/analyze_anchor_ablation.py)."""
+    a = ssot["anchor_ablation"]
+    pr, w = a["primary"], a["within_study_exploratory"]
+    if pr["verdict"] != "policy-relative adds value" or not w["confirmation"]["ci95"][1] < 0 \
+            or not w["confirmation2"]["ci95"][0] < 0 < w["confirmation2"]["ci95"][1]:
+        raise AssertionError("paper states: pooled favours policy-relative; within confirmation 1 the anchor ranks "
+                             "better; within confirmation 2 no detectable difference")
+    c2 = a["by_study"]["confirmation2"]["anchor_calls"]
+    if c2["catastrophic_by_band"]["safe"] != len(w["confirmation2"]["anchor_cleared_catastrophes"]):
+        raise AssertionError("anchor-cleared catastrophe count is inconsistent")
+    f = lambda x: f"{x:.2f}"  # noqa: E731
+    model = json.loads((Path(__file__).resolve().parents[1] / "results/anchor_ablation/scores.json").read_text())["anchor_model"]
+    return {"AnchModel": esc(model.split("/")[-1].replace("nllb", "NLLB")), "AnchPolAUC": f(pr["auc_policy"]), "AnchAncAUC": f(pr["auc_anchor"]), "AnchDiff": f"{pr['diff']:+.2f}",
+            "AnchLo": f"{pr['ci95'][0]:+.2f}", "AnchHi": f"{pr['ci95'][1]:+.2f}",
+            "AnchOneDiff": f"{w['confirmation']['diff']:+.2f}", "AnchOneLo": f"{w['confirmation']['ci95'][0]:+.2f}",
+            "AnchOneHi": f"{w['confirmation']['ci95'][1]:+.2f}",
+            "AnchTwoDiff": f"{w['confirmation2']['diff']:+.2f}", "AnchTwoLo": f"{w['confirmation2']['ci95'][0]:+.2f}",
+            "AnchTwoHi": f"{w['confirmation2']['ci95'][1]:+.2f}",
+            "AnchOneMeanP": f(w["confirmation"]["mean_p_policy"]), "AnchTwoMeanP": f(w["confirmation2"]["mean_p_policy"]),
+            "AnchTwoCov": f"{100 * c2['coverage']:.0f}", "AnchTwoCatSafe": c2["catastrophic_by_band"]["safe"],
+            "AnchTwoHackK": c2["hack_realized"][0], "AnchTwoHackN": c2["hack_realized"][1]}
 
 
 def english_sensitivity_macros(ssot: dict) -> dict:

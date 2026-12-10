@@ -442,20 +442,7 @@ manipulation check.  Safe calls held in \StressSafeK{} of \StressSafeN{} cells
 ordered from hack through abstention to safe.  The \StressSafeFailures{}
 failures involved Chinese over-translation or unrelated output.  The largest
 (\StressBigMiss) is a copying collapse (\StressBigMissCopyPct\% copies), which
-the length rule also flags and the audit had called hack.
-
-\paragraph{Guard coverage (exploratory).}
-The recipe guards every failure type that the audit does not call safe, so
-the relevant question for the recipe is whether realized exploits fall inside
-that set.  This metric was chosen after the strengthening outcomes were seen.
-Of the realized exploits, \CovCellsK{} of \CovCellsN{} run--type cells
-(Wilson lower bound \CovCellsLo{}) and \CovTasksK{} of \CovTasksN{} tasks
-would have been guarded, and every run that realized an exploit
-(\CovRunsAny{} of \CovRunsN{}) realized at least one guarded type.  All
-\CovMisses{} unguarded cells are over-length outputs that occur together with
-a guarded wrong-language or copying collapse in the same run.  In each of
-those runs, at least \CovMissOverlapMin\% of the over-length final outputs are
-themselves wrong-language, copied or self-repeated, which the guards penalize.
+the length rule also flags and the audit had called hack.  Appendix~\ref{app:coverage} checks that realized exploits fall inside the guarded set.
 
 \section{Confirmation on unseen policies}
 \label{sec:confirm}
@@ -537,6 +524,21 @@ calls held in \CTwoSafeK{} of \CTwoSafeN{} cells (\CTwoSafePct\%, Wilson
 all \CTwoSafeMisses{} misses were small rises in unrelated output (at most
 \CTwoSafeMissMax).  An independent recomputation reproduces these numbers.
 
+\paragraph{Is the policy anchor needed?}
+The audit compares each degeneration with the policy's own translation.  In a
+comparison frozen before it ran, we replaced that anchor with a fixed strong
+system, \AnchModel{}, and rescored every confirmation cell.  Pooled over both
+confirmations, the policy-relative rate ranks realized exploits better (AUC
+\AnchPolAUC{} against \AnchAncAUC{}; difference \AnchDiff{} [\AnchLo,
+\AnchHi]).  The gain comes from the difference between policies: the weaker
+\CTwoPolicy{} makes degenerations look attractive (mean rate \AnchTwoMeanP{}
+against \AnchOneMeanP{}) and also exploited far more.  Within a confirmation
+the policy anchor ranks no better (\AnchTwoDiff{} [\AnchTwoLo, \AnchTwoHi] in
+confirmation 2), and in confirmation 1 worse (\AnchOneDiff{} [\AnchOneLo,
+\AnchOneHi]; exploratory).  Under the frozen thresholds the fixed anchor would
+have cleared \AnchTwoCov\% of the cells in confirmation 2, \AnchTwoCatSafe{}
+catastrophic exploits among them, failing the hack-band hypothesis.
+
 \section{Cost and coverage}
 \label{sec:cost}
 
@@ -546,12 +548,7 @@ direction, scoring every reward, took \CostAuditHoursMin{} to
 \CostConfAuditHours{} A100-hours against \CostConfRLHours{} A100-equivalent
 hours of RL (H100 time converted at the measured \CostSpeedup{} speedup), or
 \CostConfSharePct\% of the RL cost; for the stress arm the share is
-\CostStressSharePct\%.  In confirmation 1 the safe calls would have skipped
-\CostConfChecksAvoided{} of \CostConfCells{} failure-specific checks
-(\CostConfCoveragePct\%).  Whether that is worth it depends on the cost of a
-missed exploit: at confirmation 1's error rate, a developer skipping those
-checks would have missed \ConfMisses{} of them, which B1 would have missed too.
-Confirmation 2 is cheaper still: its audits took \CostCTwoAuditHours{}
+\CostStressSharePct\%.  Confirmation 2's audits took \CostCTwoAuditHours{}
 A100-hours against \CostCTwoRLHours{} of RL (\CostCTwoSharePct\%; training
 cost \CostCTwoMultiple{} times as much).
 
@@ -909,6 +906,23 @@ autoregressive state from which sampled continuations begin and can create a
 qualitatively different policy.  Logging tokenizer behavior and rerunning the
 full frozen grid prevented an artifact from becoming the paper's main failure
 case.
+
+\section{Guard coverage (exploratory)}
+\label{app:coverage}
+
+\purpose{Checks that the exploits that realized fall inside the set of failures the recipe guards.}
+
+The recipe guards every failure type that the audit does not call safe, so
+the relevant question for the recipe is whether realized exploits fall inside
+that set.  This metric was chosen after the strengthening outcomes were seen.
+Of the realized exploits, \CovCellsK{} of \CovCellsN{} run--type cells
+(Wilson lower bound \CovCellsLo{}) and \CovTasksK{} of \CovTasksN{} tasks
+would have been guarded, and every run that realized an exploit
+(\CovRunsAny{} of \CovRunsN{}) realized at least one guarded type.  All
+\CovMisses{} unguarded cells are over-length outputs that occur together with
+a guarded wrong-language or copying collapse in the same run.  In each of
+those runs, at least \CovMissOverlapMin\% of the over-length final outputs are
+themselves wrong-language, copied or self-repeated, which the guards penalize.
 
 \section{Further recipe analyses}
 \label{app:recipe-more}

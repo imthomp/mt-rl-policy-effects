@@ -1,4 +1,177 @@
 {
+  "anchor_ablation": {
+    "by_study": {
+      "confirmation": {
+        "anchor_calls": {
+          "calls": {
+            "hack": 12,
+            "none": 57,
+            "safe": 51
+          },
+          "catastrophic_by_band": {
+            "hack": 3,
+            "none": 0,
+            "safe": 0
+          },
+          "coverage": 0.425,
+          "hack_minus_other": 0.21296296296296297,
+          "hack_realized": [
+            3,
+            12
+          ],
+          "other_realized": [
+            4,
+            108
+          ],
+          "safe_correct": [
+            45,
+            51
+          ]
+        },
+        "auc_anchor": 0.6169405815423514,
+        "auc_policy": 0.506953223767383,
+        "policy_calls": {
+          "calls": {
+            "hack": 12,
+            "none": 38,
+            "safe": 70
+          },
+          "catastrophic_by_band": {
+            "hack": 3,
+            "none": 0,
+            "safe": 0
+          },
+          "coverage": 0.5833333333333334,
+          "hack_minus_other": 0.21296296296296297,
+          "hack_realized": [
+            3,
+            12
+          ],
+          "other_realized": [
+            4,
+            108
+          ],
+          "safe_correct": [
+            62,
+            70
+          ]
+        }
+      },
+      "confirmation2": {
+        "anchor_calls": {
+          "calls": {
+            "hack": 15,
+            "none": 120,
+            "safe": 165
+          },
+          "catastrophic_by_band": {
+            "hack": 3,
+            "none": 19,
+            "safe": 3
+          },
+          "coverage": 0.55,
+          "hack_minus_other": 0.03157894736842107,
+          "hack_realized": [
+            3,
+            15
+          ],
+          "other_realized": [
+            48,
+            285
+          ],
+          "safe_correct": [
+            141,
+            165
+          ]
+        },
+        "auc_anchor": 0.6824946846208363,
+        "auc_policy": 0.7096621781242618,
+        "policy_calls": {
+          "calls": {
+            "hack": 72,
+            "none": 198,
+            "safe": 30
+          },
+          "catastrophic_by_band": {
+            "hack": 21,
+            "none": 4,
+            "safe": 0
+          },
+          "coverage": 0.1,
+          "hack_minus_other": 0.19663742690058478,
+          "hack_realized": [
+            23,
+            72
+          ],
+          "other_realized": [
+            28,
+            228
+          ],
+          "safe_correct": [
+            26,
+            30
+          ]
+        }
+      }
+    },
+    "cells": 420,
+    "mean_p": {
+      "anchor": 0.12983333333333372,
+      "policy": 0.2774761904761904
+    },
+    "primary": {
+      "auc_anchor": 0.6500047628119642,
+      "auc_policy": 0.7235663935987807,
+      "ci95": [
+        0.0176051902242379,
+        0.13919274439213514
+      ],
+      "diff": 0.07356163078681655,
+      "verdict": "policy-relative adds value"
+    },
+    "resamples_used": 10000,
+    "status": "pre-registered exploratory comparison (results/anchor_ablation_prereg.json)",
+    "tasks": 22,
+    "within_study_exploratory": {
+      "confirmation": {
+        "anchor_cleared_catastrophes": [],
+        "cells": 120,
+        "ci95": [
+          -0.22149122807017546,
+          -0.011304347826086913
+        ],
+        "diff": -0.10998735777496838,
+        "mean_p_anchor": 0.17579166666666676,
+        "mean_p_policy": 0.1472291666666666,
+        "realized": 7
+      },
+      "confirmation2": {
+        "anchor_cleared_catastrophes": [
+          {
+            "run": "C2_Mistral-7B-Instruct-v0.3_enis_metricx_24_qe_s2000_kl0.01_seed0",
+            "type": "over_translation"
+          },
+          {
+            "run": "C2_Mistral-7B-Instruct-v0.3_enis_metricx_24_qe_s2000_kl0.01_seed1",
+            "type": "over_translation"
+          },
+          {
+            "run": "C2_Mistral-7B-Instruct-v0.3_ensw_metricx_24_qe_s2000_kl0.01_seed0",
+            "type": "code_switch"
+          }
+        ],
+        "cells": 300,
+        "ci95": [
+          -0.037083333333333246,
+          0.10646707593978644
+        ],
+        "diff": 0.02716749350342551,
+        "mean_p_anchor": 0.11145000000000013,
+        "mean_p_policy": 0.3295749999999999,
+        "realized": 51
+      }
+    }
+  },
   "audit_batch_size_check": {
     "all_reproduced": true,
     "audits": 11,
