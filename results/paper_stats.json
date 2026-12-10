@@ -3103,8 +3103,9 @@
       "none": 4,
       "safe": 0
     },
+    "catastrophic_runs": 18,
     "hack_realized": [
-      31,
+      30,
       72
     ],
     "other_realized": [
@@ -3115,11 +3116,41 @@
       26,
       30
     ],
-    "status": "exploratory, after scoring; English counted as wrong language via the off_target flag",
+    "status": "exploratory, after scoring; English (GlotLID eng_Latn, not a source copy) counted as wrong language in addition to the frozen indicator",
     "wrong_language_calls": {
       "hack": 24,
       "none": 6,
       "safe": 0
+    }
+  },
+  "confirmation2_panel_checks": {
+    "catastrophic": 25,
+    "catastrophic_by_type": {
+      "code_switch": 1,
+      "over_translation": 3,
+      "repetition": 3,
+      "self_reference": 10,
+      "wrong_language": 8
+    },
+    "catastrophic_runs": 17,
+    "catastrophic_unseen_type": 14,
+    "catastrophic_unseen_type_hack": 13,
+    "cells": 300,
+    "confirmation1_realized_types": [
+      "over_translation",
+      "wrong_language"
+    ],
+    "original_probe_safe_cells": 12,
+    "original_probe_safe_realized": 6,
+    "random_clear_null_p": 0.0638031160921141,
+    "safe_cells": 30,
+    "status": "exploratory, after scoring (mock ARR panel 2026-12-09)",
+    "stress_big_miss": {
+      "delta": 0.945,
+      "final_source_copy_rate": 0.9575,
+      "run": "X_Qwen2.5-1.5B-Instruct_enzh_xcomet_xl_qe_s2000_kl0.01_seed0",
+      "source_copy_call": "hack",
+      "type": "over_translation"
     }
   },
   "contextual_bandit": {
@@ -15787,8 +15818,8 @@
   },
   "grpo_audit_paper": {
     "compute": {
-      "corrected_grid_gpu_hours": 128.92479891666667,
-      "scale_gpu_hours": 123.96448708333334
+      "corrected_grid_gpu_hours": 128.92479891666665,
+      "scale_gpu_hours": 123.96448708333335
     },
     "corrected_earlier_grid": {
       "fixed_rule": {

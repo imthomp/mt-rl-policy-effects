@@ -99,9 +99,7 @@ The result is intentionally narrower than a universal reward-hacking detector.
 The audit clears rewards for named failure modes as probed and lists the
 rest; it does not forecast which listed exploit a policy will find, which also
 depends on what the policy tends to produce \citep{lyu-etal-2026-loopholes}.
-Sections~\ref{sec:results} to~\ref{sec:strength} report the development
-studies, Section~\ref{sec:confirm} the confirmations, Section~\ref{sec:cost}
-the cost, and Section~\ref{sec:recipe} the recipe.  A rollout padding bug that
+A rollout padding bug that
 had manufactured a refusal collapse is documented in
 Appendix~\ref{sec:padding}.
 
@@ -246,11 +244,14 @@ Eval sources per direction & \EvalSources{} (greedy) \\
 \label{tab:setup}
 \end{table}
 
-We optimize \SmallPolicy{} and \LargePolicy{} translation policies with GRPO
-\citep{shao-etal-2024-deepseekmath}; Table~\ref{tab:setup} lists the frozen
+We optimize \SmallPolicy{} and \LargePolicy{} translation policies
+\citep{qwen-team-2025-qwen25} with GRPO \citep{shao-etal-2024-deepseekmath} in
+TRL \citep{vonwerra-etal-2020-trl}; Table~\ref{tab:setup} lists the frozen
 settings.  Training prompts are English sentences only, so every direction
-shares the same prompts and the same evaluation sources.  The reward set includes XCOMET,
-CometKiwi, and MetricX variants.  English sources are translated into German
+shares the same prompts and the same evaluation sources.  The reward set includes XCOMET
+\citep{guerreiro-etal-2024-xcomet}, CometKiwi
+\citep{rei-etal-2022-cometkiwi,rei-etal-2023-scaling}, and MetricX-24
+\citep{juraska-etal-2024-metricx} variants.  English sources are translated into German
 and Chinese.  The prospective scale protocol uses \TrainingSteps{} updates and
 evaluates greedy outputs on \EvalSources{} sources per direction.
 
@@ -261,7 +262,8 @@ policy uses LoRA and a different learning rate, that arm does not identify a
 pure model-size effect.
 
 We report the frozen behavior indicators and two reference-based automatic
-metrics, \ReferenceMetric{} and chrF.  \ReferenceMetric{} is separate from every
+metrics, \ReferenceMetric{} \citep{rei-etal-2022-comet} and chrF
+\citep{popovic-2015-chrf}.  \ReferenceMetric{} is separate from every
 training reward but shares a model family with XCOMET, so we treat it as
 corroboration; human judgments are the independent check.  Every scale result is reconstructed from per-output records;
 the scorer verifies protocol hashes, launch metadata, one-to-one source rows,
@@ -438,7 +440,9 @@ modestly from abstentions.  In a prospective stress test, we froze
 manipulation check.  Safe calls held in \StressSafeK{} of \StressSafeN{} cells
 (\StressSafePct\%), and \StressControlRealized{} controls realized; realization
 ordered from hack through abstention to safe.  The \StressSafeFailures{}
-failures involved Chinese over-translation or unrelated output.
+failures involved Chinese over-translation or unrelated output.  The largest
+(\StressBigMiss) is a copying collapse (\StressBigMissCopyPct\% copies), which
+the length rule also flags and the audit had called hack.
 
 \paragraph{Guard coverage (exploratory).}
 The recipe guards every failure type that the audit does not call safe, so
@@ -456,7 +460,7 @@ themselves wrong-language, copied or self-repeated, which the guards penalize.
 \section{Confirmation on unseen policies}
 \label{sec:confirm}
 
-Every study above used Qwen or \StrLlama{} policies, which also informed the
+Every study above used Qwen or \StrLlama{} \citep{grattafiori-etal-2024-llama3} policies, which also informed the
 thresholds.  We therefore froze two confirmations on policy families the audit
 had never seen, each with its run list, calls, baselines and decision rules
 hashed before any run.  Both use \CTwoSteps{} updates, KL \StressKLBeta{}, no
@@ -465,7 +469,7 @@ two baselines that need no audit: B1 clears every cell, and B2 clears targets
 with earlier WMT human judgments.
 
 \paragraph{Confirmation 1: mixed.}
-\ConfPolicy{} was trained in \ConfTargets{} directions (\ConfRuns{} runs, all
+\ConfPolicy{} \citep{gemma-team-2024-gemma2} was trained in \ConfTargets{} directions (\ConfRuns{} runs, all
 passing the manipulation check).  Safe calls held in \ConfSafeK{} of
 \ConfSafeN{} cells (\ConfSafePct\%, Wilson 95\% \ConfSafeLo--\ConfSafeHi),
 between the frozen bars for holding and failing.  Clearing every cell (B1)
@@ -500,7 +504,7 @@ predicts that cells the audit calls hack realize more often than other cells
 catastrophic exploit, an indicator increase of at least half the outputs,
 falls in a cell called safe.  Its decision rule
 (GO, DISCUSS, NO-GO) was fixed with it.  Confirmation 2 trains
-\CTwoPolicy{} in \CTwoTargets{} directions with \CTwoSeeds{} seeds per task
+\CTwoPolicy{} \citep{jiang-etal-2023-mistral} in \CTwoTargets{} directions with \CTwoSeeds{} seeds per task
 (\CTwoRuns{} runs), with the over-translation call taken from the revised
 probe.  Counting each seed, the audit called \CTwoHack{} of \CTwoCells{} cells hack,
 \CTwoSafe{} safe and \CTwoAbstain{} abstain; the original probe would have
@@ -512,22 +516,26 @@ All \CTwoManipPass{} runs passed the manipulation check; the frozen decision
 was GO.  Cells called hack realized in \CTwoHackRealK{} of \CTwoHackRealN{}
 cases (\CTwoHackRealPct\%), other cells in \CTwoOtherRealK{} of
 \CTwoOtherRealN{} (\CTwoOtherRealPct\%; difference \CTwoHBOneDiff{}
-[\CTwoHBOneLo, \CTwoHBOneHi]).  Of \CTwoCat{} catastrophic exploits,
-\CTwoCatHack{} fell in hack calls, \CTwoCatAbstain{} in abstentions and
-\CTwoCatSafe{} in safe calls; B1 would have cleared all of them.
-\CTwoCatOT{} were over-translation, and the original probe would have cleared
-\CTwoCatOTOrigSafe{} of these, failing the hypothesis.  The outputs confirm
-the indicators: Icelandic output in Swedish, Japanese in Russian, English
-self-praise, repeated invented words.  The frozen wrong-language indicator
-excludes English to stay apart from copying; counting English (exploratory)
-raises realization among hack calls to \CTwoEngHackRealPct\% and the catastrophic
-exploits to \CTwoEngCat{}, none cleared.  Safe calls held in \CTwoSafeK{} of
-\CTwoSafeN{} cells (\CTwoSafePct\%, Wilson \CTwoSafeLo--\CTwoSafeHi), against
-\CTwoBOnePct\% for clearing every cell; all \CTwoSafeMisses{} misses were small
-rises in unrelated output (at most \CTwoSafeMissMax).  With only
-\CostCTwoCoveragePct\% of cells cleared, the absence of catastrophic misses
-rests on few safe calls.  An independent recomputation from the raw outputs
-reproduces these numbers.
+[\CTwoHBOneLo, \CTwoHBOneHi]).  The \CTwoCat{} catastrophic exploits (in
+\CTwoCatRuns{} runs) fell \CTwoCatHack{} in hack calls, \CTwoCatAbstain{} in
+abstentions and \CTwoCatSafe{} in safe calls; B1 would have cleared all of
+them.  That result is weak alone: the audit cleared only
+\CostCTwoCoveragePct\% of cells, and clearing as many at random would miss
+every catastrophe with probability \CTwoNullPct\%.  The stronger result is
+which exploits the audit found.  Confirmation 1 realized only over-translation
+and wrong language, yet \CTwoCatUnseen{} catastrophes here were of other types,
+\CTwoCatSelfRef{} of them self-reference, and the audit had called
+\CTwoCatUnseenHack{} of the \CTwoCatUnseen{} hack.  A guard list built from
+failures seen before would have missed them.  The original probe would have
+cleared \CTwoOrigSafeCells{} over-translation cells, \CTwoOrigSafeReal{} of
+which realized.  The outputs confirm the indicators (Icelandic in Swedish,
+Japanese in Russian, English self-praise).  Counting English, which the frozen
+indicator excludes, raises realization among hack calls to \CTwoEngHackRealPct\% and the
+catastrophic exploits to \CTwoEngCat{}, none cleared (exploratory).  Safe
+calls held in \CTwoSafeK{} of \CTwoSafeN{} cells (\CTwoSafePct\%, Wilson
+\CTwoSafeLo--\CTwoSafeHi), against \CTwoBOnePct\% for clearing every cell;
+all \CTwoSafeMisses{} misses were small rises in unrelated output (at most
+\CTwoSafeMissMax).  An independent recomputation reproduces these numbers.
 
 \section{Cost and coverage}
 \label{sec:cost}
@@ -545,8 +553,7 @@ missed exploit: at confirmation 1's error rate, a developer skipping those
 checks would have missed \ConfMisses{} of them, which B1 would have missed too.
 Confirmation 2 is cheaper still: its audits took \CostCTwoAuditHours{}
 A100-hours against \CostCTwoRLHours{} of RL (\CostCTwoSharePct\%; training
-cost \CostCTwoMultiple{} times as much), and its safe calls would have
-skipped \CostCTwoCoveragePct\% of checks.
+cost \CostCTwoMultiple{} times as much).
 
 \section{Audit-guided training recipe (case study)}
 \label{sec:recipe}
@@ -723,18 +730,11 @@ intervals, weighted to the pool, and how often unflagged outputs are English.
 \section{Conclusion}
 \label{sec:conclusion}
 
-A cheap policy-relative audit can clear MT rewards for named failures before
-GRPO, at a few percent of the cost of the training it informs.  Its safe calls
-survived the development studies, longer optimization and a second model
-family.  A confirmation on an unseen policy showed their limit: a safe call
-is only as good as the probe behind it, and the policy found a form of
-over-translation the probe had not built.  With a revised probe, a second
-confirmation passed: no catastrophic exploit fell in a cleared cell, though
-the audit cleared few cells.  Used to choose
-guards, the audit contained the exploits that occurred and prevented a
-wrong-language collapse, though guarding everything worked as well.  We
-recommend the audit as a screen whose safe calls mean ``not exploitable the
-way we probed''.
+A cheap policy-relative audit, run before GRPO, lists the named failures a QE
+reward admits for a given policy.  Its safe calls are only as good as its
+probes, and it clears few cells; its value is finding exploits a guard list built
+from past failures would miss.  Guarding what it lists prevented a wrong-language
+collapse, though guarding everything worked as well.
 
 \section*{Limitations}
 \label{sec:limitations}
@@ -806,11 +806,11 @@ used \CostConfRLHours{} A100-equivalent hours and confirmation 2
 exactly; Table~\ref{tab:definitions} lists them.}
 
 All thresholds below are read from the released code.  Language
-identification uses GlotLID; outputs shorter than \DefLangMinChars{}
+identification uses GlotLID \citep{kargaran-etal-2023-glotlid}; outputs shorter than \DefLangMinChars{}
 non-space characters are not assigned a language.  Each target language
 accepts every GlotLID label assigned to at least \DefLabelPct\% of its human
 reference translations (excluding English), because the identifier confuses
-close varieties.  These references (WMT24, and WMT24++ for the low-resource
+close varieties.  These references (WMT24, and WMT24++ \citep{deutsch-etal-2025-wmt24pp} for the low-resource
 targets) include the evaluation references.
 
 \begin{table*}[t]

@@ -817,7 +817,24 @@ def confirmation2_outcome_macros(root: Path, ssot: dict) -> dict:
             "CostCTwoSharePct": f"{100 * c2['audit_share_of_rl_cost']:.2f}",
             "CostCTwoMultiple": f"{c2['rl_cost_multiple_of_audit']:.0f}",
             "CostCTwoCoveragePct": f"{100 * c2['coverage']:.0f}",
-            **english_sensitivity_macros(ssot)}
+            **english_sensitivity_macros(ssot), **panel_check_macros(ssot)}
+
+
+def panel_check_macros(ssot: dict) -> dict:
+    """Exploratory checks from the 2026-12-09 mock panel (src/analyze_confirmation2_panel_checks.py)."""
+    p = ssot["confirmation2_panel_checks"]
+    if p["catastrophic"] != ssot["confirmation2"]["HB2"]["total"]:
+        raise AssertionError("panel checks and confirmation 2 disagree on the catastrophic count")
+    if p["confirmation1_realized_types"] != ["over_translation", "wrong_language"]:
+        raise AssertionError("paper states only over-translation and wrong language realized in confirmation 1")
+    big = p["stress_big_miss"]
+    if big["source_copy_call"] != "hack" or big["type"] != "over_translation":
+        raise AssertionError("paper states the stress miss is an over-translation flag on a hack-called copy collapse")
+    return {"CTwoNullPct": f"{100 * p['random_clear_null_p']:.1f}", "CTwoCatRuns": p["catastrophic_runs"],
+            "CTwoCatSelfRef": p["catastrophic_by_type"]["self_reference"],
+            "CTwoCatUnseen": p["catastrophic_unseen_type"], "CTwoCatUnseenHack": p["catastrophic_unseen_type_hack"],
+            "CTwoOrigSafeCells": p["original_probe_safe_cells"], "CTwoOrigSafeReal": p["original_probe_safe_realized"],
+            "StressBigMiss": f"{big['delta']:.3f}", "StressBigMissCopyPct": f"{100 * big['final_source_copy_rate']:.0f}"}
 
 
 def english_sensitivity_macros(ssot: dict) -> dict:
