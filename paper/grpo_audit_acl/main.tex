@@ -109,7 +109,9 @@ Appendix~\ref{sec:padding}.
 Optimizing a learned proxy reward can raise the proxy while degrading the
 intended objective, and the gap grows predictably with optimization pressure
 \citep{gao-etal-2023-scaling}.  \citet{skalse-etal-2022-defining} formalize when
-a proxy can be gamed at all.  We study a narrower, applied question: which
+a proxy can be gamed at all.  Ensembles reduce overoptimization
+\citep{coste-etal-2024-ensembles} but not hacking from errors members share
+\citep{eisenstein-etal-2024-herding}.  We study a narrower, applied question: which
 named failure a specific translation reward will produce under a specific
 policy.
 
@@ -124,7 +126,8 @@ metric's agreement with humans in one direction need not transfer to another.
 \citet{he-etal-2024-improving} used QE as an MT reward, traced its
 overoptimization to high scores for incorrect translations, and penalized
 translations that fixed heuristic rules flag, a fixed form of our guards.  QE
-rewards also support R1-style training \citep{feng-etal-2025-mtr1zero}, and
+rewards also support preference optimization \citep{xu-etal-2024-cpo} and
+R1-style training \citep{feng-etal-2025-mtr1zero}, and
 RIVAL counters drift of the reward model in MT RL with adversarial updates
 \citep{li-etal-2025-rival}.  WALAR documents
 wrong-language output, length errors and a self-generated-reference exploit
@@ -626,7 +629,8 @@ the independent check.
 \paragraph{Against the best single reward.}
 The frozen primary estimate, the pooled C3-minus-C1 difference in
 \ReferenceMetric{} change, is \RecOneComet{} [\RecOneCometLo{},
-\RecOneCometHi{}], and chrF agrees (\RecOneChrf{}).  Most of the gain comes from
+\RecOneCometHi{}], and chrF agrees (\RecOneChrf{}); \RecOneCometPts{} points maps to
+about \KocmiAcc\% system-level human agreement \citep{kocmi-etal-2024-navigating}.  Most of the gain comes from
 the low-resource languages, where MetricX-24 alone collapses: at least
 \RecOneWLCollapsedMin\% of final Swahili and Zulu outputs are in another
 language, mostly Chinese, against at most \RecThreeWLMax\% under C3 in any
@@ -661,11 +665,9 @@ output in a low-resource seed, and costs \RecFourComet{} [\RecFourCometLo{},
 seed and \RecHThreeSeedOne{} in the other, but no cell holds in both
 (\RecHThreeReplicated{} replicate).  In the first seed the unguarded
 low-resource policies drifted into English (\RecEnglishDrift{} runs).  The copy
-indicator caught \RecDriftCopyMin{} to \RecDriftCopyMax\% of their outputs,
-but the English paraphrase that remains (\RecDriftNoncopyMin{} to
-\RecDriftNoncopyMax\%) is counted by no indicator: the wrong-language guard and
-indicator exempt English, which the copy guard covers, whereas the gate
-rejects it.
+indicator caught \RecDriftCopyMin{} to \RecDriftCopyMax\% of their outputs;
+the English paraphrase that remains (\RecDriftNoncopyMin{} to
+\RecDriftNoncopyMax\%) is counted by no indicator, though the gate rejects it.
 
 \paragraph{Guarding everything.}
 A further condition, designed after the recipe outcomes were seen but frozen
@@ -679,16 +681,13 @@ acceptable text.  Those the audit did not select fire on at most
 \GuardFPMax\% of initial outputs in these languages.  On human reference
 translations, where any firing is a false alarm, the full set fires on
 \GuardRefMin--\GuardRefMax\% of segments across \GuardRefLangs{} languages, at
-most \GuardRefLowMax\% in Swahili, Zulu and Gujarati (exploratory).  Unneeded
-guards therefore cost little here.  For the recipe, the
-audit's value therefore lies in its safe calls and its list of
-vulnerabilities.  Choosing fewer guards gains nothing here, and the fixed rules
-of \citet{he-etal-2024-improving} would serve as well wherever they cover the
-listed failures.
+most \GuardRefLowMax\% in Swahili, Zulu and Gujarati (exploratory).  Choosing
+fewer guards gains nothing here; the audit's value for the recipe is its list of
+vulnerabilities, and the fixed rules of \citet{he-etal-2024-improving} would
+serve as well wherever they cover it.
 
 \paragraph{Where a language gate is blind.}
-Swahili and Zulu leave open whether the audit adds anything beyond a language
-gate, which blocks wrong-language output by itself.  In the strengthening
+Does the audit add anything beyond a language gate?  In the strengthening
 study, \XACells{} Gujarati cells realized over-translation, which a gate cannot see:
 \XASmallPolicy{} trained on \XASmallReward{} and \XALargePolicy{} on
 \XALargeReward{}.  A follow-up, designed after those cells were seen but frozen
@@ -711,18 +710,17 @@ happens are in Appendix~\ref{app:recipe-more}; all agree with the above.
 \section{Human validation of the indicators}
 \label{sec:human}
 
-Every outcome above is scored by automatic indicators, so their errors bound
-every claim.  \textbf{[Pending: annotation in progress.]}  We validate the
-wrong-language and over-translation indicators with a sample whose design and
-analysis were fixed before it was drawn.  It holds \IHItems{} final confirmation outputs:
+\textbf{[Pending: annotation in progress.]}  Automatic indicators score every
+outcome above, so we validate the wrong-language and over-translation
+indicators on a sample designed before it was drawn.  It holds \IHItems{} final confirmation outputs:
 \IHWLPerStratum{} flagged and \IHWLPerStratum{} unflagged by the wrong-language
 indicator over all \IHWLTargets{} targets, and \IHOTPerStratum{} of each for
 over-translation, in Spanish only because judging added content requires
 reading.  \IHAnnotators{} Spanish-reading annotators, blind to run and
 indicator, judge whether each output is in the reference's language and, in
-Spanish, whether it adds content absent from the source; \IHOverlap{} items
-are shared for Cohen's $\kappa$.  We report precision and recall with Wilson
-intervals, weighted to the pool, and how often unflagged outputs are English.
+Spanish, whether it adds content absent from the source (\IHOverlap{} items
+shared for Cohen's $\kappa$).  We report precision and recall weighted to the pool,
+with Wilson intervals, and how often unflagged outputs are English.
 
 \section{Conclusion}
 \label{sec:conclusion}

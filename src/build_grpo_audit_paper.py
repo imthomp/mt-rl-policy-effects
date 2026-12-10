@@ -902,6 +902,19 @@ def guard_false_alarm_macros(root: Path, ssot: dict) -> dict:
             "GuardRefLowMax": f"{100 * max(ref[t] for t in low):.1f}"}
 
 
+def kocmi_macros(root: Path, ssot: dict) -> dict:
+    """Place the recipe COMET-22 gain on Kocmi et al. (2024, Table 2) system-level accuracy thresholds (cited source)."""
+    k = json.loads((root / "results/kocmi2024_thresholds.json").read_text())
+    acc, delta = k["accuracy"], k["delta"]["COMET-22"]
+    if len(acc) != len(delta) or delta != sorted(delta):
+        raise AssertionError("Kocmi threshold table is malformed")
+    gain = 100 * ssot["grpo_recipe"]["quality_contrasts"]["C3_audit_guided_vs_C1_best_single"]["pooled"]["comet22_change_contrast"]
+    reached = [a for a, d in zip(acc, delta) if gain >= d]
+    if not reached:
+        raise AssertionError("recipe gain is below every Kocmi threshold; prose assumes it clears one")
+    return {"RecOneCometPts": f"{gain:.2f}", "KocmiAcc": reached[-1]}
+
+
 def cost_macros(ssot: dict) -> dict:
     """Exploratory cost accounting (src/analyze_cost.py) from committed Slurm records."""
     c = ssot["cost_analysis"]
@@ -1219,6 +1232,7 @@ def main() -> None:
         **cost_macros(ssot),
         **guard_false_alarm_macros(root, ssot),
         **indicator_human_macros(root),
+        **kocmi_macros(root, ssot),
         "FigTaskPoints": len(ssot["audit_outcome_figure"]["points"]),
         "FigCorrect": ssot["audit_outcome_figure"]["counts"]["correct"],
         "FigIncorrect": ssot["audit_outcome_figure"]["counts"]["incorrect"],

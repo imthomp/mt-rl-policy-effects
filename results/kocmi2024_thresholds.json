@@ -1,0 +1,38 @@
+{
+ "source": "Kocmi et al. 2024, Navigating the Metrics Maze, ACL 2024 (2024.acl-long.110), Table 2: system-level metric delta needed for a given estimated pairwise accuracy against human judgments (ToShip23, averaged over language pairs). Deltas on the 0-100 scale. Transcribed 2026-12-10 from the Anthology PDF.",
+ "accuracy": [
+  50,
+  55,
+  60,
+  65,
+  70,
+  75,
+  80,
+  85,
+  90
+ ],
+ "delta": {
+  "COMET-22": [
+   0.03,
+   0.1,
+   0.18,
+   0.26,
+   0.35,
+   0.45,
+   0.56,
+   0.71,
+   0.94
+  ],
+  "chrF": [
+   0.14,
+   0.33,
+   0.54,
+   0.76,
+   1.0,
+   1.28,
+   1.63,
+   2.12,
+   3.05
+  ]
+ }
+}
