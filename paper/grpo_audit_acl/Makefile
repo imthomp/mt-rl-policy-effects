@@ -1,4 +1,4 @@
-PYTHON ?= python
+PYTHON ?= $(if $(wildcard ../../.venv/bin/python),../../.venv/bin/python,python)
 LATEXMK ?= latexmk
 TECTONIC ?= tectonic
 .PHONY: all stats scan tectonic clean class
