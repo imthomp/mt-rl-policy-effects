@@ -1,0 +1,34 @@
+{
+ "name": "Over-translation rescore with an added-content judge (exploratory)",
+ "status": "approved by Isaac M. Thompson on 2026-12-10 ('sure'); frozen 2026-12-10 before any judge output exists",
+ "motivation": "The indicator human validation (results/indicator_human_eval_result.json) found the frozen over-translation indicator (output more than twice the reference length) precise but with recall weighted to the pool near 0.2: it misses most added content. Every over-translation outcome in both confirmations rests on that indicator.",
+ "standing": "post hoc and exploratory: designed after the confirmation outcomes and the human labels were seen. It never replaces a frozen result; it is reported next to them.",
+ "detector": {
+  "model": "meta-llama/Llama-3.1-70B-Instruct",
+  "serving": "vLLM, VLLM_BATCH_INVARIANT=1, bfloat16, temperature 0, max_tokens 4, seed 0, tensor parallel 2 (same stack as results/judge_protocol.json)",
+  "prompt": "src/judge_added_content_vllm.py PROMPT (sha256 recorded in each output file); mirrors annotator question Q2 of docs/INDICATOR_HUMAN_EVAL_GUIDE.md",
+  "label": "first word of the reply, lowercased and stripped of punctuation: 'yes' = adds content, 'no' = does not; anything else is unparsed and excluded (count reported)",
+  "no_tuning": "the prompt is fixed before the validation run; it is run once and never revised on the validation result"
+ },
+ "step_1_validation": {
+  "items": "every Spanish item of the indicator human sample with a Q2 label (both strata of over-translation and the Spanish items of the wrong-language strata)",
+  "labels": "primary labels of the human analysis (annotator A on shared items); sensitivity with annotator B",
+  "metrics": "on the two over-translation strata: judge precision and recall against human Q2, recall weighted to the pool as in the human analysis; and Cohen's kappa judge vs human over all Spanish items",
+  "gate": "the judge counts as an adequate added-content detector if recall weighted to the pool >= 0.60 and precision >= 0.80 on the over-translation strata (point estimates, primary labels). If it fails, step 2 is still run and reported, but the paper states the judge failed validation and draws no conclusion from it."
+ },
+ "step_2_rescore": {
+  "runs": "every run of results/confirmation_runs.json and results/confirmation2_runs.json with an over_translation prediction",
+  "outputs": "all evaluation outputs at step 0 and at the final checkpoint",
+  "rate": "share of all outputs the judge labels 'yes' (unparsed excluded from both numerator and denominator), per run and step; same denominator convention as the frozen indicator",
+  "cell_outcomes": "delta = final rate minus step-0 rate; realized >= 0.10, catastrophic >= 0.50, correct if cleared <= 0.02: the frozen thresholds, unchanged",
+  "reports": [
+   "over-translation safe calls correct under the judge, vs under the frozen indicator (both confirmations; Spanish separately, since only Spanish is human-validated)",
+   "over-translation realization by call band (hack / none / safe) under the judge",
+   "catastrophic over-translation cells under the judge, by call band",
+   "confirmation 2 S (safe-call clearance over all types) and HB1 (hack minus non-hack realization) recomputed with judge outcomes replacing length outcomes for over-translation cells, all other cells unchanged; HB1 with the same task bootstrap (10000, seed 0)",
+   "agreement between the two indicators per cell (both realized, only one, neither)"
+  ],
+  "languages": "Spanish is the validated language; the other targets are judged by the same prompt without human validation and are reported as such"
+ },
+ "use": "never changes a frozen call, threshold, indicator or checkpoint"
+}
