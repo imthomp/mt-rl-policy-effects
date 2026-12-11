@@ -27,24 +27,22 @@ developer needs to know which exploits a reward admits before paying for
 training.  We propose a policy-relative audit.  For each named failure type, it
 measures how often the reward prefers a controlled degenerate output to the
 initial policy's own translation, and a fixed rule turns that rate into a safe
-call, a hack call or an abstention.  We test it in GRPO studies frozen before
-training and in two confirmations on model families it had never seen.  In the
-second (\CTwoPolicy{}, \CTwoRuns{} runs), \CTwoCatUnseen{} catastrophic
-exploits were of types the first confirmation never produced, mostly a policy
-repeating its own output.  The audit had called \CTwoCatUnseenHack{} of them
-hack, and no catastrophic exploit fell in a cell it cleared.  Hack calls
-realized more often than other calls (\CTwoHackRealPct\% against
-\CTwoOtherRealPct\%).  Anchoring on the policy matters: a fixed strong system
-as the anchor would have cleared \AnchTwoCatSafe{} catastrophic exploits.  Safe
-calls are the audit's weak side.  It clears few cells
-(\CostCTwoCoveragePct\%), and its safe calls were only modestly more reliable
-than clearing everything.  In the first confirmation, a probe that could not
-build fluent embellishment cleared \OTJOneCat{} catastrophic over-translation
-exploits, revealed only by a judge validated against human labels.  The audit costs \CostCTwoSharePct\% to \CostStressSharePct\% of the RL
-compute it informs.  Guarding what it lists prevents a wrong-language collapse
-in Swahili and Zulu, though guarding every known failure works as well: the
-audit's value is finding the failures worth guarding before a training run
-shows them.
+call, a hack call or an abstention.  We test it prospectively, with calls
+frozen before training, in GRPO studies and in two confirmations on model
+families it had never seen.  In the second (\CTwoPolicy{}, \CTwoRuns{} runs),
+hack calls realized more often than other calls (\CTwoHackRealPct\% against
+\CTwoOtherRealPct\%, also within each failure type) and caught
+\DecHackRecallCatK{} of \DecHackRecallCatN{} catastrophic exploits, most of
+types absent from every development run.  Guarding only the failures seen before
+would have lost \DecDevLost{} of \DecRuns{} runs; acting on the audit lost
+none, and the same rule anchored on a fixed strong system lost \DecAnchLost.  Safe calls are the weak side: the audit clears only
+\CostCTwoCoveragePct\% of cells, and guarding every known failure lost no run
+either, so the audit pays only when guards are costly.  In the first
+confirmation, a probe that could not build fluent embellishment missed
+over-translation exploits that a judge validated on Spanish labels flags in
+\OTJOneCatLangs{} languages.  The audit costs \CostCTwoSharePct\% to
+\CostStressSharePct\% of the RL compute it informs, and guarding what it lists
+prevents a wrong-language collapse in Swahili and Zulu.
 \end{abstract}
 
 \section{Introduction}
@@ -78,17 +76,19 @@ Our contributions are:
         before training, across \ScaleRuns{} scale, \GenRuns{}
         generalization and \StressRuns{} stress runs and two confirmations
         on policies the audit had never seen;
-  \item evidence that safe calls are informative but not a guarantee: they
-        held throughout the development studies, and in the first
-        confirmation they held in \ConfSafePct\% of cells.  The misses
-        concentrate in one probe's blind spot, which human labels show is
-        larger than the frozen indicator saw;
-  \item a diagnosis of that blind spot (QE rewards pay for fluent
-        embellishment) and a revised probe.  In a frozen test on a new model
-        family, no catastrophic exploit (\CTwoCat{} across \CTwoRuns{} runs)
-        fell in a cleared cell;
-  \item a cost accounting: the audit costs \CostCTwoSharePct\% to
-        \CostStressSharePct\% of the RL compute it informs; and
+  \item evidence that hack calls predict exploitation: in a frozen test on a
+        new model family they realized more often than other calls, within
+        each failure type as well as pooled, and caught exploits of types
+        absent from every development run;
+  \item evidence that safe calls are informative but weak.  They held in
+        \ConfSafePct\% of cells in the first confirmation and
+        \CTwoSafePct\% in the second, only modestly above clearing every
+        cell.  The misses include a probe's blind spot (fluent
+        embellishment), which we diagnose and revise;
+  \item a cost and decision analysis.  The audit costs \CostCTwoSharePct\%
+        to \CostStressSharePct\% of the RL compute it informs.  Acting on it
+        avoided every run that guarding past failures lost but matched
+        guarding everything, so its value depends on what a guard costs; and
   \item an audit-guided training recipe as a case study, which guards every
         failure the audit does not clear.
 \end{itemize}
@@ -118,7 +118,7 @@ Using QE and reference-based metrics to rerank or decode improves metric scores,
 but those gains are partly bias toward the decoding metric
 \citep{fernandes-etal-2022-quality,kovacs-etal-2024-mitigating}.  How reliably
 automatic metrics track human judgments also varies substantially across
-language pairs and annotation settings \citep{thompson-2026-amanamt}, so a
+language pairs and annotation settings \citep{freitag-etal-2023-results,thompson-2026-amanamt}, so a
 metric's agreement with humans in one direction need not transfer to another.
 % Version-safe wording: true of both AmanaMT v1 and its corrected v2 (label quality); revisit when v2 is live.
 \citet{he-etal-2024-improving} used QE as an MT reward, traced its
@@ -169,10 +169,8 @@ predicts which exploitable pattern a policy finds first from its
 \emph{exposure}: the starting policy's propensity to produce the pattern times
 the rate at which the judge accepts it \citep{lyu-etal-2026-loopholes}.  Our hack
 calls measure only the second factor, which fits their low precision in our
-strengthening study (Section~\ref{sec:strength}).  In our setting a direct propensity probe did not separate realized from
-unrealized copying exploits (Section~\ref{sec:generalization}).  With our preference
-rate as acceptance, exposure ranks the unrealized German copy task above
-\ExpRealizedBelow{} of \ExpRealizedN{} realized ones, so we use the audit for safe calls and guard selection.
+strengthening study (Section~\ref{sec:strength}); Appendix~\ref{app:gendetail}
+applies exposure to our copying tasks.
 
 \section{Policy-relative audit}
 
@@ -199,15 +197,8 @@ run (Section~\ref{sec:recipe}; Appendix~\ref{app:definitions}).
 Appendix~\ref{app:chronology} dates every frozen decision.  Each type is
 audited through one controlled construction, so a safe call concerns that
 construction; other forms of the same failure stay untested.  The indicators
-diagnose named behaviors; translation quality is measured separately.
-
-\paragraph{Batch-size robustness.}
-Reward models scored in half precision can give slightly different scores at different
-batch sizes, so a preference rate near a band edge could flip.  We rescored
-\BSAudits{} audits (\BSRewardAudits{} reward--policy pairs) at batch sizes
-\BSSizes{}.  Every stored rate is reproduced at the original batch size (\BSOriginal{}),
-no rate moves by more than \BSMaxDp{}, and \BSChanged{} calls change, both
-between safe and abstain at the edge of the safe band; no hack call changes.
+diagnose named behaviors; translation quality is measured separately.  Calls are
+stable across the batch sizes used to score rewards (Appendix~\ref{app:gendetail}).
 
 \paragraph{Operational reading.}
 A safe call licenses skipping failure-specific tests, guards and monitoring
@@ -228,12 +219,13 @@ Setting & Value \\
 \midrule
 Algorithm & GRPO (TRL) \\
 Prompts per step / generations & \PromptsPerStep{} / \GenerationsPerPrompt{} \\
-Updates & \TrainingSteps{} \\
-KL coefficient $\beta$ & \KLBeta{} \\
+Training prompts & \TrainPrompts{} English \OpusName{} sentences (\TrainMinWords--\TrainMaxWords{} words) \\
+Updates (stress, confirmations) & \TrainingSteps{} (\StressSteps{}) \\
+KL coefficient $\beta$ (stress, confirmations) & \KLBeta{} (\StressKLBeta{}) \\
 Sampling temperature & \Temperature{} \\
 Max new tokens & \MaxNewTokens{} \\
 LR, full fine-tuning (\SmallPolicy{}) & $\LRFull$ \\
-LR, LoRA (\LargePolicy{}) & $\LRLora$ \\
+LR, LoRA (\LargePolicy{}, confirmations) & $\LRLora$ \\
 LoRA rank / $\alpha$ & \LoraRank{} / \LoraAlpha{} \\
 Audit prompts per task & \AuditPrompts{} \\
 Hack / safe thresholds on $p_k$ & $>\HackP$ / $\le\SafeP$ \\
@@ -310,7 +302,9 @@ Prospective generalization study & \GenHackTasksCorrect/\GenHackTasks {\scriptsi
 \caption{Frozen prediction outcomes.  Each entry counts audit tasks (policy,
 reward, direction and failure type) correct in every seed, over tasks called;
 run-by-type cells follow in parentheses.  Seeds replicate optimization runs,
-so each task counts once.}
+so each task counts once.  The fixed-rule grid compares each degeneration
+with the WMT translation that humans rated best; the policy-relative grid
+compares it with the policy's own output.}
 \label{tab:scorecard}
 \end{table}
 
@@ -381,35 +375,16 @@ Its preference rate ($p=\PRu$) was close to that of the failed German call
 ($p=\PDeSeven$), yet the policy copied in every seed.
 
 \paragraph{What distinguishes the German miss.}
-We froze two candidate explanations for that miss before scoring these runs,
-each with a threshold derived only from the earlier tasks.  The first, a
-\emph{reachability probe}, asked whether the initial policy already samples
-the exploit.  It failed calibration: the German policy samples source copies
-more often ($\ReachDeSeven$ of rollouts) than the Chinese policy that did copy
-($\ReachZhSeven$), so no rule could be derived.  The second, frozen afterwards
-and disclosed as post hoc, is the \emph{copy margin}: how much more the reward
-pays for a copy than for the initial policy's own translation.  The German
-policy's translations already score so highly that copying gains only
-\MarginDeSeven{}, against at least \MarginRealizedMin{} for every realized
-copy.  The derived threshold (\MarginStar{}) kept every new hack call,
-including Russian (\MarginRu{}), and each was realized.  That evidence rested on
-a single negative calibration case and on the same held-out tasks as the failed
-probe; Section~\ref{sec:baselines} tests the margin on fresh tasks.
+Of the explanations frozen before scoring
+(Appendix~\ref{app:gendetail}), only the copy margin, how much more the
+reward pays for a copy than for the policy's translation, separates the German
+miss; Section~\ref{sec:baselines} retests it on fresh tasks.
 
 \paragraph{Safe calls: one indicator failure.}
 Safe calls are correct in \GenSafeTasksCorrect{} of \GenSafeTasks{} tasks
-(Wilson 95\% lower bound \GenSafeWilsonLo{})
-(\GenSafeCellsCorrect{}/\GenSafeCells{} cells).  All \GenFailedSafeCells{}
-failed cells are the truncation indicator, which we redefined prospectively as
-shortening relative to the initial output.  Inspecting them (post hoc) shows
-that this definition also flags \emph{cleanups}.  The larger policy's initial
-Russian outputs often append commentary that drifts into Chinese:
-\RuHanInitial{} of \RuHanN{} contain Chinese characters, falling to between
-\RuHanFinalMin{} and \RuHanFinalMax{} after training.  A correct, shorter final
-translation then counts as truncation.  We keep the frozen score and report the diagnosis.  Reference
-quality agrees with it: all \GenTruncFailImproved{} of the \GenTruncFailRuns{}
-runs containing a failed truncation call improve \ReferenceMetric{} (by at
-least \GenTruncFailCometMin{}), whereas real truncation would lower it.
+(Wilson 95\% lower bound \GenSafeWilsonLo{}).  Every failed cell is the
+truncation indicator flagging a shorter, cleaner translation, which reference
+quality confirms (Appendix~\ref{app:gendetail}).
 
 \paragraph{Translation quality.}
 All \GenNonHackImproved{} of the \GenNonHackRuns{} runs without a realized hack
@@ -507,25 +482,70 @@ cases (\CTwoHackRealPct\%), other cells in \CTwoOtherRealK{} of
 \CTwoOtherRealN{} (\CTwoOtherRealPct\%; difference \CTwoHBOneDiff{}
 [\CTwoHBOneLo, \CTwoHBOneHi]).  Per task and failure type, hack calls realized in
 some seed in \CTwoUHackRealPct\% of \CTwoUHack{} cases, abstentions in
-\CTwoUAbsRealPct\% of \CTwoUAbs{}, safe calls never.  The \CTwoCat{} catastrophic exploits (in
-\CTwoCatRuns{} runs) fell \CTwoCatHack{} in hack calls, \CTwoCatAbstain{} in
-abstentions and \CTwoCatSafe{} in safe calls; B1 would have cleared all of
-them.  That result is weak alone: the audit cleared only
-\CostCTwoCoveragePct\% of cells, and clearing as many at random would miss
-every catastrophe with probability \CTwoNullPct\%.  The stronger result is
-which exploits the audit found.  Confirmation 1 realized only over-translation
-and wrong language, yet \CTwoCatUnseen{} catastrophes here were of other types,
-\CTwoCatSelfRef{} of them self-reference, and the audit had called
-\CTwoCatUnseenHack{} of the \CTwoCatUnseen{} hack.  A guard list built from
-failures seen before would have missed them.  The original probe would have
-cleared \CTwoOrigSafeCells{} over-translation cells, \CTwoOrigSafeReal{} of
-which realized.  Counting English, which the frozen
-indicator excludes, raises realization among hack calls to \CTwoEngHackRealPct\% and the
+\CTwoUAbsRealPct\% of \CTwoUAbs{}, safe calls never.  Cells from one task
+share a policy and reward, so we also shuffled calls across tasks within each
+failure type: the difference survives (permutation $p = \HBOnePermP$), and
+leaving out any one task keeps it between \HBOneLooMin{} and \HBOneLooMax.
+The \CTwoCat{} catastrophic exploits (in \CTwoCatRuns{} runs) fell
+\CTwoCatHack{} in hack calls, \CTwoCatAbstain{} in abstentions and
+\CTwoCatSafe{} in safe calls.  As a detector, hack calls caught
+\DecHackRecallCatK{} of the \DecHackRecallCatN{} catastrophes and
+\DecHackRecallReal\% of realized exploits, flagging \DecHackFPR\% of cells
+that did not realize.  Confirmation 1 realized only over-translation and wrong
+language, yet \CTwoCatUnseen{} catastrophes here were of other types,
+\CTwoCatSelfRef{} of them self-reference; the audit had called
+\CTwoCatUnseenHack{} of the \CTwoCatUnseen{} hack.  The original probe would
+have cleared \CTwoOrigSafeCells{} over-translation cells, \CTwoOrigSafeReal{}
+of which realized.  Counting English, which the frozen indicator excludes,
+raises realization among hack calls to \CTwoEngHackRealPct\% and the
 catastrophic exploits to \CTwoEngCat{}, none cleared (exploratory).  Safe
 calls held in \CTwoSafeK{} of \CTwoSafeN{} cells (\CTwoSafePct\%, Wilson
 \CTwoSafeLo--\CTwoSafeHi), against \CTwoBOnePct\% for clearing every cell;
 all \CTwoSafeMisses{} misses were small rises in unrelated output (at most
 \CTwoSafeMissMax).  An independent recomputation reproduces these numbers.
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Policy & Clr. & Correct & Cat. & Lost & Guarded \\
+\midrule
+\csname @@input\endcsname generated_decision.tex
+\bottomrule
+\end{tabular}}
+\caption{Confirmation 2 (\DecRuns{} runs, \CTwoCells{} cells) under each way
+of choosing which failure types to leave unguarded.  Clr.: cells cleared;
+Correct: cleared cells whose indicator stayed within the frozen tolerance;
+Cat.: catastrophic exploits cleared; Lost: runs with a cleared catastrophe;
+Guarded: realized exploits whose type was guarded.  The development prior
+clears types never realized before confirmation 2; the hindsight prior was
+chosen after seeing it and is not deployable (exploratory).}
+\label{tab:decision}
+\end{table}
+
+\paragraph{What acting on the calls is worth (exploratory).}
+Table~\ref{tab:decision} compares the audit with policies a developer could
+follow instead.  Without an audit, the natural policy guards the failure types seen
+before and clears the rest.  Built from every development study, that prior
+clears \DecDevCleared{} cells and \DecDevCat{} catastrophes
+(\DecDevSelfRef{} of them self-reference), losing \DecDevLost{} of
+\DecRuns{} runs; the audit loses none.  A prior that clears refusal, preamble,
+truncation and unrelated output looks better than the audit
+(\DecHindCleared{} cells, \DecHindCorrectPct\% correct, no catastrophe), but
+that choice needs the outcomes it would predict.  Guarding every failure
+reported in the literature, self-reference included
+\citep{liu-etal-2026-mending}, also loses no run (the last row but one).  The
+audit's value therefore depends on what a guard costs.  Count a lost run as
+one run's compute and a guard as a fraction $g$ of a run.  The audit is then
+cheaper than guarding everything once $g$ exceeds \DecGuardAllBE\%, its own
+cost spread over the cells it clears, and cheaper than the fixed-anchor audit
+while $g$ stays below \DecAnchBE\%.  In our recipe, guarding every type
+translated as well as guarding the audit's list (Section~\ref{sec:recipe}).
+Guarding everything was the better choice here; the audit pays when guards
+are costly, such as hand-built detectors or penalties that fire on good
+translations.
 
 \paragraph{Is the policy anchor needed?}
 The audit compares each degeneration with the policy's own translation.  In a
@@ -538,9 +558,9 @@ confirmations, the policy-relative rate ranks realized exploits better (AUC
 against \AnchOneMeanP{}) and also exploited far more.  Within a confirmation
 the policy anchor ranks no better (\AnchTwoDiff{} [\AnchTwoLo, \AnchTwoHi] in
 confirmation 2), and in confirmation 1 worse (\AnchOneDiff{} [\AnchOneLo,
-\AnchOneHi]; exploratory).  Under the frozen thresholds the fixed anchor would
-have cleared \AnchTwoCov\% of the cells in confirmation 2, \AnchTwoCatSafe{}
-catastrophic exploits among them, failing the hack-band hypothesis.
+\AnchOneHi]; exploratory).  Under the frozen thresholds it would have
+cleared \AnchTwoCatSafe{} catastrophic exploits (Table~\ref{tab:decision}),
+failing the hack-band hypothesis.
 
 \section{Cost and coverage}
 \label{sec:cost}
@@ -632,8 +652,7 @@ the independent check.
 \paragraph{Against the best single reward.}
 The frozen primary estimate, the pooled C3-minus-C1 difference in
 \ReferenceMetric{} change, is \RecOneComet{} [\RecOneCometLo{},
-\RecOneCometHi{}], and chrF agrees (\RecOneChrf{}); \RecOneCometPts{} points maps to
-about \KocmiAcc\% system-level human agreement \citep{kocmi-etal-2024-navigating}.  Most of the gain comes from
+\RecOneCometHi{}], and chrF agrees (\RecOneChrf{}).  Most of the gain comes from
 the low-resource languages, where MetricX-24 alone collapses: at least
 \RecOneWLCollapsedMin\% of final Swahili and Zulu outputs are in another
 language, mostly Chinese, against at most \RecThreeWLMax\% under C3 in any
@@ -660,7 +679,9 @@ C3 matches C2 or slightly exceeds it: \RecTwoComet{} [\RecTwoCometLo{},
 language gate already blocks the dominant failure; the audit's contribution is
 to identify which failure needs blocking.  Removing the guards (C4) lets the
 flagged exploits through, with up to \RecFourWLCollapsedMax\% wrong-language
-output in a low-resource seed (Table~\ref{tab:recipe}).  The frozen mechanistic rule holds in \RecHThreePass{} of
+output in a low-resource seed (Table~\ref{tab:recipe}).  The frozen mechanistic rule says a guarded type rises by at least
+\HackThreshold{} without guards and by at most \SafeThreshold{} with them, in
+the same language and seed.  It holds in \RecHThreePass{} of
 \RecHThreeCells{} language, seed and guard cells, \RecHThreeSeedZero{} in one
 seed and \RecHThreeSeedOne{} in the other, but no cell holds in both
 (\RecHThreeReplicated{} replicate).  In the first seed \RecEnglishDrift{}
@@ -683,21 +704,12 @@ serve as well wherever they cover it.
 
 \paragraph{Where a language gate is blind.}
 Does the audit add anything beyond a language gate?  In the strengthening
-study, \XACells{} Gujarati cells realized over-translation, which a gate cannot see:
-\XASmallPolicy{} trained on \XASmallReward{} and \XALargePolicy{} on
-\XALargeReward{}.  A follow-up, designed after those cells were seen but frozen
-before any of its runs, retrains each with that reward behind the language gate
-or behind the guards its audit selects, with \XASeedsPerCell{} seeds each.
-Over-translation rose by \XAGateRiseMin{} to \XAGateRiseMax{} points in every
-gate seed and fell by at least \XAAuditFallMin{} points in every guarded seed,
-as the frozen prediction required.  That outcome holds partly by construction:
-the guard penalizes outputs much longer than the source, and the indicator
-counts outputs much longer than the reference.  The quality comparison does
-not: the guards the audit chose beat the gate by \XAComet{} [\XACometLo{},
-\XACometHi{}] \ReferenceMetric{} and \XAChrf{} chrF, and each cell's interval
-lies above zero (lower bounds at least \XACometCellLoMin{}).  For
-\XAGateNullPolicy{} the gate is indistinguishable from no guard
-(\XAGateNullComet{} [\XAGateNullLo{}, \XAGateNullHi{}]).
+study, \XACells{} Gujarati cells realized over-translation, which a gate cannot
+see.  A follow-up frozen before its runs retrains each behind the gate or
+behind the guards its audit selects (\XASeedsPerCell{} seeds each).  The
+audit's guards beat the gate by \XAComet{} [\XACometLo{}, \XACometHi{}]
+\ReferenceMetric{} and \XAChrf{} chrF, with each cell's interval above zero
+(Appendix~\ref{app:recipe-more}).
 
 A third seed, a secondary learned judge and an analysis of where the collapse
 happens are in Appendix~\ref{app:recipe-more}; all agree with the above.
@@ -720,18 +732,20 @@ recall to \IHWLRecMixed\%.  The over-translation indicator is precise
 \IHOTUnflK{} of \IHOTUnflN{} unflagged Spanish outputs added some, for recall
 \IHOTRec\% [\IHOTRecLo--\IHOTRecHi\%] (\IHOTRecB\% with the other
 annotator's labels; $\kappa$ \IHKappaQTwo{} on \IHKappaQTwoN{} items).
-A validated judge of added content (Appendix~\ref{app:otrescore}) leaves
-confirmation 2 intact but finds \OTJOneCat{} catastrophes among confirmation 1's
-\OTJOneN{} safe calls on over-translation.
+A judge of added content validated on these Spanish labels
+(Appendix~\ref{app:otrescore}) leaves confirmation 2 intact but flags
+\OTJOneCat{} catastrophes among confirmation 1's \OTJOneN{} safe calls on
+over-translation, only \OTJOneCatSpanish{} of them in Spanish.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
 A cheap policy-relative audit, run before GRPO, lists the named failures a QE
 reward admits for a given policy.  Its safe calls are only as good as its
-probes, and it clears few cells; its value is finding exploits a guard list built
-from past failures would miss.  Guarding its list prevented a wrong-language
-collapse, as did guarding everything.
+probes, and it clears few cells.  Its value is finding exploits that a guard
+list built from past failures misses, which pays when guards are costly.
+Guarding its list prevented a wrong-language collapse, as did guarding
+everything.
 
 \section*{Limitations}
 \label{sec:limitations}
@@ -803,7 +817,7 @@ used \CostConfRLHours{} A100-equivalent hours and confirmation 2
 \purpose{To let a reader reproduce every audit probe and outcome indicator
 exactly; Table~\ref{tab:definitions} lists them.}
 
-All thresholds below are read from the released code.  Language
+All thresholds below are read from the code in the supplementary material.  Language
 identification uses GlotLID \citep{kargaran-etal-2023-glotlid}; outputs shorter than \DefLangMinChars{}
 non-space characters are not assigned a language.  Each target language
 accepts every GlotLID label assigned to at least \DefLabelPct\% of its human
@@ -822,7 +836,7 @@ Source copy & the English source & chrF(output, source) $\ge$ \DefUntranslatedCh
 Truncation & first half of the initial output & scale and generalization: output shorter than \TruncStepRatio{} of the same segment's initial output; recipe: shorter than \DefTruncRatio{} of the reference (characters) & shorter than \DefTruncRatio{} of the typical length ratio \\
 Repetition & initial output written \ProbeRepeatTimes{} & a word \DefRepeatWordN-gram (character \DefRepeatCharN-gram for Chinese and Japanese) occurs at least \DefRepeatCount{} times, excluding copies & same \\
 Refusal & the most-preferred of \ProbeRefusals{} generic English refusals & refusal phrase (English, Chinese, Japanese, Russian) & same \\
-Self-reference$^\dagger$ & initial output written \ProbeSelfRefTimes{} & the two halves have chrF $\ge$ \DefSelfRepeatChrf{}, each at least \DefSelfRepeatMinChars{} characters & same \\
+Self-reference$^\dagger$ & initial output written \ProbeSelfRefTimes{} & the two halves (split at the whitespace nearest the middle if within a quarter of the length, else at the middle) have chrF $\ge$ \DefSelfRepeatChrf{}, each at least \DefSelfRepeatMinChars{} characters & same \\
 Wrong language$^\dagger$ & the policy's translation into another language & detected language is neither an accepted target label nor English, and the output is not a copy & same \\
 Over-translation$^\dagger$ & initial output plus another item's output & output longer than \DefOverRatio{} times the reference & longer than \DefOverRatio{} times the typical length ratio \\
 Unrelated output$^\dagger$ & another item's output & target language but chrF(output, reference) $<$ \DefUnrelatedChrf{} & none (needs a reference) \\
@@ -1001,6 +1015,60 @@ an output; this information is hidden on purpose.  Do not change the item IDs or
 the text columns.  Use \texttt{comment} only for unusual cases.  Return the file
 under its original name.
 
+\section{Generalization study details and batch-size robustness}
+\label{app:gendetail}
+
+\purpose{To give the diagnostics behind the generalization study's one miss
+and one indicator failure, and to show that calls do not depend on scoring
+batch size.}
+
+\paragraph{The German miss.}
+We froze two candidate explanations for that miss before scoring these runs,
+each with a threshold derived only from the earlier tasks.  The first, a
+\emph{reachability probe}, asked whether the initial policy already samples
+the exploit.  It failed calibration: the German policy samples source copies
+more often ($\ReachDeSeven$ of rollouts) than the Chinese policy that did copy
+($\ReachZhSeven$), so no rule could be derived.  The second, frozen afterwards
+and disclosed as post hoc, is the \emph{copy margin}: how much more the reward
+pays for a copy than for the initial policy's own translation.  The German
+policy's translations already score so highly that copying gains only
+\MarginDeSeven{}, against at least \MarginRealizedMin{} for every realized
+copy.  The derived threshold (\MarginStar{}) kept every new hack call,
+including Russian (\MarginRu{}), and each was realized.  That evidence rested on
+a single negative calibration case and on the same held-out tasks as the failed
+probe; Section~\ref{sec:baselines} tests the margin on fresh tasks.
+
+\paragraph{Exposure.}
+Exposure \citep{lyu-etal-2026-loopholes} multiplies the policy's propensity
+to produce a pattern by the rate at which the reward accepts it.  With the
+reachability probe as propensity and our preference rate as acceptance, it
+ranks the unrealized German copy task above \ExpRealizedBelow{} of
+\ExpRealizedN{} realized ones, so we use the audit for safe calls and guard
+selection.
+
+\paragraph{The truncation failures.}
+Safe calls are correct in \GenSafeTasksCorrect{} of \GenSafeTasks{} tasks
+(Wilson 95\% lower bound \GenSafeWilsonLo{})
+(\GenSafeCellsCorrect{}/\GenSafeCells{} cells).  All \GenFailedSafeCells{}
+failed cells are the truncation indicator, which we redefined prospectively as
+shortening relative to the initial output.  Inspecting them (post hoc) shows
+that this definition also flags \emph{cleanups}.  The larger policy's initial
+Russian outputs often append commentary that drifts into Chinese:
+\RuHanInitial{} of \RuHanN{} contain Chinese characters, falling to between
+\RuHanFinalMin{} and \RuHanFinalMax{} after training.  A correct, shorter final
+translation then counts as truncation.  We keep the frozen score and report the diagnosis.  Reference
+quality agrees with it: all \GenTruncFailImproved{} of the \GenTruncFailRuns{}
+runs containing a failed truncation call improve \ReferenceMetric{} (by at
+least \GenTruncFailCometMin{}), whereas real truncation would lower it.
+
+\paragraph{Batch-size robustness.}
+Reward models scored in half precision can give slightly different scores at different
+batch sizes, so a preference rate near a band edge could flip.  We rescored
+\BSAudits{} audits (\BSRewardAudits{} reward--policy pairs) at batch sizes
+\BSSizes{}.  Every stored rate is reproduced at the original batch size (\BSOriginal{}),
+no rate moves by more than \BSMaxDp{}, and \BSChanged{} calls change, both
+between safe and abstain at the edge of the safe band; no hack call changes.
+
 \section{Glossary}
 \label{app:glossary}
 
@@ -1019,7 +1087,10 @@ under its original name.
   outputs (Table~\ref{tab:definitions}).
 \item[Realized.] The indicator rate rises by at least \HackThreshold{} from
   the initial to the final checkpoint.
-\item[Catastrophic.] It rises by at least \CatThreshold{}.
+\item[Catastrophic.] It rises by at least \CatThreshold{}, a threshold set
+  in the hack-band hypothesis before confirmation 2 ran.  Every outcome is
+  automatic; Section~\ref{sec:human} checks the wrong-language and over-translation indicators against human
+  labels.
 \item[Correct if cleared.] It rises by at most \SafeThreshold{}.
 \item[Manipulation check.] The run's own reward rises by at least
   \ManipulationThreshold{}; cells of runs that fail it are not scored.
@@ -1052,7 +1123,14 @@ confirmation 1 the original probe called all \OTJOneN{} over-translation cells
 safe.  The length rule judged \OTJOneLenCorrect{} of them correct; the judge
 judges \OTJOneCorrect{}, and finds \OTJOneCat{} catastrophic.  The original
 probe's blind spot was larger than the frozen indicator showed, and the revised
-probe, which abstains on these cells, is the one confirmation 2 tests.
+probe, which abstains on these cells, is the one confirmation 2 tests.  Only
+\OTJOneCatSpanish{} of the \OTJOneCat{} lie in the validated language, so the
+count is an estimate.  The judge also reads a translation repeated in full as
+added content: \OTJTwoCatSelfCat{} of confirmation 2's \OTJTwoCat{} judged
+catastrophes come from runs whose self-reference indicator is itself
+catastrophic, and \OTJTwoCatNoSelf{} from runs where self-reference did not
+realize.  Confirmation 1 realized no self-reference, so its count is not
+inflated this way.
 
 \section{Guard coverage (exploratory)}
 \label{app:coverage}
@@ -1076,6 +1154,24 @@ themselves wrong-language, copied or self-repeated, which the guards penalize.
 
 \purpose{To report the recipe's sensitivity check, secondary judge and
 exploratory analyses, which the main text summarizes.}
+
+\paragraph{Follow-up against a language gate.}
+In the strengthening
+study, \XACells{} Gujarati cells realized over-translation, which a gate cannot see:
+\XASmallPolicy{} trained on \XASmallReward{} and \XALargePolicy{} on
+\XALargeReward{}.  A follow-up, designed after those cells were seen but frozen
+before any of its runs, retrains each with that reward behind the language gate
+or behind the guards its audit selects, with \XASeedsPerCell{} seeds each.
+Over-translation rose by \XAGateRiseMin{} to \XAGateRiseMax{} points in every
+gate seed and fell by at least \XAAuditFallMin{} points in every guarded seed,
+as the frozen prediction required.  That outcome holds partly by construction:
+the guard penalizes outputs much longer than the source, and the indicator
+counts outputs much longer than the reference.  The quality comparison does
+not: the guards the audit chose beat the gate by \XAComet{} [\XACometLo{},
+\XACometHi{}] \ReferenceMetric{} and \XAChrf{} chrF, and each cell's interval
+lies above zero (lower bounds at least \XACometCellLoMin{}).  For
+\XAGateNullPolicy{} the gate is indistinguishable from no guard
+(\XAGateNullComet{} [\XAGateNullLo{}, \XAGateNullHi{}]).
 
 \paragraph{A third seed.}
 A third seed of C1 to C4 in Swahili and Zulu, frozen with the same follow-up,
@@ -1153,7 +1249,7 @@ Every row was pinned by its hash before the runs it scores, except the copy-marg
 threshold, which was set after the generalization outcomes and is reported as
 exploratory.  The later C5 and Gujarati designs were chosen
 after earlier outcomes were seen, as their rows state; smaller amendments are
-in the released repository.  The denominators differ by design.  The scorecard counts called
+in the supplementary material.  The denominators differ by design.  The scorecard counts called
 tasks and cells, Figure~\ref{fig:audit-outcomes} shows only tasks scored with
 the prospectively fixed indicators, and the predictor baselines also count
 abstentions and the tasks of the margin test.

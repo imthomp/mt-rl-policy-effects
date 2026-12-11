@@ -67,3 +67,20 @@ Previous panel (12-03) averaged about 3.0, so the score hasn't moved. The method
 3. **Restructure:** state H1/H2 in the intro, collapse Sections 5–7, shrink the recipe section. This is the AC's request, and it frees space for the summary table.
 
 Recommendation: do A and B now, then reframe per C. The B results decide how strong the safe-call claim can be.
+
+## Status (2026-12-10, later)
+
+Done:
+- All of A.
+- All of B, in src/analyze_decision_baselines.py (SSOT `decision_baselines`, Table 3) and in the panel checks (SSOT `confirmation2_panel_checks.panel_2026_12_10`).
+  - The development-only type prior clears 14 catastrophes and loses 11 of 30 runs. The audit loses 0, and the fixed anchor loses 3.
+  - The hindsight prior is shown and labelled as not deployable.
+  - Break-even: the audit beats guard-all only when g > 0.18% of a run, and beats the fixed anchor while g < 2.2%.
+  - Within-type HB1: permutation p = 0.005. Leave-one-task-out differences range from +0.13 to +0.25.
+  - Judge: 7 of 14 confirmation 2 catastrophes fall in runs where self-reference did not realize. Only 1 of the 6 confirmation 1 catastrophes is in Spanish.
+- C items done as text fixes: the abstract and contributions are rewritten without the overclaims. The generalization diagnostics, exposure and batch-size check moved to Appendix F, and the language-gate detail moved to Appendix J.
+- An external reviewer's points (pasted by Isaac) are covered: operating characteristics, baselines, the catastrophic definition (glossary) and the decision analysis.
+
+Open (Isaac):
+- Title reframe.
+- Whether to run a small third confirmation with another RL algorithm or reward family, to address generalization.

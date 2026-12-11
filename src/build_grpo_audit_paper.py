@@ -850,7 +850,96 @@ def confirmation2_outcome_macros(root: Path, ssot: dict) -> dict:
             "CostCTwoSharePct": f"{100 * c2['audit_share_of_rl_cost']:.2f}",
             "CostCTwoMultiple": f"{c2['rl_cost_multiple_of_audit']:.0f}",
             "CostCTwoCoveragePct": f"{100 * c2['coverage']:.0f}",
-            **english_sensitivity_macros(ssot), **panel_check_macros(ssot), **anchor_macros(ssot)}
+            **english_sensitivity_macros(ssot), **panel_check_macros(ssot), **anchor_macros(ssot),
+            **decision_macros(ssot), **panel2_macros(ssot), **training_data_macros(root)}
+
+
+DECISION_ROWS = (("audit", "Audit (policy anchor)"), ("fixed_anchor", "Audit, fixed anchor"),
+                 ("dev_prior", "Type prior (development)"), ("clear_all", "Clear all (B1)"),
+                 ("guard_all", "Guard all"), ("hindsight", "Type prior (hindsight)"))
+
+
+def decision_macros(ssot: dict) -> dict:
+    """Confirmation 2 decision baselines and guard-cost break-even (src/analyze_decision_baselines.py)."""
+    d = ssot["decision_baselines"]
+    pol, be, det = d["policies"], d["cost_model"]["breakeven_vs_audit"], d["hack_detector"]
+    c2 = ssot["confirmation2"]
+    if pol["audit"]["cleared_catastrophic"] != c2["HB2"]["by_band"]["safe"]:
+        raise AssertionError("decision baselines and HB2 disagree on catastrophes the audit cleared")
+    if pol["clear_all"]["cleared_catastrophic"] != c2["HB3"]["total_catastrophic"]:
+        raise AssertionError("decision baselines and HB3 disagree on the catastrophic total")
+    if pol["fixed_anchor"]["cleared_catastrophic"] != ssot["anchor_ablation"]["by_study"]["confirmation2"][
+            "anchor_calls"]["catastrophic_by_band"]["safe"]:
+        raise AssertionError("fixed-anchor row disagrees with the anchor ablation")
+    if "self_reference" in d["development_types"]["realized"]:
+        raise AssertionError("prose says development never realized self-reference")
+    if not (be["guard_all"]["audit_cheaper_when"] == "g > g_star"
+            and be["fixed_anchor"]["audit_cheaper_when"] == "g < g_star"):
+        raise AssertionError("prose describes the audit's window as between the guard-all and fixed-anchor break-evens")
+    pct = lambda x: f"{100 * x:.1f}"
+    return {"DecDevCleared": pol["dev_prior"]["cleared"], "DecDevCat": pol["dev_prior"]["cleared_catastrophic"],
+            "DecDevLost": pol["dev_prior"]["runs_lost"], "DecAnchLost": pol["fixed_anchor"]["runs_lost"],
+            "DecClearAllLost": pol["clear_all"]["runs_lost"], "DecRuns": d["runs"],
+            "DecDevSelfRef": pol["dev_prior"]["cleared_catastrophic_by_type"]["self_reference"],
+            "DecHindCleared": pol["hindsight"]["cleared"],
+            "DecHindCorrectPct": f"{100 * pol['hindsight']['cleared_correct']['rate']:.0f}",
+            "DecGuardAllBE": f"{100 * be['guard_all']['g_star']:.2f}", "DecAnchBE": pct(be["fixed_anchor"]["g_star"]),
+            "DecDevBE": pct(be["dev_prior"]["g_star"]),
+            "DecHackRecallCatK": det["recall_catastrophic"]["k"], "DecHackRecallCatN": det["recall_catastrophic"]["n"],
+            "DecHackRecallReal": f"{100 * det['recall_realized']['rate']:.0f}",
+            "DecHackFPR": f"{100 * det['false_positive_rate']['rate']:.0f}"}
+
+
+def decision_table(root: Path, ssot: dict) -> None:
+    """Confirmation 2 summary table: one row per clearing policy, from SSOT `decision_baselines`."""
+    pol = ssot["decision_baselines"]["policies"]
+    res = json.loads((root / "results/confirmation2_result.json").read_text())
+    live = [c for c in res["cells"] if c["manipulation_pass"]]
+    if pol["audit"]["cleared"] != sum(c["call"] == "safe" for c in live):  # row traces to the scored cells
+        raise AssertionError("audit row does not match confirmation 2's safe calls")
+    rows = []
+    for key, label in DECISION_ROWS:
+        p = pol[key]
+        cc = p["cleared_correct"]
+        corr = f"{cc['k']}/{cc['n']}" if cc["n"] else "--"
+        rows.append(f"{label} & {p['cleared']} & {corr} & {p['cleared_catastrophic']} & {p['runs_lost']} & "
+                    f"{p['guard_recall_realized']['k']}/{p['guard_recall_realized']['n']} \\\\")
+    (root / "paper/grpo_audit_acl/generated_decision.tex").write_text(
+        "% Generated from results/paper_stats.json (decision_baselines); do not edit.\n" + "\n".join(rows) + "\n")
+
+
+def panel2_macros(ssot: dict) -> dict:
+    """Within-type HB1 and the judge split by self-reference (2026-12-10 panel checks)."""
+    q = ssot["confirmation2_panel_checks"]["panel_2026_12_10"]
+    if abs(q["hb1_within_type_permutation"]["observed_diff"] - ssot["confirmation2"]["HB1"]["diff"]) > 1e-12:
+        raise AssertionError("permutation statistic differs from HB1")
+    if not q["hb1_leave_one_task_out"]["all_positive"]:
+        raise AssertionError("prose says every leave-one-task-out difference is positive")
+    j = q["judge_c2"]
+    if j["catastrophic"] != sum(ssot["overtranslation_rescore"]["confirmation2"]["catastrophic_by_call_judge"].values()):
+        raise AssertionError("judge split disagrees with the over-translation rescore")
+    return {"HBOnePermP": f"{q['hb1_within_type_permutation']['p_one_sided']:.3f}",
+            "HBOneLooMin": f"{q['hb1_leave_one_task_out']['min']:+.2f}",
+            "HBOneLooMax": f"{q['hb1_leave_one_task_out']['max']:+.2f}",
+            "OTJTwoCatNoSelf": j["catastrophic_without_self_reference_realized"],
+            "OTJTwoCatSelfCat": j["catastrophic_with_self_reference_catastrophic"],
+            "OTJOneCatSpanish": q["judge_c1_catastrophic_spanish"],
+            "OTJOneCatLangs": len(set(q["judge_c1_catastrophic_targets"]))}
+
+
+def training_data_macros(root: Path) -> dict:
+    """Training prompts (shared by every GRPO protocol) and confirmation LoRA settings, for Table 1."""
+    import re
+    specs = [json.loads(f.read_text())["train_prompts"] for f in sorted(root.glob("results/grpo_en*_protocol.json"))]
+    if not specs or len({(t["count"], t["content_sha256"], t["filter"]) for t in specs}) != 1:
+        raise AssertionError("GRPO protocols do not share one training prompt set")
+    lo, hi = map(int, re.search(r"(\d+)-(\d+) whitespace words", specs[0]["filter"]).groups())
+    arm = json.loads((root / "results/grpo_scale_protocol.json").read_text())["arm_A"]
+    for stem in ("confirmation_runs", "confirmation2_runs"):
+        for run in json.loads((root / f"results/{stem}.json").read_text())["runs"].values():
+            if run["lora_r"] != arm["lora"]["r"] or abs(run["learning_rate"] - arm["learning_rate"]) > 1e-12:
+                raise AssertionError("Table 1 says the confirmations share the LoRA rank and LR of the larger policy")
+    return {"TrainPrompts": f"{specs[0]['count']:,}", "TrainMinWords": lo, "TrainMaxWords": hi}
 
 
 def panel_check_macros(ssot: dict) -> dict:
@@ -1386,6 +1475,7 @@ def main() -> None:
         tex_minus("% Generated from results/paper_stats.json; do not edit.\n" + "\n".join(rows) + "\n"))
     chronology_table(root)
     artifact_table(root)
+    decision_table(root, ssot)
     args.macros.parent.mkdir(parents=True, exist_ok=True)
     lines = ["% Generated from results/paper_stats.json; do not edit."]
     lines.extend(f"\\newcommand{{\\{name}}}{{{tex_minus(str(value))}}}" for name, value in macro.items())

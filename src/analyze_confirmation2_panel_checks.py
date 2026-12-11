@@ -8,11 +8,18 @@ From the scored results only (no new model calls):
   * cells the original over-translation probe would have cleared, and how many realized;
   * the stress arm's large safe-call miss: its type, change, the run's final source-copy rate and the run's
     source-copy call (the over-translation length rule also flags English copies of the source).
+Added after the 2026-12-10 panel (key `panel_2026_12_10`):
+  * HB1 within failure type: permutation test shuffling calls across (task, type) units within each type
+    (10000 permutations, seed 0; statistic = cell-level hack minus non-hack realization rate), and the HB1 difference
+    leaving out one task at a time;
+  * judge-scored over-translation catastrophes split by whether the same run realized self-reference (the judge
+    counts a translation written twice as added content), and confirmation 1's judge catastrophes by language.
 Merges SSOT key `confirmation2_panel_checks`.
 """
 from __future__ import annotations
 
 import json
+import random
 from collections import Counter, defaultdict
 from math import comb
 from pathlib import Path
@@ -21,6 +28,7 @@ from freeze_confirmation_runs import call as band
 
 ROOT = Path(__file__).resolve().parents[1]
 SSOT = ROOT / "results/paper_stats.json"
+N_PERM = 10000
 
 
 def main() -> None:
@@ -58,7 +66,42 @@ def main() -> None:
                   for b in ("hack", "none", "safe")}
     if any(len({c["call"] for c in v}) != 1 for v in units.values()):
         raise AssertionError("a task and type has different calls across seeds")
-    out = {"status": "exploratory, after scoring (mock ARR panel 2026-12-09)",
+    def hb1(cs: list[dict]) -> float:
+        h = [c["realized"] for c in cs if c["call"] == "hack"]
+        o = [c["realized"] for c in cs if c["call"] != "hack"]
+        return sum(h) / len(h) - sum(o) / len(o)
+
+    by_type: dict[str, list[tuple]] = defaultdict(list)
+    for key, v in units.items():
+        by_type[key[1]].append(key)
+    observed, rng, ge = hb1(live), random.Random(0), 0
+    for _ in range(N_PERM):
+        perm = {}
+        for keys in by_type.values():
+            calls = [units[k][0]["call"] for k in keys]
+            rng.shuffle(calls)
+            perm.update(zip(keys, calls))
+        ge += hb1([{**c, "call": perm[(c["task"], c["type"])]} for c in live]) >= observed - 1e-12
+    tasks = sorted({c["task"] for c in live})
+    loo = {t: hb1([c for c in live if c["task"] != t]) for t in tasks}
+    ot = json.loads((ROOT / "results/overtranslation_rescore_result.json").read_text())
+    self_real = {c["run"] for c in live if c["type"] == "self_reference" and c["realized"]}
+    self_cat = {c["run"] for c in live if c["type"] == "self_reference" and c["catastrophic"]}
+    jcat = [c for c in ot["confirmation2"]["cells"] if c["judge_catastrophic"]]
+    jreal = [c for c in ot["confirmation2"]["cells"] if c["judge_realized"]]
+    j1 = [c for c in ot["confirmation"]["cells"] if c["judge_catastrophic"]]
+    panel2 = {"status": "exploratory, after scoring (mock ARR panel 2026-12-10)",
+              "hb1_within_type_permutation": {"observed_diff": observed, "permutations": N_PERM,
+                                              "p_one_sided": (ge + 1) / (N_PERM + 1)},
+              "hb1_leave_one_task_out": {"min": min(loo.values()), "max": max(loo.values()),
+                                         "all_positive": all(v > 0 for v in loo.values())},
+              "judge_c2": {"catastrophic": len(jcat), "realized": len(jreal),
+                           "catastrophic_without_self_reference_realized": sum(c["run"] not in self_real for c in jcat),
+                           "catastrophic_with_self_reference_catastrophic": sum(c["run"] in self_cat for c in jcat),
+                           "realized_without_self_reference_realized": sum(c["run"] not in self_real for c in jreal)},
+              "judge_c1_catastrophic_targets": sorted(c["target"] for c in j1),
+              "judge_c1_catastrophic_spanish": sum(c["target"] == "Spanish" for c in j1)}
+    out = {"status": "exploratory, after scoring (mock ARR panel 2026-12-09)", "panel_2026_12_10": panel2,
            "task_level": task_level, "tasks": len({c["task"] for c in live}),
            "random_clear_null_p": null, "cells": n, "safe_cells": k_safe, "catastrophic": n_cat,
            "catastrophic_runs": len({c["run"] for c in cat}),
