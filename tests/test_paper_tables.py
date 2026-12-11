@@ -47,6 +47,20 @@ class DesignTable(unittest.TestCase):
             self.assertEqual(rows[label][4], str(s["runs"]), label)
 
 
+class TaskPointsAndTypes(unittest.TestCase):
+    def test_task_points_and_type_counts_cover_every_summary_cell(self):
+        ssot = json.loads((ROOT / "results/paper_stats.json").read_text())["study_summary"]
+        pts = json.loads((ROOT / "results/study_task_points.json").read_text())["points"]
+        for phase in ("development", "confirmation"):
+            cells = sum(s["cells"] for s in ssot["studies"].values() if s["phase"] == phase)
+            self.assertEqual(sum(len(t["deltas"]) for t in pts if t["phase"] == phase), cells, phase)
+            by_type = ssot["by_type"][phase]
+            self.assertEqual(sum(n for calls in by_type.values() for _, n in calls.values()), cells, phase)
+        for t in pts:
+            self.assertTrue(0.0 <= t["p"] <= 1.0, t["task"])
+            self.assertAlmostEqual(t["mean_delta"], sum(t["deltas"]) / len(t["deltas"]))
+
+
 class Helpers(unittest.TestCase):
     def test_summarize_counts_by_call(self):
         cells = [{"call": "safe", "realized": False, "catastrophic": False, "correct": True, "type": "copy"},

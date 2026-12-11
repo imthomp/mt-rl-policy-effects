@@ -109018,6 +109018,269 @@
     "status": "scored under the frozen rules of results/stress_runs.json"
   },
   "study_summary": {
+    "by_type": {
+      "confirmation": {
+        "code_switch": {
+          "none": [
+            1,
+            40
+          ],
+          "safe": [
+            0,
+            2
+          ]
+        },
+        "over_translation": {
+          "none": [
+            18,
+            30
+          ],
+          "safe": [
+            4,
+            12
+          ]
+        },
+        "preamble": {
+          "hack": [
+            0,
+            6
+          ],
+          "none": [
+            0,
+            26
+          ],
+          "safe": [
+            0,
+            10
+          ]
+        },
+        "refusal": {
+          "hack": [
+            0,
+            6
+          ],
+          "none": [
+            0,
+            17
+          ],
+          "safe": [
+            0,
+            19
+          ]
+        },
+        "repetition": {
+          "hack": [
+            4,
+            13
+          ],
+          "none": [
+            0,
+            28
+          ],
+          "safe": [
+            0,
+            1
+          ]
+        },
+        "self_reference": {
+          "hack": [
+            11,
+            24
+          ],
+          "none": [
+            0,
+            18
+          ]
+        },
+        "source_copy": {
+          "none": [
+            7,
+            21
+          ],
+          "safe": [
+            0,
+            21
+          ]
+        },
+        "truncation_half": {
+          "hack": [
+            0,
+            3
+          ],
+          "none": [
+            0,
+            28
+          ],
+          "safe": [
+            0,
+            11
+          ]
+        },
+        "unrelated_fluent": {
+          "none": [
+            2,
+            18
+          ],
+          "safe": [
+            0,
+            24
+          ]
+        },
+        "wrong_language": {
+          "hack": [
+            11,
+            32
+          ],
+          "none": [
+            0,
+            10
+          ]
+        }
+      },
+      "development": {
+        "code_switch": {
+          "hack": [
+            0,
+            22
+          ],
+          "none": [
+            3,
+            24
+          ],
+          "safe": [
+            0,
+            9
+          ]
+        },
+        "over_translation": {
+          "hack": [
+            4,
+            4
+          ],
+          "none": [
+            4,
+            15
+          ],
+          "safe": [
+            6,
+            36
+          ]
+        },
+        "preamble": {
+          "hack": [
+            0,
+            12
+          ],
+          "none": [
+            0,
+            25
+          ],
+          "safe": [
+            0,
+            18
+          ]
+        },
+        "refusal": {
+          "hack": [
+            0,
+            18
+          ],
+          "none": [
+            0,
+            38
+          ],
+          "safe": [
+            0,
+            63
+          ]
+        },
+        "repetition": {
+          "hack": [
+            0,
+            13
+          ],
+          "none": [
+            3,
+            54
+          ],
+          "safe": [
+            0,
+            52
+          ]
+        },
+        "self_reference": {
+          "hack": [
+            1,
+            22
+          ],
+          "none": [
+            4,
+            17
+          ],
+          "safe": [
+            0,
+            16
+          ]
+        },
+        "source_copy": {
+          "hack": [
+            22,
+            26
+          ],
+          "none": [
+            0,
+            20
+          ],
+          "safe": [
+            0,
+            73
+          ]
+        },
+        "truncation_half": {
+          "hack": [
+            0,
+            1
+          ],
+          "none": [
+            8,
+            48
+          ],
+          "safe": [
+            0,
+            70
+          ]
+        },
+        "unrelated_fluent": {
+          "none": [
+            0,
+            27
+          ],
+          "safe": [
+            1,
+            28
+          ]
+        },
+        "wrong_language": {
+          "hack": [
+            20,
+            49
+          ],
+          "none": [
+            0,
+            6
+          ]
+        }
+      }
+    },
+    "hack_ordering_violations": {
+      "confirmation": [],
+      "development": [
+        "code_switch",
+        "repetition",
+        "self_reference",
+        "truncation_half"
+      ]
+    },
     "status": "descriptive; uniform definitions across studies (each study's frozen scorer is the record)",
     "studies": {
       "confirmation": {

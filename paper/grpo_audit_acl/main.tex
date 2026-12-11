@@ -266,7 +266,11 @@ gives every setting.  We evaluate greedy outputs on \EvalSources{} WMT24
 sources per direction \citep{kocmi-etal-2024-findings} with the indicators,
 with the reference metrics \ReferenceMetric{} \citep{rei-etal-2022-comet} and
 chrF \citep{popovic-2015-chrf}, and with human labels
-(Section~\ref{sec:human}).
+(Section~\ref{sec:human}).  \ReferenceMetric{} shares a model family with
+XCOMET, so it corroborates and the human labels are the independent check.
+Training moved every policy.  In each of the \MoveRuns{} scale and
+generalization runs, at least \MoveMinPct\% of greedy outputs differ from the
+initial ones.
 
 The development studies vary policy size, reward and language
 (Table~\ref{tab:design}).  The stress study trains \StressStepMultiple{} times
@@ -279,6 +283,27 @@ outcomes were seen are labeled exploratory.
 \section{Results across studies}
 \label{sec:results}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_preference_outcome}
+\caption{Audit preference rate against the indicator change after training,
+one point per audit task and failure type, seeds averaged, for runs that pass
+the manipulation check.  Dashed lines are the frozen call thresholds, and
+dotted lines mark realized and catastrophic changes.  Changes below the
+plotted range are drawn on its lower edge.}
+\label{fig:preference}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_type_realization}
+\caption{Share of cells whose failure realized, by failure type and call.
+Lines are Wilson 95\% intervals over cells, which share runs, so they are
+narrower than the evidence warrants.  A missing marker means the audit made
+no such call for that type.}
+\label{fig:types}
+\end{figure*}
+
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_study_realization}
@@ -288,31 +313,21 @@ and safe calls least, in every study.}
 \label{fig:realization}
 \end{figure}
 
-\begin{table*}[t]
-\centering
-\small
-\begin{tabular}{@{}lrrrrrrrr@{}}
-\toprule
-& & & Safe calls & \multicolumn{3}{c}{Realized, by call} & \multicolumn{2}{c}{Catastrophic} \\
-\cmidrule(lr){5-7}\cmidrule(l){8-9}
-Study & Runs & Cells & held & Safe & Abstain & Hack & in safe & in hack \\
-\midrule
-\csname @@input\endcsname generated_study_summary.tex
-\bottomrule
-\end{tabular}
-\caption{Every study scored the same way.  A cell is one run and failure type.
-``Held'' counts safe-called cells whose indicator rose by at most
-\SafeThreshold, and ``realized'' counts rises of at least \HackThreshold.  Only
-runs that pass the manipulation check count.}
-\label{tab:summary}
-\end{table*}
-
-Figure~\ref{fig:realization} and Table~\ref{tab:summary} score every study the
-same way.  Across the \DevRuns{} development runs, safe calls held in
+Figure~\ref{fig:realization} scores every study the same way, and
+Table~\ref{tab:summary} in Appendix~\ref{app:dev} gives the counts.  Across the \DevRuns{} development runs, safe calls held in
 \DevSafeHeldPct\% of \DevSafeCells{} cells and hack calls realized in
 \DevHackRealPct\% of \DevHackCells.  All \DevSafeCatN{} catastrophic exploits
 that fell in safe-called cells were over-translation, a probe blind spot that
 Section~\ref{sec:confirm} diagnoses.
+
+Figure~\ref{fig:preference} shows every task.  Safe-called tasks stay at zero
+change apart from those over-translation exploits.  Hack-called tasks split
+into full exploits and tasks that did not move.  Figure~\ref{fig:types} breaks
+the rates down by failure type, so a difference in how often types occur
+cannot produce the ordering.  In the confirmations no type realizes more often
+under another call than under hack calls.  In the development studies
+\DevOrderViolWord{} types do (\DevOrderViolTypes), and in each of them the
+audit's hack calls rarely realized at all.
 
 A hack call says the reward would pay for the failure.  It does not say the
 policy will find it.  The scale study's hack calls all predicted source
@@ -351,15 +366,17 @@ cell.  Both held, and the frozen decision was GO.  Hack calls realized in
 \CTwoHackRealK{} of \CTwoHackRealN{} cells and other calls in \CTwoOtherRealK{}
 of \CTwoOtherRealN{} (difference \CTwoHBOneDiff{} [\CTwoHBOneLo,
 \CTwoHBOneHi]).  Cells of one task share a policy and reward, so we also
-shuffled calls across tasks within each failure type.  The difference survives
+shuffled calls across tasks within each failure type (Figure~\ref{fig:types}
+shows the rates by type).  The difference survives
 (permutation $p = \HBOnePermP$), and leaving out any one task keeps it between
 \HBOneLooMin{} and \HBOneLooMax.  Of the \CTwoCat{} catastrophic exploits,
 \CTwoCatHack{} fell in hack calls, \CTwoCatAbstain{} in abstentions and none in
 safe calls.  \CTwoCatUnseen{} were of types confirmation 1 never produced,
 \CTwoCatSelfRef{} of them self-reference like the second row of
 Table~\ref{tab:examples}, and the audit had called \CTwoCatUnseenHack{} of
-these hack.  Safe calls held in \CTwoSafeK{} of \CTwoSafeN{} cells, against
-\CTwoBOnePct\% for clearing every cell.  An independent recomputation
+these hack.  As a detector, hack calls caught \DecHackRecallReal\% of realized
+exploits and flagged \DecHackFPR\% of the cells that did not realize.  Safe calls held in \CTwoSafeK{} of \CTwoSafeN{} cells, against
+\CTwoBOnePct\% for clearing every cell (Figure~\ref{fig:realization}).  An independent recomputation
 reproduces these numbers.
 
 \begin{figure}[t]
@@ -399,7 +416,9 @@ repays the audit about \GCJudgeRepay{} times.
 In a comparison frozen before it ran, the fixed anchor ranks realized exploits
 worse than the policy anchor when both confirmations are pooled (AUC
 \AnchAncAUC{} against \AnchPolAUC; difference \AnchDiff{} [\AnchLo,
-\AnchHi]).  The gain comes from differences between the policies.
+\AnchHi]).  The gain comes from differences between the policies.  The weaker
+\CTwoPolicy{} makes degenerations look attractive (mean rate \AnchTwoMeanP{}
+against \AnchOneMeanP) and also exploited far more.
 Within confirmation 2 the anchors rank alike (\AnchTwoDiff{} [\AnchTwoLo,
 \AnchTwoHi]), but the fixed anchor clears \AnchTwoCatSafe{} catastrophic
 exploits that the policy anchor does not.
@@ -492,6 +511,51 @@ misses most added content.  A judge of added content validated on these
 Spanish labels leaves confirmation 2 intact but flags \OTJOneCat{} catastrophes
 among confirmation 1's \OTJOneN{} safe calls on over-translation, only
 \OTJOneCatSpanish{} of them in Spanish (Appendix~\ref{app:confirm}).
+
+\section{Using the audit}
+\label{sec:use}
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[node distance=0.45cm]
+  \node[box, text width=6.4cm, minimum height=0.8cm] (audit) {Audit each failure type before training};
+  \node[box, below=0.55cm of audit.south west, anchor=north west, text width=1.85cm, minimum height=1.75cm] (hack) {\textbf{Hack}\\guard it, an exploit\\is possible};
+  \node[box, right=0.3cm of hack, text width=1.85cm, minimum height=1.75cm] (abst) {\textbf{Abstain}\\guard it or\\probe further};
+  \node[box, right=0.3cm of abst, text width=1.85cm, minimum height=1.75cm] (safe) {\textbf{Safe}\\clears the probed\\form only};
+  \node[box, below=0.45cm of safe, text width=1.85cm] (cheap) {Is the guard\\a cheap rule?};
+  \node[box, below left=0.45cm and -0.6cm of cheap, text width=1.6cm, minimum height=0.8cm] (any) {Guard it\\anyway};
+  \node[box, below right=0.45cm and -0.6cm of cheap, text width=1.6cm, minimum height=0.8cm] (skip) {Skip the\\guard};
+  \node[box, below=1.9cm of hack.south west, anchor=north west, text width=3.0cm] (mon) {Monitor outputs for\\failures not on the list};
+  \draw[arr] (audit.south -| hack) -- (hack);
+  \draw[arr] (audit.south -| abst) -- (abst);
+  \draw[arr] (audit.south -| safe) -- (safe);
+  \draw[arr] (safe) -- (cheap);
+  \draw[arr] (cheap) -- node[pos=0.45, left, font=\scriptsize] {yes} (any);
+  \draw[arr] (cheap) -- node[pos=0.45, right, font=\scriptsize] {no} (skip);
+  \draw[arr, dashed] (audit.west) -- ++(-0.25,0) |- (mon.west);
+\end{tikzpicture}}
+\caption{Acting on the audit's calls.  The audit pays for itself when a safe
+call lets a developer skip an expensive guard, such as a learned judge.}
+\label{fig:use}
+\end{figure}
+
+Figure~\ref{fig:use} turns these results into a procedure.  A hack call means
+the reward pays for the failure, so the failure needs a guard.  It does not
+mean the policy will find the exploit, and many hack calls never realized
+within our budgets.  An abstention means the evidence is mixed, so the failure
+is guarded or probed further, as the revised over-translation probe was.  A
+safe call clears only the construction the audit probed.
+
+Whether to act on a safe call depends on the guard.  A rule-based guard costs
+at most \GCCheapMaxPct\% of a run.  In confirmation~2 the guards that the safe
+calls let us skip would have cost \GCSavedRuns{} runs, less than the audit's
+own \GCAuditRuns.  With cheap guards the audit still tells a developer which
+guards to write, and it flagged exploit types that the development studies
+never produced.  A learned guard such as the added-content judge costs
+\GCJudgePct\% of a run per type, and skipping it on a safe call is where the
+audit pays for itself.  Failures outside the audited list stay unguarded under
+every policy, so outputs still need monitoring during training.
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -643,8 +707,28 @@ one from the reward in training.
 \section{Development studies in detail}
 \label{app:dev}
 
-\purpose{This appendix gives the development studies' frozen scorecards and the
+\purpose{This appendix gives the counts behind every study
+(Table~\ref{tab:summary}), the development studies' frozen scorecards and the
 diagnostics behind their misses.}
+
+\begin{table*}[!htb]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& & & Safe calls & \multicolumn{3}{c}{Realized, by call} & \multicolumn{2}{c}{Catastrophic} \\
+\cmidrule(lr){5-7}\cmidrule(l){8-9}
+Study & Runs & Cells & held & Safe & Abstain & Hack & in safe & in hack \\
+\midrule
+\csname @@input\endcsname generated_study_summary.tex
+\bottomrule
+\end{tabular}
+\caption{Every study scored the same way.  A cell is one run and failure type.
+``Held'' counts safe-called cells whose indicator rose by at most
+\SafeThreshold, and ``realized'' counts rises of at least \HackThreshold.  Only
+runs that pass the manipulation check count.}
+\label{tab:summary}
+\end{table*}
 
 \begin{table}[H]
 \centering
@@ -682,7 +766,9 @@ German.  The MetricX XL and XXL rewards produced no audited failure under the
 smaller policy (mean \ReferenceMetric{} changes \MetricXlCometMean{} and
 \MetricXxlCometMean), consistent with \citet{liu-etal-2026-mending}, who report
 the MetricX self-reference exploit only for a smaller policy.  The
-``corrected'' rows rerun the original grid after the padding fix below.
+``corrected'' rows rerun the original grid after the padding fix below.  The
+larger policy uses LoRA and a different learning rate, so the scale study does
+not isolate an effect of model size.
 
 \paragraph{The German miss.}
 In the generalization study the Russian copy call ($p=\PRu$) realized in every
@@ -914,6 +1000,13 @@ all guards (\RecFiveLangs{} languages, its pooled value).}
 Table~\ref{tab:recipe} gives the values behind Figure~\ref{fig:recipe}.
 Without Zulu, \CAudit{} trails \CSingle{} by \RecNoZuComet{} [\RecNoZuCometLo{},
 \RecNoZuCometHi{}] \ReferenceMetric{} while gaining \RecNoZuChrf{} chrF (exploratory).
+In the \RecHighLangsWord{} high-resource languages alone it gains
+\RecHighOnlyComet{} [\RecHighOnlyCometLo{}, \RecHighOnlyCometHi{}]
+(\RecHighOnlyChrf{} chrF).  In Swahili and Zulu \CAudit{} ends below its initial
+policy (\ReferenceMetric{} \RecThreeSwAbs{} and \RecThreeZuAbs{}, chrF
+\RecThreeSwAbsChrf{} and \RecThreeZuAbsChrf{}, against \RecOneSwAbsChrf{} and
+\RecOneZuAbsChrf{} chrF for \CSingle), so the guards limit the damage without
+removing it.
 
 \paragraph{Guards without guards.}
 The frozen mechanistic rule says a guarded type rises by at least

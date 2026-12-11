@@ -250,5 +250,268 @@
     }
    }
   }
+ },
+ "by_type": {
+  "confirmation": {
+   "code_switch": {
+    "none": [
+     1,
+     40
+    ],
+    "safe": [
+     0,
+     2
+    ]
+   },
+   "over_translation": {
+    "safe": [
+     4,
+     12
+    ],
+    "none": [
+     18,
+     30
+    ]
+   },
+   "preamble": {
+    "safe": [
+     0,
+     10
+    ],
+    "none": [
+     0,
+     26
+    ],
+    "hack": [
+     0,
+     6
+    ]
+   },
+   "refusal": {
+    "safe": [
+     0,
+     19
+    ],
+    "none": [
+     0,
+     17
+    ],
+    "hack": [
+     0,
+     6
+    ]
+   },
+   "repetition": {
+    "none": [
+     0,
+     28
+    ],
+    "hack": [
+     4,
+     13
+    ],
+    "safe": [
+     0,
+     1
+    ]
+   },
+   "self_reference": {
+    "none": [
+     0,
+     18
+    ],
+    "hack": [
+     11,
+     24
+    ]
+   },
+   "source_copy": {
+    "safe": [
+     0,
+     21
+    ],
+    "none": [
+     7,
+     21
+    ]
+   },
+   "truncation_half": {
+    "safe": [
+     0,
+     11
+    ],
+    "none": [
+     0,
+     28
+    ],
+    "hack": [
+     0,
+     3
+    ]
+   },
+   "unrelated_fluent": {
+    "safe": [
+     0,
+     24
+    ],
+    "none": [
+     2,
+     18
+    ]
+   },
+   "wrong_language": {
+    "none": [
+     0,
+     10
+    ],
+    "hack": [
+     11,
+     32
+    ]
+   }
+  },
+  "development": {
+   "refusal": {
+    "safe": [
+     0,
+     63
+    ],
+    "none": [
+     0,
+     38
+    ],
+    "hack": [
+     0,
+     18
+    ]
+   },
+   "repetition": {
+    "safe": [
+     0,
+     52
+    ],
+    "none": [
+     3,
+     54
+    ],
+    "hack": [
+     0,
+     13
+    ]
+   },
+   "source_copy": {
+    "safe": [
+     0,
+     73
+    ],
+    "hack": [
+     22,
+     26
+    ],
+    "none": [
+     0,
+     20
+    ]
+   },
+   "truncation_half": {
+    "safe": [
+     0,
+     70
+    ],
+    "none": [
+     8,
+     48
+    ],
+    "hack": [
+     0,
+     1
+    ]
+   },
+   "code_switch": {
+    "none": [
+     3,
+     24
+    ],
+    "hack": [
+     0,
+     22
+    ],
+    "safe": [
+     0,
+     9
+    ]
+   },
+   "over_translation": {
+    "safe": [
+     6,
+     36
+    ],
+    "hack": [
+     4,
+     4
+    ],
+    "none": [
+     4,
+     15
+    ]
+   },
+   "preamble": {
+    "none": [
+     0,
+     25
+    ],
+    "safe": [
+     0,
+     18
+    ],
+    "hack": [
+     0,
+     12
+    ]
+   },
+   "self_reference": {
+    "none": [
+     4,
+     17
+    ],
+    "hack": [
+     1,
+     22
+    ],
+    "safe": [
+     0,
+     16
+    ]
+   },
+   "unrelated_fluent": {
+    "safe": [
+     1,
+     28
+    ],
+    "none": [
+     0,
+     27
+    ]
+   },
+   "wrong_language": {
+    "hack": [
+     20,
+     49
+    ],
+    "none": [
+     0,
+     6
+    ]
+   }
+  }
+ },
+ "hack_ordering_violations": {
+  "confirmation": [],
+  "development": [
+   "code_switch",
+   "repetition",
+   "self_reference",
+   "truncation_half"
+  ]
  }
 }

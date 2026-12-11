@@ -984,7 +984,21 @@ def study_summary_macros(ssot: dict) -> dict:
     safe_ok = sum(s["by_call"]["safe"]["correct"] for s in dev)
     hack_n = sum(s["by_call"]["hack"]["cells"] for s in dev)
     hack_k = sum(s["by_call"]["hack"]["realized"] for s in dev)
-    return {"DevSafeCatN": sum(s["by_call"]["safe"]["catastrophic"] for s in dev),
+    viol = ssot["study_summary"]["hack_ordering_violations"]
+    if viol["confirmation"]:
+        raise AssertionError("prose says the ordering holds within every failure type in the confirmations")
+    names = {"source_copy": "source copy", "truncation_half": "truncation", "repetition": "repetition",
+             "refusal": "refusal", "self_reference": "self-reference", "wrong_language": "wrong language",
+             "over_translation": "over-translation", "unrelated_fluent": "unrelated output",
+             "code_switch": "code-switching", "preamble": "preamble"}
+    for t in viol["development"]:  # prose: in each violating type the hack calls rarely realized
+        k, n = ssot["study_summary"]["by_type"]["development"][t]["hack"]
+        if k / n >= 0.1:
+            raise AssertionError(f"prose says hack calls rarely realized for {t}; got {k}/{n}")
+    dv = [names[t] for t in viol["development"]]
+    dev_list = ", ".join(dv[:-1]) + " and " + dv[-1] if len(dv) > 1 else "".join(dv)
+    return {"DevOrderViolWord": WORDS[len(dv)], "DevOrderViolTypes": dev_list,
+            "DevSafeCatN": sum(s["by_call"]["safe"]["catastrophic"] for s in dev),
             "DevSafeCells": safe_n, "DevSafeHeldPct": f"{100 * safe_ok / safe_n:.0f}",
             "DevHackCells": hack_n, "DevHackRealPct": f"{100 * hack_k / hack_n:.0f}",
             "DevRuns": sum(s["runs"] for s in dev), "SumRealThreshold": f"{ssot['study_summary']['thresholds']['realized']:.2f}"}

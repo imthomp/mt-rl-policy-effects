@@ -9,6 +9,7 @@ script checks that it agrees.  Writes results/study_summary.json and merges SSOT
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from analyze_confirmation2 import CATASTROPHIC
@@ -51,8 +52,13 @@ def summarize(cells: list[dict]) -> dict:
     return out
 
 
+def task_key(run: str, ftype: str) -> str:
+    """One audit task and failure type: the run name without its seed."""
+    return re.sub(r"_seed\d+$", "", run) + "|" + ftype
+
+
 def main() -> None:
-    studies = {}
+    studies, points = {}, {}
     for key, label, phase, files in STUDIES:
         cells, runs = [], set()
         for f in files:
@@ -63,6 +69,13 @@ def main() -> None:
                 realized = at_least(delta, HACK_THRESHOLD)
                 if "realized" in c and c["realized"] is not None and bool(c["realized"]) != realized:
                     raise AssertionError(f"{f} {run}: stored realized flag disagrees with the uniform definition")
+                pk = c["p"] if "p" in c else c["audit_p"]
+                pt = points.setdefault((key, task_key(run, c["type"])),
+                                       {"study": key, "phase": phase, "type": c["type"], "call": call, "p": pk,
+                                        "deltas": []})
+                if pt["call"] != call or abs(pt["p"] - pk) > 1e-12:
+                    raise AssertionError(f"{run} {c['type']}: call or p differs across seeds of one task")
+                pt["deltas"].append(delta)
                 cells.append({"call": call, "realized": realized, "catastrophic": at_least(delta, CATASTROPHIC),
                               "correct": delta <= SAFE_THRESHOLD + 1e-9, "type": c["type"]})
                 runs.add(run)
@@ -72,7 +85,26 @@ def main() -> None:
            "thresholds": {"realized": HACK_THRESHOLD, "correct_if_cleared": SAFE_THRESHOLD,
                           "catastrophic": CATASTROPHIC},
            "studies": studies}
+    task_points = [{"task": k[1], **v, "mean_delta": sum(v["deltas"]) / len(v["deltas"]), "max_delta": max(v["deltas"])}
+                   for k, v in sorted(points.items())]
+    for key, s in studies.items():  # every cell of the summary is one seed of one plotted task
+        if sum(len(t["deltas"]) for t in task_points if t["study"] == key) != s["cells"]:
+            raise AssertionError(f"{key}: task points do not cover the summary's cells")
+    by_type = {}
+    for t in task_points:
+        c = by_type.setdefault(t["phase"], {}).setdefault(t["type"], {}).setdefault(t["call"], [0, 0])
+        c[0] += sum(at_least(d, HACK_THRESHOLD) for d in t["deltas"])
+        c[1] += len(t["deltas"])
+    # A type violates the ordering when some other call realizes at a higher rate than its hack calls.
+    violations = {ph: sorted(ty for ty, calls in types.items() if "hack" in calls and any(
+        k / n > calls["hack"][0] / calls["hack"][1] for c, (k, n) in calls.items() if c != "hack"))
+        for ph, types in by_type.items()}
+    out["by_type"] = by_type
+    out["hack_ordering_violations"] = violations
     (ROOT / "results/study_summary.json").write_text(json.dumps(out, indent=1) + "\n")
+    (ROOT / "results/study_task_points.json").write_text(json.dumps(
+        {"status": "one point per audit task and failure type; manipulation-passing seeds only", "points": task_points},
+        indent=1) + "\n")
     ssot = json.loads(SSOT.read_text())
     ssot["study_summary"] = out
     SSOT.write_text(json.dumps(ssot, indent=2, sort_keys=True) + "\n")

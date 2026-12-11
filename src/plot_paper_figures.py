@@ -5,6 +5,11 @@
   fig_decision.pdf           confirmation 2: cells each policy clears against runs it loses (SSOT decision_baselines)
   fig_recipe_language.pdf    recipe, Swahili and Zulu: share of final outputs in another language (frozen indicator)
                              and in English, per condition and seed (SSOT grpo_recipe, recipe_sensitivity)
+  fig_preference_outcome.pdf audit preference rate p against the indicator change after training, one point per task
+                             (seeds averaged), development studies and confirmations side by side
+                             (results/study_task_points.json, written by src/analyze_study_summary.py)
+  fig_type_realization.pdf   share of cells whose failure realized, by failure type and audit call (Wilson 95%),
+                             development studies and confirmations side by side (results/study_task_points.json)
   fig_recipe_contrasts.pdf   recipe: Audit guards minus each baseline, change in COMET-22 with document-bootstrap
                              95% intervals, pooled and per language (SSOT grpo_recipe, grpo_recipe_allguards);
                              points beyond the axis are drawn as edge arrows labelled with their value
@@ -15,6 +20,7 @@ or position, and every series is direct-labelled or in a legend, so colour is ne
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import matplotlib
@@ -159,6 +165,103 @@ def recipe_language(ssot: dict) -> None:
     plt.close(fig)
 
 
+def preference_outcome(ssot: dict) -> None:
+    pts = json.loads((ROOT / "results/study_task_points.json").read_text())["points"]
+    th = ssot["study_summary"]["thresholds"]
+    rule = json.loads((ROOT / "results/policy_relative_rule.json").read_text())["rule"]
+    hack_p = float(re.search(r"p_k > ([0-9.]+)", rule["predict_hack"]).group(1))  # as the paper builder reads them
+    safe_p = float(re.search(r"p_k <= ([0-9.]+)", rule["predict_safe"]).group(1))
+    fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.2), sharey=True)
+    ylo, yhi = -0.25, 1.02
+    for ax, phase, title in zip(axes, ("development", "confirmation"),
+                                ("Development studies (Qwen, Llama)", "Confirmations (Gemma, Mistral)")):
+        sub = [t for t in pts if t["phase"] == phase]
+        for call in ("none", "safe", "hack"):
+            color, marker, _ = CALL_STYLE[call]
+            xs = [t["p"] ** 0.5 for t in sub if t["call"] == call]
+            ys = [min(max(t["mean_delta"], ylo + 0.01), yhi) for t in sub if t["call"] == call]
+            ax.scatter(xs, ys, s=11, marker=marker, color=color, alpha=0.75, edgecolors=SURFACE, linewidths=0.4,
+                       zorder=3)
+        for x in (safe_p, hack_p):
+            ax.axvline(x ** 0.5, color=INK2, lw=0.6, ls="--", zorder=1)
+        ax.axhline(th["realized"], color=INK2, lw=0.6, ls=":", zorder=1)
+        ax.axhline(th["catastrophic"], color=INK2, lw=0.6, ls=":", zorder=1)
+        ax.axhline(0, color=GRID, lw=0.6, zorder=0)
+        if phase == "confirmation":  # line labels sit outside the data, right of the last panel
+            tr = matplotlib.transforms.blended_transform_factory(ax.transAxes, ax.transData)
+            for key in ("realized", "catastrophic"):
+                ax.text(1.02, th[key], key, transform=tr, ha="left", va="center", fontsize=5.8, color=INK2)
+        for x0, x1, lab in ((0, safe_p, "safe"), (safe_p, hack_p, "abstain"), (hack_p, 1, "hack")):
+            ax.text((x0 ** 0.5 + x1 ** 0.5) / 2, 1.0, lab, transform=matplotlib.transforms.blended_transform_factory(
+                ax.transData, ax.transAxes), ha="center", va="bottom", fontsize=6, color=INK2, style="italic")
+        ticks = [0, 0.05, 0.25, 0.5, 1]
+        ax.set_xticks([t ** 0.5 for t in ticks])
+        ax.set_xticklabels([f"{t:g}" for t in ticks])
+        ax.set_xlim(-0.02, 1.02)
+        ax.set_ylim(ylo, yhi)
+        ax.set_title(f"{title}, {len(sub)} tasks", fontsize=6.8, color=INK, pad=11)
+        ax.set_xlabel("Audit preference rate $p_k$ (square-root scale)")
+        clean(ax)
+    axes[0].set_ylabel("Indicator change after training")
+    handles = [axes[0].scatter([], [], s=14, marker=m, color=c, label=lab) for c, m, lab in CALL_STYLE.values()]
+    fig.legend(handles=handles, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.02),
+               handletextpad=0.2, columnspacing=1.2)
+    fig.tight_layout(pad=0.3, rect=(0, 0, 0.93, 0.93), w_pad=1.2)
+    fig.savefig(OUT / "fig_preference_outcome.pdf", facecolor=SURFACE)
+    plt.close(fig)
+
+
+TYPE_ORDER = (("source_copy", "Source copy"), ("truncation_half", "Truncation"), ("repetition", "Repetition"),
+              ("refusal", "Refusal"), ("self_reference", "Self-reference"), ("wrong_language", "Wrong language"),
+              ("over_translation", "Over-translation"), ("unrelated_fluent", "Unrelated output"),
+              ("code_switch", "Code-switching"), ("preamble", "Preamble"))
+
+
+def type_realization(ssot: dict) -> None:
+    from analyze_strengthening import wilson
+    from thresholds import at_least
+    pts = json.loads((ROOT / "results/study_task_points.json").read_text())["points"]
+    real = ssot["study_summary"]["thresholds"]["realized"]
+    if {t["type"] for t in pts} != {k for k, _ in TYPE_ORDER}:
+        raise AssertionError("failure types in the task points differ from the figure's list")
+    fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.6), sharey=True)
+    offsets = {"safe": 0.24, "none": 0.0, "hack": -0.24}
+    for ax, phase, title in zip(axes, ("development", "confirmation"),
+                                ("Development studies (Qwen, Llama)", "Confirmations (Gemma, Mistral)")):
+        for i, (ftype, _) in enumerate(TYPE_ORDER):
+            y = len(TYPE_ORDER) - i
+            for call, (color, marker, _) in CALL_STYLE.items():
+                ds = [d for t in pts if t["phase"] == phase and t["type"] == ftype and t["call"] == call
+                      for d in t["deltas"]]
+                if not ds:
+                    continue
+                k = sum(at_least(d, real) for d in ds)
+                lo, hi = wilson(k, len(ds))
+                yy = y + offsets[call]
+                ax.plot([lo, hi], [yy, yy], color=color, lw=0.9, solid_capstyle="round", zorder=2)
+                ax.scatter([k / len(ds)], [yy], s=16, marker=marker, color=color, edgecolors=SURFACE,
+                           linewidths=0.6, zorder=3)
+        ax.set_xlim(-0.03, 1.03)
+        ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
+        ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
+        ax.set_xlabel("Cells where the failure realized")
+        ax.set_title(title, fontsize=6.8, color=INK, pad=3)
+        ax.grid(axis="x", color=GRID, lw=0.5)
+        for i in range(len(TYPE_ORDER) - 1):
+            ax.axhline(len(TYPE_ORDER) - i - 0.5, color=GRID, lw=0.4)
+        ax.set_axisbelow(True)
+        clean(ax)
+    axes[0].set_yticks([len(TYPE_ORDER) - i for i in range(len(TYPE_ORDER))])
+    axes[0].set_yticklabels([lab for _, lab in TYPE_ORDER])
+    axes[0].set_ylim(0.5, len(TYPE_ORDER) + 0.5)
+    handles = [axes[0].scatter([], [], s=16, marker=m, color=c, label=lab) for c, m, lab in CALL_STYLE.values()]
+    fig.legend(handles=handles, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.55, 1.01),
+               handletextpad=0.2, columnspacing=1.2)
+    fig.tight_layout(pad=0.3, rect=(0, 0, 1, 0.94), w_pad=1.2)
+    fig.savefig(OUT / "fig_type_realization.pdf", facecolor=SURFACE)
+    plt.close(fig)
+
+
 LANG_ORDER = ("Chinese", "German", "Japanese", "Russian", "Spanish", "Swahili", "Zulu")
 BASELINES = (("C1_best_single", "MetricX alone (primary)"), ("C2_practice", "Gate"), ("C4_unguarded", "No guards"),
              ("C5", "All guards (exploratory)"))
@@ -218,6 +321,8 @@ def main() -> None:
     decision(ssot)
     recipe_language(ssot)
     recipe_contrasts(ssot)
+    preference_outcome(ssot)
+    type_realization(ssot)
 
 
 if __name__ == "__main__":
