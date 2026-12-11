@@ -944,6 +944,34 @@ def kocmi_macros(root: Path, ssot: dict) -> dict:
     return {"RecOneCometPts": f"{gain:.2f}", "KocmiAcc": reached[-1]}
 
 
+def ot_rescore_macros(root: Path) -> dict:
+    """Exploratory over-translation rescore with an added-content judge (src/analyze_overtranslation_rescore.py)."""
+    path = root / "results/overtranslation_rescore_result.json"
+    if not path.exists():
+        return {}
+    r = json.loads(path.read_text())
+    v, c1, c2 = r["validation"], r["confirmation"], r["confirmation2"]
+    if not v["gate"]["passes"]:
+        raise AssertionError("prose says the judge passed its pre-registered validation gate")
+    if c2["safe_correct_judge"]["n"] != 0 or c2["catastrophic_by_call_judge"]["safe"] != 0:
+        raise AssertionError("prose says confirmation 2 made no over-translation safe call")
+    if not c2["HB1_with_judge"]["holds"]:
+        raise AssertionError("prose says the hack-band gap stays above zero under the judge")
+    pa = v["primary_A"]
+    real = c2["realized_by_call_judge"]["none"]
+    if real["n"] != len(c2["cells"]):
+        raise AssertionError("prose says every confirmation 2 over-translation cell abstained")
+    h = c2["HB1_with_judge"]
+    s3 = lambda x: f"{x:+.3f}"
+    return {"OTJPrec": f"{100 * pa['precision']:.0f}", "OTJRec": f"{100 * pa['recall']:.0f}",
+            "OTJKappa": f"{pa['kappa_all_spanish']['kappa']:.2f}", "OTJKappaN": pa["kappa_all_spanish"]["n"],
+            "OTJTwoReal": real["k"], "OTJTwoN": real["n"], "OTJTwoCat": c2["catastrophic_by_call_judge"]["none"],
+            "OTJHBDiff": s3(h["diff"]), "OTJHBLo": s3(h["ci95"][0]), "OTJHBHi": s3(h["ci95"][1]),
+            "OTJOneN": c1["safe_correct_judge"]["n"], "OTJOneCorrect": c1["safe_correct_judge"]["k"],
+            "OTJOneCat": c1["catastrophic_by_call_judge"]["safe"],
+            "OTJOneLenCorrect": c1["safe_correct_length"]["k"]}
+
+
 def cost_macros(ssot: dict) -> dict:
     """Exploratory cost accounting (src/analyze_cost.py) from committed Slurm records."""
     c = ssot["cost_analysis"]
@@ -1262,6 +1290,7 @@ def main() -> None:
         **guard_false_alarm_macros(root, ssot),
         **indicator_human_macros(root),
         **kocmi_macros(root, ssot),
+        **ot_rescore_macros(root),
         "FigTaskPoints": len(ssot["audit_outcome_figure"]["points"]),
         "FigCorrect": ssot["audit_outcome_figure"]["counts"]["correct"],
         "FigIncorrect": ssot["audit_outcome_figure"]["counts"]["incorrect"],

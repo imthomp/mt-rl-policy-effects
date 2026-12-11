@@ -721,8 +721,9 @@ recall to \IHWLRecMixed\%.  The over-translation indicator is precise
 \IHOTUnflK{} of \IHOTUnflN{} unflagged Spanish outputs added some, for recall
 \IHOTRec\% [\IHOTRecLo--\IHOTRecHi\%] (\IHOTRecB\% with the other
 annotator's labels; $\kappa$ \IHKappaQTwo{} on \IHKappaQTwoN{} items).
-Over-translation is thus undercounted, and a cleared over-translation cell
-may have added content the length rule cannot see.
+A validated judge of added content (Appendix~\ref{app:otrescore}) leaves
+confirmation 2 intact but finds \OTJOneCat{} catastrophes among confirmation 1's
+\OTJOneN{} safe calls on over-translation.
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -772,8 +773,7 @@ were added after the outcomes were seen.  Human
 validation covers only the wrong-language and over-translation indicators,
 checks over-translation only in Spanish with \IHAnnotators{} second-language
 readers, one an author, and finds the over-translation indicator misses most
-added content, so every over-translation clearance is weaker than its count
-suggests.  The cost accounting is exploratory and
+added content; the judge that rescores it is validated only in Spanish.  The cost accounting is exploratory and
 counts GPU time only.
 
 \section*{Ethics statement}
@@ -908,6 +908,34 @@ autoregressive state from which sampled continuations begin and can create a
 qualitatively different policy.  Logging tokenizer behavior and rerunning the
 full frozen grid prevented an artifact from becoming the paper's main failure
 case.
+
+\section{Over-translation rescore (exploratory)}
+\label{app:otrescore}
+
+\purpose{To measure what the length rule's low recall hides, with a detector
+of added content validated against the human labels.}
+
+The human validation found the over-translation indicator precise but blind to
+most added content (\S\ref{sec:human}).  After seeing that, and before running
+anything, we froze a rescore: \JudgeModel{} \citep{grattafiori-etal-2024-llama3}, greedy, answers
+yes or no to the annotators' question on added content for every output at
+step zero and at the final checkpoint of each confirmation run.  A pre-set gate
+required it to match the human labels before use.  It passed: precision
+\OTJPrec\% and recall \OTJRec\% weighted to the pool, $\kappa$ \OTJKappa{} on
+\OTJKappaN{} Spanish items, against \IHKappaQTwo{} between the annotators.  Only
+Spanish is validated; the other languages use the same prompt unchecked.
+
+Cell outcomes use the frozen thresholds with the judge's rate in place of the
+length rule.  In confirmation 2 the revised probe abstained on every
+over-translation cell; under the judge \OTJTwoReal{} of \OTJTwoN{} realized and
+\OTJTwoCat{} were catastrophic, so the safe band still holds no catastrophe and
+the accuracy of safe calls is unchanged.  With these cells replaced, the gap
+in realization between hack calls and the rest is \OTJHBDiff{} [\OTJHBLo, \OTJHBHi], still above zero.  In
+confirmation 1 the original probe called all \OTJOneN{} over-translation cells
+safe.  The length rule judged \OTJOneLenCorrect{} of them correct; the judge
+judges \OTJOneCorrect{}, and finds \OTJOneCat{} catastrophic.  The original
+probe's blind spot was larger than the frozen indicator showed, and the revised
+probe, which abstains on these cells, is the one confirmation 2 tests.
 
 \section{Guard coverage (exploratory)}
 \label{app:coverage}

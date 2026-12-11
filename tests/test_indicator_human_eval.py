@@ -37,3 +37,13 @@ def test_excluded_labels_are_counted_not_scored():
     items = [{"stratum": "F", "pos": None}, {"stratum": "F", "pos": True}, {"stratum": "N", "pos": False}]
     e = estimate(items, "F", "N", {"F": 1, "N": 1}, lambda i: i["pos"])
     assert e["precision"]["n"] == 1 and e["precision"]["excluded"] == 1
+
+
+def test_judge_weighted_precision_recall():
+    from analyze_overtranslation_rescore import weighted_pr
+    # flagged stratum: 2 items, both human-yes, judge says yes to both; unflagged: 2 items, one human-yes the judge misses
+    rows = [("F", True, True), ("F", True, True), ("N", False, True), ("N", False, False)]
+    r = weighted_pr(rows, {"F": 10, "N": 90})
+    assert r["precision"] == 1.0
+    # weights: F items 5 each, N items 45 each -> recall = 10 / (10 + 45)
+    assert abs(r["recall"] - 10 / 55) < 1e-12
