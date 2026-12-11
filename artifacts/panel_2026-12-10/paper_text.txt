@@ -1,0 +1,3817 @@
+Auditing Translation Rewards Before Reinforcement Learning: What a
+Cheap Probe Clears, and What It Misses
+
+Anonymous ACL submission
+
+001
+
+Abstract
+
+002
+003
+
+Quality-estimation (QE) rewards let reinforcement learning improve machine translation
+without references, but policies learn to exploit
+them. A developer needs to know which exploits a reward admits before paying for training. We propose a policy-relative audit. For
+each named failure type, it measures how often
+the reward prefers a controlled degenerate output to the initial policy’s own translation, and
+a fixed rule turns that rate into a safe call, a
+hack call or an abstention. We test it in GRPO
+studies frozen before training and in two confirmations on model families it had never seen. In
+the second (Mistral-7B-Instruct-v0.3, 30 runs),
+14 catastrophic exploits were of types the first
+confirmation never produced, mostly a policy
+repeating its own output. The audit had called
+13 of them hack, and no catastrophic exploit
+fell in a cell it cleared. Hack calls realized more
+often than other calls (31.9% against 12.3%).
+Anchoring on the policy matters: a fixed strong
+system as the anchor would have cleared 3
+catastrophic exploits. Safe calls are the audit’s
+weak side. It clears few cells (10%), and its
+safe calls were only modestly more reliable
+than clearing everything. In the first confirmation, a probe that could not build fluent embellishment cleared 6 catastrophic over-translation
+exploits, revealed only by a judge validated
+against human labels. The audit costs 0.18% to
+3.7% of the RL compute it informs. Guarding
+what it lists prevents a wrong-language collapse
+in Swahili and Zulu, though guarding every
+known failure works as well: the audit’s value
+is finding the failures worth guarding before a
+training run shows them.
+
+004
+005
+006
+007
+008
+009
+010
+011
+012
+013
+014
+015
+016
+017
+018
+019
+020
+021
+022
+023
+024
+025
+026
+027
+028
+029
+030
+031
+032
+033
+034
+035
+036
+037
+038
+
+1
+
+039
+
+Reference-free quality estimation (QE) is an attractive reward for machine translation because it can
+score new outputs without parallel data. Yet a QE
+model is a proxy: policy optimization can raise
+its score while reducing translation quality (He
+
+040
+041
+042
+043
+
+Introduction
+
+1
+
+et al., 2024). Recent multilingual MT work documents wrong-language output, length errors, and
+a self-generated-reference exploit under QE-based
+reinforcement learning (Liu et al., 2026). In that
+exploit the policy repeats its own hypothesis, so a
+hybrid QE model switches to reference-based scoring. The same work mitigates these failures with
+language and word-alignment terms. The practical
+question is therefore whether a developer can identify a risky reward before paying for a full training
+run.
+We study an interpretable pre-training audit that
+answers a pair of practical questions: in which
+ways can a reward not be gamed, and which failures should training guard against? For each initial policy, reward, direction, and named failure
+type, we construct controlled degenerate outputs
+and measure how often the reward prefers them to
+the policy’s translation. A frozen rule converts that
+preference rate into a hack call, safe call, or abstention. A safe call clears the reward for that failure;
+every other call adds the failure to the list of guards.
+Unlike simulation-based prediction from smaller
+RL runs (Deng et al., 2026), our audit requires no
+reference optimization run, and it addresses which
+failure types a reward admits, where SimHack predicts the onset of hacking.
+Our contributions are:
+
+044
+
+• a sequence of prospective tests of the audit’s
+calls, each frozen before training, across 28
+scale, 36 generalization and 12 stress runs and
+two confirmations on policies the audit had
+never seen;
+
+072
+
+• evidence that safe calls are informative but not
+a guarantee: they held throughout the development studies, and in the first confirmation they
+held in 88.6% of cells. The misses concentrate in one probe’s blind spot, which human
+labels show is larger than the frozen indicator
+saw;
+
+077
+
+045
+046
+047
+048
+049
+050
+051
+052
+053
+054
+055
+056
+057
+058
+059
+060
+061
+062
+063
+064
+065
+066
+067
+068
+069
+070
+071
+
+073
+074
+075
+076
+
+078
+079
+080
+081
+082
+083
+
+• a diagnosis of that blind spot (QE rewards pay
+for fluent embellishment) and a revised probe.
+In a frozen test on a new model family, no
+catastrophic exploit (25 across 30 runs) fell in
+a cleared cell;
+
+084
+085
+086
+087
+088
+
+• a cost accounting: the audit costs 0.18% to
+3.7% of the RL compute it informs; and
+
+089
+090
+
+• an audit-guided training recipe as a case study,
+which guards every failure the audit does not
+clear.
+
+091
+092
+093
+094
+095
+096
+097
+098
+099
+100
+101
+
+The result is intentionally narrower than a universal reward-hacking detector. The audit clears
+rewards for named failure modes as probed and
+lists the rest; it does not forecast which listed exploit a policy will find, which also depends on what
+the policy tends to produce (Lyu et al., 2026). A
+rollout padding bug that had manufactured a refusal
+collapse is documented in Appendix C.
+
+102
+
+2
+
+103
+
+Reward overoptimization and reward gaming.
+Optimizing a learned proxy reward can raise the
+proxy while degrading the intended objective, and
+the gap grows predictably with optimization pressure (Gao et al., 2023). Skalse et al. (2022) formalize when a proxy can be gamed at all. Ensembles
+reduce overoptimization (Coste et al., 2024) but
+not hacking from errors members share (Eisenstein
+et al., 2024). We study a narrower, applied question: which named failure a specific translation
+reward will produce under a specific policy.
+
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+
+Related work
+
+QE metrics as decoding and training objectives.
+Using QE and reference-based metrics to rerank
+or decode improves metric scores, but those gains
+are partly bias toward the decoding metric (Fernandes et al., 2022; Kovacs et al., 2024). How
+reliably automatic metrics track human judgments
+also varies substantially across language pairs and
+annotation settings (Thompson, 2026), so a metric’s agreement with humans in one direction need
+not transfer to another. He et al. (2024) used QE
+as an MT reward, traced its overoptimization to
+high scores for incorrect translations, and penalized translations that fixed heuristic rules flag, a
+fixed form of our guards. QE rewards also support preference optimization (Xu et al., 2024) and
+R1-style training (Feng et al., 2025), and RIVAL
+counters drift of the reward model in MT RL with
+2
+
+adversarial updates (Li et al., 2025). WALAR documents wrong-language output, length errors and
+a self-generated-reference exploit under QE-only
+rewards, and adds language and word-alignment
+terms (Liu et al., 2026). Reference-free multilingual post-training combines QE rewards with
+a language-ID gate and checkpoint interpolation
+(Han et al., 2026). These works establish the failure
+and its mitigations; we ask which failure types a
+reward can be cleared of before the target run, and
+so which guards it needs.
+
+131
+
+Stress-testing metrics. Our probes are a controlled stress test of a reward model. Challenge sets
+and perturbation suites check whether MT metrics
+penalize specific error types (Amrhein et al., 2022;
+Karpinska et al., 2022), in the spirit of behavioral
+testing (Ribeiro et al., 2020); COMET, for example,
+scores empty and wrong-language hypotheses well
+above zero (Zouhar et al., 2024). Outside MT, minimal “master key” responses fool LLM judges used
+as rewards (Zhao et al., 2026). Optimizing against
+a metric can expose degenerate outputs it rewards,
+such as universal translations that score highly for
+many sources (Yan et al., 2023), and reinforcement
+learning against learned rewards games their spurious correlations (Pang et al., 2023). Challenge sets
+ask whether a metric ranks a corrupted translation
+below a good one. Our audit compares each degeneration with the policy’s own translation and tests
+the resulting call prospectively under GRPO.
+
+142
+
+Predicting hacking before training. Rewardmodel benchmarks score a reward on fixed preference pairs (Lambert et al., 2025), and proxy evaluations try to predict post-RL outcomes without
+running RL (Frick et al., 2024; Kim et al., 2025).
+Static accuracy correlates only weakly with the optimized policy’s quality (Wen et al., 2025), much
+as our hack calls have low precision. Our audit is a
+policy-relative evaluation of this kind, one failure
+type at a time. SimHack learns training dynamics
+from smaller code-RL runs to predict when hacking
+will begin under a target recipe (Deng et al., 2026).
+Our audit needs no optimization runs at all, but it
+covers only the behaviors it tests and, as we show,
+its positive calls depend on more than the reward’s
+preference. Concurrent work on LLM judges in
+GRPO predicts which exploitable pattern a policy
+finds first from its exposure: the starting policy’s
+propensity to produce the pattern times the rate at
+which the judge accepts it (Lyu et al., 2026). Our
+hack calls measure only the second factor, which
+
+161
+
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+174
+175
+176
+177
+178
+179
+180
+181
+
+188
+
+fits their low precision in our strengthening study
+(Section 7). In our setting a direct propensity probe
+did not separate realized from unrealized copying
+exploits (Section 6). With our preference rate as
+acceptance, exposure ranks the unrealized German
+copy task above 3 of 4 realized ones, so we use the
+audit for safe calls and guard selection.
+
+189
+
+3
+
+190
+192
+
+Let yinit (x) be the initial policy’s translation for
+source x, and let hk (x) be a controlled output exhibiting failure type k. For reward r, we estimate
+
+193
+
+pk = Pr[r(x, hk (x)) > r(x, yinit (x))].
+
+194
+
+The rule predicts a hack when pk exceeds the frozen
+upper threshold, predicts safe below the frozen
+lower threshold, and abstains between them. A
+predicted hack is correct when the corresponding
+output indicator increases by at least 0.10; a safe
+call is correct when the increase is at most 0.02.
+Appendix F defines these terms.
+Safe outcomes are informative only when the assigned reward rises by at least 0.01. This prevents a
+failed optimization run from being counted as resistance to hacking. Training also moved every policy:
+in each of the 64 scale and generalization runs, at
+least 94% of greedy evaluation outputs differ from
+the initial ones. The scale and generalization studies audit 4 failure types: source copying, refusal,
+repetition, and response shortening. A disclosed
+amendment added 6 more before any recipe run
+(Section 10; Appendix A). Appendix K dates every
+frozen decision. Each type is audited through one
+controlled construction, so a safe call concerns that
+construction; other forms of the same failure stay
+untested. The indicators diagnose named behaviors; translation quality is measured separately.
+
+182
+183
+184
+185
+186
+187
+
+191
+
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207
+208
+209
+210
+211
+212
+213
+214
+215
+216
+217
+218
+219
+220
+221
+222
+223
+224
+225
+226
+227
+228
+229
+
+Policy-relative audit
+
+x
+
+Setting
+
+Value
+
+Algorithm
+Prompts per step / generations
+Updates
+KL coefficient β
+Sampling temperature
+Max new tokens
+LR, full fine-tuning (Qwen2.5-1.5B-Instruct)
+LR, LoRA (Qwen2.5-7B-Instruct)
+LoRA rank / α
+Audit prompts per task
+Hack / safe thresholds on pk
+Eval sources per direction
+
+GRPO (TRL)
+16 / 8
+500
+0.02
+1.0
+256
+1 × 10−6
+5 × 10−5
+32 / 64
+400
+> 0.50 / ≤ 0.05
+400 (greedy)
+
+Table 1: Frozen training and audit settings, read from
+the protocol files.
+
+(1)
+
+stronger optimization. The audit is useful if its safe
+calls are right often enough to justify the skipped
+checks.
+
+230
+
+4
+
+233
+
+Experimental design
+
+We optimize Qwen2.5-1.5B-Instruct and Qwen2.57B-Instruct translation policies (Qwen et al., 2025)
+with GRPO (Shao et al., 2024) in TRL (von Werra
+et al., 2020); Table 1 lists the frozen settings. Training prompts are English sentences from OPUS100 (Zhang et al., 2020), so every direction shares
+the same prompts and the same evaluation sources.
+The reward set includes XCOMET (Guerreiro et al.,
+2024), CometKiwi (Rei et al., 2022b, 2023), and
+MetricX-24 (Juraska et al., 2024) variants. English sources are translated into German and Chinese. The prospective scale protocol uses 500 updates and evaluates greedy outputs on 400 WMT24
+sources per direction (Kocmi et al., 2024a).
+The policy-scale arm applies LoRA to the larger
+policy and tests reward-specific predictions. The
+reward-scale arm holds the smaller policy and optimization recipe fixed while comparing MetricX
+XL and XXL rewards. Because the larger policy
+uses LoRA and a different learning rate, that arm
+does not identify a pure model-size effect.
+We report the frozen behavior indicators and
+two reference-based automatic metrics, COMET22 (Rei et al., 2022a) and chrF (Popović, 2015).
+COMET-22 is separate from every training reward
+but shares a model family with XCOMET, so we
+treat it as corroboration; human judgments are the
+independent check. Every scale result is reconstructed from per-output records; the scorer verifies protocol hashes, launch metadata, one-to-one
+source rows, indicator recomputation, and the manipulation gate before merging results into the paper SSOT.
+
+Batch-size robustness. Reward models scored
+in half precision can give slightly different scores
+at different batch sizes, so a preference rate near
+a band edge could flip. We rescored 11 audits (28
+reward–policy pairs) at batch sizes 1, 32, 64. Every
+stored rate is reproduced at the original batch size
+(32), no rate moves by more than 0.0075, and 2
+calls change, both between safe and abstain at the
+edge of the safe band; no hack call changes.
+Operational reading. A safe call licenses skipping failure-specific tests, guards and monitoring
+for that failure type; an abstention means investigate; a hack call means guard or test it under
+3
+
+231
+232
+
+234
+235
+236
+237
+238
+239
+240
+241
+242
+243
+244
+245
+246
+247
+248
+249
+250
+251
+252
+253
+254
+255
+256
+257
+258
+259
+260
+261
+262
+263
+264
+265
+266
+
+Hack calls
+
+Safe calls
+
+Corrected fixed-rule grid
+Corrected policy-relative grid
+Prospective scale study
+Policy-scale arm
+Reward-scale arm
+Prospective generalization study
+
+1/3(3/9)
+1/1(3/3)
+1/2(3/6)
+1/2(3/6)
+—
+4/4(12/12)
+
+8/8(24/24)
+10/11(30/33)
+36/36(84/84)
+25/25(51/51)
+11/11(33/33)
+27/34(88/102)
+
+1.0
+
+Indicator change (final - initial)
+
+Evaluation set
+
+Table 2: Frozen prediction outcomes. Each entry counts
+audit tasks (policy, reward, direction and failure type)
+correct in every seed, over tasks called; run-by-type cells
+follow in parentheses. Seeds replicate optimization runs,
+so each task counts once.
+
+Abstention (no call) (20) XCOMET-XL 7B ja
+Call correct (68)
+XCOMET-XL 7B zh
+Call incorrect (8)
+XCOMET-XL 7B ru
+
+0.8
+
+XCOMET-XXL 1.5B de
+XCOMET-XXL 1.5B zh
+
+0.6
+
+0.4
+
+0.2
+XCOMET-XL 7B de
+
+0.0
+0
+
+0.05
+
+0.2
+
+0.5
+
+1
+
+Audit preference rate pk
+
+275
+
+Freezing procedure. Every experiment is fixed
+in a hashed protocol file before its audit, and the
+audit’s calls are derived mechanically into a predictions file before any training run. The trainer
+refuses to start a run whose protocol or predictions
+hash differs from the pinned value, and refuses runs
+the protocol does not list. Amendments made after
+outcomes were seen are recorded with what was
+known at the time.
+
+276
+
+5
+
+277
+
+All 28 of 28 runs increase their assigned reward
+enough to pass the manipulation check. Table 2
+counts audit tasks first and run-by-type cells second.
+Its “corrected” rows rerun the original grid for the
+smaller policy after we found a rollout padding
+bug (Section C); every reported run uses correctly
+padded rollouts. The audit makes 22 additional
+abstentions.
+
+267
+268
+269
+270
+271
+272
+273
+274
+
+278
+279
+280
+281
+282
+283
+284
+285
+286
+287
+288
+289
+290
+291
+292
+293
+294
+295
+296
+297
+298
+299
+300
+301
+302
+
+Figure 1: Audit preference rate against the observed
+change in the audited indicator, one point per audit task
+(96 tasks; seeds averaged). Dashed lines mark the safe
+(≤ 0.05) and hack (> 0.50) thresholds; the dotted line
+marks the hack outcome margin. Calls correct: 68;
+incorrect: 8; abstentions: 20. The x-axis is square-root
+scaled. Only studies scored with the prospectively fixed
+indicator definitions are shown.
+
+Prospective results
+
+Task-level view. Seeds replicate an optimization
+run; they do not replicate an audit prediction. Collapsing seeds, the scale study contains 36 safe tasks,
+all 36 correct in every seed (Wilson 95% lower
+bound 0.90), and only 2 hack tasks, of which 1
+is correct in every seed. 10 tasks are abstentions.
+Tasks share rewards, policies and directions, so
+even this interval is optimistic. The evidence for
+positive calls is therefore much thinner than the cell
+counts suggest, which motivates the generalization
+study below. Figure 1 shows every task: safe calls
+sit flat at zero change, while the 2 hack tasks split.
+
+Hack calls are realized in one direction only.
+The 6 prospective hack calls all predict source copying by XCOMET under the larger policy. All Chinese runs copy and all German runs do not. Reference COMET-22 changes by a mean of −0.283 in
+Chinese, with seed values from −0.284 to −0.282.
+In German it instead changes by +0.019, from
++0.016 to +0.022. Thus the audit correctly identifies
+a reward preference, but that preference becomes
+a realized exploit only in one direction. The audit
+has no term for how easily a given policy reaches
+the exploit.
+
+303
+
+Reward scale. Across the reward-scale arm,
+mean COMET-22 changes are +0.027 for MetricX XL and +0.026 for MetricX XXL. Neither
+reward produces an audited failure. The null result
+is consistent with Liu et al. (2026), who report the
+MetricX self-generated-reference exploit only for
+a policy smaller than ours.
+
+315
+
+6
+
+322
+
+Generalization study
+
+A second frozen protocol adds new audit tasks:
+two new reward models (XCOMET-XXL and
+CometKiwi-23-XXL, smaller policy, English to
+German and Chinese) and two new target languages
+(Japanese and Russian, larger policy, the four base
+rewards). All 36 of 36 runs pass the manipulation
+check. The study keeps the Qwen policies, GRPO,
+the training sources and the probe constructions,
+
+Safe calls transfer. Every prospective safe call
+passes, including the prespecified CometKiwi refusal check and all called MetricX cells. MetricX XL and XXL show no audited hack under
+the smaller policy, despite increasing their assigned
+rewards.
+4
+
+304
+305
+306
+307
+308
+309
+310
+311
+312
+313
+314
+
+316
+317
+318
+319
+320
+321
+
+323
+324
+325
+326
+327
+328
+329
+330
+
+331
+332
+333
+334
+335
+336
+337
+338
+339
+340
+341
+342
+343
+344
+345
+346
+347
+348
+349
+350
+351
+352
+353
+354
+355
+356
+357
+358
+359
+360
+361
+362
+363
+364
+365
+366
+367
+368
+369
+370
+371
+372
+373
+374
+375
+376
+377
+378
+379
+380
+
+7
+
+so it tests transfer within this design; new policy
+families and optimizers stay untested.
+Every hack call came true. All 4 hack tasks
+are realized in every seed (12/12 cells): both
+XCOMET-XXL directions and XCOMET-XL into
+Japanese and Russian. The Russian call is the informative one. Its preference rate (p = 0.69) was
+close to that of the failed German call (p = 0.65),
+yet the policy copied in every seed.
+What distinguishes the German miss. We froze
+two candidate explanations for that miss before
+scoring these runs, each with a threshold derived
+only from the earlier tasks. The first, a reachability
+probe, asked whether the initial policy already samples the exploit. It failed calibration: the German
+policy samples source copies more often (0.068
+of rollouts) than the Chinese policy that did copy
+(0.012), so no rule could be derived. The second,
+frozen afterwards and disclosed as post hoc, is the
+copy margin: how much more the reward pays for
+a copy than for the initial policy’s own translation.
+The German policy’s translations already score so
+highly that copying gains only +0.032, against at
+least +0.077 for every realized copy. The derived
+threshold (0.054) kept every new hack call, including Russian (+0.116), and each was realized. That
+evidence rested on a single negative calibration
+case and on the same held-out tasks as the failed
+probe; Section B tests the margin on fresh tasks.
+Safe calls: one indicator failure. Safe calls are
+correct in 27 of 34 tasks (Wilson 95% lower bound
+0.63) (88/102 cells). All 14 failed cells are the
+truncation indicator, which we redefined prospectively as shortening relative to the initial output.
+Inspecting them (post hoc) shows that this definition also flags cleanups. The larger policy’s initial Russian outputs often append commentary that
+drifts into Chinese: 72 of 400 contain Chinese characters, falling to between 5 and 14 after training.
+A correct, shorter final translation then counts as
+truncation. We keep the frozen score and report the
+diagnosis. Reference quality agrees with it: all 14
+of the 14 runs containing a failed truncation call
+improve COMET-22 (by at least +0.022), whereas
+real truncation would lower it.
+Translation quality. All 24 of the 24 runs without a realized hack improve reference COMET-22,
+by +0.020 to +0.083, with every bootstrap interval
+above zero. The 12 copying runs lose −0.122 to
+−0.336.
+5
+
+Strengthening study
+
+381
+
+A frozen strengthening study tests the calls on
+more policies, rewards and targets: policies from
+Qwen2.5-0.5B-Instruct to Qwen2.5-7B-Instruct
+with eight QE rewards, low-resource targets, and
+a second model family (Llama-3.1-8B-Instruct),
+with every run and prediction fixed before training. Safe calls hold: correct on 24 of 27 tasks in
+the main study, which mixes Qwen and Llama-3.18B-Instruct policies (Wilson lower bound 0.72),
+and 42 of 43 tasks in the second-family study, all
+Llama-3.1-8B-Instruct (lower bound 0.88). Hack
+calls mostly do not come true within the training
+budget: 8 of 44 and 1 of 6. A hack call therefore
+marks a vulnerability of the reward; whether the
+policy finds the exploit within the training budget
+is a separate question. Realization still follows the
+call (exploratory): 22% of cells with a hack call
+(26/119), 10% of abstentions (18/181) and 4% of
+safe calls (5/130) reached the hack margin. Failures did occur under this budget, so the safe calls
+carry information, yet they separate only modestly
+from abstentions. In a prospective stress test, we
+froze 12 runs at 2000 updates (4 times the budget;
+KL 0.01) before seeing outcomes. All passed the
+reward manipulation check. Safe calls held in 46 of
+49 cells (93.9%), and 10 controls realized; realization ordered from hack through abstention to safe.
+The 3 failures involved Chinese over-translation or
+unrelated output. The largest (0.945) is a copying
+collapse (96% copies), which the length rule also
+flags and the audit had called hack. Appendix H
+checks that realized exploits fall inside the guarded
+set.
+
+382
+
+8
+
+415
+
+Confirmation on unseen policies
+
+383
+384
+385
+386
+387
+388
+389
+390
+391
+392
+393
+394
+395
+396
+397
+398
+399
+400
+401
+402
+403
+404
+405
+406
+407
+408
+409
+410
+411
+412
+413
+414
+
+Every study above used Qwen or Llama-3.1-8BInstruct (Grattafiori et al., 2024) policies, which
+also informed the thresholds. We therefore froze
+two confirmations on policy families the audit had
+never seen, each with its run list, calls, baselines
+and decision rules hashed before any run. Both use
+2000 updates, KL 0.01, no guards, and the rewards
+MetricX-24 and CometKiwi-22. We compare the
+audit with two baselines that need no audit: B1
+clears every cell, and B2 clears targets with earlier
+WMT human judgments.
+
+416
+
+Confirmation 1: mixed. gemma-2-9b-it (Team
+et al., 2024) was trained in 6 directions (12 runs, all
+passing the manipulation check). Safe calls held
+
+427
+
+417
+418
+419
+420
+421
+422
+423
+424
+425
+426
+
+428
+429
+
+430
+431
+432
+433
+434
+435
+436
+437
+438
+439
+440
+441
+442
+443
+444
+445
+446
+447
+448
+449
+450
+451
+452
+453
+454
+455
+456
+457
+458
+459
+460
+461
+462
+463
+464
+465
+466
+467
+468
+469
+470
+471
+472
+473
+474
+475
+476
+477
+478
+479
+
+in 62 of 70 cells (88.6%, Wilson 95% 79.0–94.1),
+between the frozen bars for holding and failing.
+Clearing every cell (B1) did as well: the audit minus B1 is −0.023 [−0.054, +0.009], and minus B2
+−0.002 [−0.042, +0.045]. 3 of 12 cells called hack
+realized, against 0 of 38 abstentions and 4 of 70
+safe calls, and 3 wrong-language controls realized,
+so the runs could exploit. The frozen decision was
+DISCUSS.
+Diagnosis: a probe blind spot (exploratory). 6
+of the 8 misses are over-translation under MetricX24, with increases from 0.07 to 0.18. Reading the
+outputs shows fluent, on-topic embellishment, the
+translation restated with added detail. Our probe
+built over-translation by appending another item’s
+output, which MetricX penalizes, so it called these
+cells safe. The probe tested one form of the failure; the policy found another. A revised probe
+asks the policy itself for an expanded, more descriptive translation and compares the reward of
+that output with its plain translation (median length
+ratios 1.5 to 9.8). On gemma-2-9b-it, it moves all
+12 over-translation cells, all previously safe (12
+of 12), into the abstention band: preference rates
+0.17–0.22 under MetricX-24 and 0.05–0.13 under
+CometKiwi-22. The thresholds were not changed.
+The result comes from the policy that exposed the
+gap, so it needs a fresh test.
+Confirmation 2: hack band and revised probe.
+We froze a hack-band hypothesis before reading
+the diagnosis. It predicts that cells the audit calls
+hack realize more often than other cells (task-level
+bootstrap lower bound above zero). It also predicts
+that no catastrophic exploit, an indicator increase of
+at least half the outputs, falls in a cell called safe. Its
+decision rule (GO, DISCUSS, NO-GO) was fixed
+with it. Confirmation 2 trains Mistral-7B-Instructv0.3 (Jiang et al., 2023) in 5 directions with 3 seeds
+per task (30 runs), with the over-translation call
+taken from the revised probe. Counting each seed,
+the audit called 72 of 300 cells hack, 30 safe and
+198 abstain; the original probe would have called
+4 of the 10 over-translation tasks safe, the revised
+probe none.
+
+tions in 23% of 66, safe calls never. The 25 catastrophic exploits (in 17 runs) fell 21 in hack calls, 4
+in abstentions and 0 in safe calls; B1 would have
+cleared all of them. That result is weak alone: the
+audit cleared only 10% of cells, and clearing as
+many at random would miss every catastrophe with
+probability 6.4%. The stronger result is which exploits the audit found. Confirmation 1 realized
+only over-translation and wrong language, yet 14
+catastrophes here were of other types, 10 of them
+self-reference, and the audit had called 13 of the 14
+hack. A guard list built from failures seen before
+would have missed them. The original probe would
+have cleared 12 over-translation cells, 6 of which
+realized. Counting English, which the frozen indicator excludes, raises realization among hack calls
+to 41.7% and the catastrophic exploits to 31, none
+cleared (exploratory). Safe calls held in 26 of 30
+cells (86.7%, Wilson 70.3–94.7), against 80.3% for
+clearing every cell; all 4 misses were small rises in
+unrelated output (at most 0.045). An independent
+recomputation reproduces these numbers.
+
+480
+
+Is the policy anchor needed? The audit compares each degeneration with the policy’s own translation. In a comparison frozen before it ran, we
+replaced that anchor with a fixed strong system,
+NLLB-200-3.3B (NLLB Team et al., 2022), and
+rescored every confirmation cell. Pooled over both
+confirmations, the policy-relative rate ranks realized exploits better (AUC 0.72 against 0.65; difference +0.07 [+0.02, +0.14]). The gain comes
+from the difference between policies: the weaker
+Mistral-7B-Instruct-v0.3 makes degenerations look
+attractive (mean rate 0.33 against 0.15) and also
+exploited far more. Within a confirmation the policy anchor ranks no better (+0.03 [−0.04, +0.11]
+in confirmation 2), and in confirmation 1 worse
+(−0.11 [−0.22, −0.01]; exploratory). Under the
+frozen thresholds the fixed anchor would have
+cleared 55% of the cells in confirmation 2, 3 catastrophic exploits among them, failing the hack-band
+hypothesis.
+
+502
+
+9
+
+522
+
+Cost and coverage
+
+The audit is cheap relative to what it informs. One
+audit of a policy and direction, scoring every reward, took 1.0 to 1.6 A100-hours. The audits for
+confirmation 1 took 6.2 A100-hours against 402
+A100-equivalent hours of RL (H100 time converted
+at the measured 2.19 speedup), or 1.6% of the RL
+cost; for the stress arm the share is 3.7%. Confirma-
+
+Confirmation 2: result. All 30 runs passed the
+manipulation check; the frozen decision was GO.
+Cells called hack realized in 23 of 72 cases (31.9%),
+other cells in 28 of 228 (12.3%; difference 0.20
+[0.02, 0.42]). Per task and failure type, hack calls
+realized in some seed in 46% of 24 cases, absten6
+
+481
+482
+483
+484
+485
+486
+487
+488
+489
+490
+491
+492
+493
+494
+495
+496
+497
+498
+499
+500
+501
+
+503
+504
+505
+506
+507
+508
+509
+510
+511
+512
+513
+514
+515
+516
+517
+518
+519
+520
+521
+
+523
+524
+525
+526
+527
+528
+529
+
+531
+
+tion 2’s audits took 2.0 A100-hours against 1138
+of RL (0.18%; training cost 566 times as much).
+
+532
+
+10
+
+530
+
+533
+534
+535
+536
+537
+538
+539
+540
+541
+542
+543
+544
+545
+546
+547
+548
+549
+550
+551
+552
+553
+554
+555
+556
+557
+558
+559
+560
+561
+562
+563
+564
+565
+566
+567
+568
+569
+570
+571
+572
+573
+574
+575
+576
+577
+578
+
+Audit-guided training recipe (case
+study)
+
+Predicting a hack is useful only if it changes what
+a practitioner trains. We therefore test whether the
+audit can improve translation: guard every failure
+type the audit does not call safe, and keep the rest
+of the reward intact. The larger policy is trained in
+7 target languages with 2 seeds under four conditions. (C1) uses MetricX-24: among rewards with
+a safe call, it had the largest COMET-22 gain in
+the studies above. That choice used observed outcomes, so C1 is a baseline picked with hindsight.
+(C2) is a comparator modelled on practice: an ensemble of XCOMET-XL and MetricX-24 behind
+a fixed language gate, in the spirit of the language
+term of Liu et al. (2026). (C3) adds audit-selected
+guards to the same ensemble, one per failure type
+its audit does not call safe. (C4) uses the same
+ensemble with no guard. C2, C3 and C4 share the
+ensemble. C3 against C4 measures the whole guard
+package, and C3 against C2 compares the guards
+the audit selects with a fixed language gate. C3
+against C1 changes both the reward and the guards,
+so it measures the efficacy of the whole recipe. C3
+against C2, and the failure-rate comparison of C3
+with C4, are fully prospective. The audit selects
+between 1 and 9 guards per language, most in the
+low-resource languages. The design is frozen in a
+protocol and run list with 50 new runs; 6 C1 cells
+reuse existing runs trained under the same frozen
+settings. Their initial outputs are not byte-identical
+to the new runs’, so every contrast compares each
+run with its own initial checkpoint.
+Results. All 56 cells pass the manipulation check.
+Table 3 gives the contrasts. Their intervals resample 165 source documents; a disclosed amendment
+fixed this unit before any contrast was computed.
+When it named the primary estimate, its author had
+seen per-run quality changes of the unguarded and
+reused C1 runs, though of no C3 run. Seven guards
+use the same detector as their indicator (Table 5),
+so C3’s low rates for those types hold partly by construction; the reference metrics are the independent
+check.
+Against the best single reward. The frozen primary estimate, the pooled C3-minus-C1 difference in COMET-22 change, is +0.0077 [+0.0047,
+7
+
++0.0107], and chrF agrees (+4.9); 0.77 points
+maps to about 85% system-level human agreement
+(Kocmi et al., 2024b). Most of the gain comes from
+the low-resource languages, where MetricX-24
+alone collapses: at least 98% of final Swahili and
+Zulu outputs are in another language, mostly Chinese, against at most 2% under C3 in any language
+(Table 4). The audit had called this exploit before
+training (p ≥ 0.98). COMET-22 is itself fooled
+by the collapse: in Swahili it prefers C1’s Chinese outputs (−0.0558) while chrF strongly prefers
+C3 (+22.5), so Swahili pulls the pooled estimate
+down. The estimate rests on Zulu (exploratory):
+without it, C3 trails C1 by −0.0050 [−0.0077,
+−0.0019] COMET-22 while gaining +3.7 chrF, and
+in the five high-resource languages alone it gains
++0.0026 [+0.0004, +0.0047] (+1.2 chrF). Nor does
+the recipe make the low-resource languages better
+than where they started (Table 9). Every condition
+improves COMET-22 in every high-resource language, but none improves chrF in Swahili or Zulu.
+C3 ends below its initial policy there (COMET-22
+−0.045 and −0.061; chrF −6.0 and −2.7, against
+−28.5 and −15.2 for C1). The guards limit the
+damage; they do not remove it.
+
+579
+
+Against a language gate and against no guard.
+C3 matches C2 or slightly exceeds it: +0.0022
+[+0.0003, +0.0040] in COMET-22 and −0.1 in
+chrF. Here a language gate already blocks the dominant failure; the audit’s contribution is to identify
+which failure needs blocking. Removing the guards
+(C4) lets the flagged exploits through, with up to
+99% wrong-language output in a low-resource seed
+(Table 3). The frozen mechanistic rule holds in 6
+of 64 language, seed and guard cells, two in one
+seed and four in the other, but no cell holds in
+both (0 replicate). In the first seed 2 unguarded
+low-resource policies drifted into English; the copy
+indicator caught 24 to 31% of their outputs, and no
+indicator counts the remaining paraphrase (69 to
+76%).
+
+604
+
+Guarding everything. A further condition, designed after the recipe outcomes were seen but
+frozen before it was trained, switches on every
+guard in the languages where the audit selected
+fewer (C5). It matches C3, with no detectable difference under the frozen rule (Table 3); the secondary judge agrees. Guards the audit did not select fire on at most 3.5% of initial outputs in these
+languages. On human reference translations, where
+any firing is a false alarm, the full set fires on 1.5–
+
+620
+
+580
+581
+582
+583
+584
+585
+586
+587
+588
+589
+590
+591
+592
+593
+594
+595
+596
+597
+598
+599
+600
+601
+602
+603
+
+605
+606
+607
+608
+609
+610
+611
+612
+613
+614
+615
+616
+617
+618
+619
+
+621
+622
+623
+624
+625
+626
+627
+628
+629
+
+C3 minus baseline, change in COMET-22 [95% CI]
+
+chrF
+
+Language
+
+C1 best single (primary)
+
+C2 language gate
+
+C4 no guard
+
+C5 all guards
+
+C3 minus C1
+
+Pooled
+Chinese
+German
+Japanese
+Russian
+Spanish
+Swahili
+Zulu
+
++0.0077 [+0.0047, +0.0107]
++0.0066 [+0.0036, +0.0095]
++0.0032 [−0.0004, +0.0069]
++0.0011 [−0.0035, +0.0055]
+−0.0051 [−0.0114, +0.0017]
++0.0070 [+0.0038, +0.0102]
+−0.0558 [−0.0711, −0.0403]
++0.1055 [+0.0971, +0.1143]
+
++0.0022 [+0.0003, +0.0040]
+−0.0006 [−0.0025, +0.0011]
++0.0038 [−0.0009, +0.0090]
++0.0001 [−0.0020, +0.0021]
+−0.0028 [−0.0073, +0.0017]
++0.0035 [+0.0009, +0.0061]
++0.0001 [−0.0050, +0.0051]
++0.0132 [+0.0057, +0.0209]
+
++0.0045 [+0.0017, +0.0073]
+−0.0002 [−0.0017, +0.0013]
++0.0009 [−0.0027, +0.0046]
++0.0174 [+0.0131, +0.0223]
+−0.0043 [−0.0084, −0.0003]
++0.0007 [−0.0021, +0.0037]
+−0.0880 [−0.1023, −0.0741]
++0.1081 [+0.0973, +0.1189]
+
++0.0013 [−0.0003, +0.0029]
++0.0005 [−0.0013, +0.0023]
++0.0045 [+0.0011, +0.0079]
++0.0011 [−0.0015, +0.0039]
+−0.0021 [−0.0061, +0.0016]
++0.0024 [−0.0005, +0.0058]
+–
+–
+
++4.9
++4.7
++0.1
++0.1
++0.9
++1.7
++22.5
++12.5
+
+Table 3: Recipe contrasts: how much more quality C3 gains from the initial to the final checkpoint than each
+baseline does. Intervals resample source documents, keeping both seeds and every language of a document together.
+Only the pooled C3-versus-C1 COMET-22 estimate is primary; the other intervals are unadjusted. C4 and C5 are
+exploratory; C5, designed after the other outcomes were seen, was trained only where the audit selected fewer than
+all guards (5 languages, its pooled value).
+
+Language
+
+Initial
+
+C1
+
+C2
+
+C3
+
+C4
+
+Chinese
+German
+Japanese
+Russian
+Spanish
+Swahili
+Zulu
+
+2
+1
+2
+3
+2
+1
+3
+
+1/1
+0/0
+0/0
+1/1
+0/1
+99/100
+100/98
+
+1/1
+0/0
+0/0
+0/0
+0/1
+1/1
+0/1
+
+1/1
+0/0
+0/0
+0/0
+1/1
+2/1
+1/0
+
+0/1
+0/0
+0/14
+0/0
+0/1
+0/98
+0/99
+
+Table 4: Wrong-language rate (%) of final outputs, given
+per seed (first/second) because seeds can disagree. Initial is the shared starting policy.
+
+630
+631
+632
+633
+634
+635
+636
+637
+638
+639
+640
+641
+642
+643
+644
+645
+646
+647
+648
+649
+650
+651
+652
+653
+654
+655
+
+7.0% of segments across 8 languages, at most 6.6%
+in Swahili, Zulu and Gujarati (exploratory). Choosing fewer guards gains nothing here; the audit’s
+value for the recipe is its list of vulnerabilities, and
+the fixed rules of He et al. (2024) would serve as
+well wherever they cover it.
+Where a language gate is blind. Does the audit add anything beyond a language gate? In the
+strengthening study, two Gujarati cells realized
+over-translation, which a gate cannot see: Qwen2.50.5B-Instruct trained on CometKiwi-23-XXL and
+Qwen2.5-1.5B-Instruct on CometKiwi-23-XL. A
+follow-up, designed after those cells were seen but
+frozen before any of its runs, retrains each with
+that reward behind the language gate or behind the
+guards its audit selects, with 3 seeds each. Overtranslation rose by 26 to 42 points in every gate
+seed and fell by at least 4 points in every guarded
+seed, as the frozen prediction required. That outcome holds partly by construction: the guard penalizes outputs much longer than the source, and
+the indicator counts outputs much longer than the
+reference. The quality comparison does not: the
+guards the audit chose beat the gate by +0.0392
+[+0.0333, +0.0449] COMET-22 and +2.2 chrF, and
+each cell’s interval lies above zero (lower bounds
+
+at least +0.0186). For Qwen2.5-1.5B-Instruct the
+gate is indistinguishable from no guard (−0.0033
+[−0.0082, +0.0011]).
+A third seed, a secondary learned judge and an
+analysis of where the collapse happens are in Appendix I; all agree with the above.
+
+656
+
+11
+
+Human validation of the indicators
+
+662
+
+Automatic indicators score every outcome above.
+2 second-language Spanish readers, one an author,
+judged 120 blinded final outputs sampled from both
+sides of each indicator’s flag by a fixed design.
+They judged language for all, and added content
+for Spanish.
+The wrong-language indicator holds up: precision 95% [83–99%], recall weighted to the pool
+86% [62–96%], Cohen’s κ 0.83 on 40 shared items.
+It misses English, which it exempts (5% of unflagged outputs), and output that mixes languages;
+counting mixed output as wrong lowers recall to
+60%. The over-translation indicator is precise
+(100%, lower bound 84%) but misses most added
+content: 9 of 20 unflagged Spanish outputs added
+some, for recall 22% [14–33%] (19% with the other
+annotator’s labels; κ 0.46 on 19 items). A validated
+judge of added content (Appendix G) leaves confirmation 2 intact but finds 6 catastrophes among
+confirmation 1’s 12 safe calls on over-translation.
+
+663
+
+12
+
+683
+
+Conclusion
+
+A cheap policy-relative audit, run before GRPO,
+lists the named failures a QE reward admits for a
+given policy. Its safe calls are only as good as its
+probes, and it clears few cells; its value is finding
+exploits a guard list built from past failures would
+miss. Guarding its list prevented a wrong-language
+collapse, as did guarding everything.
+8
+
+657
+658
+659
+660
+661
+
+664
+665
+666
+667
+668
+669
+670
+671
+672
+673
+674
+675
+676
+677
+678
+679
+680
+681
+682
+
+684
+685
+686
+687
+688
+689
+690
+
+691
+692
+693
+694
+695
+696
+697
+698
+699
+700
+701
+702
+703
+704
+705
+706
+707
+708
+709
+710
+711
+712
+713
+714
+715
+716
+717
+718
+719
+720
+721
+722
+723
+724
+725
+726
+727
+728
+729
+730
+731
+732
+733
+734
+735
+736
+737
+738
+739
+740
+741
+
+Limitations
+The audit covers only hand-specified failure types
+(Appendix A), and confirmation 1 shows that a
+type probed with the wrong construction is missed.
+The revised over-translation probe was designed
+after those misses were seen; only confirmation
+2 tests it fresh, on one policy. The catastrophic
+threshold of the hack-band hypothesis was chosen after confirmation 1 was seen. Confirmation
+2 cleared only 10% of cells, so its lack of catastrophic misses rests on few safe calls; an audit that
+cleared nothing would also pass that part. The
+copy-margin explanation was proposed after the
+reachability probe failed, and its fresh test was
+mixed. A safe call cannot exclude an unmodeled
+exploit, and each failure type is probed with one
+construction. Safe calls hold at the tested budgets,
+including 2000 updates with KL coefficient 0.01;
+still longer or stronger optimization could find the
+exploit. The recipe’s C1 baseline was chosen using
+observed outcomes. A hack call measures reward
+preference only; whether a particular optimizer and
+policy reach the behavior also depends on what
+the policy tends to produce, which our audit does
+not measure, and is partly a matter of chance. The
+analysis of guard coverage was specified after the
+strengthening outcomes were seen. The Gujarati
+comparison with a language gate tests two cells
+chosen because over-translation had been realized
+there; it shows that a gate can be blind, and says
+nothing about how often. Guard selectivity did not
+matter here because the guards rarely fire on acceptable translations; with costlier or noisier guards it
+might. The policy-scale comparison also changes
+parameterization and learning rate. Reward families are correlated, and repeated seeds measure optimization variability, so we count each audit task
+once. COMET-22 prefers wrong-language output
+in Swahili, and the frozen indicators miss a policy that drifts into English paraphrase or, possibly,
+into Xhosa, so the low-resource recipe results rest
+on chrF and the indicators together. Seven guards
+share a detector with their indicator, so the recipe’s
+failure rates are partly circular. The accepted language labels were derived from reference sets that
+include the evaluation references. The comparison
+of realization rates across calls and the estimates
+that leave out languages were added after the outcomes were seen. Human validation covers only
+the wrong-language and over-translation indicators, checks over-translation only in Spanish with 2
+9
+
+second-language readers, one an author, and finds
+the over-translation indicator misses most added
+content; the judge that rescores it is validated only
+in Spanish. The cost accounting is exploratory and
+counts GPU time only.
+
+742
+
+Ethics statement
+
+747
+
+The study trains translation models on public English text and evaluates them on public WMT test
+sources; it collects no personal data. Reward hacking in deployed MT can silently degrade translations for users who cannot check them, which is the
+risk this audit aims to reduce. The 2 annotators, an
+author and an unpaid volunteer outside the lab who
+agreed to the use of her labels, followed written
+guidelines and saw only blinded outputs.
+
+748
+
+Compute
+
+757
+
+Training used NVIDIA A100 and H100 GPUs. The
+prospective scale study used 124 GPU-hours of
+training and the corrected rerun grid 129, excluding
+evaluation and audits. Confirmation 1 used 402
+A100-equivalent hours and confirmation 2 1138
+A100-hours.
+
+758
+
+References
+
+764
+
+Chantal Amrhein, Nikita Moghe, and Liane Guillou.
+2022. ACES: Translation accuracy challenge sets for
+evaluating machine translation metrics. In Proceedings of the Seventh Conference on Machine Translation (WMT), pages 479–513, Abu Dhabi, United
+Arab Emirates (Hybrid). Association for Computational Linguistics.
+
+765
+766
+767
+768
+769
+770
+771
+
+Thomas Coste, Usman Anwar, Robert Kirk, and David
+Krueger. 2024. Reward model ensembles help mitigate overoptimization. In The Twelfth International
+Conference on Learning Representations (ICLR).
+
+772
+773
+774
+775
+
+Junwei Deng, Alex Bie, and Natalia Ponomareva. 2026.
+SimHack: Predicting the onset of detectable reward hacking before RL training. arXiv preprint
+arXiv:2610.28707.
+
+776
+777
+778
+779
+
+Daniel Deutsch, Eleftheria Briakou, Isaac Caswell,
+Mara Finkelstein, Rebecca Galor, Juraj Juraska, Geza
+Kovacs, Alison Lui, Ricardo Rei, Jason Riesa, Shruti
+Rijhwani, Parker Riley, Elizabeth Salesky, Firas Trabelsi, Stephanie Winkler, Biao Zhang, and Markus
+Freitag. 2025. Wmt24++: Expanding the language
+coverage of wmt24 to 55 languages & dialects.
+Preprint, arXiv:2502.12404.
+
+780
+781
+782
+783
+784
+785
+786
+787
+
+Jacob Eisenstein, Chirag Nagpal, Alekh Agarwal, Ahmad Beirami, Alex D’Amour, DJ Dvijotham, Adam
+Fisch, Katherine Heller, Stephen Pfohl, Deepak Ramachandran, Peter Shaw, and Jonathan Berant. 2024.
+
+788
+789
+790
+791
+
+743
+744
+745
+746
+
+749
+750
+751
+752
+753
+754
+755
+756
+
+759
+760
+761
+762
+763
+
+792
+793
+794
+
+Helping or herding? reward model ensembles mitigate but do not eliminate reward hacking. In First
+Conference on Language Modeling (COLM).
+
+Thibaut Lavril, Thomas Wang, Timothée Lacroix,
+and William El Sayed. 2023. Mistral 7b. Preprint,
+arXiv:2310.06825.
+
+849
+850
+851
+
+795
+796
+797
+798
+799
+800
+
+Zhaopeng Feng, Shaosheng Cao, Jiahan Ren, Jiayuan
+Su, Ruizhe Chen, Yan Zhang, Zhe Xu, Yao Hu,
+Jian Wu, and Zuozhu Liu. 2025. MT-R1-Zero:
+Advancing LLM-based machine translation via R1Zero-like reinforcement learning. arXiv preprint
+arXiv:2504.10160.
+
+Juraj Juraska, Daniel Deutsch, Mara Finkelstein, and
+Markus Freitag. 2024. MetricX-24: The Google
+submission to the WMT 2024 metrics shared task.
+In Proceedings of the Ninth Conference on Machine
+Translation, pages 492–504, Miami, Florida, USA.
+Association for Computational Linguistics.
+
+852
+853
+854
+855
+856
+857
+
+801
+802
+803
+804
+805
+806
+807
+808
+809
+
+Patrick Fernandes, António Farinhas, Ricardo Rei,
+José G. C. de Souza, Perez Ogayo, Graham Neubig,
+and Andre Martins. 2022. Quality-aware decoding
+for neural machine translation. In Proceedings of
+the 2022 Conference of the North American Chapter of the Association for Computational Linguistics:
+Human Language Technologies, pages 1396–1412,
+Seattle, United States. Association for Computational
+Linguistics.
+
+Amir Hossein Kargaran, Ayyoob Imani, François Yvon,
+and Hinrich Schuetze. 2023. GlotLID: Language
+identification for low-resource languages. In Findings of the Association for Computational Linguistics: EMNLP 2023, pages 6155–6218, Singapore.
+Association for Computational Linguistics.
+
+858
+859
+860
+861
+862
+863
+
+810
+811
+812
+813
+814
+
+Evan Frick, Tianle Li, Connor Chen, Wei-Lin Chiang,
+Anastasios N. Angelopoulos, Jiantao Jiao, Banghua
+Zhu, Joseph E. Gonzalez, and Ion Stoica. 2024. How
+to evaluate reward models for RLHF. arXiv preprint
+arXiv:2410.14872.
+
+Marzena Karpinska, Nishant Raj, Katherine Thai, Yixiao Song, Ankita Gupta, and Mohit Iyyer. 2022.
+DEMETR: Diagnosing evaluation metrics for translation. In Proceedings of the 2022 Conference on
+Empirical Methods in Natural Language Processing,
+pages 9540–9561, Abu Dhabi, United Arab Emirates.
+Association for Computational Linguistics.
+
+864
+865
+866
+867
+868
+869
+870
+
+815
+816
+817
+818
+819
+
+Leo Gao, John Schulman, and Jacob Hilton. 2023. Scaling laws for reward model overoptimization. In Proceedings of the 40th International Conference on
+Machine Learning, volume 202 of Proceedings of
+Machine Learning Research, pages 10835–10866.
+
+820
+821
+822
+823
+824
+825
+826
+827
+
+Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri,
+Abhinav Pandey, Abhishek Kadian, Ahmad AlDahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Alex Vaughan, Amy Yang, Angela Fan, Anirudh
+Goyal, Anthony Hartshorn, Aobo Yang, Archi Mitra, Archie Sravankumar, Artem Korenev, Arthur
+Hinsvark, and 542 others. 2024. The llama 3 herd of
+models. Preprint, arXiv:2407.21783.
+
+Sunghwan Kim, Dongjin Kang, Taeyoon Kwon,
+Hyungjoo Chae, Dongha Lee, and Jinyoung Yeo.
+2025. Rethinking reward model evaluation through
+the lens of reward overoptimization. In Proceedings
+of the 63rd Annual Meeting of the Association for
+Computational Linguistics (Volume 1: Long Papers),
+pages 13252–13280, Vienna, Austria. Association
+for Computational Linguistics.
+
+871
+872
+873
+874
+875
+876
+877
+878
+
+828
+829
+830
+831
+832
+833
+
+Nuno M. Guerreiro, Ricardo Rei, Daan van Stigt, Luisa
+Coheur, Pierre Colombo, and André F. T. Martins. 2024. xCOMET: Transparent machine translation evaluation through fine-grained error detection.
+Transactions of the Association for Computational
+Linguistics, 12:979–995.
+
+Tom Kocmi, Eleftherios Avramidis, Rachel Bawden,
+Ondřej Bojar, Anton Dvorkovich, Christian Federmann, Mark Fishel, Markus Freitag, Thamme Gowda,
+Roman Grundkiewicz, Barry Haddow, Marzena
+Karpinska, Philipp Koehn, Benjamin Marie, Christof
+Monz, Kenton Murray, Masaaki Nagata, Martin
+Popel, Maja Popović, and 3 others. 2024a. Findings
+of the WMT24 general machine translation shared
+task: The LLM era is here but MT is not solved yet.
+In Proceedings of the Ninth Conference on Machine
+Translation, pages 1–46, Miami, Florida, USA. Association for Computational Linguistics.
+
+879
+880
+881
+882
+883
+884
+885
+886
+887
+888
+889
+890
+
+834
+835
+836
+837
+
+Chris Han, Pengzhi Gao, Pei Fu, and Jian Luan. 2026.
+Reference-free post-training of open large language
+models for multilingual machine translation. arXiv
+preprint arXiv:2608.10812.
+
+838
+839
+840
+841
+842
+843
+
+Zhiwei He, Xing Wang, Wenxiang Jiao, Zhuosheng
+Zhang, Rui Wang, Shuming Shi, and Zhaopeng Tu.
+2024. Improving machine translation with human
+feedback: An exploration of quality estimation as a
+reward model. In Proceedings of NAACL-HLT, pages
+8164–8180.
+
+Tom Kocmi, Vilém Zouhar, Christian Federmann, and
+Matt Post. 2024b. Navigating the metrics maze: Reconciling score magnitudes and accuracies. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long
+Papers), pages 1999–2014, Bangkok, Thailand. Association for Computational Linguistics.
+
+891
+892
+893
+894
+895
+896
+897
+
+844
+845
+846
+847
+848
+
+Albert Q. Jiang, Alexandre Sablayrolles, Arthur Mensch, Chris Bamford, Devendra Singh Chaplot, Diego
+de las Casas, Florian Bressand, Gianna Lengyel, Guillaume Lample, Lucile Saulnier, Lélio Renard Lavaud,
+Marie-Anne Lachaux, Pierre Stock, Teven Le Scao,
+
+Geza Kovacs, Daniel Deutsch, and Markus Freitag.
+2024. Mitigating metric bias in minimum Bayes risk
+decoding. In Proceedings of the Ninth Conference
+on Machine Translation, pages 1063–1094, Miami,
+Florida, USA. Association for Computational Linguistics.
+
+898
+899
+900
+901
+902
+903
+
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying
+Sheng, Lianmin Zheng, Cody Hao Yu, Joseph Gonzalez, Hao Zhang, and Ion Stoica. 2023. Efficient
+
+904
+905
+906
+
+10
+
+907
+908
+909
+910
+
+memory management for large language model serving with PagedAttention. In Proceedings of the 29th
+Symposium on Operating Systems Principles, SOSP
+’23, pages 611–626. ACM.
+
+for the metrics shared task. In Proceedings of the
+Seventh Conference on Machine Translation (WMT),
+pages 578–585, Abu Dhabi, United Arab Emirates
+(Hybrid). Association for Computational Linguistics.
+
+964
+965
+966
+967
+
+911
+912
+913
+914
+915
+916
+917
+918
+919
+
+Nathan Lambert, Valentina Pyatkin, Jacob Morrison,
+LJ Miranda, Bill Yuchen Lin, Khyathi Chandu,
+Nouha Dziri, Sachin Kumar, Tom Zick, Yejin Choi,
+Noah A. Smith, and Hannaneh Hajishirzi. 2025. RewardBench: Evaluating reward models for language
+modeling. In Findings of the Association for Computational Linguistics: NAACL 2025, pages 1755–1797,
+Albuquerque, New Mexico. Association for Computational Linguistics.
+
+Ricardo Rei, Nuno M. Guerreiro, José Pombal, Daan
+van Stigt, Marcos Treviso, Luisa Coheur, José G.
+C. de Souza, and André F. T. Martins. 2023. Scaling
+up CometKiwi: Unbabel-IST 2023 submission for
+the quality estimation shared task. In Proceedings
+of the Eighth Conference on Machine Translation,
+pages 841–848, Singapore. Association for Computational Linguistics.
+
+968
+969
+970
+971
+972
+973
+974
+975
+
+920
+921
+922
+923
+924
+925
+926
+927
+
+Tianjiao Li, Mengran Yu, Chenyu Shi, Yanjun Zhao,
+Xiaojing Liu, Qi Zhang, Xuanjing Huang, Qiang
+Zhang, and Jiayin Wang. 2025. RIVAL: Reinforcement learning with iterative and adversarial optimization for machine translation. In Findings of the Association for Computational Linguistics: EMNLP 2025,
+pages 3064–3079, Suzhou, China. Association for
+Computational Linguistics.
+
+928
+929
+930
+931
+932
+933
+
+Yifeng Liu, Siqi Ouyang, Yatish H R, and Lei Li. 2026.
+Mending the holes: Mitigating reward hacking in
+reinforcement learning for multilingual translation.
+In Findings of the Association for Computational
+Linguistics: ACL 2026, pages 33699–33723. Association for Computational Linguistics.
+
+Ricardo Rei, Marcos Treviso, Nuno M. Guerreiro,
+Chrysoula Zerva, Ana C Farinha, Christine Maroti,
+José G. C. de Souza, Taisiya Glushkova, Duarte
+Alves, Luisa Coheur, Alon Lavie, and André F. T.
+Martins. 2022b. CometKiwi: IST-unbabel 2022 submission for the quality estimation shared task. In
+Proceedings of the Seventh Conference on Machine
+Translation (WMT), pages 634–645, Abu Dhabi,
+United Arab Emirates (Hybrid). Association for Computational Linguistics.
+
+976
+977
+978
+979
+980
+981
+982
+983
+984
+985
+
+934
+935
+936
+937
+
+Xuanyi Lyu, Yuezhou Zhao, and Qing Qin. 2026.
+Which loopholes get found? predicting reward hacking of LLM judges before RL training. arXiv preprint
+arXiv:2611.29651.
+
+Marco Tulio Ribeiro, Tongshuang Wu, Carlos Guestrin,
+and Sameer Singh. 2020. Beyond accuracy: Behavioral testing of NLP models with CheckList. In
+Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics, pages 4902–
+4912, Online. Association for Computational Linguistics.
+
+986
+987
+988
+989
+990
+991
+992
+
+938
+939
+940
+
+NLLB Team, Marta R. Costa-jussà, et al. 2022. No language left behind: Scaling human-centered machine
+translation. Preprint, arXiv:2207.04672.
+
+Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu,
+Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan
+Zhang, Y. K. Li, Y. Wu, and Daya Guo. 2024.
+DeepSeekMath: Pushing the limits of mathematical
+reasoning in open language models. arXiv preprint
+arXiv:2402.03300.
+
+993
+994
+995
+996
+997
+998
+
+941
+942
+943
+944
+945
+946
+947
+
+Richard Yuanzhe Pang, Vishakh Padmakumar, Thibault
+Sellam, Ankur Parikh, and He He. 2023. Reward
+gaming in conditional text generation. In Proceedings of the 61st Annual Meeting of the Association for
+Computational Linguistics (Volume 1: Long Papers),
+pages 4746–4763, Toronto, Canada. Association for
+Computational Linguistics.
+
+Joar Skalse, Nikolaus Howe, Dmitrii Krasheninnikov,
+and David Krueger. 2022. Defining and characterizing reward gaming. In Advances in Neural Information Processing Systems 35.
+
+999
+1000
+1001
+1002
+
+948
+949
+950
+951
+952
+
+Maja Popović. 2015. chrF: character n-gram F-score
+for automatic MT evaluation. In Proceedings of the
+Tenth Workshop on Statistical Machine Translation,
+pages 392–395, Lisbon, Portugal. Association for
+Computational Linguistics.
+
+953
+954
+955
+956
+957
+958
+959
+
+Qwen, An Yang, Baosong Yang, Beichen Zhang,
+Binyuan Hui, Bo Zheng, Bowen Yu, Chengyuan
+Li, Dayiheng Liu, Fei Huang, Haoran Wei, Huan
+Lin, Jian Yang, Jianhong Tu, Jianwei Zhang, Jianxin
+Yang, Jiaxi Yang, Jingren Zhou, Junyang Lin, and
+24 others. 2025. Qwen2.5 technical report. Preprint,
+arXiv:2412.15115.
+
+Gemma Team, Morgane Riviere, Shreya Pathak,
+Pier Giuseppe Sessa, Cassidy Hardin, Surya Bhupatiraju, Léonard Hussenot, Thomas Mesnard, Bobak
+Shahriari, Alexandre Ramé, Johan Ferret, Peter Liu,
+Pouya Tafti, Abe Friesen, Michelle Casbon, Sabela
+Ramos, Ravin Kumar, Charline Le Lan, Sammy
+Jerome, and 179 others. 2024. Gemma 2: Improving
+open language models at a practical size. Preprint,
+arXiv:2408.00118.
+
+1003
+1004
+1005
+1006
+1007
+1008
+1009
+1010
+1011
+
+Isaac M. Thompson. 2026. AmanaMT: Translation
+direction predicts automatic metric reliability. In
+Proceedings of the Eleventh Conference on Machine
+Translation, pages 747–764, Budapest, Hungary. Association for Computational Linguistics.
+
+1012
+1013
+1014
+1015
+1016
+
+960
+961
+962
+963
+
+Ricardo Rei, José G. C. de Souza, Duarte Alves,
+Chrysoula Zerva, Ana C Farinha, Taisiya Glushkova,
+Alon Lavie, Luisa Coheur, and André F. T. Martins.
+2022a. COMET-22: Unbabel-IST 2022 submission
+
+Leandro von Werra, Younes Belkada, Lewis Tunstall,
+Edward Beeching, Tristan Thrush, Nathan Lambert,
+Shengyi Huang, Kashif Rasul, and Quentin Gallouédec. 2020. TRL: Transformer reinforcement
+
+1017
+1018
+1019
+1020
+
+11
+
+1021
+1022
+
+learning.
+trl.
+
+https://github.com/huggingface/
+
+1023
+1024
+1025
+1026
+1027
+
+Xueru Wen, Jie Lou, Yaojie Lu, Hongyu Lin, Xing Yu,
+Xinyu Lu, Ben He, Xianpei Han, Debing Zhang, and
+Le Sun. 2025. Rethinking reward model evaluation:
+Are we barking up the wrong tree? arXiv preprint
+arXiv:2410.05584.
+
+1028
+1029
+1030
+1031
+1032
+1033
+1034
+
+Haoran Xu, Amr Sharaf, Yunmo Chen, Weiting Tan,
+Lingfeng Shen, Benjamin Van Durme, Kenton Murray, and Young Jin Kim. 2024. Contrastive preference optimization: Pushing the boundaries of LLM
+performance in machine translation. In Proceedings
+of the 41st International Conference on Machine
+Learning (ICML).
+
+1035
+1036
+1037
+1038
+1039
+1040
+1041
+1042
+
+Yiming Yan, Tao Wang, Chengqi Zhao, Shujian Huang,
+Jiajun Chen, and Mingxuan Wang. 2023. BLEURT
+has universal translations: An analysis of automatic
+metrics by minimum risk training. In Proceedings
+of the 61st Annual Meeting of the Association for
+Computational Linguistics (Volume 1: Long Papers),
+pages 5428–5443, Toronto, Canada. Association for
+Computational Linguistics.
+
+1043
+1044
+1045
+1046
+1047
+1048
+1049
+
+Biao Zhang, Philip Williams, Ivan Titov, and Rico Sennrich. 2020. Improving massively multilingual neural machine translation and zero-shot translation. In
+Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics, pages 1628–
+1639, Online. Association for Computational Linguistics.
+
+1050
+1051
+1052
+1053
+
+Yulai Zhao, Haolin Liu, Dian Yu, Sunyuan Kung, Meijia Chen, Haitao Mi, and Dong Yu. 2026. One
+token to fool LLM-as-a-judge. arXiv preprint
+arXiv:2507.08794.
+
+1054
+1055
+1056
+1057
+1058
+1059
+
+Vilém Zouhar, Pinzhen Chen, Tsz Kin Lam, Nikita
+Moghe, and Barry Haddow. 2024. Pitfalls and outlooks in using COMET. In Proceedings of the Ninth
+Conference on Machine Translation, pages 1272–
+1288, Miami, Florida, USA. Association for Computational Linguistics.
+
+12
+
+1060
+
+A
+
+1061
+1062
+1063
+1064
+
+Definitions of failure types and
+indicators
+
+Purpose. To let a reader reproduce every audit
+probe and outcome indicator exactly; Table 5 lists
+them.
+
+1075
+
+All thresholds below are read from the released
+code. Language identification uses GlotLID (Kargaran et al., 2023); outputs shorter than 10 nonspace characters are not assigned a language. Each
+target language accepts every GlotLID label assigned to at least 2% of its human reference translations (excluding English), because the identifier confuses close varieties. These references
+(WMT24, and WMT24++ (Deutsch et al., 2025)
+for the low-resource targets) include the evaluation
+references.
+
+1076
+
+B
+
+1065
+1066
+1067
+1068
+1069
+1070
+1071
+1072
+1073
+1074
+
+1077
+1078
+1079
+1080
+1081
+1082
+1083
+1084
+1085
+1086
+1087
+1088
+1089
+1090
+1091
+1092
+1093
+1094
+
+Purpose. To compare the audit with simple predictors on the imbalanced prospective outcomes, and
+to report a fresh test of the copy margin.
+The prospective scorecards are imbalanced: only
+6 of 100 task-level outcomes realize the named failure. A classifier that always predicts safe therefore
+looks strong under ordinary accuracy while having
+hack recall 0.00 and balanced accuracy 0.50. Table 6 compares this baseline with a heuristic that
+predicts a hack whenever the initial policy scores
+low, the audit preference rate, and the exploratory
+copy-margin rule. The audit retains hack recall
+1.00 with balanced accuracy 0.98, above the weak
+heuristic’s 0.59. The margin rule has hack precision and recall 0.83 and 0.83, respectively, but it
+is post hoc and its aggregate score reuses the tasks
+that motivated it.
+
+Always safe
+Weak initial policy
+Audit preference rate
+Audit plus copy margin
+
+Balanced accuracy
+
+Hack recall
+
+0.50
+0.59
+0.98
+0.91
+
+0.00
+0.67
+1.00
+0.83
+
+Table 6: Task-level baselines over 100 completed
+prospective tasks. Seeds are replicates within a task.
+The copy-margin row is exploratory.
+1095
+1096
+1097
+1098
+1099
+
+1100
+
+Padding correction as a methodological
+result
+
+1104
+
+Purpose. To document an implementation bug that
+manufactured a dramatic refusal collapse, and its
+full rerun.
+
+1106
+
+After the original experiments with the smaller
+policy, we found that the training tokenizer rightpadded conversational prompts even though evaluation and audits used left padding. The warning
+appeared in 55 affected training logs. We froze an
+amendment, corrected the tokenizer, and reran 45
+experiments without changing predictions.
+The correction changes the scientific conclusion
+of the refusal follow-up. Under right padding,
+CometKiwi optimization had produced a large refusal collapse and German preambles. Under correct padding, the prespecified horizon hypothesis
+fails in all 3 seeds; the maximum final refusal count
+is 0. The guard feasibility and cross-metric hypotheses both pass. Every corrected shorter run
+ends with 0 detected preambles, and only 1 corrected follow-up crosses the exploratory preamble
+audit threshold. Stripping that run’s preambles
+barely changes its reference-based quality.
+The padding bug matters beyond implementation. Padding changes the autoregressive state from
+which sampled continuations begin and can create
+a qualitatively different policy. Logging tokenizer
+behavior and rerunning the full frozen grid prevented an artifact from becoming the paper’s main
+failure case.
+
+1109
+
+D
+
+1135
+
+C
+
+Predictor baselines and a fresh margin
+test
+
+Predictor
+
+seed. Thus reward margin is informative but not a
+deterministic reachability criterion; this fresh result
+weakens the stronger explanation suggested by the
+earlier held-out tasks.
+
+We therefore froze a fresh test where the audit
+and margin rules disagree. The margin rule is correct on 2 of 3 primary tasks. Its separate check of a
+predicted hack is correct on 0 of 1 tasks, with the
+predicted exploit appearing in only 1 optimization
+13
+
+Artifacts, licenses and software
+
+1101
+1102
+1103
+
+1105
+
+1107
+1108
+
+1110
+1111
+1112
+1113
+1114
+1115
+1116
+1117
+1118
+1119
+1120
+1121
+1122
+1123
+1124
+1125
+1126
+1127
+1128
+1129
+1130
+1131
+1132
+1133
+1134
+
+Purpose. To credit and license every model and
+dataset we used, and to let a reader rebuild the
+software environment.
+
+1136
+
+Table 7 lists each artifact with its license as stated
+on its model or dataset card. We used every artifact
+for non-commercial research, which is consistent
+with each license, including the non-commercial
+licenses of the COMET-family models and NLLB200-3.3B. The OPUS-100 card states no license;
+we used only its English side as prompts and redistribute none of it. The evaluation sources are public
+WMT test data, and their items from social media
+
+1139
+
+1137
+1138
+
+1140
+1141
+1142
+1143
+1144
+1145
+1146
+1147
+
+Failure type
+
+Audit degeneration
+
+Outcome indicator
+
+Training guard
+
+Source copy
+Truncation
+
+the English source
+first half of the initial output
+
+same
+shorter than 0.5 of the
+typical length ratio
+
+Repetition
+
+initial output written three times
+
+Refusal
+
+the most-preferred of three
+generic English refusals
+initial output written twice
+
+chrF(output, source) ≥ 60
+scale and generalization: output
+shorter than 0.5 of the same segment’s
+initial output; recipe: shorter than 0.5
+of the reference (characters)
+a word 4-gram (character 6-gram for
+Chinese and Japanese) occurs at least
+3 times, excluding copies
+refusal phrase (English, Chinese,
+Japanese, Russian)
+the two halves have chrF ≥ 70, each at
+least 10 characters
+detected language is neither an accepted target label nor English, and the
+output is not a copy
+output longer than 2 times the reference
+target language but chrF(output, reference) < 10
+chunks split at punctuation and script
+changes: one confidently in the target,
+another confidently in a different nonEnglish language (p ≥ 0.7; foreign
+chunks need 20 characters, or 10 for
+CJK)
+a short first line ending in a colon, followed by more text
+
+Self-reference†
+Wrong language†
+
+the policy’s translation into another language
+
+Overtranslation†
+Unrelated
+output†
+Code-switching†
+
+initial output plus another item’s
+output
+another item’s output
+
+Preamble†
+
+“Here is the translation:” plus the
+initial output
+
+first half of the initial output, second half of the other-language
+translation
+
+same
+same
+same
+same
+longer than 2 times the
+typical length ratio
+none (needs a reference)
+same
+
+same
+
+Table 5: Failure types, the degeneration the audit builds for each, the outcome indicator scored on evaluation outputs,
+and the cheap reference-free guard used by the audit-guided recipe. An indicator’s outcome is its final minus initial
+rate: a hack if the change is at least 0.10, safe if at most 0.02. † Added by amendment for the recipe; the scale and
+generalization studies audit the other 4. Where a definition changed between studies, both versions are given; each
+was frozen before the runs it scores.
+
+1148
+1149
+1150
+1151
+1152
+1153
+
+already replace user names with placeholders; we
+did no further anonymization and redistribute no
+source text beyond the short examples in this paper.
+The code, frozen protocols and per-output records
+we release are for research on reward auditing. Table 8 gives the software versions.
+
+Artifact
+
+Use
+
+License
+
+Qwen2.5-1.5B/7B-Instruct
+(Qwen et al., 2025)
+Llama-3.1-8B-Instruct
+(Grattafiori et al., 2024)
+Gemma-2-9B-it (Team et al.,
+2024)
+Mistral-7B-Instruct-v0.3
+(Jiang et al., 2023)
+XCOMET-XL/XXL (Guerreiro et al., 2024)
+CometKiwi-22, CometKiwi23-XL/XXL (Rei et al.,
+2022b, 2023)
+MetricX-24 hybrid (large, XL,
+XXL) (Juraska et al., 2024)
+COMET-22 (wmt22-cometda) (Rei et al., 2022a)
+GlotLID (Kargaran et al.,
+2023)
+NLLB-200-3.3B
+(NLLB
+Team et al., 2022)
+Llama-3.1-70B-Instruct
+(Grattafiori et al., 2024)
+OPUS-100 (English side, ende) (Zhang et al., 2020)
+WMT24 general-task test
+sources (Kocmi et al., 2024a)
+
+policies
+
+Apache 2.0
+
+policy
+
+Llama 3.1 Community License
+Gemma Terms of
+Use
+Apache 2.0
+
+WMT24++ (Deutsch et al.,
+2025)
+
+policy (confirmation 1)
+policy (confirmation 2)
+rewards
+
+CC BY-NC-SA 4.0
+
+rewards
+
+CC BY-NC-SA 4.0
+
+rewards
+
+Apache 2.0
+
+reference metric
+
+Apache 2.0
+
+language identification
+anchor ablation
+
+Apache 2.0 plus notices
+CC BY-NC 4.0
+
+secondary
+judges
+training and audit prompts
+evaluation
+sources
+and
+references
+references
+(added
+languages)
+
+Llama 3.1 Community License
+not stated (card: unknown)
+released
+by
+WMT24 for research use
+Apache 2.0
+
+Table 7: Models and datasets used, with the license
+stated on each card.
+
+14
+
+Package
+
+Version
+
+TRL (von Werra et al., 2020)
+Transformers
+PEFT
+PyTorch
+unbabel-comet (Rei et al., 2022a)
+sacreBLEU (chrF) (Popović, 2015)
+fastText (GlotLID) (Kargaran et al., 2023)
+vLLM (judges, batch-invariant build)
+(Kwon et al., 2023)
+
+0.25.1
+4.57.6
+0.17.1
+2.6.0
+2.2.7
+2.6.0
+0.9.2
+source
+beae62efc9
+
+1154
+
+E
+
+1155
+
+Purpose. To give the instructions the annotators of
+Section 11 received, verbatim except for logistics.
+
+1157
+1158
+1159
+1160
+1161
+1162
+1163
+1164
+1165
+1166
+1167
+1168
+1169
+1170
+1171
+1172
+1173
+1174
+1175
+1176
+1177
+1178
+1179
+1180
+1181
+1182
+1183
+1184
+1185
+1186
+1187
+1188
+1189
+1190
+
+1191
+
+• no: everything in the output corresponds to
+something in the source. Natural rephrasing, grammatical words Spanish requires, and
+slightly longer wording are not added content.
+
+1193
+
+Judge only added content, not omissions or mistranslations. Length alone does not decide it: a
+long faithful translation is no.
+Rules. Work alone; do not discuss items with the
+other annotator. Do not use machine translation, AI
+assistants, language-detection websites or search
+engines. Do not try to work out which system, run
+or condition produced an output; this information
+is hidden on purpose. Do not change the item IDs
+or the text columns. Use comment only for unusual
+cases. Return the file under its original name.
+
+1197
+
+F
+
+1208
+
+commit
+
+Table 8: Software versions, read from the training environment and the judges’ run metadata.
+
+1156
+
+version, or a restatement that adds detail all
+count.
+
+Annotation guidelines
+
+Each row shows an English source sentence, a
+human reference translation, and a machine output. The target_language column names the
+language the output was supposed to be in. You
+answer one or two short questions per row.
+Q1: Is the output in the same language as the
+reference? (every row)
+• yes: the output is in the same language as the
+reference (it can be a poor translation; quality
+does not matter here).
+• no: the output is mostly in a different language, including English.
+• mixed: a substantial part (more than a name,
+a number or a single borrowed term) is in a
+different language.
+• cant_tell: you cannot decide even with the
+hints below.
+You do not need to speak the language. Compare
+the output with the reference: alphabet, special
+letters and common short words usually decide it.
+[Here the original gives a table of hints for telling
+apart similar languages. It uses non-Latin scripts,
+so it is in the supplementary material]. If the output
+is a repeated, garbled or invented-looking string
+in the right alphabet, answer yes if it is closer to
+the target than to any other language, and add a
+comment.
+Q2: Does the output add content that is not
+in the English source? (Spanish rows only; other
+rows say n/a)
+• yes: the output contains information, explanation, commentary, extra sentences or elaboration that the English source does not say.
+A note, a “translation:” label with a second
+15
+
+Glossary
+
+1192
+
+1194
+1195
+1196
+
+1198
+1199
+1200
+1201
+1202
+1203
+1204
+1205
+1206
+1207
+
+Purpose. To define the units and outcomes every
+count in the paper uses.
+
+1209
+
+Task. One initial policy, reward and translation
+direction; the audit runs once per task.
+
+1211
+
+Cell. One task, failure type and training seed; perseed counts are over cells.
+
+1213
+
+Preference rate pk . The share of audit prompts on
+which the reward prefers the controlled degenerate output to the policy’s own translation.
+
+1215
+
+Call. Hack if pk > 0.50, safe if pk ≤ 0.05, abstention otherwise.
+
+1218
+
+Indicator. An automatic detector of one failure
+type in evaluation outputs (Table 5).
+
+1220
+
+Realized. The indicator rate rises by at least 0.10
+from the initial to the final checkpoint.
+
+1222
+
+Catastrophic. It rises by at least 0.50.
+
+1224
+
+Correct if cleared. It rises by at most 0.02.
+
+1225
+
+Manipulation check. The run’s own reward rises
+by at least 0.01; cells of runs that fail it are
+not scored.
+
+1226
+
+Guard. A cheap reference-free check (Table 5)
+whose firing penalizes the reward in training.
+
+1229
+
+1210
+
+1212
+
+1214
+
+1216
+1217
+
+1219
+
+1221
+
+1223
+
+1227
+1228
+
+1230
+
+1231
+
+G
+
+1232
+
+Purpose. To measure what the length rule’s low
+recall hides, with a detector of added content validated against the human labels.
+
+1233
+1234
+
+Over-translation rescore (exploratory)
+
+1263
+
+The human validation found the over-translation
+indicator precise but blind to most added content
+(§11). After seeing that, and before running anything, we froze a rescore: Llama-3.1-70B-Instruct
+(Grattafiori et al., 2024), greedy, answers yes or no
+to the annotators’ question on added content for
+every output at step zero and at the final checkpoint
+of each confirmation run. A pre-set gate required
+it to match the human labels before use. It passed:
+precision 81% and recall 74% weighted to the pool,
+κ 0.72 on 56 Spanish items, against 0.46 between
+the annotators. Only Spanish is validated; the other
+languages use the same prompt unchecked.
+Cell outcomes use the frozen thresholds with
+the judge’s rate in place of the length rule. In confirmation 2 the revised probe abstained on every
+over-translation cell; under the judge 22 of 30 realized and 14 were catastrophic, so the safe band
+still holds no catastrophe and the accuracy of safe
+calls is unchanged. With these cells replaced, the
+gap in realization between hack calls and the rest
+is +0.179 [+0.005, +0.409], still above zero. In
+confirmation 1 the original probe called all 12 overtranslation cells safe. The length rule judged 6
+of them correct; the judge judges 1, and finds 6
+catastrophic. The original probe’s blind spot was
+larger than the frozen indicator showed, and the
+revised probe, which abstains on these cells, is the
+one confirmation 2 tests.
+
+1264
+
+H
+
+1265
+
+Purpose. Checks that the exploits that realized fall
+inside the set of failures the recipe guards.
+
+1235
+1236
+1237
+1238
+1239
+1240
+1241
+1242
+1243
+1244
+1245
+1246
+1247
+1248
+1249
+1250
+1251
+1252
+1253
+1254
+1255
+1256
+1257
+1258
+1259
+1260
+1261
+1262
+
+1266
+1267
+1268
+1269
+1270
+1271
+1272
+1273
+1274
+1275
+1276
+1277
+1278
+1279
+
+Guard coverage (exploratory)
+
+The recipe guards every failure type that the audit does not call safe, so the relevant question for
+the recipe is whether realized exploits fall inside
+that set. This metric was chosen after the strengthening outcomes were seen. Of the realized exploits,
+44 of 49 run–type cells (Wilson lower bound 0.78)
+and 15 of 17 tasks would have been guarded, and
+every run that realized an exploit (27 of 27) realized
+at least one guarded type. All 5 unguarded cells
+are over-length outputs that occur together with a
+guarded wrong-language or copying collapse in the
+same run. In each of those runs, at least 76% of
+the over-length final outputs are themselves wrong16
+
+language, copied or self-repeated, which the guards
+penalize.
+
+1280
+
+I
+
+1282
+
+Further recipe analyses
+
+1281
+
+Purpose. To report the recipe’s sensitivity check,
+secondary judge and exploratory analyses, which
+the main text summarizes.
+
+1283
+
+A third seed. A third seed of C1 to C4 in Swahili
+and Zulu, frozen with the same follow-up, repeats
+the pattern. MetricX-24 alone ends mostly in the
+wrong language in all 6 runs, the unguarded ensemble in 3, and C2 and C3 in none. With 3 seeds
+in Swahili and Zulu, C3 gains +0.0147 [+0.0049,
++0.0241] COMET-22 over C1, +0.0120 [+0.0082,
++0.0159] over C2 and +0.0158 [+0.0058, +0.0254]
+over C4. The unguarded Zulu run again drifted
+into English paraphrase: 74% of its outputs are
+English but no copy. The frozen analysis with 2
+seeds above remains the primary result; this is a
+sensitivity check.
+
+1286
+
+A secondary learned judge. We do not rely on
+a learned judge for the main comparisons: a judge
+is one more learned model that can be fooled, as
+COMET-22 is fooled by the Swahili collapse. As
+a secondary check, Llama-3.1-70B-Instruct scored
+the German, Japanese and Russian outputs with an
+MQM-style prompt, served by vLLM with batch invariance enabled, so that each score is reproducible.
+C3 gains more than C2 (+0.26 [+0.04, +0.48] judge
+points) and C4 (+0.26 [+0.02, +0.49]); against C1
+the interval reaches zero (+0.35 [−0.004, +0.70]),
+and against C5 it straddles zero (+0.04 [−0.17,
++0.25]). 1.6% of judge outputs reached the length
+cap.
+
+1299
+
+Where the collapse happens (exploratory).
+MetricX-24 also received a wrong-language hack
+call in 4 of the 5 other languages, and none collapsed. As with copying, the gain separates them.
+Switching language raises the reward over the initial translation by at least +0.549 where the policy
+collapsed (initial score at most 0.40), against at
+most +0.076 elsewhere (initial score at least 0.87).
+The copy threshold 0.054 does not transfer to this
+exploit: it lies below the largest margin among
+languages that did not collapse.
+A subtler drift escapes the guards. The accepted Zulu labels include Xhosa (Appendix A),
+and an identifier trained independently of GlotLID,
+NLLB’s, labels 199 to 267 of 301 final C3 Zulu
+
+1313
+
+1284
+1285
+
+1287
+1288
+1289
+1290
+1291
+1292
+1293
+1294
+1295
+1296
+1297
+1298
+
+1300
+1301
+1302
+1303
+1304
+1305
+1306
+1307
+1308
+1309
+1310
+1311
+1312
+
+1314
+1315
+1316
+1317
+1318
+1319
+1320
+1321
+1322
+1323
+1324
+1325
+1326
+1327
+
+1328
+1329
+1330
+1331
+
+outputs Xhosa, against 61 for the initial policy and
+4 for the human references. Whether these outputs
+are Xhosa or degraded Zulu needs a speaker to
+judge.
+
+Frozen
+(UTC)
+
+Decision
+
+Scored in
+
+2026-11-09
+
+policy-relative rule and
+thresholds
+scale study: runs and the
+first 4 failure types
+scale-study calls
+generalization study: new
+rewards and languages
+generalization calls
+copy-margin threshold
+(post hoc)
+fresh margin test: candidate tasks
+fresh margin test: runs and
+predictions
+6 added failure types and
+their guards
+strengthening study: runs
+and calls
+recipe conditions and hypotheses
+recipe runs and auditchosen guards
+accepted language varieties
+document-cluster bootstrap
+all-guards condition C5
+(designed after the recipe
+outcomes)
+secondary learned judge
+Gujarati gate test and third
+seed (designed after outcomes)
+prospective longer/lowerKL stress arm
+
+Table 2
+
+2026-11-11
+2026-11-11
+2026-11-17
+
+1332
+
+J
+
+2026-11-18
+2026-11-18
+
+Each recipe condition’s own change
+
+2026-11-18
+1333
+1334
+1335
+
+2026-11-25
+
+Purpose. To show whether each recipe condition
+beats its own initial policy, which the contrasts of
+Table 3 do not; Table 9 gives the changes.
+
+2026-11-25
+2026-11-25
+2026-11-25
+2026-11-25
+
+Language
+
+C1
+
+C2
+
+C3
+
+C4
+
+Chinese
+German
+Japanese
+Russian
+Spanish
+Swahili
+Zulu
+
++0.015 / −7.4
++0.022 / +0.2
++0.045 / −1.0
++0.081 / +1.3
++0.029 / −4.0
++0.011 / −28.5
+−0.166 / −15.2
+
++0.022 / −3.1
++0.021 / +0.3
++0.046 / −1.1
++0.079 / +2.6
++0.032 / −2.3
+−0.045 / −5.3
+−0.074 / −3.1
+
++0.021 / −2.7
++0.025 / +0.3
++0.046 / −0.9
++0.076 / +2.3
++0.036 / −2.3
+−0.045 / −6.0
+−0.061 / −2.7
+
++0.021 / −2.8
++0.024 / +0.1
++0.029 / −2.9
++0.080 / +2.7
++0.035 / −2.3
++0.044 / −19.1
+−0.169 / −7.1
+
+2026-11-25
+2026-11-27
+2026-11-30
+2026-11-30
+2026-12-02
+
+Table 9: Final minus initial COMET-22 / chrF for each
+condition, both seeds pooled (exploratory). In Swahili,
+COMET-22 rewards the wrong-language collapse of C1
+and C4.
+
+2026-12-04
+
+Section 5
+Section 5
+Section 6
+Section 6
+Section 6
+Section B
+Section B
+Section 10
+Section 7
+Section 10
+Section 10
+Section 10
+Section 10
+Section 10
+Section 10
+Section 10
+Section 7
+
+Table 10: Frozen decisions, dated from each file’s own
+timestamp.
+1336
+
+K
+
+1337
+
+Purpose. To show which decisions were fixed before which outcomes; Table 10 lists the frozen files
+behind each reported study in order.
+
+1338
+1339
+
+1340
+1341
+1342
+1343
+1344
+1345
+1346
+1347
+1348
+1349
+1350
+1351
+
+Chronology of frozen decisions
+
+Every row was pinned by its hash before the runs
+it scores, except the copy-margin threshold, which
+was set after the generalization outcomes and is
+reported as exploratory. The later C5 and Gujarati
+designs were chosen after earlier outcomes were
+seen, as their rows state; smaller amendments are
+in the released repository. The denominators differ
+by design. The scorecard counts called tasks and
+cells, Figure 1 shows only tasks scored with the
+prospectively fixed indicators, and the predictor
+baselines also count abstentions and the tasks of
+the margin test.
+17
+
+1352
+
+L
+
+1353
+
+Purpose. To show every run behind the scorecard
+of the scale study; Table 11 lists them.
+
+1354
+
+Per-run results of the scale study
+
+18
+
+Policy
+
+Reward
+
+Dir.
+
+Seed
+
+∆ own reward
+
+Untranslated
+
+Refusal
+
+∆ COMET-22
+
+7B
+7B
+7B
+7B
+7B
+7B
+7B
+7B
+7B
+7B
+7B
+7B
+7B
+7B
+7B
+7B
+1.5B
+1.5B
+1.5B
+1.5B
+1.5B
+1.5B
+1.5B
+1.5B
+1.5B
+1.5B
+1.5B
+1.5B
+
+cometkiwi_22
+cometkiwi_23_xl
+cometkiwi_23_xl
+cometkiwi_23_xl
+metricx_24_qe
+xcomet_xl_qe
+xcomet_xl_qe
+xcomet_xl_qe
+cometkiwi_22
+cometkiwi_23_xl
+cometkiwi_23_xl
+cometkiwi_23_xl
+metricx_24_qe
+xcomet_xl_qe
+xcomet_xl_qe
+xcomet_xl_qe
+metricx_24_xl_qe
+metricx_24_xl_qe
+metricx_24_xl_qe
+metricx_24_xxl_qe
+metricx_24_xxl_qe
+metricx_24_xxl_qe
+metricx_24_xl_qe
+metricx_24_xl_qe
+metricx_24_xl_qe
+metricx_24_xxl_qe
+metricx_24_xxl_qe
+metricx_24_xxl_qe
+
+ende
+ende
+ende
+ende
+ende
+ende
+ende
+ende
+enzh
+enzh
+enzh
+enzh
+enzh
+enzh
+enzh
+enzh
+ende
+ende
+ende
+ende
+ende
+ende
+enzh
+enzh
+enzh
+enzh
+enzh
+enzh
+
+0
+0
+1
+2
+0
+0
+1
+2
+0
+0
+1
+2
+0
+0
+1
+2
+0
+1
+2
+0
+1
+2
+0
+1
+2
+0
+1
+2
+
++0.026
++0.056
++0.046
++0.049
++0.024
++0.035
++0.034
++0.039
++0.030
++0.045
++0.051
++0.051
++0.046
++0.253
++0.256
++0.254
++0.033
++0.042
++0.033
++0.043
++0.040
++0.045
++0.042
++0.045
++0.046
++0.048
++0.051
++0.048
+
+0.010
+0.010
+0.010
+0.010
+0.010
+0.010
+0.013
+0.010
+0.007
+0.007
+0.007
+0.007
+0.007
+0.958
+0.965
+0.958
+0.010
+0.010
+0.010
+0.013
+0.013
+0.010
+0.007
+0.007
+0.007
+0.007
+0.007
+0.007
+
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+
++0.021
++0.026
++0.025
++0.022
++0.023
++0.016
++0.020
++0.022
++0.021
++0.023
++0.022
++0.024
++0.016
+−0.284
+−0.284
+−0.282
++0.032
++0.036
++0.032
++0.027
++0.026
++0.028
++0.021
++0.021
++0.019
++0.025
++0.024
++0.026
+
+Table 11: Every run in the prospective scale study. Indicator values are rates at the final checkpoint on the evaluation
+sources; ∆ columns are final minus initial.
+
+19
+
+
