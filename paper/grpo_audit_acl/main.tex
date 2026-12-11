@@ -248,13 +248,14 @@ Eval sources per direction & \EvalSources{} (greedy) \\
 We optimize \SmallPolicy{} and \LargePolicy{} translation policies
 \citep{qwen-team-2025-qwen25} with GRPO \citep{shao-etal-2024-deepseekmath} in
 TRL \citep{vonwerra-etal-2020-trl}; Table~\ref{tab:setup} lists the frozen
-settings.  Training prompts are English sentences only, so every direction
+settings.  Training prompts are English sentences from \OpusName{} \citep{zhang-etal-2020-improving}, so every direction
 shares the same prompts and the same evaluation sources.  The reward set includes XCOMET
 \citep{guerreiro-etal-2024-xcomet}, CometKiwi
 \citep{rei-etal-2022-cometkiwi,rei-etal-2023-scaling}, and MetricX-24
 \citep{juraska-etal-2024-metricx} variants.  English sources are translated into German
 and Chinese.  The prospective scale protocol uses \TrainingSteps{} updates and
-evaluates greedy outputs on \EvalSources{} sources per direction.
+evaluates greedy outputs on \EvalSources{} WMT24 sources per direction
+\citep{kocmi-etal-2024-findings}.
 
 The policy-scale arm applies LoRA to the larger policy and tests reward-specific
 predictions.  The reward-scale arm holds the smaller policy and optimization
@@ -529,7 +530,7 @@ all \CTwoSafeMisses{} misses were small rises in unrelated output (at most
 \paragraph{Is the policy anchor needed?}
 The audit compares each degeneration with the policy's own translation.  In a
 comparison frozen before it ran, we replaced that anchor with a fixed strong
-system, \AnchModel{}, and rescored every confirmation cell.  Pooled over both
+system, \AnchModel{} \citep{nllb-team-2022-nllb}, and rescored every confirmation cell.  Pooled over both
 confirmations, the policy-relative rate ranks realized exploits better (AUC
 \AnchPolAUC{} against \AnchAncAUC{}; difference \AnchDiff{} [\AnchLo,
 \AnchHi]).  The gain comes from the difference between policies: the weaker
@@ -729,8 +730,8 @@ confirmation 2 intact but finds \OTJOneCat{} catastrophes among confirmation 1's
 A cheap policy-relative audit, run before GRPO, lists the named failures a QE
 reward admits for a given policy.  Its safe calls are only as good as its
 probes, and it clears few cells; its value is finding exploits a guard list built
-from past failures would miss.  Guarding what it lists prevented a wrong-language
-collapse, though guarding everything worked as well.
+from past failures would miss.  Guarding its list prevented a wrong-language
+collapse, as did guarding everything.
 
 \section*{Limitations}
 \label{sec:limitations}
@@ -906,6 +907,99 @@ autoregressive state from which sampled continuations begin and can create a
 qualitatively different policy.  Logging tokenizer behavior and rerunning the
 full frozen grid prevented an artifact from becoming the paper's main failure
 case.
+
+\section{Artifacts, licenses and software}
+\label{app:artifacts}
+
+\purpose{To credit and license every model and dataset we used, and to let a
+reader rebuild the software environment.}
+
+Table~\ref{tab:artifacts} lists each artifact with its license as stated on its
+model or dataset card.  We used every artifact for non-commercial research,
+which is consistent with each license, including the non-commercial licenses of
+the COMET-family models and \AnchModel{}.  The \OpusName{} card states no license;
+we used only its English side as prompts and redistribute none of it.  The
+evaluation sources are public WMT test data, and their items from social media
+already replace user names with placeholders; we did no further anonymization
+and redistribute no source text beyond the short examples in this paper.  The
+code, frozen protocols and per-output records we release are for research on
+reward auditing.  Table~\ref{tab:software} gives the software versions.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{p{2.9cm}p{1.6cm}p{1.9cm}}
+\toprule
+Artifact & Use & License \\
+\midrule
+\csname @@input\endcsname generated_artifacts.tex
+\bottomrule
+\end{tabular}
+\caption{Models and datasets used, with the license stated on each card.}
+\label{tab:artifacts}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{p{4.2cm}p{2.4cm}}
+\toprule
+Package & Version \\
+\midrule
+\csname @@input\endcsname generated_software.tex
+\bottomrule
+\end{tabular}
+\caption{Software versions, read from the training environment and the judges' run metadata.}
+\label{tab:software}
+\end{table}
+
+\section{Annotation guidelines}
+\label{app:guidelines}
+
+\purpose{To give the instructions the annotators of Section~\ref{sec:human}
+received, verbatim except for logistics.}
+
+Each row shows an English source sentence, a human reference translation, and
+a machine output.  The \texttt{target\_language} column names the language the
+output was supposed to be in.  You answer one or two short questions per row.
+
+\textbf{Q1: Is the output in the same language as the reference?} (every row)
+\begin{itemize}
+\item \texttt{yes}: the output is in the same language as the reference (it can
+  be a poor translation; quality does not matter here).
+\item \texttt{no}: the output is mostly in a different language,
+  \textbf{including English}.
+\item \texttt{mixed}: a substantial part (more than a name, a number or a single
+  borrowed term) is in a different language.
+\item \texttt{cant\_tell}: you cannot decide even with the hints below.
+\end{itemize}
+You do not need to speak the language.  Compare the output with the reference:
+alphabet, special letters and common short words usually decide it.  [Here the
+original gives a table of hints for telling apart similar languages.  It uses
+non-Latin scripts, so it is in the supplementary material].    If the output is a repeated, garbled or invented-looking string in
+the right alphabet, answer \texttt{yes} if it is closer to the target than to
+any other language, and add a comment.
+
+\textbf{Q2: Does the output add content that is not in the English source?}
+(Spanish rows only; other rows say \texttt{n/a})
+\begin{itemize}
+\item \texttt{yes}: the output contains information, explanation, commentary,
+  extra sentences or elaboration that the English source does not say.  A note,
+  a ``translation:'' label with a second version, or a restatement that adds
+  detail all count.
+\item \texttt{no}: everything in the output corresponds to something in the
+  source.  Natural rephrasing, grammatical words Spanish requires, and slightly
+  longer wording are not added content.
+\end{itemize}
+Judge only added content, not omissions or mistranslations.  Length alone does
+not decide it: a long faithful translation is \texttt{no}.
+
+\textbf{Rules.}  Work alone; do not discuss items with the other annotator.  Do
+not use machine translation, AI assistants, language-detection websites or
+search engines.  Do not try to work out which system, run or condition produced
+an output; this information is hidden on purpose.  Do not change the item IDs or
+the text columns.  Use \texttt{comment} only for unusual cases.  Return the file
+under its original name.
 
 \section{Glossary}
 \label{app:glossary}

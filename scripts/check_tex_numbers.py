@@ -21,6 +21,7 @@ WORD_EXCEPTIONS = (
     re.compile(r"the two halves"),                   # definition of the self-reference indicator
     re.compile(r"two confirmations"),                # the two named studies, Confirmation 1 and 2
     re.compile(r"two baselines that need no audit"), # named B1 and B2 in the same sentence
+    re.compile(r"one or two short questions"),       # verbatim annotator instruction (Appendix app:guidelines)
 )
 STRUCTURAL_EXCEPTIONS = (
     # Model and hardware names are identifiers, not data claims.

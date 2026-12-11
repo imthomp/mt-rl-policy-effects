@@ -1,0 +1,30 @@
+{
+ "status": "recorded 2026-12-10 for the ARR Responsible NLP checklist (B1-B3, C4)",
+ "verification": "licenses read from the cached Hugging Face model or dataset card (license field), or, where no card was cached, from the public Hugging Face page on 2026-12-10; package versions read from the training environment (.venv) and the judge's output metadata",
+ "artifacts": [
+  {"name": "Qwen2.5-1.5B/7B-Instruct", "role": "policies", "license": "Apache 2.0", "source": "cached card", "cite": "qwen-team-2025-qwen25"},
+  {"name": "Llama-3.1-8B-Instruct", "role": "policy", "license": "Llama 3.1 Community License", "source": "cached card", "cite": "grattafiori-etal-2024-llama3"},
+  {"name": "Gemma-2-9B-it", "role": "policy (confirmation 1)", "license": "Gemma Terms of Use", "source": "HF page", "cite": "gemma-team-2024-gemma2"},
+  {"name": "Mistral-7B-Instruct-v0.3", "role": "policy (confirmation 2)", "license": "Apache 2.0", "source": "HF page", "cite": "jiang-etal-2023-mistral"},
+  {"name": "XCOMET-XL/XXL", "role": "rewards", "license": "CC BY-NC-SA 4.0", "source": "cached card", "cite": "guerreiro-etal-2024-xcomet"},
+  {"name": "CometKiwi-22, CometKiwi-23-XL/XXL", "role": "rewards", "license": "CC BY-NC-SA 4.0", "source": "cached card", "cite": "rei-etal-2022-cometkiwi,rei-etal-2023-scaling"},
+  {"name": "MetricX-24 hybrid (large, XL, XXL)", "role": "rewards", "license": "Apache 2.0", "source": "cached card", "cite": "juraska-etal-2024-metricx"},
+  {"name": "COMET-22 (wmt22-comet-da)", "role": "reference metric", "license": "Apache 2.0", "source": "cached card", "cite": "rei-etal-2022-comet"},
+  {"name": "GlotLID", "role": "language identification", "license": "Apache 2.0 plus notices", "source": "HF page", "cite": "kargaran-etal-2023-glotlid"},
+  {"name": "NLLB-200-3.3B", "role": "anchor ablation", "license": "CC BY-NC 4.0", "source": "cached card", "cite": "nllb-team-2022-nllb"},
+  {"name": "Llama-3.1-70B-Instruct", "role": "secondary judges", "license": "Llama 3.1 Community License", "source": "HF page", "cite": "grattafiori-etal-2024-llama3"},
+  {"name": "OPUS-100 (English side, en-de)", "role": "training and audit prompts", "license": "not stated (card: unknown)", "source": "HF page", "cite": "zhang-etal-2020-improving"},
+  {"name": "WMT24 general-task test sources", "role": "evaluation sources and references", "license": "released by WMT24 for research use", "source": "WMT24 release", "cite": "kocmi-etal-2024-findings"},
+  {"name": "WMT24++", "role": "references (added languages)", "license": "Apache 2.0", "source": "cached card", "cite": "deutsch-etal-2025-wmt24pp"}
+ ],
+ "software": [
+  {"name": "TRL", "version": "0.25.1", "cite": "vonwerra-etal-2020-trl"},
+  {"name": "Transformers", "version": "4.57.6", "cite": ""},
+  {"name": "PEFT", "version": "0.17.1", "cite": ""},
+  {"name": "PyTorch", "version": "2.6.0", "cite": ""},
+  {"name": "unbabel-comet", "version": "2.2.7", "cite": "rei-etal-2022-comet"},
+  {"name": "sacreBLEU (chrF)", "version": "2.6.0", "cite": "popovic-2015-chrf"},
+  {"name": "fastText (GlotLID)", "version": "0.9.2", "cite": "kargaran-etal-2023-glotlid"},
+  {"name": "vLLM (judges, batch-invariant build)", "version": "source commit beae62efc9", "cite": "kwon-etal-2023-vllm"}
+ ]
+}

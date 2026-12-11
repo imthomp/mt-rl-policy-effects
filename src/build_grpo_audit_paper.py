@@ -502,6 +502,32 @@ CHRONOLOGY = (  # (frozen file, what it fixed, where the paper scores it)
 )
 
 
+def artifact_table(root: Path) -> None:
+    """Appendix artifact, license and software tables from results/artifact_licenses.json (checklist B1-B3, C4)."""
+    import importlib.metadata as md
+    d = json.loads((root / "results/artifact_licenses.json").read_text())
+    pkg = {"TRL": "trl", "Transformers": "transformers", "PEFT": "peft", "PyTorch": "torch",
+           "unbabel-comet": "unbabel-comet", "sacreBLEU (chrF)": "sacrebleu", "fastText (GlotLID)": "fasttext-wheel"}
+    for sw in d["software"]:
+        name = pkg.get(sw["name"])
+        if not name:
+            continue
+        try:
+            installed = md.version(name).split("+")[0]
+        except md.PackageNotFoundError:
+            continue  # CI has no training environment; versions were recorded from it
+        if installed != sw["version"]:
+            raise AssertionError(f"{sw['name']}: recorded {sw['version']} but installed {installed}")
+    esc = lambda x: x.replace("&", "\\&").replace("_", "\\_")
+    cite = lambda c: f" \\citep{{{c}}}" if c else ""
+    rows = [f"{esc(a['name'])}{cite(a['cite'])} & {esc(a['role'])} & {esc(a['license'])} \\\\" for a in d["artifacts"]]
+    (root / "paper/grpo_audit_acl/generated_artifacts.tex").write_text(
+        "% Generated from results/artifact_licenses.json; do not edit.\n" + "\n".join(rows) + "\n")
+    rows = [f"{esc(x['name'])}{cite(x['cite'])} & {esc(x['version'])} \\\\" for x in d["software"]]
+    (root / "paper/grpo_audit_acl/generated_software.tex").write_text(
+        "% Generated from results/artifact_licenses.json; do not edit.\n" + "\n".join(rows) + "\n")
+
+
 def chronology_table(root: Path) -> None:
     """Appendix timeline; dates come from each frozen file (frozen_at_utc, else the dated 'written' field)."""
     rows, last = [], ""
@@ -1339,6 +1365,8 @@ def main() -> None:
         **ot_rescore_macros(root),
         **hackband_definition_macros(root),
         **exposure_macros(root),
+        "OpusName": next(a["name"] for a in json.loads((root / "results/artifact_licenses.json").read_text())["artifacts"]
+                         if a["role"] == "training and audit prompts").split(" (")[0],
         "FigTaskPoints": len(ssot["audit_outcome_figure"]["points"]),
         "FigCorrect": ssot["audit_outcome_figure"]["counts"]["correct"],
         "FigIncorrect": ssot["audit_outcome_figure"]["counts"]["incorrect"],
@@ -1357,6 +1385,7 @@ def main() -> None:
     (args.macros.parent / "generated_scale_runs.tex").write_text(
         tex_minus("% Generated from results/paper_stats.json; do not edit.\n" + "\n".join(rows) + "\n"))
     chronology_table(root)
+    artifact_table(root)
     args.macros.parent.mkdir(parents=True, exist_ok=True)
     lines = ["% Generated from results/paper_stats.json; do not edit."]
     lines.extend(f"\\newcommand{{\\{name}}}{{{tex_minus(str(value))}}}" for name, value in macro.items())
