@@ -75,3 +75,10 @@ within confirmation 2 there is no difference (+0.03 [-0.04, +0.11]). The pooled 
 translator (mean policy-relative p 0.33 vs 0.15) and exploited more. Under the frozen thresholds the anchor would have cleared
 55% of confirmation-2 cells, including 3 catastrophic exploits (HB2 fails), with 3/15 hack calls realized.
 In the paper as "Is the policy anchor needed?" (sec:confirm). Guard coverage moved to an appendix for space.
+
+## Remaining items done (2026-12-10 night)
+- Units of analysis: per (task, failure type) next to the per-seed cells, from src/analyze_confirmation2_panel_checks.py (task_level). Hack calls realized in some seed 11/24 (46%), abstentions 15/66 (23%), safe calls 0/10; 7/10 safe calls held in every seed.
+- Glossary: Appendix app:glossary (task, cell, p_k, call, indicator, realized, catastrophic, correct if cleared, manipulation check, guard). Thresholds come from macros; the catastrophic threshold is checked against the scorer constant.
+- C5 in Table 3 (tab:recipe): new column with the C3-minus-C5 contrast, a dash in Swahili/Zulu (C5 trained only in the 5 languages where the audit chose fewer guards), and a caption note. The table is resized to text width. The C4/C5 numbers in the prose were replaced with references to the table, and the C5 judge result moved to app:recipe-more.
+- Lyu et al.: an explicit sentence computing their exposure score (reachability x preference rate) on the copy calibration tasks. It ranks the unrealized German task above 3 of the 4 realized ones.
+- Dropped for space: the "outputs confirm the indicators" anecdote (now covered by the human validation).

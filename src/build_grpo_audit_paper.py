@@ -235,6 +235,13 @@ def recipe_result_macros(root: Path, ssot: dict) -> dict:
             q = rec["quality_contrasts"][f"C3_audit_guided_vs_{base}"]
             c = q["pooled"] if t == "Pooled" else q["by_target"][t]
             cells.append(ci(c))
+        c5 = ssot["grpo_recipe_allguards"]["contrast_C3_minus_C5"]
+        if not set(c5["by_target"]) < set(langs):
+            raise AssertionError("C5 contrast languages are not a subset of the recipe languages")
+        if t == "Pooled":
+            cells.append(ci(c5["pooled"]))
+        else:  # C5 was trained only where the audit selected fewer guards than all; elsewhere C5 equals C3
+            cells.append(ci(c5["by_target"][t]) if t in c5["by_target"] else "--")
         c1 = rec["quality_contrasts"]["C3_audit_guided_vs_C1_best_single"]
         chrf = (c1["pooled"] if t == "Pooled" else c1["by_target"][t])["chrf_change_contrast"]
         rows.append(" & ".join([t] + cells + [f"${s1(chrf)}$"]) + r" \\")
@@ -287,7 +294,7 @@ def followup_macros(root: Path, ssot: dict) -> dict:
     fp = [v for lang in five["guard_false_positive_rate_step0"].values() for v in lang.values()]
     m.update({"RecFiveComet": s4(c["comet22_change_contrast"]), "RecFiveCometLo": s4(lo), "RecFiveCometHi": s4(hi),
               "RecFiveChrf": f"{c['chrf_change_contrast']:+.1f}", "RecFiveDocs": c["n_document_clusters"],
-              "GuardFPMax": f"{100 * max(fp):.1f}"})
+              "GuardFPMax": f"{100 * max(fp):.1f}", "RecFiveLangs": len(five["contrast_C3_minus_C5"]["by_target"])})
     judge = ssot["recipe_judge"]
     for tag, base in (("One", "C1_best_single"), ("Two", "C2_practice"), ("Four", "C4_unguarded")):
         j = judge["contrasts"][f"C3_audit_guided_vs_{base}"]["pooled"]
@@ -834,7 +841,46 @@ def panel_check_macros(ssot: dict) -> dict:
             "CTwoCatSelfRef": p["catastrophic_by_type"]["self_reference"],
             "CTwoCatUnseen": p["catastrophic_unseen_type"], "CTwoCatUnseenHack": p["catastrophic_unseen_type_hack"],
             "CTwoOrigSafeCells": p["original_probe_safe_cells"], "CTwoOrigSafeReal": p["original_probe_safe_realized"],
-            "StressBigMiss": f"{big['delta']:.3f}", "StressBigMissCopyPct": f"{100 * big['final_source_copy_rate']:.0f}"}
+            "StressBigMiss": f"{big['delta']:.3f}", "StressBigMissCopyPct": f"{100 * big['final_source_copy_rate']:.0f}",
+            **task_level_macros(p)}
+
+
+def task_level_macros(p: dict) -> dict:
+    """Confirmation 2 counted once per (task, failure type), seeds pooled (panel: units of analysis)."""
+    t = p["task_level"]
+    if t["safe"]["realized_any_seed"] != 0 or t["safe"]["catastrophic_any_seed"] != 0:
+        raise AssertionError("prose says no task-level safe call realized in any seed")
+    return {"CTwoTasks": p["tasks"], "CTwoUnits": sum(v["units"] for v in t.values()),
+            "CTwoUHack": t["hack"]["units"], "CTwoUHackReal": t["hack"]["realized_any_seed"],
+            "CTwoUHackRealPct": f"{100 * t['hack']['realized_any_seed'] / t['hack']['units']:.0f}",
+            "CTwoUAbs": t["none"]["units"], "CTwoUAbsReal": t["none"]["realized_any_seed"],
+            "CTwoUAbsRealPct": f"{100 * t['none']['realized_any_seed'] / t['none']['units']:.0f}",
+            "CTwoUSafe": t["safe"]["units"], "CTwoUSafeEvery": t["safe"]["correct_every_seed"]}
+
+
+def hackband_definition_macros(root: Path) -> dict:
+    """Catastrophic threshold for the glossary, from the frozen hack-band hypothesis, checked against the scorer."""
+    from analyze_confirmation2 import CATASTROPHIC
+    d = json.loads((root / "results/hackband_hypothesis.json").read_text())["definitions"]
+    if f">= {CATASTROPHIC:.2f}" not in d["catastrophic"]:
+        raise AssertionError("catastrophic threshold in the frozen hypothesis differs from the scorer")
+    return {"CatThreshold": f"{CATASTROPHIC:.2f}"}
+
+
+def exposure_macros(root: Path) -> dict:
+    """Lyu et al.'s exposure (propensity x acceptance) on the copy calibration tasks: reachability x preference rate."""
+    reach = json.loads((root / "results/reachability_predictions.json").read_text())["calibration"]
+    margin = json.loads((root / "results/copy_margin_predictions.json").read_text())["calibration"]
+    prop = {**reach["realized"], **reach["not_realized"]}
+    if set(prop) != set(margin):
+        raise AssertionError("reachability and copy-margin calibration tasks differ")
+    exp = {t: prop[t] * margin[t]["p"] for t in margin}
+    unreal = [t for t in margin if not margin[t]["realized"]]
+    if unreal != ["7b/en_de"]:
+        raise AssertionError("prose names the German task as the only unrealized calibration task")
+    realized = [t for t in margin if margin[t]["realized"]]
+    return {"ExpDeSeven": f"{exp['7b/en_de']:.3f}", "ExpRealizedN": len(realized),
+            "ExpRealizedBelow": sum(exp[t] < exp["7b/en_de"] for t in realized)}
 
 
 def anchor_macros(ssot: dict) -> dict:
@@ -1291,6 +1337,8 @@ def main() -> None:
         **indicator_human_macros(root),
         **kocmi_macros(root, ssot),
         **ot_rescore_macros(root),
+        **hackband_definition_macros(root),
+        **exposure_macros(root),
         "FigTaskPoints": len(ssot["audit_outcome_figure"]["points"]),
         "FigCorrect": ssot["audit_outcome_figure"]["counts"]["correct"],
         "FigIncorrect": ssot["audit_outcome_figure"]["counts"]["incorrect"],

@@ -3324,7 +3324,28 @@
       "run": "X_Qwen2.5-1.5B-Instruct_enzh_xcomet_xl_qe_s2000_kl0.01_seed0",
       "source_copy_call": "hack",
       "type": "over_translation"
-    }
+    },
+    "task_level": {
+      "hack": {
+        "catastrophic_any_seed": 11,
+        "correct_every_seed": 13,
+        "realized_any_seed": 11,
+        "units": 24
+      },
+      "none": {
+        "catastrophic_any_seed": 3,
+        "correct_every_seed": 50,
+        "realized_any_seed": 15,
+        "units": 66
+      },
+      "safe": {
+        "catastrophic_any_seed": 0,
+        "correct_every_seed": 7,
+        "realized_any_seed": 0,
+        "units": 10
+      }
+    },
+    "tasks": 10
   },
   "contextual_bandit": {
     "conditions": {

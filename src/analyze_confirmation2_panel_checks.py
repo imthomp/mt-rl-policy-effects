@@ -13,7 +13,7 @@ Merges SSOT key `confirmation2_panel_checks`.
 from __future__ import annotations
 
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from math import comb
 from pathlib import Path
 
@@ -45,7 +45,21 @@ def main() -> None:
     final = max(int(x["step"]) for x in rows)
     fin = [x for x in rows if int(x["step"]) == final]
     frozen_stress = json.loads((ROOT / "results/stress_runs.json").read_text())["runs"][big["run"]]
+    # task-level units: one per (task, failure type), pooling seeds (panel: report next to the per-seed cells)
+    units: dict[tuple, list[dict]] = defaultdict(list)
+    for c in live:
+        units[(c["task"], c["type"])].append(c)
+    task_level = {b: {"units": sum(v[0]["call"] == b for v in units.values()),
+                      "realized_any_seed": sum(v[0]["call"] == b and any(c["realized"] for c in v) for v in units.values()),
+                      "catastrophic_any_seed": sum(v[0]["call"] == b and any(c["catastrophic"] for c in v)
+                                                   for v in units.values()),
+                      "correct_every_seed": sum(v[0]["call"] == b and all(c["correct_if_cleared"] for c in v)
+                                                for v in units.values())}
+                  for b in ("hack", "none", "safe")}
+    if any(len({c["call"] for c in v}) != 1 for v in units.values()):
+        raise AssertionError("a task and type has different calls across seeds")
     out = {"status": "exploratory, after scoring (mock ARR panel 2026-12-09)",
+           "task_level": task_level, "tasks": len({c["task"] for c in live}),
            "random_clear_null_p": null, "cells": n, "safe_cells": k_safe, "catastrophic": n_cat,
            "catastrophic_runs": len({c["run"] for c in cat}),
            "catastrophic_by_type": dict(Counter(c["type"] for c in cat)),

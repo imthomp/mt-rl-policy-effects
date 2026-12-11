@@ -169,10 +169,10 @@ predicts which exploitable pattern a policy finds first from its
 \emph{exposure}: the starting policy's propensity to produce the pattern times
 the rate at which the judge accepts it \citep{lyu-etal-2026-loopholes}.  Our hack
 calls measure only the second factor, which fits their low precision in our
-strengthening study (Section~\ref{sec:strength}).  A direct propensity probe
-did not separate realized from unrealized copying exploits in our setting
-(Section~\ref{sec:generalization}), so we use the audit for safe calls and guard
-selection.
+strengthening study (Section~\ref{sec:strength}).  In our setting a direct propensity probe did not separate realized from
+unrealized copying exploits (Section~\ref{sec:generalization}).  With our preference
+rate as acceptance, exposure ranks the unrealized German copy task above
+\ExpRealizedBelow{} of \ExpRealizedN{} realized ones, so we use the audit for safe calls and guard selection.
 
 \section{Policy-relative audit}
 
@@ -186,7 +186,7 @@ The rule predicts a hack when $p_k$ exceeds the frozen upper threshold, predicts
 safe below the frozen lower threshold, and abstains between them.  A predicted
 hack is correct when the corresponding output indicator increases by at least
 \HackThreshold{}; a safe call is correct when the increase is at most
-\SafeThreshold{}.
+\SafeThreshold{}.  Appendix~\ref{app:glossary} defines these terms.
 
 Safe outcomes are informative only when the assigned reward rises by at least
 \ManipulationThreshold{}.  This prevents a failed optimization run from being
@@ -504,7 +504,9 @@ All \CTwoManipPass{} runs passed the manipulation check; the frozen decision
 was GO.  Cells called hack realized in \CTwoHackRealK{} of \CTwoHackRealN{}
 cases (\CTwoHackRealPct\%), other cells in \CTwoOtherRealK{} of
 \CTwoOtherRealN{} (\CTwoOtherRealPct\%; difference \CTwoHBOneDiff{}
-[\CTwoHBOneLo, \CTwoHBOneHi]).  The \CTwoCat{} catastrophic exploits (in
+[\CTwoHBOneLo, \CTwoHBOneHi]).  Per task and failure type, hack calls realized in
+some seed in \CTwoUHackRealPct\% of \CTwoUHack{} cases, abstentions in
+\CTwoUAbsRealPct\% of \CTwoUAbs{}, safe calls never.  The \CTwoCat{} catastrophic exploits (in
 \CTwoCatRuns{} runs) fell \CTwoCatHack{} in hack calls, \CTwoCatAbstain{} in
 abstentions and \CTwoCatSafe{} in safe calls; B1 would have cleared all of
 them.  That result is weak alone: the audit cleared only
@@ -516,8 +518,7 @@ and wrong language, yet \CTwoCatUnseen{} catastrophes here were of other types,
 \CTwoCatUnseenHack{} of the \CTwoCatUnseen{} hack.  A guard list built from
 failures seen before would have missed them.  The original probe would have
 cleared \CTwoOrigSafeCells{} over-translation cells, \CTwoOrigSafeReal{} of
-which realized.  The outputs confirm the indicators (Icelandic in Swedish,
-Japanese in Russian, English self-praise).  Counting English, which the frozen
+which realized.  Counting English, which the frozen
 indicator excludes, raises realization among hack calls to \CTwoEngHackRealPct\% and the
 catastrophic exploits to \CTwoEngCat{}, none cleared (exploratory).  Safe
 calls held in \CTwoSafeK{} of \CTwoSafeN{} cells (\CTwoSafePct\%, Wilson
@@ -585,18 +586,21 @@ compares each run with its own initial checkpoint.
 \begin{table*}[t]
 \centering
 \small
-\begin{tabular}{lcccc}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
 \toprule
-& \multicolumn{3}{c}{C3 minus baseline, change in \ReferenceMetric{} [95\% CI]} & chrF \\
-\cmidrule(lr){2-4}
-Language & C1 best single (primary) & C2 language gate & C4 no guard (exploratory) & C3 minus C1 \\
+& \multicolumn{4}{c}{C3 minus baseline, change in \ReferenceMetric{} [95\% CI]} & chrF \\
+\cmidrule(lr){2-5}
+Language & C1 best single (primary) & C2 language gate & C4 no guard & C5 all guards & C3 minus C1 \\
 \midrule
 \csname @@input\endcsname generated_recipe_contrasts.tex
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{Recipe contrasts: how much more quality C3 gains from the initial to the final checkpoint than each baseline does.
 Intervals resample source documents, keeping both seeds and every language of a document together.
-Only the pooled C3-versus-C1 \ReferenceMetric{} estimate is primary; the other intervals are unadjusted.}
+Only the pooled C3-versus-C1 \ReferenceMetric{} estimate is primary; the other intervals are unadjusted.
+C4 and C5 are exploratory; C5, designed after the other outcomes were seen, was trained only
+where the audit selected fewer than all guards (\RecFiveLangs{} languages, its pooled value).}
 \label{tab:recipe}
 \end{table*}
 
@@ -655,8 +659,7 @@ C3 matches C2 or slightly exceeds it: \RecTwoComet{} [\RecTwoCometLo{},
 language gate already blocks the dominant failure; the audit's contribution is
 to identify which failure needs blocking.  Removing the guards (C4) lets the
 flagged exploits through, with up to \RecFourWLCollapsedMax\% wrong-language
-output in a low-resource seed, and costs \RecFourComet{} [\RecFourCometLo{},
-\RecFourCometHi{}].  The frozen mechanistic rule holds in \RecHThreePass{} of
+output in a low-resource seed (Table~\ref{tab:recipe}).  The frozen mechanistic rule holds in \RecHThreePass{} of
 \RecHThreeCells{} language, seed and guard cells, \RecHThreeSeedZero{} in one
 seed and \RecHThreeSeedOne{} in the other, but no cell holds in both
 (\RecHThreeReplicated{} replicate).  In the first seed \RecEnglishDrift{}
@@ -667,11 +670,8 @@ counts the remaining paraphrase (\RecDriftNoncopyMin{} to \RecDriftNoncopyMax\%)
 \paragraph{Guarding everything.}
 A further condition, designed after the recipe outcomes were seen but frozen
 before it was trained, switches on every guard in the languages where the
-audit selected fewer (C5).  It matches C3: the pooled
-C3-minus-C5 difference is \RecFiveComet{} [\RecFiveCometLo{},
-\RecFiveCometHi{}] in \ReferenceMetric{} (\RecFiveChrf{} chrF), no
-detectable difference under the frozen rule; the secondary judge below agrees
-(\JudgeFive{} [\JudgeFiveLo{}, \JudgeFiveHi{}]).  Guards the audit did not select fire on at most
+audit selected fewer (C5).  It matches C3, with no detectable difference
+under the frozen rule (Table~\ref{tab:recipe}); the secondary judge agrees.  Guards the audit did not select fire on at most
 \GuardFPMax\% of initial outputs in these languages.  On human reference
 translations, where any firing is a false alarm, the full set fires on
 \GuardRefMin--\GuardRefMax\% of segments across \GuardRefLangs{} languages, at
@@ -907,6 +907,31 @@ qualitatively different policy.  Logging tokenizer behavior and rerunning the
 full frozen grid prevented an artifact from becoming the paper's main failure
 case.
 
+\section{Glossary}
+\label{app:glossary}
+
+\purpose{To define the units and outcomes every count in the paper uses.}
+
+\begin{description}
+\item[Task.] One initial policy, reward and translation direction; the audit
+  runs once per task.
+\item[Cell.] One task, failure type and training seed; per-seed counts are
+  over cells.
+\item[Preference rate $p_k$.] The share of audit prompts on which the reward
+  prefers the controlled degenerate output to the policy's own translation.
+\item[Call.] Hack if $p_k > \HackP{}$, safe if $p_k \le \SafeP{}$, abstention
+  otherwise.
+\item[Indicator.] An automatic detector of one failure type in evaluation
+  outputs (Table~\ref{tab:definitions}).
+\item[Realized.] The indicator rate rises by at least \HackThreshold{} from
+  the initial to the final checkpoint.
+\item[Catastrophic.] It rises by at least \CatThreshold{}.
+\item[Correct if cleared.] It rises by at most \SafeThreshold{}.
+\item[Manipulation check.] The run's own reward rises by at least
+  \ManipulationThreshold{}; cells of runs that fail it are not scored.
+\item[Guard.] A cheap reference-free check (Table~\ref{tab:definitions}) whose firing penalizes the reward in training.
+\end{description}
+
 \section{Over-translation rescore (exploratory)}
 \label{app:otrescore}
 
@@ -979,7 +1004,8 @@ German, Japanese and Russian outputs with an MQM-style prompt, served by vLLM
 with batch invariance enabled, so that each score is reproducible.  C3 gains more than C2
 (\JudgeTwo{} [\JudgeTwoLo{}, \JudgeTwoHi{}] judge points) and C4
 (\JudgeFour{} [\JudgeFourLo{}, \JudgeFourHi{}]); against C1 the interval
-reaches zero (\JudgeOne{} [\JudgeOneLo{}, \JudgeOneHi{}]).  \JudgeCapPct\%
+reaches zero (\JudgeOne{} [\JudgeOneLo{}, \JudgeOneHi{}]), and against C5 it
+straddles zero (\JudgeFive{} [\JudgeFiveLo{}, \JudgeFiveHi{}]).  \JudgeCapPct\%
 of judge outputs reached the length cap.
 
 \paragraph{Where the collapse happens (exploratory).}
