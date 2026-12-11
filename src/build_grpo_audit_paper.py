@@ -883,8 +883,37 @@ def indicator_human_macros(root: Path) -> dict:
     targets = set()
     for f in ("results/confirmation_runs.json", "results/confirmation2_runs.json"):
         targets |= {r["target"] for r in json.loads((root / f).read_text())["runs"].values()}
-    return {"IHItems": d["items_total"], "IHWLPerStratum": wl, "IHOTPerStratum": ot, "IHWLTargets": len(targets),
-            "IHAnnotators": d["annotators"], "IHOverlap": d["overlap_items"]}
+    m = {"IHItems": d["items_total"], "IHWLPerStratum": wl, "IHOTPerStratum": ot, "IHWLTargets": len(targets),
+         "IHAnnotators": d["annotators"], "IHOverlap": d["overlap_items"]}
+    res_path = root / "results/indicator_human_eval_result.json"
+    if not res_path.exists():
+        return m
+    r = json.loads(res_path.read_text())
+    if r["items"] != d["items_total"] or r["overlap_items"] != d["overlap_items"] or any(r["blanks"].values()):
+        raise AssertionError("human-eval result does not match the design or has blank labels")
+    pct = lambda x: f"{100 * x:.0f}"
+    pr, se, ag = r["primary_A_on_overlap"], r["sensitivity_B_on_overlap"], r["agreement"]
+    wlp, wlm, otp = pr["wrong_language"], pr["wrong_language_mixed_positive"], pr["over_translation"]
+    if otp["recall"] > 0.5 or se["over_translation"]["recall"] > 0.5:
+        raise AssertionError("prose says the over-translation indicator misses most added content")
+    eng = pr["english_blind_spot"]
+    if eng["of_which_english"] != eng["unflagged_judged_no"]:
+        raise AssertionError("prose says every unflagged wrong-language output judged by A is English")
+    m.update({
+        "IHWLPrec": pct(wlp["precision"]["rate"]), "IHWLPrecLo": pct(wlp["precision"]["wilson95"][0]),
+        "IHWLPrecHi": pct(wlp["precision"]["wilson95"][1]),
+        "IHWLRec": pct(wlp["recall"]), "IHWLRecLo": pct(wlp["recall_bounds"][0]), "IHWLRecHi": pct(wlp["recall_bounds"][1]),
+        "IHWLRecMixed": pct(wlm["recall"]),
+        "IHWLRecB": pct(se["wrong_language"]["recall"]), "IHWLPrecB": pct(se["wrong_language"]["precision"]["rate"]),
+        "IHOTPrec": pct(otp["precision"]["rate"]), "IHOTPrecLo": pct(otp["precision"]["wilson95"][0]),
+        "IHOTRec": pct(otp["recall"]), "IHOTRecLo": pct(otp["recall_bounds"][0]), "IHOTRecHi": pct(otp["recall_bounds"][1]),
+        "IHOTRecB": pct(se["over_translation"]["recall"]),
+        "IHOTUnflK": otp["unflagged_positive"]["k"], "IHOTUnflN": otp["unflagged_positive"]["n"],
+        "IHEngUnflagged": pct(eng["pool_share"]),
+        "IHKappaQOne": f"{ag['Q1_categories']['kappa']:.2f}", "IHKappaQTwo": f"{ag['Q2']['kappa']:.2f}",
+        "IHKappaQTwoN": ag["Q2"]["n"],
+    })
+    return m
 
 
 def guard_false_alarm_macros(root: Path, ssot: dict) -> dict:

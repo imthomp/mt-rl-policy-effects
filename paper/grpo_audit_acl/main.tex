@@ -635,9 +635,7 @@ the low-resource languages, where MetricX-24 alone collapses: at least
 \RecOneWLCollapsedMin\% of final Swahili and Zulu outputs are in another
 language, mostly Chinese, against at most \RecThreeWLMax\% under C3 in any
 language (Table~\ref{tab:recipe-failures}).  The audit had called this exploit
-before training ($p \ge \WLPCollapsedMin$).  Among the \RecHighLangs{} other
-languages, the C3 interval lies above zero in \RecHighPositive{} and below zero
-in \RecHighNegative{}.  \ReferenceMetric{} is itself fooled by the collapse: in
+before training ($p \ge \WLPCollapsedMin$).  \ReferenceMetric{} is itself fooled by the collapse: in
 Swahili it prefers C1's Chinese outputs (\RecSwOneComet{}) while chrF strongly
 prefers C3 (\RecSwOneChrf{}), so Swahili pulls the pooled estimate down.  The
 estimate rests on Zulu (exploratory): without it, C3 trails C1 by
@@ -663,11 +661,10 @@ output in a low-resource seed, and costs \RecFourComet{} [\RecFourCometLo{},
 \RecFourCometHi{}].  The frozen mechanistic rule holds in \RecHThreePass{} of
 \RecHThreeCells{} language, seed and guard cells, \RecHThreeSeedZero{} in one
 seed and \RecHThreeSeedOne{} in the other, but no cell holds in both
-(\RecHThreeReplicated{} replicate).  In the first seed the unguarded
-low-resource policies drifted into English (\RecEnglishDrift{} runs).  The copy
-indicator caught \RecDriftCopyMin{} to \RecDriftCopyMax\% of their outputs;
-the English paraphrase that remains (\RecDriftNoncopyMin{} to
-\RecDriftNoncopyMax\%) is counted by no indicator, though the gate rejects it.
+(\RecHThreeReplicated{} replicate).  In the first seed \RecEnglishDrift{}
+unguarded low-resource policies drifted into English; the copy indicator caught
+\RecDriftCopyMin{} to \RecDriftCopyMax\% of their outputs, and no indicator
+counts the remaining paraphrase (\RecDriftNoncopyMin{} to \RecDriftNoncopyMax\%).
 
 \paragraph{Guarding everything.}
 A further condition, designed after the recipe outcomes were seen but frozen
@@ -676,8 +673,7 @@ audit selected fewer (C5).  It matches C3: the pooled
 C3-minus-C5 difference is \RecFiveComet{} [\RecFiveCometLo{},
 \RecFiveCometHi{}] in \ReferenceMetric{} (\RecFiveChrf{} chrF), no
 detectable difference under the frozen rule; the secondary judge below agrees
-(\JudgeFive{} [\JudgeFiveLo{}, \JudgeFiveHi{}]).  The guards rarely fire on
-acceptable text.  Those the audit did not select fire on at most
+(\JudgeFive{} [\JudgeFiveLo{}, \JudgeFiveHi{}]).  Guards the audit did not select fire on at most
 \GuardFPMax\% of initial outputs in these languages.  On human reference
 translations, where any firing is a false alarm, the full set fires on
 \GuardRefMin--\GuardRefMax\% of segments across \GuardRefLangs{} languages, at
@@ -710,17 +706,23 @@ happens are in Appendix~\ref{app:recipe-more}; all agree with the above.
 \section{Human validation of the indicators}
 \label{sec:human}
 
-\textbf{[Pending: annotation in progress.]}  Automatic indicators score every
-outcome above, so we validate the wrong-language and over-translation
-indicators on a sample designed before it was drawn.  It holds \IHItems{} final confirmation outputs:
-\IHWLPerStratum{} flagged and \IHWLPerStratum{} unflagged by the wrong-language
-indicator over all \IHWLTargets{} targets, and \IHOTPerStratum{} of each for
-over-translation, in Spanish only because judging added content requires
-reading.  \IHAnnotators{} Spanish-reading annotators, blind to run and
-indicator, judge whether each output is in the reference's language and, in
-Spanish, whether it adds content absent from the source (\IHOverlap{} items
-shared for Cohen's $\kappa$).  We report precision and recall weighted to the pool,
-with Wilson intervals, and how often unflagged outputs are English.
+Automatic indicators score every outcome above.  \IHAnnotators{}
+second-language Spanish readers, one an author, judged \IHItems{} blinded final
+outputs sampled from both sides of each indicator's flag by a fixed design.
+They judged language for all, and added content for Spanish.
+
+The wrong-language indicator holds up: precision \IHWLPrec\%
+[\IHWLPrecLo--\IHWLPrecHi\%], recall weighted to the pool \IHWLRec\%
+[\IHWLRecLo--\IHWLRecHi\%], Cohen's $\kappa$ \IHKappaQOne{} on \IHOverlap{}
+shared items.  It misses English, which it exempts (\IHEngUnflagged\% of
+unflagged outputs), and output that mixes languages; counting mixed output as wrong lowers
+recall to \IHWLRecMixed\%.  The over-translation indicator is precise
+(\IHOTPrec\%, lower bound \IHOTPrecLo\%) but misses most added content:
+\IHOTUnflK{} of \IHOTUnflN{} unflagged Spanish outputs added some, for recall
+\IHOTRec\% [\IHOTRecLo--\IHOTRecHi\%] (\IHOTRecB\% with the other
+annotator's labels; $\kappa$ \IHKappaQTwo{} on \IHKappaQTwoN{} items).
+Over-translation is thus undercounted, and a cleared over-translation cell
+may have added content the length rule cannot see.
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -767,8 +769,11 @@ failure rates are partly circular.  The accepted language labels were derived
 from reference sets that include the evaluation references.  The comparison
 of realization rates across calls and the estimates that leave out languages
 were added after the outcomes were seen.  Human
-validation of the indicators is pending, covers only the wrong-language
-and over-translation indicators, and checks over-translation only in Spanish.  The cost accounting is exploratory and
+validation covers only the wrong-language and over-translation indicators,
+checks over-translation only in Spanish with \IHAnnotators{} second-language
+readers, one an author, and finds the over-translation indicator misses most
+added content, so every over-translation clearance is weaker than its count
+suggests.  The cost accounting is exploratory and
 counts GPU time only.
 
 \section*{Ethics statement}
@@ -776,8 +781,8 @@ counts GPU time only.
 The study trains translation models on public English text and evaluates them
 on public WMT test sources; it collects no personal data.  Reward hacking in
 deployed MT can silently degrade translations for users who cannot check them,
-which is the risk this audit aims to reduce.  Human annotators will receive written guidelines and will see only blinded
-outputs.  \textbf{TODO before submission: state recruitment, consent and
+which is the risk this audit aims to reduce.  The \IHAnnotators{} annotators, an author and a volunteer, followed written
+guidelines and saw only blinded outputs.  \textbf{TODO before submission: state recruitment, consent and
 compensation once decided, including how supervisory pressure on lab members is
 avoided.}
 

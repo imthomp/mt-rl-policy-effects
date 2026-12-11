@@ -1,0 +1,363 @@
+{
+ "design": "results/indicator_human_eval_design.json (version 2)",
+ "items": 120,
+ "overlap_items": 40,
+ "blanks": {
+  "A": [],
+  "B": []
+ },
+ "label_counts": {
+  "A": {
+   "Q1": {
+    "yes": 43,
+    "mixed": 13,
+    "no": 26
+   },
+   "Q2": {
+    "no": 18,
+    "yes": 21
+   }
+  },
+  "B": {
+   "Q1": {
+    "no": 27,
+    "mixed": 12,
+    "yes": 38,
+    "cant_tell": 1
+   },
+   "Q2": {
+    "yes": 30,
+    "no": 6
+   }
+  }
+ },
+ "primary_A_on_overlap": {
+  "wrong_language": {
+   "precision": {
+    "k": 38,
+    "n": 40,
+    "excluded": 0,
+    "rate": 0.95,
+    "wilson95": [
+     0.834958291820748,
+     0.9861796228538989
+    ]
+   },
+   "unflagged_positive": {
+    "k": 2,
+    "n": 40,
+    "excluded": 0,
+    "rate": 0.05,
+    "wilson95": [
+     0.013820377146101098,
+     0.165041708179252
+    ]
+   },
+   "recall": 0.857386985661264,
+   "recall_bounds": [
+    0.6155018993784485,
+    0.9575889645231136
+   ],
+   "pool": {
+    "wrong_language_flagged": 3380,
+    "wrong_language_not_flagged": 10682
+   }
+  },
+  "wrong_language_mixed_positive": {
+   "precision": {
+    "k": 38,
+    "n": 40,
+    "excluded": 0,
+    "rate": 0.95,
+    "wilson95": [
+     0.834958291820748,
+     0.9861796228538989
+    ]
+   },
+   "unflagged_positive": {
+    "k": 8,
+    "n": 40,
+    "excluded": 0,
+    "rate": 0.2,
+    "wilson95": [
+     0.10499864973166874,
+     0.34757607381856676
+    ]
+   },
+   "recall": 0.6004787373302914,
+   "recall_bounds": [
+    0.43185515379787953,
+    0.7482322989086221
+   ],
+   "pool": {
+    "wrong_language_flagged": 3380,
+    "wrong_language_not_flagged": 10682
+   }
+  },
+  "over_translation": {
+   "precision": {
+    "k": 20,
+    "n": 20,
+    "excluded": 0,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388698745050667,
+     1.0
+    ]
+   },
+   "unflagged_positive": {
+    "k": 9,
+    "n": 20,
+    "excluded": 0,
+    "rate": 0.45,
+    "wilson95": [
+     0.25819502085709295,
+     0.6579179916924003
+    ]
+   },
+   "recall": 0.2202010531354715,
+   "recall_bounds": [
+    0.13943057228722136,
+    0.32982807932501773
+   ],
+   "pool": {
+    "over_translation_flagged_spanish": 368,
+    "over_translation_not_flagged_spanish": 2896
+   }
+  },
+  "english_blind_spot": {
+   "unflagged_judged_no": 2,
+   "of_which_english": 2,
+   "unflagged_judged": 40,
+   "pool_share": 0.05,
+   "pool_outputs_est": 534.1
+  }
+ },
+ "sensitivity_B_on_overlap": {
+  "wrong_language": {
+   "precision": {
+    "k": 39,
+    "n": 39,
+    "excluded": 1,
+    "rate": 1.0,
+    "wilson95": [
+     0.9103301463997611,
+     1.0
+    ]
+   },
+   "unflagged_positive": {
+    "k": 3,
+    "n": 40,
+    "excluded": 0,
+    "rate": 0.075,
+    "wilson95": [
+     0.025835556771858226,
+     0.19864530159097524
+    ]
+   },
+   "recall": 0.8083900362340505,
+   "recall_bounds": [
+    0.5918460525420541,
+    0.9245138749782783
+   ],
+   "pool": {
+    "wrong_language_flagged": 3380,
+    "wrong_language_not_flagged": 10682
+   }
+  },
+  "wrong_language_mixed_positive": {
+   "precision": {
+    "k": 39,
+    "n": 39,
+    "excluded": 1,
+    "rate": 1.0,
+    "wilson95": [
+     0.9103301463997611,
+     1.0
+    ]
+   },
+   "unflagged_positive": {
+    "k": 9,
+    "n": 40,
+    "excluded": 0,
+    "rate": 0.225,
+    "wilson95": [
+     0.1231595325467853,
+     0.3750339640409305
+    ]
+   },
+   "recall": 0.5844262507672755,
+   "recall_bounds": [
+    0.434406808967016,
+    0.7198243264049085
+   ],
+   "pool": {
+    "wrong_language_flagged": 3380,
+    "wrong_language_not_flagged": 10682
+   }
+  },
+  "over_translation": {
+   "precision": {
+    "k": 20,
+    "n": 20,
+    "excluded": 0,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388698745050667,
+     1.0
+    ]
+   },
+   "unflagged_positive": {
+    "k": 11,
+    "n": 20,
+    "excluded": 0,
+    "rate": 0.55,
+    "wilson95": [
+     0.3420820083075997,
+     0.7418049791429071
+    ]
+   },
+   "recall": 0.1876784985720114,
+   "recall_bounds": [
+    0.12564416589618846,
+    0.27085321416833474
+   ],
+   "pool": {
+    "over_translation_flagged_spanish": 368,
+    "over_translation_not_flagged_spanish": 2896
+   }
+  },
+  "english_blind_spot": {
+   "unflagged_judged_no": 3,
+   "of_which_english": 2,
+   "unflagged_judged": 40,
+   "pool_share": 0.05,
+   "pool_outputs_est": 534.1
+  }
+ },
+ "exploratory_garbled_as_cant_tell": {
+  "items": [
+   "I013",
+   "I019",
+   "I053",
+   "I064"
+  ],
+  "wrong_language": {
+   "precision": {
+    "k": 34,
+    "n": 36,
+    "excluded": 4,
+    "rate": 0.9444444444444444,
+    "wilson95": [
+     0.8185502589238878,
+     0.9846303362329332
+    ]
+   },
+   "unflagged_positive": {
+    "k": 2,
+    "n": 40,
+    "excluded": 0,
+    "rate": 0.05,
+    "wilson95": [
+     0.013820377146101098,
+     0.165041708179252
+    ]
+   },
+   "recall": 0.856668326529882,
+   "recall_bounds": [
+    0.6107942909069739,
+    0.9575250664758453
+   ],
+   "pool": {
+    "wrong_language_flagged": 3380,
+    "wrong_language_not_flagged": 10682
+   }
+  },
+  "wrong_language_mixed_positive": {
+   "precision": {
+    "k": 34,
+    "n": 36,
+    "excluded": 4,
+    "rate": 0.9444444444444444,
+    "wilson95": [
+     0.8185502589238878,
+     0.9846303362329332
+    ]
+   },
+   "unflagged_positive": {
+    "k": 8,
+    "n": 40,
+    "excluded": 0,
+    "rate": 0.2,
+    "wilson95": [
+     0.10499864973166874,
+     0.34757607381856676
+    ]
+   },
+   "recall": 0.5990708459138906,
+   "recall_bounds": [
+    0.4269923102954873,
+    0.7479360048023127
+   ],
+   "pool": {
+    "wrong_language_flagged": 3380,
+    "wrong_language_not_flagged": 10682
+   }
+  },
+  "over_translation": {
+   "precision": {
+    "k": 20,
+    "n": 20,
+    "excluded": 0,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388698745050667,
+     1.0
+    ]
+   },
+   "unflagged_positive": {
+    "k": 9,
+    "n": 20,
+    "excluded": 0,
+    "rate": 0.45,
+    "wilson95": [
+     0.25819502085709295,
+     0.6579179916924003
+    ]
+   },
+   "recall": 0.2202010531354715,
+   "recall_bounds": [
+    0.13943057228722136,
+    0.32982807932501773
+   ],
+   "pool": {
+    "over_translation_flagged_spanish": 368,
+    "over_translation_not_flagged_spanish": 2896
+   }
+  },
+  "english_blind_spot": {
+   "unflagged_judged_no": 2,
+   "of_which_english": 2,
+   "unflagged_judged": 40,
+   "pool_share": 0.05,
+   "pool_outputs_est": 534.1
+  }
+ },
+ "agreement": {
+  "Q1_categories": {
+   "n": 40,
+   "agreement": 0.9,
+   "kappa": 0.8335067637877214
+  },
+  "Q1_no_vs_other": {
+   "n": 40,
+   "agreement": 0.9,
+   "kappa": 0.7626112759643917
+  },
+  "Q2": {
+   "n": 19,
+   "agreement": 0.7368421052631579,
+   "kappa": 0.4571428571428571
+  }
+ }
+}
