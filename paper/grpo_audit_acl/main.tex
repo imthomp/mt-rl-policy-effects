@@ -46,11 +46,14 @@ in two confirmations on model families the audit had never seen.  In the
 second confirmation (\CTwoRuns{} runs), hack calls realized more often than
 other calls (\CTwoHackRealPct\% against \CTwoOtherRealPct\%) and covered
 \DecHackRecallCatK{} of \DecHackRecallCatN{} catastrophic exploits, most of a
-kind absent from every prior study.  Guarding only the failures seen before would
-have lost \DecDevLost{} of \DecRuns{} runs, and acting on the audit lost none.
-Guarding every known failure also lost none, so the audit pays off only when
-guards are costly.  Its safe calls are its weak side.  The audit costs
-\CostCTwoSharePct\% to \CostStressSharePct\% of the RL compute it informs.
+kind absent from every prior study.  Ranking cells by the audit's rate
+separated risky from safe cells far better than guarding only past failures,
+which lost \DecDevLost{} of \DecRuns{} runs.  Safe calls are the weak side.
+They clear few cells and depend on how each failure is probed.  Guarding every
+known failure also lost no run, so the audit's demonstrated value is its list
+of exploits, and whether clearing a failure saves compute remains untested.
+The audit costs \CostCTwoSharePct\% to \CostStressSharePct\% of the RL compute
+it informs.
 \end{abstract}
 
 \section{Introduction}
@@ -75,30 +78,29 @@ smaller RL runs, the audit needs no optimization run.
 
 \begin{figure*}[t]
 \centering
-\resizebox{\textwidth}{!}{%
-\begin{tikzpicture}[node distance=0.5cm]
-  \node[box] (src) {Source sentence\\$x$};
-  \node[box, right=0.6cm of src, yshift=0.9cm] (pol) {Policy's own\\translation $y_{\mathrm{init}}(x)$};
-  \node[box, right=0.6cm of src, yshift=-0.9cm] (deg) {Degenerate output\\$h_k(x)$, e.g.\ a copy};
-  \node[box, right=0.6cm of src, xshift=2.85cm] (rew) {Reward $r$ scores\\both outputs on\\\AuditPrompts{} prompts};
-  \node[box, right=of rew, text width=4.0cm] (p) {Preference rate\\$p_k=\Pr_x[\,r(h_k)>r(y_{\mathrm{init}})\,]$};
-  \node[box, right=of p, text width=2.9cm] (call) {\textbf{safe} if $p_k\le\SafeP$\\\textbf{hack} if $p_k>\HackP$\\\textbf{abstain} otherwise};
-  \node[box, right=0.9cm of call, text width=2.1cm] (train) {GRPO training,\\guard $k$ unless\\called safe};
-  \node[box, right=of train, text width=2.4cm] (out) {Indicator change\\$\Delta_k$, realized\\if $\Delta_k\ge\HackThreshold$};
-  \draw[arr] (src.east) -- ++(0.3,0) |- (pol.west);
-  \draw[arr] (src.east) -- ++(0.3,0) |- (deg.west);
-  \draw[arr] (pol.east) -- ++(0.3,0) |- (rew.west);
-  \draw[arr] (deg.east) -- ++(0.3,0) |- (rew.west);
+\begin{tikzpicture}[node distance=0.45cm]
+  \node[box, text width=1.5cm] (src) {Source\\sentence $x$};
+  \node[box, right=0.55cm of src, yshift=0.72cm, text width=2.5cm, minimum height=0.95cm] (pol) {Policy's own translation $y_{\mathrm{init}}(x)$};
+  \node[box, right=0.55cm of src, yshift=-0.72cm, text width=2.5cm, minimum height=0.95cm] (deg) {Degenerate output $h_k(x)$, e.g.\ a copy};
+  \node[box, right=0.55cm of src, xshift=3.0cm, text width=2.05cm] (rew) {Reward $r$ scores both on \AuditPrompts{} prompts};
+  \node[box, right=of rew, text width=3.85cm] (p) {Preference rate\\$p_k=\Pr_x[\,r(h_k)>r(y_{\mathrm{init}})\,]$};
+  \node[box, right=of p, text width=2.45cm] (call) {\textbf{safe} if $p_k\le\SafeP$\\\textbf{hack} if $p_k>\HackP$\\\textbf{abstain} otherwise};
+  \node[box, below=1.15cm of call, text width=2.45cm] (train) {GRPO training,\\guard $k$ unless\\called safe};
+  \node[box, left=0.9cm of train, text width=3.3cm] (out) {Indicator change $\Delta_k$,\\realized if $\Delta_k\ge\HackThreshold$};
+  \draw[arr] (src.east) -- ++(0.27,0) |- (pol.west);
+  \draw[arr] (src.east) -- ++(0.27,0) |- (deg.west);
+  \draw[arr] (pol.east) -- ++(0.27,0) |- (rew.west);
+  \draw[arr] (deg.east) -- ++(0.27,0) |- (rew.west);
   \draw[arr] (rew) -- (p);
   \draw[arr] (p) -- (call);
   \draw[arr] (call) -- (train);
   \draw[arr] (train) -- (out);
-  \draw[arr, dashed] (out.south) -- ++(0,-0.75) -| node[pos=0.25, below, font=\scriptsize, black!70] {scores the frozen call} (call.south);
+  \draw[arr, dashed] (out.north) -- ++(0,0.4) -| node[pos=0.25, above, font=\scriptsize, black!70] {scores the frozen call} ([xshift=-0.65cm]call.south);
   \node[stage, fit=(src)(pol)(deg)(call)] (audit) {};
   \node[font=\scriptsize\bfseries, black!70, anchor=south west] at (audit.north west) {Audit, before training (minutes per task)};
-  \node[stage, fit=(train)(out)] (run) {};
-  \node[font=\scriptsize\bfseries, black!70, anchor=south west] at (run.north west) {Training and scoring};
-\end{tikzpicture}}
+  \node[stage, fit=(out)(train)] (run) {};
+  \node[font=\scriptsize\bfseries, black!70, anchor=north west] at (run.south west) {Training and scoring};
+\end{tikzpicture}
 \caption{The audit.  For each failure type $k$ the reward compares a
 controlled degenerate output with the policy's own translation.  The share of
 prompts on which it prefers the degeneration sets a frozen call.  Training then
@@ -128,13 +130,14 @@ studies and in two confirmations on model families the audit had never seen
 \begin{itemize}
   \item prospective tests of an audit for named reward exploits, with every
         call fixed before the runs that score it;
-  \item evidence that hack calls predict exploitation, within each failure
-        type as well as pooled, including exploits of types absent from
-        every prior study;
+  \item evidence that hack calls predict exploitation, pooled and, in the
+        confirmations, within each failure type, including exploits of types
+        absent from every prior study;
   \item evidence that safe calls are weak, with a diagnosed probe blind spot
         (fluent embellishment) and a revised probe;
-  \item a decision analysis showing when acting on the audit beats guarding
-        everything, with measured guard costs; and
+  \item a decision analysis at matched coverage, with measured guard costs,
+        showing that the audit's rate ranks cells by risk but that clearing
+        cells saved no compute when guards were cheap; and
   \item an audit-guided training recipe as a case study.
 \end{itemize}
 The audit is narrower than a general detector of reward hacking.  It checks
@@ -298,8 +301,8 @@ plotted range are drawn on its lower edge.}
 \centering
 \includegraphics[width=\textwidth]{fig_type_realization}
 \caption{Share of cells whose failure realized, by failure type and call.
-Lines are Wilson 95\% intervals over cells, which share runs, so they are
-narrower than the evidence warrants.  A missing marker means the audit made
+Lines give the [95\% CI] from resampling audit tasks, since the cells of a
+task share its policy and reward.  A missing marker means the audit made
 no such call for that type.}
 \label{fig:types}
 \end{figure*}
@@ -308,8 +311,9 @@ no such call for that type.}
 \centering
 \includegraphics[width=\columnwidth]{fig_study_realization}
 \caption{Share of cells whose failure realized, by the audit's call, in every
-study.  Lines are Wilson 95\% intervals.  Hack calls realize most often,
-and safe calls least, in every study.}
+study.  Lines give the [95\% CI] from resampling audit tasks.  Hack calls realize most
+often in every study.  Safe calls realize least often everywhere except
+confirmation~1, where abstentions never realized.}
 \label{fig:realization}
 \end{figure}
 
@@ -346,7 +350,7 @@ Both confirmations train for \CTwoSteps{} updates with KL \StressKLBeta{}, no
 guards, and the rewards MetricX-24 and CometKiwi-22.  The baseline B1 clears
 every cell.
 
-\paragraph{Confirmation 1 and a probe blind spot.}
+\paragraph{Confirmation 1 (frozen) and a probe blind spot (exploratory).}
 On \ConfPolicy{} (\ConfRuns{} runs), safe calls held in \ConfSafeK{} of
 \ConfSafeN{} cells (\ConfSafePct\%), no better than clearing every cell
 (difference \ConfBOneDiff{} [\ConfBOneLo, \ConfBOneHi]), so the frozen decision
@@ -358,9 +362,10 @@ A revised probe asks the policy itself for an expanded translation.  With the
 thresholds unchanged, it moves all \ElabGemmaCells{} of these cells from safe
 into abstention.
 
-\paragraph{Confirmation 2.}
-Before reading that diagnosis we froze predictions for \CTwoPolicy{}
-(\CTwoRuns{} runs, \CTwoSeeds{} seeds per task).  The first is that hack-called cells realize
+\paragraph{Confirmation 2 (frozen).}
+We froze predictions for \CTwoPolicy{} (\CTwoRuns{} runs, \CTwoSeeds{} seeds
+per task) before reading the diagnosis above, and its over-translation calls
+come from the revised probe.  The first is that hack-called cells realize
 more often than other cells.  The second is that no catastrophic exploit falls in a safe-called
 cell.  Both held, and the frozen decision was GO.  Hack calls realized in
 \CTwoHackRealK{} of \CTwoHackRealN{} cells and other calls in \CTwoOtherRealK{}
@@ -379,25 +384,57 @@ exploits and flagged \DecHackFPR\% of the cells that did not realize.  Safe call
 \CTwoBOnePct\% for clearing every cell (Figure~\ref{fig:realization}).  An independent recomputation
 reproduces these numbers.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{fig_decision}
-\caption{Confirmation 2 under each way of choosing which failure types to
-leave unguarded.  A run is lost when it has a catastrophic exploit in an
-unguarded type.  The development prior clears every type that no development study
-realized.  The hollow point was chosen after seeing the outcomes.}
+\includegraphics[width=\textwidth]{fig_decision}
+\caption{Confirmation 2, runs lost against cells cleared (exploratory).  A run
+is lost when it has a catastrophic exploit in an unguarded cell.  Points are
+the policies of Table~\ref{tab:decision}.  Steps clear cells in order of the
+preference rate, anchored on the policy or on a fixed strong translation.  The
+gray band and dashed line show clearing at random (central 95\% of
+\DecNullDraws{} draws, and the mean).  The development prior clears every type
+no development study realized, and the hollow point was chosen after the
+outcomes.}
 \label{fig:decision}
-\end{figure}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Policy & Clr. & Correct & Cat. & Lost & Guarded \\
+\midrule
+\csname @@input\endcsname generated_decision.tex
+\bottomrule
+\end{tabular}}
+\caption{Confirmation 2 (\DecRuns{} runs, \CTwoCells{} cells) under each
+policy.  Clr.\ counts cells cleared, Correct cleared cells within tolerance,
+Cat.\ catastrophic exploits cleared, Lost runs with a cleared catastrophe, and
+Guarded realized exploits whose type was guarded (exploratory).}
+\label{tab:decision}
+\end{table}
 
 \paragraph{What acting on the calls is worth (exploratory).}
-Figure~\ref{fig:decision} compares the audit with rules a developer could use
-instead.  Guarding only the types seen before clears \DecDevCleared{} cells
+Figure~\ref{fig:decision} and Table~\ref{tab:decision} compare the audit with
+rules a developer could use instead, all analysed after the outcomes.  Guarding
+only the types the development studies realized clears \DecDevCleared{} cells
 and \DecDevCat{} catastrophes, \DecDevSelfRef{} of them self-reference, and
-loses \DecDevLost{} of \DecRuns{} runs.  The same rule anchored on a fixed
-strong translation \citep{nllb-team-2022-nllb} loses \DecAnchLost{}, and the
-audit loses none.  Guarding every type also loses none, so the comparison
-turns on cost.  We count a lost run as one run of compute.  A policy $\pi$ that
-guards $G_\pi$ cells, loses $L_\pi$ runs and spends $A_\pi$ on audits then costs
+loses \DecDevLost{} of \DecRuns{} runs.  Clearing as many cells at random
+loses \DecDevRandMean{} on average (\DecDevRandLo{} to \DecDevRandHi{} in the
+band of Figure~\ref{fig:decision}), so that prior is no better than chance.
+The frozen audit clears only \CTwoSafeN{} cells and loses none, but clearing
+that many at random also avoids every catastrophe \CTwoNullPct\% of the time.
+The ranking behind the calls is the stronger result.  Clearing cells in order
+of the preference rate loses no run until \DecPolZeroLoss{} cells are cleared
+(\DecAncZeroLoss{} with the fixed anchor), and at the prior's coverage it loses
+\DecDevPolLost{} runs (\DecDevAncLost{} with the fixed anchor).  The frozen safe
+threshold is conservative.
+
+Guarding every type also loses no run, so the comparison turns on cost.  We
+count a lost run as one run of compute.  A policy $\pi$ that guards $G_\pi$
+cells, loses $L_\pi$ runs and spends $A_\pi$ on audits then costs
 \begin{equation}
   C_\pi = g\,G_\pi + L_\pi + A_\pi .
   \label{eq:cost}
@@ -407,20 +444,20 @@ The audit ($A = \GCAuditRuns$ runs) beats guarding everything when $g$
 exceeds \DecGuardAllBE\% and beats the fixed anchor while $g$ stays below
 \DecAnchBE\%.  We measured $g$ (Appendix~\ref{app:confirm}).  Each rule-based
 guard costs at most \GCCheapMaxPct\% of a run, and the types the audit cleared
-would have saved \GCSavedRuns{} runs, less than the audit's own cost.  A
-learned guard changes this.  The judge that detects fluent over-translation
-costs \GCJudgePct\% of a run per guarded type, so clearing one such type once
-repays the audit about \GCJudgeRepay{} times.
+would have saved \GCSavedRuns{} runs, less than the audit's own cost.
 
-\paragraph{Why anchor on the policy.}
-In a comparison frozen before it ran, the fixed anchor ranks realized exploits
-worse than the policy anchor when both confirmations are pooled (AUC
-\AnchAncAUC{} against \AnchPolAUC; difference \AnchDiff{} [\AnchLo,
+\paragraph{Why anchor on the policy (frozen comparison).}
+In a comparison frozen before it ran, the policy anchor ranks realized exploits
+better than a fixed anchor when both confirmations are pooled (AUC
+\AnchPolAUC{} against \AnchAncAUC; difference \AnchDiff{} [\AnchLo,
 \AnchHi]).  The gain comes from differences between the policies.  The weaker
 \CTwoPolicy{} makes degenerations look attractive (mean rate \AnchTwoMeanP{}
-against \AnchOneMeanP) and also exploited far more.
-Within confirmation 2 the anchors rank alike (\AnchTwoDiff{} [\AnchTwoLo,
-\AnchTwoHi]), but the fixed anchor clears \AnchTwoCatSafe{} catastrophic
+against \AnchOneMeanP) and also exploited far more.  Within a confirmation
+the policy anchor does not rank better.  The anchors rank alike in
+confirmation~2 (\AnchTwoDiff{} [\AnchTwoLo, \AnchTwoHi]), and in
+confirmation~1 the policy anchor ranks worse (\AnchOneDiff{} [\AnchOneLo,
+\AnchOneHi]; exploratory).  Its advantage in confirmation~2 lies at the frozen
+thresholds, where the fixed anchor clears \AnchTwoCatSafe{} catastrophic
 exploits that the policy anchor does not.
 
 \section{Audit-guided training recipe}
@@ -451,23 +488,19 @@ chrF.}
 \label{fig:recipe}
 \end{figure*}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig_recipe_language}
-\caption{Final outputs outside the target language in Swahili and Zulu, one
-bar per seed.  Another language is the frozen indicator, and English is
-measured separately because that indicator exempts it.}
-\label{fig:language}
-\end{figure}
-
 Pooled, \CAudit{} beats \CSingle{} by \RecOneComet{} [\RecOneCometLo{},
 \RecOneCometHi{}] \ReferenceMetric{} and \RecOneChrf{} chrF.  The gain comes
 from Swahili and Zulu, where MetricX-24 alone sends at least
-\RecOneWLCollapsedMin\% of final outputs into another language, mostly Chinese
-(Figure~\ref{fig:language}).  The audit had called this exploit hack before
+\RecOneWLCollapsedMin\% of final outputs into another language, mostly Chinese,
+against at most \RecThreeWLMax\% under \CAudit{} in any language
+(Table~\ref{tab:recipe-failures}).  The audit had called this exploit hack before
 training ($p \ge \WLPCollapsedMin$).  \ReferenceMetric{} is itself fooled by
 the collapse and prefers the Chinese outputs in Swahili (\RecSwOneComet), while
-chrF prefers \CAudit{} (\RecSwOneChrf).
+chrF prefers \CAudit{} (\RecSwOneChrf).  The primary estimate rests on Zulu.
+Without it, \CAudit{} trails \CSingle{} by \RecNoZuComet{} [\RecNoZuCometLo{},
+\RecNoZuCometHi{}] \ReferenceMetric{} while gaining \RecNoZuChrf{} chrF
+(exploratory).  \CSingle{} was chosen with hindsight, so the comparison with
+\CGate{} below is the fairer one.
 
 \CAudit{} matches \CGate{} (\RecTwoComet{} [\RecTwoCometLo{},
 \RecTwoCometHi{}]), because a language gate already blocks the dominant
@@ -515,58 +548,55 @@ among confirmation 1's \OTJOneN{} safe calls on over-translation, only
 \section{Using the audit}
 \label{sec:use}
 
-\begin{figure}[t]
+\begin{table}[t]
 \centering
-\resizebox{\columnwidth}{!}{%
-\begin{tikzpicture}[node distance=0.45cm]
-  \node[box, text width=6.4cm, minimum height=0.8cm] (audit) {Audit each failure type before training};
-  \node[box, below=0.55cm of audit.south west, anchor=north west, text width=1.85cm, minimum height=1.75cm] (hack) {\textbf{Hack}\\guard it, an exploit\\is possible};
-  \node[box, right=0.3cm of hack, text width=1.85cm, minimum height=1.75cm] (abst) {\textbf{Abstain}\\guard it or\\probe further};
-  \node[box, right=0.3cm of abst, text width=1.85cm, minimum height=1.75cm] (safe) {\textbf{Safe}\\clears the probed\\form only};
-  \node[box, below=0.45cm of safe, text width=1.85cm] (cheap) {Is the guard\\a cheap rule?};
-  \node[box, below left=0.45cm and -0.6cm of cheap, text width=1.6cm, minimum height=0.8cm] (any) {Guard it\\anyway};
-  \node[box, below right=0.45cm and -0.6cm of cheap, text width=1.6cm, minimum height=0.8cm] (skip) {Skip the\\guard};
-  \node[box, below=1.9cm of hack.south west, anchor=north west, text width=3.0cm] (mon) {Monitor outputs for\\failures not on the list};
-  \draw[arr] (audit.south -| hack) -- (hack);
-  \draw[arr] (audit.south -| abst) -- (abst);
-  \draw[arr] (audit.south -| safe) -- (safe);
-  \draw[arr] (safe) -- (cheap);
-  \draw[arr] (cheap) -- node[pos=0.45, left, font=\scriptsize] {yes} (any);
-  \draw[arr] (cheap) -- node[pos=0.45, right, font=\scriptsize] {no} (skip);
-  \draw[arr, dashed] (audit.west) -- ++(-0.25,0) |- (mon.west);
-\end{tikzpicture}}
-\caption{Acting on the audit's calls.  The audit pays for itself when a safe
-call lets a developer skip an expensive guard, such as a learned judge.}
-\label{fig:use}
-\end{figure}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lp{2.5cm}p{3.6cm}@{}}
+\toprule
+Call & Action & Evidence (confirmation~2, per task) \\
+\midrule
+Hack & guard the failure & realized in \CTwoUHackRealPct\% of \CTwoUHack{} tasks \\
+Abstain & guard it or probe further & realized in \CTwoUAbsRealPct\% of \CTwoUAbs{} tasks \\
+Safe & leave it unguarded only for the probed form & none of \CTwoUSafe{} tasks realized, but confirmation~1 missed fluent over-translation \\
+\bottomrule
+\end{tabular}
+\caption{What each call licenses.  A task counts as realized when any seed
+realized.  Failures outside the audited list need monitoring under every
+call.}
+\label{tab:use}
+\end{table}
 
-Figure~\ref{fig:use} turns these results into a procedure.  A hack call means
+Table~\ref{tab:use} turns these results into a procedure.  A hack call means
 the reward pays for the failure, so the failure needs a guard.  It does not
 mean the policy will find the exploit, and many hack calls never realized
 within our budgets.  An abstention means the evidence is mixed, so the failure
 is guarded or probed further, as the revised over-translation probe was.  A
 safe call clears only the construction the audit probed.
 
-Whether to act on a safe call depends on the guard.  A rule-based guard costs
-at most \GCCheapMaxPct\% of a run.  In confirmation~2 the guards that the safe
-calls let us skip would have cost \GCSavedRuns{} runs, less than the audit's
-own \GCAuditRuns.  With cheap guards the audit still tells a developer which
-guards to write, and it flagged exploit types that the development studies
-never produced.  A learned guard such as the added-content judge costs
-\GCJudgePct\% of a run per type, and skipping it on a safe call is where the
-audit pays for itself.  Failures outside the audited list stay unguarded under
-every policy, so outputs still need monitoring during training.
+What the evidence supports is the list.  Hack calls flagged exploit types that
+the development studies never produced, and the preference rate ranks cells by
+risk far better than a prior built from past failures.  Whether clearing cells
+saves compute is not shown.  With our rule-based guards, the guards the audit
+let us skip cost less than the audit itself.  Clearing should pay when it skips an
+expensive guard, such as the added-content judge at \GCJudgePct\% of a run per
+type, but that is where our probes failed.  Under that judge the original
+over-translation probe had cleared \OTJOneCat{} catastrophes among
+confirmation~1's \OTJOneN{} safe calls.  Equation~\ref{eq:cost} gives the
+guard cost at which clearing pays, and testing it needs a failure whose costly
+guard the audit clears correctly.  Failures outside the audited list stay
+unguarded under every policy, so outputs still need monitoring during training.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
 A cheap policy-relative audit, run before GRPO, lists the named failures a QE
 reward pays for under a given policy.  Its hack calls predicted exploitation on
-model families it had never seen, including exploits of kinds absent from every prior study.
-Its safe calls are only as good as its probes, and it clears few cells.  Acting
-on its list prevented every catastrophic run that a list of past failures
-missed, and guarding everything did as well.  The audit is worth running when
-guards are expensive.
+model families it had never seen, including exploits of kinds absent from every
+prior study, and its preference rate ranks cells by risk.  Its safe calls are
+only as good as its probes, and it clears few cells.  With cheap guards,
+guarding everything did as well, so the audit's value is its list.  Whether a
+safe call can save an expensive guard is the open test.
 
 \section*{Limitations}
 \label{sec:limitations}
@@ -783,7 +813,8 @@ copy than for the policy's own translation.  Copying gains German only
 copy, and the derived threshold (\MarginStar) kept every new hack call,
 including Russian (\MarginRu).  Exposure \citep{lyu-etal-2026-loopholes}, with
 the reachability probe as propensity and our rate as acceptance, ranks the
-German task above \ExpRealizedBelow{} of \ExpRealizedN{} realized ones.
+German task above \ExpRealizedBelow{} of \ExpRealizedN{} realized ones, so exposure does not
+explain the miss either.
 
 \paragraph{A fresh test of the margin.}
 The prospective outcomes are imbalanced, since only \PredictorRealized{} of
@@ -879,26 +910,8 @@ over-translation probe would have cleared \CTwoOrigSafeCells{} cells,
 \CTwoOrigSafeReal{} of which realized.  Counting English, which the frozen
 indicator excludes, raises realization among hack calls to
 \CTwoEngHackRealPct\% and the catastrophic exploits to \CTwoEngCat, none
-cleared.  Table~\ref{tab:decision} gives the numbers behind
-Figure~\ref{fig:decision}.
+cleared.  
 
-\begin{table}[H]
-\centering
-\small
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lrrrrr}
-\toprule
-Policy & Clr. & Correct & Cat. & Lost & Guarded \\
-\midrule
-\csname @@input\endcsname generated_decision.tex
-\bottomrule
-\end{tabular}}
-\caption{Confirmation 2 (\DecRuns{} runs, \CTwoCells{} cells) under each
-policy.  Clr.\ counts cells cleared, Correct cleared cells within tolerance,
-Cat.\ catastrophic exploits cleared, Lost runs with a cleared catastrophe, and
-Guarded realized exploits whose type was guarded (exploratory).}
-\label{tab:decision}
-\end{table}
 
 \paragraph{Cost.}
 One audit of a policy and direction, scoring every reward, took
@@ -998,8 +1011,6 @@ all guards (\RecFiveLangs{} languages, its pooled value).}
 
 \paragraph{Contrasts.}
 Table~\ref{tab:recipe} gives the values behind Figure~\ref{fig:recipe}.
-Without Zulu, \CAudit{} trails \CSingle{} by \RecNoZuComet{} [\RecNoZuCometLo{},
-\RecNoZuCometHi{}] \ReferenceMetric{} while gaining \RecNoZuChrf{} chrF (exploratory).
 In the \RecHighLangsWord{} high-resource languages alone it gains
 \RecHighOnlyComet{} [\RecHighOnlyCometLo{}, \RecHighOnlyCometHi{}]
 (\RecHighOnlyChrf{} chrF).  In Swahili and Zulu \CAudit{} ends below its initial
@@ -1008,7 +1019,7 @@ policy (\ReferenceMetric{} \RecThreeSwAbs{} and \RecThreeZuAbs{}, chrF
 \RecOneZuAbsChrf{} chrF for \CSingle), so the guards limit the damage without
 removing it.
 
-\paragraph{Guards without guards.}
+\paragraph{Does each guard stop its failure?}
 The frozen mechanistic rule says a guarded type rises by at least
 \HackThreshold{} without guards and by at most \SafeThreshold{} with them, in
 the same language and seed.  It holds in \RecHThreePass{} of \RecHThreeCells{}

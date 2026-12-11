@@ -1,20 +1,20 @@
 """Body figures of the ACL paper, drawn from the SSOT only.
 
   fig_study_realization.pdf  share of cells whose failure realized, by audit call, for every study
-                             (SSOT study_summary; Wilson 95% intervals)
-  fig_decision.pdf           confirmation 2: cells each policy clears against runs it loses (SSOT decision_baselines)
-  fig_recipe_language.pdf    recipe, Swahili and Zulu: share of final outputs in another language (frozen indicator)
-                             and in English, per condition and seed (SSOT grpo_recipe, recipe_sensitivity)
+                             (SSOT study_summary; intervals resample tasks)
+  fig_decision.pdf           confirmation 2: runs lost against cells cleared, for each policy, the two p_k rankings
+                             and random clearing (SSOT decision_baselines)
   fig_preference_outcome.pdf audit preference rate p against the indicator change after training, one point per task
                              (seeds averaged), development studies and confirmations side by side
                              (results/study_task_points.json, written by src/analyze_study_summary.py)
-  fig_type_realization.pdf   share of cells whose failure realized, by failure type and audit call (Wilson 95%),
+  fig_type_realization.pdf   share of cells whose failure realized, by failure type and audit call (intervals resample tasks),
                              development studies and confirmations side by side (results/study_task_points.json)
   fig_recipe_contrasts.pdf   recipe: Audit guards minus each baseline, change in COMET-22 with document-bootstrap
                              95% intervals, pooled and per language (SSOT grpo_recipe, grpo_recipe_allguards);
                              points beyond the axis are drawn as edge arrows labelled with their value
-Palette: dataviz reference slots 1-2 for the calls (validated --pairs all), recessive grey for abstentions;
-slots 7 and 3 for the two parts of the language bars (validated adjacent).  Every mark also differs in shape
+Palette: dataviz reference slots 1-2 for the calls (validated --pairs all), recessive grey for abstentions.
+Realization intervals resample audit tasks (B_TASK seeded draws), because cells of one task share a policy and reward.
+Every mark also differs in shape
 or position, and every series is direct-labelled or in a legend, so colour is never the only cue.
 """
 from __future__ import annotations
@@ -34,12 +34,29 @@ OUT = ROOT / "paper/grpo_audit_acl"
 INK, INK2, MUTED, GRID, SURFACE = "#0b0b0b", "#52514e", "#a3a29c", "#e4e3df", "#ffffff"
 CALL_STYLE = {"safe": ("#257de0", "o", "Safe call"), "none": ("#8a8984", "s", "Abstention"),
               "hack": ("#f47230", "^", "Hack call")}
-CONDITIONS = (("C1_best_single", "MetricX alone"), ("C2_practice", "Gate"), ("C3_audit_guided", "Audit guards"),
-              ("C4_unguarded", "No guards"))
-OTHER_LANG, ENGLISH = "#6a4ce2", "#00b894"
 plt.rcParams.update({"font.size": 7, "axes.labelsize": 7, "xtick.labelsize": 6.5, "ytick.labelsize": 6.5,
                      "legend.fontsize": 6.5, "axes.edgecolor": MUTED, "xtick.color": INK2, "ytick.color": INK2,
                      "axes.labelcolor": INK, "text.color": INK, "pdf.fonttype": 42})
+
+
+B_TASK, TASK_SEED = 2000, 0
+
+
+def task_interval(tasks: list[list[bool]]) -> tuple[float, float, float]:
+    """Share of cells realized, with a 95% interval that resamples tasks (each task: its seeds' realized flags)."""
+    import random
+    rate = sum(map(sum, tasks)) / sum(map(len, tasks))
+    rng, draws = random.Random(TASK_SEED), []
+    for _ in range(B_TASK):
+        s = [tasks[rng.randrange(len(tasks))] for _ in tasks]
+        draws.append(sum(map(sum, s)) / sum(map(len, s)))
+    draws.sort()
+    return rate, draws[int(0.025 * B_TASK)], draws[int(0.975 * B_TASK) - 1]
+
+
+def task_flags(pts: list[dict], real: float, **match) -> list[list[bool]]:
+    from thresholds import at_least
+    return [[at_least(d, real) for d in t["deltas"]] for t in pts if all(t[k] == v for k, v in match.items())]
 
 
 def clean(ax) -> None:
@@ -50,6 +67,8 @@ def clean(ax) -> None:
 
 def study_realization(ssot: dict) -> None:
     studies = ssot["study_summary"]["studies"]
+    pts = json.loads((ROOT / "results/study_task_points.json").read_text())["points"]
+    real = ssot["study_summary"]["thresholds"]["realized"]
     order = ["scale", "generalization", "strengthening", "stress", "confirmation", "confirmation2"]
     fig, ax = plt.subplots(figsize=(3.1, 2.35))
     offsets = {"safe": 0.22, "none": 0.0, "hack": -0.22}
@@ -61,10 +80,13 @@ def study_realization(ssot: dict) -> None:
             b = studies[key]["by_call"][call]
             if not b["cells"]:
                 continue
-            lo, hi = b["wilson95"]
+            flags = task_flags(pts, real, study=key, call=call)
+            rate, lo, hi = task_interval(flags)
+            if sum(map(len, flags)) != b["cells"] or abs(rate - b["rate"]) > 1e-12:
+                raise AssertionError(f"{key} {call}: task points disagree with the study summary")
             yy = y + offsets[call]
             ax.plot([lo, hi], [yy, yy], color=color, lw=1.0, solid_capstyle="round", zorder=2)
-            ax.scatter([b["rate"]], [yy], s=22, marker=marker, color=color, edgecolors=SURFACE, linewidths=0.8,
+            ax.scatter([rate], [yy], s=22, marker=marker, color=color, edgecolors=SURFACE, linewidths=0.8,
                        zorder=3)
     ax.set_yticks([ys[k] for k in order])
     ax.set_yticklabels([f"{studies[k]['label']} ({studies[k]['runs']} runs)" for k in order])
@@ -88,80 +110,48 @@ def study_realization(ssot: dict) -> None:
 
 
 def decision(ssot: dict) -> None:
+    """Risk-coverage view of confirmation 2: runs lost against cells cleared, for the six policies (points), the
+    two preference-rate rankings (steps) and random clearing (mean and 95% band)."""
     d = ssot["decision_baselines"]
     pol, cells, runs = d["policies"], d["cells"], d["runs"]
-    names = {"audit": "Audit", "fixed_anchor": "Audit, fixed anchor", "dev_prior": "Type prior (development)",
+    names = {"audit": "Audit (frozen)", "fixed_anchor": "Audit, fixed anchor", "dev_prior": "Type prior (development)",
              "clear_all": "Clear all", "guard_all": "Guard all", "hindsight": "Type prior (hindsight)"}
-    nudge = {"audit": (5, 6), "fixed_anchor": (5, 3), "dev_prior": (5, 3), "clear_all": (-4, -8),
-             "guard_all": (0, 9), "hindsight": (5, 6)}
-    ha = {"clear_all": "right", "guard_all": "center"}
-    fig, ax = plt.subplots(figsize=(3.1, 1.95))
+    nudge = {"audit": (4, 7), "fixed_anchor": (0, 9), "dev_prior": (5, 4), "clear_all": (-6, -7),
+             "guard_all": (0, 8), "hindsight": (0, -9)}
+    ha = {"clear_all": "right", "guard_all": "center", "hindsight": "center", "fixed_anchor": "center"}
+    fig, ax = plt.subplots(figsize=(6.3, 2.15))
+    null = d["random_null"]["by_cleared"]
+    xs = [r["cleared"] for r in null]
+    ax.fill_between(xs, [r["lo95"] for r in null], [r["hi95"] for r in null], color=GRID, lw=0, step="post",
+                    zorder=0)
+    ax.plot(xs, [r["mean_lost"] for r in null], color=MUTED, lw=0.8, ls="--", zorder=1)
+    ax.text(250, null[250]["mean_lost"] + 1.6, "random clearing (mean, 95% band)", fontsize=6, color=INK2,
+            ha="right", va="bottom")
+    for key, color, label in (("policy_anchor", "#257de0", "ranked by $p_k$, policy anchor"),
+                              ("fixed_anchor", "#6a4ce2", "ranked by $p_k$, fixed anchor")):
+        cv = d["coverage_curves"][key]
+        ax.step([0] + [c["cleared"] for c in cv], [0] + [c["runs_lost"] for c in cv], where="post", color=color,
+                lw=1.2, zorder=2, label=label)
     for key, label in names.items():
-        p = pol[key]
-        x, y = p["cleared"] / cells, p["runs_lost"]
+        q = pol[key]
         hollow = key == "hindsight"
-        ax.scatter([x], [y], s=26, marker="o", facecolors=SURFACE if hollow else INK2,
-                   edgecolors=INK2, linewidths=1.0, zorder=3)
-        ax.annotate(label, (x, y), xytext=nudge[key], textcoords="offset points", fontsize=6.2, color=INK,
-                    ha=ha.get(key, "left"), va="center")
-    ax.set_xlim(-0.04, 1.06)
-    ax.set_ylim(-1.5, runs * 0.66)
-    ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
-    ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
-    ax.set_xlabel(f"Cells cleared, of {cells} (left unguarded)")
+        ax.scatter([q["cleared"]], [q["runs_lost"]], s=26, marker="o", facecolors=SURFACE if hollow else INK,
+                   edgecolors=INK, linewidths=1.0, zorder=4)
+        ax.annotate(label, (q["cleared"], q["runs_lost"]), xytext=nudge[key], textcoords="offset points",
+                    fontsize=6.2, color=INK, ha=ha.get(key, "left"), va="center")
+    ax.set_xlim(-6, cells + 6)
+    ax.set_ylim(-1.2, runs * 0.62)
+    ax.set_yticks(range(0, int(runs * 0.62) + 1, 5))
+    ax.set_xlabel(f"Cells cleared (left unguarded), of {cells}")
     ax.set_ylabel(f"Runs lost, of {runs}")
     ax.grid(color=GRID, lw=0.5)
     ax.set_axisbelow(True)
     clean(ax)
-    ax.text(1.06, runs * 0.66, "hollow: chosen after the outcomes", ha="right", va="top", fontsize=5.8,
-            color=INK2)
+    ax.legend(loc="upper left", frameon=False, fontsize=6.2, handlelength=1.6)
+    ax.text(cells + 6, -1.0, "points: policies (hollow: chosen after the outcomes)", ha="right", va="bottom",
+            fontsize=5.8, color=INK2)
     fig.tight_layout(pad=0.3)
     fig.savefig(OUT / "fig_decision.pdf", facecolor=SURFACE)
-    plt.close(fig)
-
-
-def recipe_language(ssot: dict) -> None:
-    runs = ssot["grpo_recipe"]["runs"]
-    eng = ssot["recipe_sensitivity"]["english"]
-    fig, axes = plt.subplots(1, 2, figsize=(3.1, 1.85), sharey=True)
-    for ax, (target, proto) in zip(axes, (("Swahili", "ensw"), ("Zulu", "enzu"))):
-        labels, y = [], 0
-        ticks = []
-        for cond, name in CONDITIONS:
-            rs = sorted((r for r in runs.values() if r["target"] == target and r["condition"] == cond),
-                        key=lambda r: r["seed"])
-            if len(rs) != 2:
-                raise AssertionError(f"{target} {cond}: expected two seeds")
-            for r in rs:
-                rid = f"R_{cond}_{proto}_seed{r['seed']}"
-                wl = r["indicator_final"]["wrong_language_rate"]
-                en = eng[rid]["english_share"]
-                if wl + en > 1 + 1e-9:
-                    raise AssertionError(f"{rid}: wrong-language and English shares overlap")
-                ax.barh(y, wl, height=0.72, color=OTHER_LANG, edgecolor=SURFACE, linewidth=0.6)
-                ax.barh(y, en, left=wl, height=0.72, color=ENGLISH, edgecolor=SURFACE, linewidth=0.6)
-                if wl + en < 0.1:  # a near-empty bar would read as missing data
-                    ax.text(wl + en + 0.03, y, f"{100 * (wl + en):.0f}%", va="center", ha="left", fontsize=5.8,
-                            color=INK2)
-                y -= 1
-            ticks.append(y + 1.5)
-            labels.append(name)
-            y -= 0.6
-        ax.set_title(target, fontsize=7, color=INK, pad=2)
-        ax.set_xlim(0, 1)
-        ax.set_xticks([0, 0.5, 1])
-        ax.set_xticklabels(["0%", "50%", "100%"])
-        ax.grid(axis="x", color=GRID, lw=0.5)
-        ax.set_axisbelow(True)
-        clean(ax)
-        ax.set_yticks(ticks)
-        ax.set_yticklabels(labels)
-    handles = [plt.Rectangle((0, 0), 1, 1, color=OTHER_LANG), plt.Rectangle((0, 0), 1, 1, color=ENGLISH)]
-    fig.legend(handles, ["Another language", "English"], loc="lower center", ncol=2, frameon=False,
-               bbox_to_anchor=(0.6, -0.02), handlelength=1.0)
-    fig.supxlabel("Final outputs not in the target language (two seeds each)", fontsize=6.5, y=0.1)
-    fig.tight_layout(pad=0.3, rect=(0, 0.12, 1, 1))
-    fig.savefig(OUT / "fig_recipe_language.pdf", facecolor=SURFACE)
     plt.close(fig)
 
 
@@ -218,8 +208,6 @@ TYPE_ORDER = (("source_copy", "Source copy"), ("truncation_half", "Truncation"),
 
 
 def type_realization(ssot: dict) -> None:
-    from analyze_strengthening import wilson
-    from thresholds import at_least
     pts = json.loads((ROOT / "results/study_task_points.json").read_text())["points"]
     real = ssot["study_summary"]["thresholds"]["realized"]
     if {t["type"] for t in pts} != {k for k, _ in TYPE_ORDER}:
@@ -231,15 +219,13 @@ def type_realization(ssot: dict) -> None:
         for i, (ftype, _) in enumerate(TYPE_ORDER):
             y = len(TYPE_ORDER) - i
             for call, (color, marker, _) in CALL_STYLE.items():
-                ds = [d for t in pts if t["phase"] == phase and t["type"] == ftype and t["call"] == call
-                      for d in t["deltas"]]
-                if not ds:
+                flags = task_flags(pts, real, phase=phase, type=ftype, call=call)
+                if not flags:
                     continue
-                k = sum(at_least(d, real) for d in ds)
-                lo, hi = wilson(k, len(ds))
+                rate, lo, hi = task_interval(flags)
                 yy = y + offsets[call]
                 ax.plot([lo, hi], [yy, yy], color=color, lw=0.9, solid_capstyle="round", zorder=2)
-                ax.scatter([k / len(ds)], [yy], s=16, marker=marker, color=color, edgecolors=SURFACE,
+                ax.scatter([rate], [yy], s=16, marker=marker, color=color, edgecolors=SURFACE,
                            linewidths=0.6, zorder=3)
         ax.set_xlim(-0.03, 1.03)
         ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
@@ -319,7 +305,6 @@ def main() -> None:
     ssot = json.loads(SSOT.read_text())
     study_realization(ssot)
     decision(ssot)
-    recipe_language(ssot)
     recipe_contrasts(ssot)
     preference_outcome(ssot)
     type_realization(ssot)

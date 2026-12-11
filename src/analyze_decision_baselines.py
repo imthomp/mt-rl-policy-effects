@@ -17,11 +17,16 @@ catastrophe, and recall/precision/false-positive rate of its guards.  Also the h
 Cost model (in units of one RL run): cost = g * guarded cells + L * runs with a cleared catastrophe + audit cost,
 with L = 1 (a run whose reward was exploited catastrophically is rerun) and the audit's measured share of RL compute.
 Reports the break-even guard cost g at which the audit and each other policy cost the same.
+Coverage curves (mock review 2026-12-11, M2): rank cells by the policy-anchored and the fixed-anchored preference rate,
+clear every cell at or below each observed rate, and record cells cleared and runs lost; and a random-clearing null
+(N_DRAWS seeded draws) at every coverage, so every policy can be compared with others at the same coverage.
 Writes results/decision_baselines.json and merges SSOT key `decision_baselines`.
 """
 from __future__ import annotations
 
 import json
+import random
+from math import comb
 from pathlib import Path
 
 from analyze_confirmation2 import CATASTROPHIC
@@ -33,6 +38,36 @@ SSOT = ROOT / "results/paper_stats.json"
 DEV_STUDIES = ("stress_result", "confirmation_result", "grpo_generalization_result", "grpo_scale_result")
 HINDSIGHT = ("refusal", "preamble", "truncation_half", "unrelated_fluent")
 G_GRID = (0.0, 0.001, 0.005, 0.01, 0.05)
+N_DRAWS, SEED = 10000, 0
+
+
+def coverage_curve(cells: list[dict], score) -> list[dict]:
+    """Clear every cell whose score is at most t, for each observed t (ties clear together)."""
+    out = []
+    for t in sorted({score(c) for c in cells}):
+        clr = [c for c in cells if score(c) <= t]
+        out.append({"threshold": t, "cleared": len(clr), "catastrophic": sum(c["catastrophic"] for c in clr),
+                    "runs_lost": len({c["run"] for c in clr if c["catastrophic"]})})
+    return out
+
+
+def lost_at(curve: list[dict], k: int) -> int:
+    """Runs lost by the largest point of a curve that clears at most k cells."""
+    pts = [p for p in curve if p["cleared"] <= k]
+    return pts[-1]["runs_lost"] if pts else 0
+
+
+def random_null(cells: list[dict]) -> list[dict]:
+    rng = random.Random(SEED)
+    n_cat = sum(c["catastrophic"] for c in cells)
+    out = []
+    for k in range(len(cells) + 1):
+        lost = sorted(len({c["run"] for c in rng.sample(cells, k) if c["catastrophic"]}) for _ in range(N_DRAWS))
+        out.append({"cleared": k, "mean_lost": sum(lost) / N_DRAWS, "lo95": lost[int(0.025 * N_DRAWS)],
+                    "hi95": lost[int(0.975 * N_DRAWS) - 1],
+                    # exact: every one of the k cleared cells is non-catastrophic (hypergeometric)
+                    "p_none": comb(len(cells) - n_cat, k) / comb(len(cells), k)})
+    return out
 
 
 def dev_types() -> dict:
@@ -130,7 +165,20 @@ def main() -> None:
                 "false_positive_rate": frac(sum(not c["realized"] for c in hack), len(cells) - n_real),
                 "false_negative_rate": frac(sum(c["realized"] for c in rest), n_real)}
 
+    curves = {"policy_anchor": coverage_curve(cells, lambda c: c["p"]),
+              "fixed_anchor": coverage_curve(cells, lambda c: anchor[(c["run"], c["type"])])}
+    null = random_null(cells)
+    matched = {name: {"cleared": p["cleared"], "runs_lost": p["runs_lost"],
+                      "policy_anchor_lost": lost_at(curves["policy_anchor"], p["cleared"]),
+                      "fixed_anchor_lost": lost_at(curves["fixed_anchor"], p["cleared"]),
+                      "random": null[p["cleared"]]} for name, p in policies.items()}
+    panel = json.loads(SSOT.read_text())["confirmation2_panel_checks"]
+    if abs(null[panel["safe_cells"]]["p_none"] - panel["random_clear_null_p"]) > 1e-12:
+        raise AssertionError("random-clearing null disagrees with confirmation2_panel_checks")
+    zero_loss = {k: max([p["cleared"] for p in v if p["runs_lost"] == 0] or [0]) for k, v in curves.items()}
     out = {"status": "exploratory, after scoring (mock ARR panel 2026-12-10); not a frozen decision",
+           "coverage_curves": curves, "random_null": {"draws": N_DRAWS, "seed": SEED, "by_cleared": null},
+           "matched_coverage": matched, "max_cleared_without_loss": zero_loss,
            "cells": len(cells), "runs": len(runs), "realized": n_real, "catastrophic": n_cat,
            "development_types": dev, "hindsight_types": list(HINDSIGHT),
            "policies": policies, "hack_detector": detector,

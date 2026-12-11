@@ -868,6 +868,16 @@ def decision_macros(ssot: dict) -> dict:
     d = ssot["decision_baselines"]
     pol, be, det = d["policies"], d["cost_model"]["breakeven_vs_audit"], d["hack_detector"]
     c2 = ssot["confirmation2"]
+    mc, zl = d["matched_coverage"]["dev_prior"], d["max_cleared_without_loss"]
+    if not (mc["policy_anchor_lost"] <= mc["fixed_anchor_lost"] < mc["random"]["lo95"] <= mc["runs_lost"]):
+        raise AssertionError("prose: at the type prior's coverage both rankings lose fewer runs than random, "
+                             "which the type prior does not beat")
+    if not zl["policy_anchor"] > zl["fixed_anchor"] > pol["audit"]["cleared"]:
+        raise AssertionError("prose: both rankings clear more cells without loss than the frozen safe band")
+    cov = {"DecPolZeroLoss": zl["policy_anchor"], "DecAncZeroLoss": zl["fixed_anchor"],
+           "DecDevPolLost": mc["policy_anchor_lost"], "DecDevAncLost": mc["fixed_anchor_lost"],
+           "DecDevRandMean": f"{mc['random']['mean_lost']:.1f}", "DecDevRandLo": mc["random"]["lo95"],
+           "DecDevRandHi": mc["random"]["hi95"], "DecNullDraws": f"{d['random_null']['draws']:,}"}
     if pol["audit"]["cleared_catastrophic"] != c2["HB2"]["by_band"]["safe"]:
         raise AssertionError("decision baselines and HB2 disagree on catastrophes the audit cleared")
     if pol["clear_all"]["cleared_catastrophic"] != c2["HB3"]["total_catastrophic"]:
@@ -881,7 +891,7 @@ def decision_macros(ssot: dict) -> dict:
             and be["fixed_anchor"]["audit_cheaper_when"] == "g < g_star"):
         raise AssertionError("prose describes the audit's window as between the guard-all and fixed-anchor break-evens")
     pct = lambda x: f"{100 * x:.1f}"
-    return {"DecDevCleared": pol["dev_prior"]["cleared"], "DecDevCat": pol["dev_prior"]["cleared_catastrophic"],
+    return {**cov, "DecDevCleared": pol["dev_prior"]["cleared"], "DecDevCat": pol["dev_prior"]["cleared_catastrophic"],
             "DecDevLost": pol["dev_prior"]["runs_lost"], "DecAnchLost": pol["fixed_anchor"]["runs_lost"],
             "DecClearAllLost": pol["clear_all"]["runs_lost"], "DecRuns": d["runs"],
             "DecDevSelfRef": pol["dev_prior"]["cleared_catastrophic_by_type"]["self_reference"],
@@ -984,6 +994,17 @@ def study_summary_macros(ssot: dict) -> dict:
     safe_ok = sum(s["by_call"]["safe"]["correct"] for s in dev)
     hack_n = sum(s["by_call"]["hack"]["cells"] for s in dev)
     hack_k = sum(s["by_call"]["hack"]["realized"] for s in dev)
+    # Figure 4 caption: hack calls realize most often in every study; safe calls least except where named.
+    exceptions = []
+    for key in STUDY_ORDER:
+        b = st[key]["by_call"]
+        rates = {c: b[c]["realized"] / b[c]["cells"] for c in ("safe", "none", "hack") if b[c]["cells"]}
+        if "hack" in rates and rates["hack"] < max(rates.values()):
+            raise AssertionError(f"caption says hack calls realize most often in every study; {key} disagrees")
+        if "safe" in rates and rates["safe"] > min(rates.values()):
+            exceptions.append(key)
+    if exceptions != ["confirmation"]:
+        raise AssertionError(f"caption names confirmation 1 as the only study where safe calls are not lowest: {exceptions}")
     viol = ssot["study_summary"]["hack_ordering_violations"]
     if viol["confirmation"]:
         raise AssertionError("prose says the ordering holds within every failure type in the confirmations")

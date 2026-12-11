@@ -54,6 +54,7 @@ STRUCTURAL_EXCEPTIONS = (
     # The confidence level fixed by the frozen analysis plans, a convention rather than a result.
     re.compile(r"\[95\\% CI\]"),
     re.compile(r"Wilson 95\\%"),
+    re.compile(r"central 95\\% of"),               # percentile band of a seeded random null
     # Table padding is a typographic dimension, not a data-derived claim.
     re.compile(r"\\setlength\{\\tabcolsep\}\{\d+(?:\.\d+)?pt\}"),
     # Slide layout (paper/class_slides): widths, spacing, aspect ratio, colour mix and frame titles are typography.

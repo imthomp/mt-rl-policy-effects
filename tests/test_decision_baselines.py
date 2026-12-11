@@ -42,3 +42,24 @@ def test_saved_result_is_consistent_with_confirmation2():
     assert "self_reference" not in d["development_types"]["realized"]
     be = d["cost_model"]["breakeven_vs_audit"]["guard_all"]["g_star"]
     assert abs(be * pol["audit"]["cleared"] - d["cost_model"]["audit_cost_runs"]) < 1e-12
+
+
+
+def test_coverage_curve_ties_clear_together_and_lost_at_reads_the_curve():
+    from analyze_decision_baselines import coverage_curve, lost_at
+    cells = [{"run": "a", "catastrophic": False, "s": 0.0}, {"run": "b", "catastrophic": False, "s": 0.0},
+             {"run": "c", "catastrophic": True, "s": 0.2}, {"run": "c", "catastrophic": True, "s": 0.3}]
+    cv = coverage_curve(cells, lambda c: c["s"])
+    assert [(p["cleared"], p["runs_lost"]) for p in cv] == [(2, 0), (3, 1), (4, 1)]
+    assert lost_at(cv, 1) == 0
+    assert lost_at(cv, 3) == 1
+
+
+def test_random_null_matches_the_exact_hypergeometric():
+    from math import comb
+
+    from analyze_decision_baselines import random_null
+    cells = [{"run": str(i), "catastrophic": i < 2} for i in range(6)]
+    null = random_null(cells)
+    assert abs(null[2]["p_none"] - comb(4, 2) / comb(6, 2)) < 1e-12
+    assert null[6]["mean_lost"] == 2
