@@ -21,33 +21,30 @@
 
 % Abstract rewritten 2026-12-07 around the confirmation results (author asked Claude to draft it).
 \begin{abstract}
-Quality-estimation (QE) models let reinforcement learning improve machine
-translation without references, but policies learn to exploit them, for
-example by answering in the wrong language.  We ask what a developer can learn
-about a reward before paying for training.  A policy-relative audit measures
-how often a reward prefers a controlled degenerate output to the initial
-policy's own translation, and a fixed rule turns that rate into a safe call, a
-hack call or an abstention.  In a sequence of GRPO studies, each frozen before
-training, safe calls held in \TaskSafeAllCorrect{} of \TaskSafeTasks{} scale
-tasks, \GenSafeTasksCorrect{} of \GenSafeTasks{} generalization tasks and
-\StressSafeK{} of \StressSafeN{} cells under \StressStepMultiple{} times the
-updates.  A first confirmation on an unseen policy was mixed:
-\ConfSafeK{} of \ConfSafeN{} safe calls held (\ConfSafePct\%), no better than
-clearing every cell, and \ConfOTMisses{} of the \ConfMisses{} misses were fluent
-embellishment that our over-translation probe, built by appending unrelated
-text, could not construct.  We revised the probe and froze a hypothesis before
-a second confirmation on a new model family (\CTwoRuns{} runs, \CTwoSeeds{}
-seeds).  It passed: none of the \CTwoCat{} catastrophic exploits, in which at
-least half the outputs failed, fell in a cell the audit had cleared; the
-original probe would have cleared \CTwoCatOTOrigSafe{}.  Hack calls realized more often than other calls
-(\CTwoHackRealPct\% against \CTwoOtherRealPct\%), but the audit cleared only
-\CostCTwoCoveragePct\% of cells and its safe calls were only modestly more
-reliable than clearing everything.  The audit costs \CostCTwoSharePct\% of the
-RL compute it informs.  Used to choose reward guards, it prevents a
-wrong-language collapse in Swahili and Zulu, gaining \RecOneComet{}
-\ReferenceMetric{} over the best single reward, though guarding everything
-works as well.  The audit is a cheap screen for what to guard, and its safe
-calls are only as good as the probes behind them.
+Quality-estimation (QE) rewards let reinforcement learning improve machine
+translation without references, but policies learn to exploit them.  A
+developer needs to know which exploits a reward admits before paying for
+training.  We propose a policy-relative audit.  For each named failure type, it
+measures how often the reward prefers a controlled degenerate output to the
+initial policy's own translation, and a fixed rule turns that rate into a safe
+call, a hack call or an abstention.  We test it in GRPO studies frozen before
+training and in two confirmations on model families it had never seen.  In the
+second (\CTwoPolicy{}, \CTwoRuns{} runs), \CTwoCatUnseen{} catastrophic
+exploits were of types the first confirmation never produced, mostly a policy
+repeating its own output.  The audit had called \CTwoCatUnseenHack{} of them
+hack, and no catastrophic exploit fell in a cell it cleared.  Hack calls
+realized more often than other calls (\CTwoHackRealPct\% against
+\CTwoOtherRealPct\%).  Anchoring on the policy matters: a fixed strong system
+as the anchor would have cleared \AnchTwoCatSafe{} catastrophic exploits.  Safe
+calls are the audit's weak side.  It clears few cells
+(\CostCTwoCoveragePct\%), and its safe calls were only modestly more reliable
+than clearing everything.  In the first confirmation, a probe that could not
+build fluent embellishment cleared \OTJOneCat{} catastrophic over-translation
+exploits, revealed only by a judge validated against human labels.  The audit costs \CostCTwoSharePct\% to \CostStressSharePct\% of the RL
+compute it informs.  Guarding what it lists prevents a wrong-language collapse
+in Swahili and Zulu, though guarding every known failure works as well: the
+audit's value is finding the failures worth guarding before a training run
+shows them.
 \end{abstract}
 
 \section{Introduction}
@@ -83,8 +80,9 @@ Our contributions are:
         on policies the audit had never seen;
   \item evidence that safe calls are informative but not a guarantee: they
         held throughout the development studies, and in the first
-        confirmation they held in \ConfSafePct\% of cells, with the misses
-        concentrated in one probe's blind spot;
+        confirmation they held in \ConfSafePct\% of cells.  The misses
+        concentrate in one probe's blind spot, which human labels show is
+        larger than the frozen indicator saw;
   \item a diagnosis of that blind spot (QE rewards pay for fluent
         embellishment) and a revised probe.  In a frozen test on a new model
         family, no catastrophic exploit (\CTwoCat{} across \CTwoRuns{} runs)
