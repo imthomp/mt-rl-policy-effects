@@ -6,7 +6,7 @@ This manuscript reports the corrected generative GRPO studies: the scale study a
 
 Every empirical quantity comes from `results/paper_stats.json` through `src/build_grpo_audit_paper.py`. Never edit `generated_stats.tex` or `generated_scale_runs.tex` by hand. The builder asserts that:
 - every scale, generalization and reference-evaluation row traces to a recorded run;
-- the figure is current;
+- every row of the body's study and design tables traces to the run lists and the SSOT;
 - the text's assumptions still hold, for example that the reachability probe failed calibration.
 
 Build from the repository root, in this order:
@@ -14,10 +14,7 @@ Build from the repository root, in this order:
 ```bash
 module load texlive/2024
 python src/diagnose_truncation_flags.py
-.venv/bin/python src/plot_audit_outcomes.py
-python src/build_grpo_audit_paper.py
-python scripts/check_tex_numbers.py paper/grpo_audit_acl/main.tex
-make -C paper/grpo_audit_acl
+make -C paper/grpo_audit_acl   # stats (SSOT summary, macros, tables, figures), number scan, main.pdf, supplement_tables.pdf
 ```
 
 ## Current claim
