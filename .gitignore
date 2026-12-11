@@ -87,3 +87,4 @@ venv/
 /artifacts/llm_judge/
 # Human-eval sheets and blinding keys must never be published; only the hash manifest is tracked
 /artifacts/human_eval/*/
+dist/
