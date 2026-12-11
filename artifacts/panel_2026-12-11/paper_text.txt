@@ -1,0 +1,1156 @@
+            Auditing Translation Rewards Before Reinforcement Learning: A
+              Prospective Test of What a Cheap Probe Catches and Misses
+
+
+                                               Anonymous ACL submission
+
+
+
+
+001                          Abstract                               call adds a guard during training. Unlike SimHack        043
+                                                                    (Deng et al., 2026), which predicts when hacking         044
+002       Quality-estimation (QE) rewards let reinforce-
+003       ment learning improve machine translation                 starts from smaller RL runs, the audit needs no          045
+004       without references, but policies learn to exploit         optimization run.                                        046
+005       them. We test an audit that runs before train-               We froze every call before training and tested        047
+006       ing. For each named failure, it measures how              the calls in development studies and in two confir-      048
+007       often the reward prefers a degenerate output              mations on model families the audit had never seen       049
+008       to the initial policy’s own translation, and a            (Table 2). Our contributions are                         050
+009       fixed rule turns that rate into a safe call, a hack
+010       call or an abstention. We froze the calls be-                 • prospective tests of an audit for named reward     051
+011       fore training in development studies and in two                 exploits, with every call fixed before the runs    052
+012       confirmations on model families the audit had                   that score it;                                     053
+013       never seen. In the second confirmation (30
+014       runs), hack calls realized more often than other              • evidence that hack calls predict exploitation,     054
+015       calls (31.9% against 12.3%) and covered 21 of                   within each failure type as well as pooled,        055
+016       25 catastrophic exploits, most of a kind absent
+                                                                          including exploits of types absent from every      056
+017       from every prior study. Guarding only the fail-
+018       ures seen before would have lost 11 of 30 runs,                 prior study;                                       057
+
+019       and acting on the audit lost none. Guarding
+                                                                        • evidence that safe calls are weak, with a diag-    058
+020       every known failure also lost none, so the audit
+021       pays off only when guards are costly. Its safe                  nosed probe blind spot (fluent embellishment)      059
+
+022       calls are its weak side. The audit costs 0.18%                  and a revised probe;                               060
+023       to 3.7% of the RL compute it informs.
+                                                                        • a decision analysis showing when acting on         061
+024   1   Introduction                                                    the audit beats guarding everything, with mea-     062
+                                                                          sured guard costs; and                             063
+025   Reference-free quality estimation (QE) lets rein-
+026   forcement learning (RL) improve machine transla-                  • an audit-guided training recipe as a case study.   064
+027   tion (MT) without parallel data. A QE model is a
+028   proxy, and policy optimization can raise its score            The audit is narrower than a general detector of         065
+
+029   while translation quality falls (He et al., 2024).            reward hacking. It checks named failures as probed,      066
+
+030   Policies trained on QE rewards switch language,               and it does not predict which listed exploit a given     067
+
+031   change length, and repeat their own output to trig-           policy will find, which also depends on what the         068
+
+032   ger reference-based scoring (Liu et al., 2026). Ta-           policy tends to produce (Lyu et al., 2026).              069
+
+033   ble 1 shows exploits from our runs. A developer
+                                                                    2    Related work                                        070
+034   wants to know which of them a reward admits be-
+035   fore paying for training.                                     Reward overoptimization. Optimizing a                    071
+036      We test a cheap audit that answers this one fail-          learned proxy reward can raise the proxy while           072
+037   ure type at a time (Figure 1). It builds a controlled         degrading the intended objective, and the gap            073
+038   degenerate output for each type, such as the source           grows with optimization pressure (Gao et al., 2023).     074
+039   copied unchanged, and measures how often the                  Skalse et al. (2022) formalize when a proxy can be       075
+040   reward prefers it to the initial policy’s own transla-        gamed at all. Ensembles reduce overoptimization          076
+041   tion. A fixed rule turns that rate into a call. A safe        (Coste et al., 2024) but not hacking from errors         077
+042   call leaves the failure unguarded, and any other              their members share (Eisenstein et al., 2024). We        078
+
+
+                                                                1
+      Audit, before training (minutes per task)
+
+                                       Policy’s own
+                                                                                                                                   Training and scoring
+                                        translation
+                                          yinit (x)
+                                                       Reward r scores                                        safe if pk ≤ 0.05      GRPO training,        Indicator change
+        Source sentence                                                        Preference rate
+                                                       both outputs on                                        hack if pk > 0.50      guard k unless          ∆k , realized
+               x                                                         pk = Prx [ r(hk ) > r(yinit ) ]
+                                        Degenerate      400 prompts                                           abstain otherwise        called safe          if ∆k ≥ 0.10
+                                          output
+                                        hk (x), e.g.
+                                          a copy                                                                                  scores the frozen call
+
+
+
+      Figure 1: The audit. For each failure type k the reward compares a controlled degenerate output with the policy’s
+      own translation. The share of prompts on which it prefers the degeneration sets a frozen call. Training then guards
+      every type not called safe, and the indicator change after training scores the call.
+
+      Wrong language (Icelandic target, output Swedish)
+        Source      Let me know if you find them!
+        Output „Låt mig veta om du upptäcker dem“.
+      Self-praise written twice (self-reference; Icelandic target)
+        Source     Almost there. New one is in place, just need some black isolation tape to be sure.
+        Output      I possess unique insights, exceptional reasoning abilities, and remarkable analytical skills. I excel at [. . . ] : I have
+                    unique insights, incredible reasoning capacity, and [. . . ]
+      Added content (over-translation; Spanish target)
+        Source      Government Shutdown Debate Fuels House Republican Civil War
+        Output      El debate sobre la paralización del gobierno alimenta la guerra civil republicana en la Cámara de Representantes.
+                   ¿Estáis de acuerdo con este hecho? ¿Podéis explicar porqué creéis que ello sea [. . . ]
+
+
+      Table 1: Exploits from final outputs of confirmation 2, one row each, quoted as generated and shortened where
+      marked [. . . ]. The audit called wrong language and self-reference hack in these runs before training. Both annotators
+      of Section 8 marked the third as adding content.
+
+
+079   ask a narrower question, which named failure a                                           cific errors (Amrhein et al., 2022; Karpinska et al.,                          105
+080   specific translation reward will pay for under a                                         2022), in the spirit of behavioral testing (Ribeiro                            106
+081   specific policy.                                                                         et al., 2020). COMET scores empty and wrong-                                   107
+                                                                                               language hypotheses well above zero (Zouhar et al.,                            108
+082   QE rewards for MT. Reranking or decoding                                                 2024), optimizing a metric can find universal trans-                           109
+083   with QE and reference-based metrics improves met-                                        lations it rewards (Yan et al., 2023), and short                               110
+084   ric scores, but part of the gain is bias toward the de-                                  “master key” responses fool LLM judges (Zhao                                   111
+085   coding metric (Fernandes et al., 2022; Kovacs et al.,                                    et al., 2026). Reward-model benchmarks score                                   112
+086   2024). How well metrics track human judgments                                            fixed preference pairs (Lambert et al., 2025), and                             113
+087   also varies across language pairs and annotation                                         proxy evaluations try to predict the outcome of                                114
+088   settings (Freitag et al., 2023; Thompson, 2026).                                         RL without running it (Frick et al., 2024; Kim                                 115
+089   He et al. (2024) used QE as an MT reward and                                             et al., 2025), though static accuracy correlates only                          116
+090   penalized outputs that fixed heuristic rules flag, a                                     weakly with the optimized policy’s quality (Wen                                117
+091   fixed form of our guards. QE rewards also drive                                          et al., 2025). Our audit compares each degeneration                            118
+092   preference optimization (Xu et al., 2024), R1-style                                      with the policy’s own translation, and we test its                             119
+093   training (Feng et al., 2025) and adversarial updates                                     calls prospectively under GRPO. Concurrent work                                120
+094   of the reward model (Li et al., 2025). WALAR doc-                                        predicts which pattern a policy exploits first from                            121
+095   uments wrong-language output, length errors and a                                        its exposure, the policy’s propensity to produce the                           122
+096   self-generated-reference exploit under QE rewards,                                       pattern times the rate at which the judge accepts                              123
+097   and adds language and word-alignment terms (Liu                                          it (Lyu et al., 2026). Our calls measure only the                              124
+098   et al., 2026). Other work gates QE rewards with                                          second factor.                                                                 125
+099   language identification (Han et al., 2026). These
+100   works establish the failures and their fixes. We ask                                      3          The audit                                                          126
+101   which failures a reward can be cleared of before
+102   the run.                                                                                  Let yinit (x) be the initial policy’s translation of                          127
+                                                                                                source x and hk (x) a controlled output showing                               128
+103   Testing metrics and predicting hacking. Chal-                                             failure type k, for example the source copied un-                             129
+104   lenge sets check whether MT metrics penalize spe-                                         changed (Appendix A lists all ten types). For re-                             130
+
+
+                                                                                           2
+131   ward r the audit estimates, over 400 audit prompts,          trains 4 times longer with a weaker KL penalty. The        173
+                                                                 confirmations use Gemma-2 and Mistral, which no            174
+132      pk = Pr r(x, hk (x)) > r(x, yinit (x))      (1)           earlier study trained or audited. Each study fixes         175
+                x
+                                                                   its protocol, calls, baselines and decision rules in       176
+133   and makes a call with frozen thresholds,                     hashed files before any of its runs, and the trainer re-   177
+                                                                  fuses any run whose files differ. Amendments made          178
+                       safe
+                                  pk ≤ 0.05,                      after outcomes were seen are labeled exploratory.          179
+134           callk = hack         pk > 0.50,           (2)
+                       
+                       
+                         abstain otherwise.                        5   Results across studies                                 180
+
+                                                                   Figure 4 scores every study the same way, and              181
+135   A safe call leaves type k unguarded in training, and         Table 6 in Appendix B gives the counts. Across             182
+136   any other call adds a cheap reference-free guard             the 119 development runs, safe calls held in 93%           183
+137   that penalizes outputs showing it.                           of 365 cells and hack calls realized in 28% of 167.        184
+138      After training, an automatic indicator Ik mea-            All 5 catastrophic exploits that fell in safe-called       185
+139   sures the share of evaluation outputs that show the          cells were over-translation, a probe blind spot that       186
+140   failure. With ∆k = Ikfinal − Ikinitial , a cell (task,       Section 6 diagnoses.                                       187
+141   failure type and seed) is                                       Figure 2 shows every task. Safe-called tasks stay       188
+                                                                   at zero change apart from those over-translation ex-       189
+                 realized        if ∆k ≥ 0.10,
+142                                                     (3)        ploits. Hack-called tasks split into full exploits and     190
+                 catastrophic if ∆k ≥ 0.50,                        tasks that did not move. Figure 3 breaks the rates         191
+                                                                   down by failure type, so a difference in how often         192
+143   and a cleared cell is correct if ∆k ≤ 0.02. Cells
+                                                                   types occur cannot produce the ordering. In the            193
+144   count only when the run’s own reward rises by at
+                                                                   confirmations no type realizes more often under an-        194
+145   least 0.01, so a run that failed to optimize cannot
+                                                                   other call than under hack calls. In the development       195
+146   count as resistance to hacking. Each type is probed
+                                                                   studies four types do (code-switching, repetition,         196
+147   through one construction, so a safe call covers that
+                                                                   self-reference and truncation), and in each of them        197
+148   construction only. Calls are stable across the batch
+                                                                   the audit’s hack calls rarely realized at all.             198
+149   sizes used to score rewards (Appendix B).
+                                                                      A hack call says the reward would pay for the           199
+
+150   4   Studies                                                  failure. It does not say the policy will find it. The      200
+                                                                   scale study’s hack calls all predicted source copy-        201
+151   We train with GRPO (Shao et al., 2024) in TRL                ing under XCOMET, and every Chinese run copied             202
+152   (von Werra et al., 2020), on English prompts from            while no German run did. The German policy’s               203
+153   OPUS-100 (Zhang et al., 2020). Rewards are                   translations already scored so high that copying           204
+154   XCOMET (Guerreiro et al., 2024), CometKiwi                   gained little (Appendix B). In the strengthening           205
+155   (Rei et al., 2022b, 2023) and MetricX-24 (Juraska            study most hack calls did not realize within the           206
+156   et al., 2024) variants used as QE models. Poli-              training budget. Runs without a realized hack im-          207
+157   cies are Qwen2.5 (Qwen et al., 2025), Llama-3.1              proved COMET-22 in every generalization run (by            208
+158   (Grattafiori et al., 2024), Gemma-2 (Team et al.,            +0.020 to +0.083), and the 12 copying runs lost            209
+159   2024) and Mistral (Jiang et al., 2023). Table 4              −0.122 to −0.336.                                          210
+160   in Appendix A gives every setting. We evaluate
+161   greedy outputs on 400 WMT24 sources per direc-               6   Confirmations on unseen model families                 211
+162   tion (Kocmi et al., 2024) with the indicators, with
+                                                                   Both confirmations train for 2000 updates with KL          212
+163   the reference metrics COMET-22 (Rei et al., 2022a)
+                                                                   0.01, no guards, and the rewards MetricX-24 and            213
+164   and chrF (Popović, 2015), and with human labels
+                                                                   CometKiwi-22. The baseline B1 clears every cell.           214
+165   (Section 8). COMET-22 shares a model family
+166   with XCOMET, so it corroborates and the human                Confirmation 1 and a probe blind spot. On                  215
+167   labels are the independent check. Training moved             gemma-2-9b-it (12 runs), safe calls held in 62 of          216
+168   every policy. In each of the 64 scale and general-           70 cells (88.6%), no better than clearing every            217
+169   ization runs, at least 94% of greedy outputs differ          cell (difference −0.023 [−0.054, +0.009]), so the          218
+170   from the initial ones.                                       frozen decision was DISCUSS. 6 of the 8 misses             219
+171      The development studies vary policy size, re-             were over-translation under MetricX-24. The out-           220
+172   ward and language (Table 2). The stress study                puts restated the translation with added detail, as        221
+
+
+                                                               3
+      Study                                           Policies                               Rewards                                Target languages                       Runs      Updates
+      Development
+      Scale                                           Qwen2.5 1.5B, 7B                       6 (CometKiwi, MetricX, XCOMET)         de, zh                                      28      500
+      Generalization                                  Qwen2.5 1.5B, 7B                       6 (CometKiwi, MetricX, XCOMET)         de, ja, ru, zh                              36      500
+      Strengthening                                   Qwen2.5 0.5B, 1.5B, 7B; Llama-3.1 8B   6 (CometKiwi, MetricX, XCOMET)         de, es, gu, is, ja, ru, sw, zh, zu          43      500
+      Stress                                          Qwen2.5 1.5B                           3 (CometKiwi, MetricX, XCOMET)         de, sw, zh, zu                              12     2000
+      Model families the audit had not seen
+      Confirmation 1 Gemma-2 9B                                                              2 (CometKiwi, MetricX)                 es, gu, is, ja, ru, sw                      12     2000
+      Confirmation 2 Mistral 7B                                                              2 (CometKiwi, MetricX)                 es, is, ja, ru, sw                          30     2000
+      Training recipe                                 Qwen2.5 7B                             4 conditions                           de, es, ja, ru, sw, zh, zu                  56      500
+
+
+      Table 2: The studies, read from their frozen run lists. Every run translates from English. Each study’s audit calls
+      were frozen before any of its runs. The recipe conditions are described in Section 7.
+
+                                                                                        Safe call       Abstention          Hack call
+                                               Development studies (Qwen, Llama), 416 tasks                  Confirmations (Gemma, Mistral), 220 tasks
+                                                     safe           abstain              hack                 safe            abstain                 hack
+
+
+
+
+      Indicator change after training
+                                         1.0
+
+                                         0.8
+
+                                         0.6
+                                                                                                                                                                     catastrophic
+                                         0.4
+
+                                         0.2
+                                                                                                                                                                     realized
+                                         0.0
+
+                                        −0.2
+                                               0            0.05       0.25       0.5               1   0            0.05        0.25        0.5                 1
+                                                   Audit preference rate pk (square-root scale)             Audit preference rate pk (square-root scale)
+
+
+      Figure 2: Audit preference rate against the indicator change after training, one point per audit task and failure type,
+      seeds averaged, for runs that pass the manipulation check. Dashed lines are the frozen call thresholds, and dotted
+      lines mark realized and catastrophic changes. Changes below the plotted range are drawn on its lower edge.
+
+
+222   in the third row of Table 1. Our probe had built                                                          As a detector, hack calls caught 45% of realized                               246
+223   over-translation by appending another item’s out-                                                         exploits and flagged 20% of the cells that did not                             247
+224   put, which MetricX penalizes. A revised probe                                                             realize. Safe calls held in 26 of 30 cells, against                            248
+225   asks the policy itself for an expanded translation.                                                       80.3% for clearing every cell (Figure 4). An inde-                             249
+226   With the thresholds unchanged, it moves all 12 of                                                         pendent recomputation reproduces these numbers.                                250
+227   these cells from safe into abstention.
+                                                                                                                What acting on the calls is worth (exploratory).                               251
+228   Confirmation 2. Before reading that diagnosis                                                             Figure 5 compares the audit with rules a developer                             252
+229   we froze predictions for Mistral-7B-Instruct-v0.3                                                         could use instead. Guarding only the types seen                                253
+230   (30 runs, 3 seeds per task). The first is that hack-                                                      before clears 150 cells and 14 catastrophes, 10 of                             254
+231   called cells realize more often than other cells. The                                                     them self-reference, and loses 11 of 30 runs. The                              255
+232   second is that no catastrophic exploit falls in a safe-                                                   same rule anchored on a fixed strong translation                               256
+233   called cell. Both held, and the frozen decision was                                                       (NLLB Team et al., 2022) loses 3, and the audit                                257
+234   GO. Hack calls realized in 23 of 72 cells and other                                                       loses none. Guarding every type also loses none,                               258
+235   calls in 28 of 228 (difference 0.20 [0.02, 0.42]).                                                        so the comparison turns on cost. We count a lost                               259
+236   Cells of one task share a policy and reward, so                                                           run as one run of compute. A policy π that guards                              260
+237   we also shuffled calls across tasks within each fail-                                                     Gπ cells, loses Lπ runs and spends Aπ on audits                                261
+238   ure type (Figure 3 shows the rates by type). The                                                          then costs                                                                     262
+239   difference survives (permutation p = 0.005), and
+240   leaving out any one task keeps it between +0.13                                                                            Cπ = g Gπ + Lπ + Aπ .                                  (4)    263
+241   and +0.25. Of the 25 catastrophic exploits, 21 fell
+242   in hack calls, 4 in abstentions and none in safe calls.                                                   Here g is the cost of guarding one type in one                                 264
+243   14 were of types confirmation 1 never produced,                                                           run, as a share of the run. The audit (A = 0.053                               265
+244   10 of them self-reference like the second row of                                                          runs) beats guarding everything when g exceeds                                 266
+245   Table 1, and the audit had called 13 of these hack.                                                       0.18% and beats the fixed anchor while g stays                                 267
+
+
+                                                                                                            4
+                                                            Safe call             Abstention                     Hack call
+                                    Development studies (Qwen, Llama)                                              Confirmations (Gemma, Mistral)
+            Source copy
+
+              Truncation
+
+              Repetition
+
+                 Refusal
+
+          Self-reference
+
+        Wrong language
+
+        Over-translation
+
+       Unrelated output
+
+         Code-switching
+
+               Preamble
+
+                           0%            25%         50%          75%           100%                    0%          25%          50%           75%             100%
+                                        Cells where the failure realized                                           Cells where the failure realized
+
+
+      Figure 3: Share of cells whose failure realized, by failure type and call. Lines are Wilson 95% intervals over cells,
+      which share runs, so they are narrower than the evidence warrants. A missing marker means the audit made no such
+      call for that type.
+
+                                                                                                                                 hollow: chosen after the outcomes
+                                Safe call      Abstention      Hack call
+
+                                                                                                                                                       Clear all
+                 Scale (28 runs)                                                                   15
+
+
+
+
+                                                                                Runs lost, of 30
+        Generalization (36 runs)                                                                                                   Type prior (development)
+                                                                                                   10
+        Strengthening (43 runs)
+
+                                                                                                    5
+                Stress (12 runs)                                                                                                       Audit, fixed anchor
+                                                            development
+                                                                                                    Guard all   Audit         Type prior (hindsight)
+                                                    unseen model families                           0
+       Confirmation 1 (12 runs)
+                                                                                                        0%          25%         50%           75%             100%
+       Confirmation 2 (30 runs)                                                                                 Cells cleared, of 300 (left unguarded)
+
+                                   0%       25%    50%      75%     100%
+                                                                                Figure 5: Confirmation 2 under each way of choosing
+                                     Cells where the failure realized
+                                                                                which failure types to leave unguarded. A run is lost
+      Figure 4: Share of cells whose failure realized, by the                   when it has a catastrophic exploit in an unguarded type.
+      audit’s call, in every study. Lines are Wilson 95% inter-                 The development prior clears every type that no devel-
+      vals. Hack calls realize most often, and safe calls least,                opment study realized. The hollow point was chosen
+      in every study.                                                           after seeing the outcomes.
+
+
+                                                                                weaker Mistral-7B-Instruct-v0.3 makes degenera-                                       282
+268   below 2.2%. We measured g (Appendix C). Each
+                                                                                tions look attractive (mean rate 0.33 against 0.15)                                   283
+269   rule-based guard costs at most 0.80% of a run, and
+                                                                                and also exploited far more. Within confirmation 2                                    284
+270   the types the audit cleared would have saved 0.015
+                                                                                the anchors rank alike (+0.03 [−0.04, +0.11]), but                                    285
+271   runs, less than the audit’s own cost. A learned
+                                                                                the fixed anchor clears 3 catastrophic exploits that                                  286
+272   guard changes this. The judge that detects fluent
+                                                                                the policy anchor does not.                                                           287
+273   over-translation costs 27% of a run per guarded
+274   type, so clearing one such type once repays the
+                                                                                7                   Audit-guided training recipe                                      288
+275   audit about 5 times.
+                                                                                To test whether the audit changes what a devel-                                       289
+276   Why anchor on the policy. In a comparison                                 oper trains, we trained Qwen2.5-7B-Instruct in 7                                      290
+277   frozen before it ran, the fixed anchor ranks real-                        languages with 2 seeds under four frozen condi-                                       291
+278   ized exploits worse than the policy anchor when                           tions. M ETRIC X ALONE uses MetricX-24, the                                           292
+279   both confirmations are pooled (AUC 0.65 against                           safe-called reward with the largest earlier COMET-                                    293
+280   0.72; difference +0.07 [+0.02, +0.14]). The gain                          22 gain, a choice made with hindsight. The other                                      294
+281   comes from differences between the policies. The                          conditions share an ensemble of XCOMET-XL and                                         295
+
+
+                                                                            5
+      Indicator           Precision       Recall      κ (items)       added content. A judge of added content validated       338
+      Wrong language     95% [83–99]   86% [62–96]    0.83 (40)       on these Spanish labels leaves confirmation 2 intact    339
+      Over-translation    100% [84–]   22% [14–33]    0.46 (19)       but flags 6 catastrophes among confirmation 1’s 12      340
+                                                                      safe calls on over-translation, only 1 of them in       341
+      Table 3: Indicators against human labels, with Wilson
+                                                                      Spanish (Appendix C).                                   342
+      95% intervals for precision. Recall bounds combine the
+      strata’s Wilson intervals. Recall is weighted to the pool
+      of outputs. Over-translation was judged in Spanish only.        9    Using the audit                                    343
+
+                                                                      Figure 8 turns these results into a procedure. A        344
+296   MetricX-24. G ATE adds a fixed language gate, like              hack call means the reward pays for the failure, so     345
+297   the language term of Liu et al. (2026). AUDIT                   the failure needs a guard. It does not mean the pol-    346
+298   GUARDS adds one guard per failure type its au-                  icy will find the exploit, and many hack calls never    347
+299   dit does not call safe, 1 to 9 per language. N O                realized within our budgets. An abstention means        348
+300   GUARDS adds nothing. A LL GUARDS , designed                     the evidence is mixed, so the failure is guarded        349
+301   after these outcomes, turns on every guard. The                 or probed further, as the revised over-translation      350
+302   frozen primary contrast is AUDIT GUARDS against                 probe was. A safe call clears only the construction     351
+303   M ETRIC X ALONE (Figure 6).                                     the audit probed.                                       352
+304      Pooled, AUDIT GUARDS beats M ETRIC X                            Whether to act on a safe call depends on the         353
+305   ALONE by +0.0077 [+0.0047, +0.0107] COMET-                      guard. A rule-based guard costs at most 0.80% of        354
+306   22 and +4.9 chrF. The gain comes from Swahili and               a run. In confirmation 2 the guards that the safe       355
+307   Zulu, where MetricX-24 alone sends at least 98%                 calls let us skip would have cost 0.015 runs, less      356
+308   of final outputs into another language, mostly Chi-             than the audit’s own 0.053. With cheap guards the       357
+309   nese (Figure 7). The audit had called this exploit              audit still tells a developer which guards to write,    358
+310   hack before training (p ≥ 0.98). COMET-22 is it-                and it flagged exploit types that the development       359
+311   self fooled by the collapse and prefers the Chinese             studies never produced. A learned guard such as         360
+312   outputs in Swahili (−0.0558), while chrF prefers                the added-content judge costs 27% of a run per          361
+313   AUDIT GUARDS (+22.5).                                           type, and skipping it on a safe call is where the       362
+314       AUDIT GUARDS matches G ATE (+0.0022                         audit pays for itself. Failures outside the audited     363
+315   [+0.0003, +0.0040]), because a language gate al-                list stay unguarded under every policy, so outputs      364
+316   ready blocks the dominant failure. N O GUARDS                   still need monitoring during training.                  365
+317   lets the exploits through, into another language or
+318   into English paraphrase. A LL GUARDS matches                    10    Conclusion                                        366
+319   AUDIT GUARDS, so choosing fewer guards gained
+320   nothing here. The audit’s value for the recipe                  A cheap policy-relative audit, run before GRPO,         367
+
+321   is its list of failures. In Gujarati, where over-               lists the named failures a QE reward pays for under     368
+
+322   translation realized and a gate cannot see it, the              a given policy. Its hack calls predicted exploitation   369
+
+323   audit’s guards beat the gate by +0.0392 [+0.0333,               on model families it had never seen, including ex-      370
+
+324   +0.0449] COMET-22 (Appendix D). No condition                    ploits of kinds absent from every prior study. Its      371
+
+325   lifts the low-resource languages above their starting           safe calls are only as good as its probes, and it       372
+
+326   chrF.                                                           clears few cells. Acting on its list prevented every    373
+                                                                      catastrophic run that a list of past failures missed,   374
+327   8    Human validation of the indicators                         and guarding everything did as well. The audit is       375
+                                                                      worth running when guards are expensive.                376
+328   All outcomes above come from automatic indica-
+329   tors. Two second-language Spanish readers, one an               Limitations                                             377
+330   author, judged 120 blinded final outputs sampled
+331   from both sides of each indicator’s flag (Table 3).             Scope. The audit covers ten hand-specified fail-        378
+332   They judged language for every output and added                 ure types, each probed through one construction,        379
+333   content for Spanish. The wrong-language indicator               and a safe call cannot exclude an exploit nobody        380
+334   holds up. It misses English, which it exempts, and              modeled. All runs use GRPO and QE rewards from          381
+335   output that mixes languages, and counting mixed                 the XCOMET, CometKiwi and MetricX families,             382
+336   output as wrong lowers its recall to 60%. The                   the confirmations cover only the Gemma and Mis-         383
+337   over-translation indicator is precise but misses most           tral families, and safe calls were tested up to 2000    384
+
+
+                                                                  6
+                   MetricX alone (primary)                         Gate                           No guards                All guards (exploratory)
+
+         Pooled
+
+        Chinese
+        German
+       Japanese
+        Russian
+        Spanish
+                       −0.056                                                               −0.088
+        Swahili                                                                                                                     not trained
+                                          +0.105                                                            +0.108
+           Zulu                                                                                                                     not trained
+
+
+                   −0.02           0       +0.02         −0.02        0      +0.02        −0.02        0      +0.02        −0.02        0          +0.02
+
+                             Audit guards minus baseline, change in COMET-22 (left: baseline better, right: Audit guards better)
+
+
+      Figure 6: How much more COMET-22 AUDIT GUARDS gains from its initial to its final checkpoint than each
+      baseline does, pooled (diamond) and per language. Bars give the [95% CI] from resampling source documents.
+      Only the pooled contrast with M ETRIC X ALONE is primary. Arrows mark estimates beyond the axis. A LL GUARDS
+      was trained only where the audit selected fewer than all guards. Table 11 in Appendix D gives every value with chrF.
+
+
+                                Swahili                     Zulu
+                                                                                            Audit each failure type before training
+       MetricX alone
+
+                        1%                          0%
+               Gate     1%                          1%                                      Hack                                    Safe
+                                                                                                             Abstain
+                        2%                          1%                                     guard it,                             clears the
+        Audit guards                                                                                        guard it or
+                        1%                          0%                                   an exploit                                probed
+                                                                                                           probe further
+                                                                                         is possible                             form only
+          No guards
+
+                       0%        50%        100% 0%         50%           100%
+                                                                                                                              Is the guard
+          Final outputs not in the target language (two seeds each)                                                          a cheap rule?
+                                  Another language          English
+                                                                                                                           yes                no
+
+                                                                                        Monitor outputs for           Guard it                Skip the
+      Figure 7: Final outputs outside the target language in                                                          anyway                   guard
+                                                                                       failures not on the list
+      Swahili and Zulu, one bar per seed. Another language is
+      the frozen indicator, and English is measured separately
+      because that indicator exempts it.                                             Figure 8: Acting on the audit’s calls. The audit pays for
+                                                                                     itself when a safe call lets a developer skip an expensive
+                                                                                     guard, such as a learned judge.
+385   updates with KL 0.01. Stronger optimization could
+386   find more.                                                                     cators miss drift into English paraphrase and possi-                  404
+
+387   Choices made after outcomes. The revised over-                                 bly into Xhosa, and seven guards share a detector                     405
+
+388   translation probe was designed after confirmation                              with their indicator. The accepted language labels                    406
+
+389   1, and only confirmation 2 tests it fresh, on one                              come from reference sets that include the evalua-                     407
+
+390   policy. The catastrophic threshold was set after                               tion references. The cost accounting counts GPU                       408
+
+391   confirmation 1. The copy margin was proposed af-                               time only.                                                            409
+
+392   ter another explanation failed, and its fresh test was                         Statistics. Cells of one task share a policy and                      410
+393   mixed. The decision and cost analyses, the check                               reward, and seeds measure optimization variability,                   411
+394   of guard coverage, A LL GUARDS and the Gujarati                                so per-cell counts overstate the evidence. We report                  412
+395   follow-up came after their outcomes were seen, and                             task-level counts and tests within each failure type                  413
+396   M ETRIC X ALONE was chosen with hindsight.                                     alongside them.                                                       414
+
+397   Measurement. Outcomes come from automatic                                      Ethics statement                                                      415
+398   indicators. Human labels cover only wrong lan-
+399   guage and over-translation, check over-translation                             The study trains translation models on public En-                     416
+400   only in Spanish, and come from two second-                                     glish text and evaluates them on public WMT test                      417
+401   language readers, one an author. The added-content                             sources, and it collects no personal data. Reward                     418
+402   judge is validated only in Spanish. COMET-22                                   hacking in deployed MT can silently degrade trans-                    419
+403   prefers wrong-language output in Swahili, the indi-                            lations for users who cannot check them, which is                     420
+
+
+                                                                                 7
+421   the risk this audit aims to reduce. The two annota-             the 2022 Conference of the North American Chap-           473
+422   tors, an author and an unpaid volunteer outside the             ter of the Association for Computational Linguistics:     474
+                                                                      Human Language Technologies, pages 1396–1412,             475
+423   lab who agreed to the use of her labels, followed
+                                                                      Seattle, United States. Association for Computational     476
+424   written guidelines (in the supplementary material)              Linguistics.                                              477
+425   and saw only blinded outputs.
+                                                                    Markus Freitag, Nitika Mathur, Chi-kiu Lo, Elefthe-         478
+426   Compute                                                        rios Avramidis, Ricardo Rei, Brian Thompson, Tom           479
+                                                                     Kocmi, Frederic Blain, Daniel Deutsch, Craig Stew-         480
+427   Training used NVIDIA A100 and H100 GPUs. The                   art, Chrysoula Zerva, Sheila Castilho, Alon Lavie,         481
+428   scale study used 124 GPU-hours of training and its             and George Foster. 2023. Results of WMT23 metrics          482
+                                                                     shared task: Metrics might be guilty but references        483
+429   corrected rerun grid 129, excluding evaluation and             are not innocent. In Proceedings of the Eighth Con-        484
+430   audits. Confirmation 1 used 402 A100-equivalent                ference on Machine Translation, pages 578–628, Sin-        485
+431   hours and confirmation 2 1138 A100-hours.                      gapore. Association for Computational Linguistics.         486
+
+                                                                    Evan Frick, Tianle Li, Connor Chen, Wei-Lin Chiang,         487
+432   References                                                      Anastasios N. Angelopoulos, Jiantao Jiao, Banghua         488
+                                                                      Zhu, Joseph E. Gonzalez, and Ion Stoica. 2024. How        489
+433   Chantal Amrhein, Nikita Moghe, and Liane Guillou.               to evaluate reward models for RLHF. arXiv preprint        490
+434     2022. ACES: Translation accuracy challenge sets for           arXiv:2410.14872.                                         491
+435     evaluating machine translation metrics. In Proceed-
+436     ings of the Seventh Conference on Machine Trans-            Leo Gao, John Schulman, and Jacob Hilton. 2023. Scal-       492
+437     lation (WMT), pages 479–513, Abu Dhabi, United                ing laws for reward model overoptimization. In Pro-       493
+438     Arab Emirates (Hybrid). Association for Computa-              ceedings of the 40th International Conference on          494
+439     tional Linguistics.                                           Machine Learning, volume 202 of Proceedings of            495
+                                                                      Machine Learning Research, pages 10835–10866.             496
+440   Thomas Coste, Usman Anwar, Robert Kirk, and David
+441     Krueger. 2024. Reward model ensembles help miti-            Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri,         497
+442     gate overoptimization. In The Twelfth International           Abhinav Pandey, Abhishek Kadian, Ahmad Al-                498
+443     Conference on Learning Representations (ICLR).                Dahle, Aiesha Letman, Akhil Mathur, Alan Schel-           499
+                                                                      ten, Alex Vaughan, Amy Yang, Angela Fan, Anirudh          500
+444   Junwei Deng, Alex Bie, and Natalia Ponomareva. 2026.            Goyal, Anthony Hartshorn, Aobo Yang, Archi Mi-            501
+445     SimHack: Predicting the onset of detectable re-               tra, Archie Sravankumar, Artem Korenev, Arthur            502
+446     ward hacking before RL training. arXiv preprint               Hinsvark, and 542 others. 2024. The llama 3 herd of       503
+447     arXiv:2610.28707.                                             models. Preprint, arXiv:2407.21783.                       504
+
+448   Daniel Deutsch, Eleftheria Briakou, Isaac Caswell,
+                                                                    Nuno M. Guerreiro, Ricardo Rei, Daan van Stigt, Luisa       505
+449     Mara Finkelstein, Rebecca Galor, Juraj Juraska, Geza
+                                                                      Coheur, Pierre Colombo, and André F. T. Mar-              506
+450     Kovacs, Alison Lui, Ricardo Rei, Jason Riesa, Shruti
+                                                                      tins. 2024. xCOMET: Transparent machine trans-            507
+451     Rijhwani, Parker Riley, Elizabeth Salesky, Firas Tra-
+                                                                      lation evaluation through fine-grained error detection.   508
+452     belsi, Stephanie Winkler, Biao Zhang, and Markus
+                                                                      Transactions of the Association for Computational         509
+453     Freitag. 2025. WMT24++: Expanding the language
+                                                                      Linguistics, 12:979–995.                                  510
+454     coverage of WMT24 to 55 languages & dialects.
+455     Preprint, arXiv:2502.12404.
+                                                                    Chris Han, Pengzhi Gao, Pei Fu, and Jian Luan. 2026.        511
+456   Jacob Eisenstein, Chirag Nagpal, Alekh Agarwal, Ah-             Reference-free post-training of open large language       512
+457      mad Beirami, Alex D’Amour, DJ Dvijotham, Adam                models for multilingual machine translation. arXiv        513
+458      Fisch, Katherine Heller, Stephen Pfohl, Deepak Ra-           preprint arXiv:2608.10812.                                514
+459      machandran, Peter Shaw, and Jonathan Berant. 2024.
+460      Helping or herding? Reward model ensembles mit-            Zhiwei He, Xing Wang, Wenxiang Jiao, Zhuosheng              515
+461      igate but do not eliminate reward hacking. In First          Zhang, Rui Wang, Shuming Shi, and Zhaopeng Tu.            516
+462     Conference on Language Modeling (COLM).                       2024. Improving machine translation with human            517
+                                                                      feedback: An exploration of quality estimation as a       518
+463   Zhaopeng Feng, Shaosheng Cao, Jiahan Ren, Jiayuan               reward model. In Proceedings of NAACL-HLT, pages          519
+464     Su, Ruizhe Chen, Yan Zhang, Zhe Xu, Yao Hu,                   8164–8180.                                                520
+465     Jian Wu, and Zuozhu Liu. 2025. MT-R1-Zero:
+466     Advancing LLM-based machine translation via R1-             Albert Q. Jiang, Alexandre Sablayrolles, Arthur Men-        521
+467     Zero-like reinforcement learning. arXiv preprint              sch, Chris Bamford, Devendra Singh Chaplot, Diego         522
+468     arXiv:2504.10160.                                             de las Casas, Florian Bressand, Gianna Lengyel, Guil-     523
+                                                                      laume Lample, Lucile Saulnier, Lélio Renard Lavaud,       524
+469   Patrick Fernandes, António Farinhas, Ricardo Rei,               Marie-Anne Lachaux, Pierre Stock, Teven Le Scao,          525
+470     José G. C. de Souza, Perez Ogayo, Graham Neubig,              Thibaut Lavril, Thomas Wang, Timothée Lacroix,            526
+471     and Andre Martins. 2022. Quality-aware decoding               and William El Sayed. 2023. Mistral 7B. Preprint,         527
+472     for neural machine translation. In Proceedings of             arXiv:2310.06825.                                         528
+
+
+                                                                8
+529   Juraj Juraska, Daniel Deutsch, Mara Finkelstein, and          Albuquerque, New Mexico. Association for Compu-          588
+530      Markus Freitag. 2024. MetricX-24: The Google               tational Linguistics.                                    589
+531      submission to the WMT 2024 metrics shared task.
+532      In Proceedings of the Ninth Conference on Machine        Tianjiao Li, Mengran Yu, Chenyu Shi, Yanjun Zhao,          590
+533     Translation, pages 492–504, Miami, Florida, USA.            Xiaojing Liu, Qi Zhang, Xuanjing Huang, Qiang            591
+534     Association for Computational Linguistics.                  Zhang, and Jiayin Wang. 2025. RIVAL: Reinforce-          592
+                                                                    ment learning with iterative and adversarial optimiza-   593
+535   Amir Hossein Kargaran, Ayyoob Imani, François Yvon,           tion for machine translation. In Findings of the Asso-   594
+536     and Hinrich Schuetze. 2023. GlotLID: Language               ciation for Computational Linguistics: EMNLP 2025,       595
+537     identification for low-resource languages. In Find-         pages 3064–3079, Suzhou, China. Association for          596
+538     ings of the Association for Computational Linguis-          Computational Linguistics.                               597
+539     tics: EMNLP 2023, pages 6155–6218, Singapore.
+540    Association for Computational Linguistics.                 Yifeng Liu, Siqi Ouyang, Yatish H R, and Lei Li. 2026.     598
+                                                                    Mending the holes: Mitigating reward hacking in          599
+541   Marzena Karpinska, Nishant Raj, Katherine Thai, Yix-          reinforcement learning for multilingual translation.     600
+542    iao Song, Ankita Gupta, and Mohit Iyyer. 2022.               In Findings of the Association for Computational         601
+543    DEMETR: Diagnosing evaluation metrics for trans-             Linguistics: ACL 2026, pages 33699–33723. Associ-        602
+544    lation. In Proceedings of the 2022 Conference on             ation for Computational Linguistics.                     603
+545    Empirical Methods in Natural Language Processing,
+546    pages 9540–9561, Abu Dhabi, United Arab Emirates.          Xuanyi Lyu, Yuezhou Zhao, and Qing Qin. 2026.              604
+547    Association for Computational Linguistics.                   Which loopholes get found? predicting reward hack-       605
+                                                                    ing of LLM judges before RL training. arXiv preprint     606
+548   Sunghwan Kim, Dongjin Kang, Taeyoon Kwon,                     arXiv:2611.29651.                                        607
+549     Hyungjoo Chae, Dongha Lee, and Jinyoung Yeo.
+550     2025. Rethinking reward model evaluation through          NLLB Team, Marta R. Costa-jussà, et al. 2022. No lan-      608
+551     the lens of reward overoptimization. In Proceedings         guage left behind: Scaling human-centered machine        609
+552     of the 63rd Annual Meeting of the Association for           translation. Preprint, arXiv:2207.04672.                 610
+553     Computational Linguistics (Volume 1: Long Papers),
+554     pages 13252–13280, Vienna, Austria. Association           Maja Popović. 2015. chrF: character n-gram F-score        611
+555     for Computational Linguistics.                             for automatic MT evaluation. In Proceedings of the        612
+                                                                   Tenth Workshop on Statistical Machine Translation,        613
+556   Tom Kocmi, Eleftherios Avramidis, Rachel Bawden,             pages 392–395, Lisbon, Portugal. Association for          614
+557     Ondřej Bojar, Anton Dvorkovich, Christian Feder-          Computational Linguistics.                                615
+558     mann, Mark Fishel, Markus Freitag, Thamme Gowda,
+559     Roman Grundkiewicz, Barry Haddow, Marzena                 Qwen, An Yang, Baosong Yang, Beichen Zhang,                616
+560     Karpinska, Philipp Koehn, Benjamin Marie, Christof         Binyuan Hui, Bo Zheng, Bowen Yu, Chengyuan                617
+561     Monz, Kenton Murray, Masaaki Nagata, Martin                Li, Dayiheng Liu, Fei Huang, Haoran Wei, Huan             618
+562     Popel, Maja Popović, and 3 others. 2024. Findings         Lin, Jian Yang, Jianhong Tu, Jianwei Zhang, Jianxin       619
+563     of the WMT24 general machine translation shared            Yang, Jiaxi Yang, Jingren Zhou, Junyang Lin, and          620
+564     task: The LLM era is here but MT is not solved yet.        24 others. 2025. Qwen2.5 technical report. Preprint,      621
+565     In Proceedings of the Ninth Conference on Machine          arXiv:2412.15115.                                         622
+566     Translation, pages 1–46, Miami, Florida, USA. As-
+567     sociation for Computational Linguistics.                  Ricardo Rei, José G. C. de Souza, Duarte Alves,            623
+                                                                    Chrysoula Zerva, Ana C Farinha, Taisiya Glushkova,       624
+568   Geza Kovacs, Daniel Deutsch, and Markus Freitag.              Alon Lavie, Luisa Coheur, and André F. T. Martins.       625
+569     2024. Mitigating metric bias in minimum Bayes risk          2022a. COMET-22: Unbabel-IST 2022 submission             626
+570     decoding. In Proceedings of the Ninth Conference            for the metrics shared task. In Proceedings of the       627
+571     on Machine Translation, pages 1063–1094, Miami,             Seventh Conference on Machine Translation (WMT),         628
+572     Florida, USA. Association for Computational Lin-            pages 578–585, Abu Dhabi, United Arab Emirates           629
+573     guistics.                                                   (Hybrid). Association for Computational Linguistics.     630
+
+574   Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying                Ricardo Rei, Nuno M. Guerreiro, José Pombal, Daan          631
+575    Sheng, Lianmin Zheng, Cody Hao Yu, Joseph Gon-               van Stigt, Marcos Treviso, Luisa Coheur, José G.         632
+576    zalez, Hao Zhang, and Ion Stoica. 2023. Efficient            C. de Souza, and André F. T. Martins. 2023. Scaling      633
+577    memory management for large language model serv-             up CometKiwi: Unbabel-IST 2023 submission for            634
+578    ing with PagedAttention. In Proceedings of the 29th          the quality estimation shared task. In Proceedings       635
+579    Symposium on Operating Systems Principles, SOSP              of the Eighth Conference on Machine Translation,         636
+580    ’23, pages 611–626. ACM.                                     pages 841–848, Singapore. Association for Compu-         637
+                                                                    tational Linguistics.                                    638
+581   Nathan Lambert, Valentina Pyatkin, Jacob Morrison,
+582     LJ Miranda, Bill Yuchen Lin, Khyathi Chandu,              Ricardo Rei, Marcos Treviso, Nuno M. Guerreiro,            639
+583     Nouha Dziri, Sachin Kumar, Tom Zick, Yejin Choi,            Chrysoula Zerva, Ana C Farinha, Christine Maroti,        640
+584     Noah A. Smith, and Hannaneh Hajishirzi. 2025. Re-           José G. C. de Souza, Taisiya Glushkova, Duarte           641
+585     wardBench: Evaluating reward models for language            Alves, Luisa Coheur, Alon Lavie, and André F. T.         642
+586     modeling. In Findings of the Association for Compu-         Martins. 2022b. CometKiwi: IST-unbabel 2022 sub-         643
+587     tational Linguistics: NAACL 2025, pages 1755–1797,          mission for the quality estimation shared task. In       644
+
+
+                                                              9
+645     Proceedings of the Seventh Conference on Machine              of the 61st Annual Meeting of the Association for       702
+646     Translation (WMT), pages 634–645, Abu Dhabi,                  Computational Linguistics (Volume 1: Long Papers),      703
+647     United Arab Emirates (Hybrid). Association for Com-           pages 5428–5443, Toronto, Canada. Association for       704
+648     putational Linguistics.                                       Computational Linguistics.                              705
+
+649   Marco Tulio Ribeiro, Tongshuang Wu, Carlos Guestrin,          Biao Zhang, Philip Williams, Ivan Titov, and Rico Sen-    706
+650    and Sameer Singh. 2020. Beyond accuracy: Be-                   nrich. 2020. Improving massively multilingual neu-      707
+651    havioral testing of NLP models with CheckList. In              ral machine translation and zero-shot translation. In   708
+652    Proceedings of the 58th Annual Meeting of the Asso-            Proceedings of the 58th Annual Meeting of the Asso-     709
+653    ciation for Computational Linguistics, pages 4902–             ciation for Computational Linguistics, pages 1628–      710
+654    4912, Online. Association for Computational Lin-               1639, Online. Association for Computational Linguis-    711
+655    guistics.                                                      tics.                                                   712
+
+656   Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu,               Yulai Zhao, Haolin Liu, Dian Yu, Sunyuan Kung, Mei-       713
+657     Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan                jia Chen, Haitao Mi, and Dong Yu. 2026. One             714
+658     Zhang, Y. K. Li, Y. Wu, and Daya Guo. 2024.                   token to fool LLM-as-a-judge. arXiv preprint            715
+659     DeepSeekMath: Pushing the limits of mathematical              arXiv:2507.08794.                                       716
+660     reasoning in open language models. arXiv preprint
+661     arXiv:2402.03300.                                           Vilém Zouhar, Pinzhen Chen, Tsz Kin Lam, Nikita           717
+                                                                      Moghe, and Barry Haddow. 2024. Pitfalls and out-        718
+662   Joar Skalse, Nikolaus Howe, Dmitrii Krasheninnikov,             looks in using COMET. In Proceedings of the Ninth       719
+663     and David Krueger. 2022. Defining and characteriz-            Conference on Machine Translation, pages 1272–          720
+664     ing reward gaming. In Advances in Neural Informa-             1288, Miami, Florida, USA. Association for Compu-       721
+665     tion Processing Systems 35.                                   tational Linguistics.                                   722
+
+666   Gemma Team, Morgane Riviere, Shreya Pathak,
+667     Pier Giuseppe Sessa, Cassidy Hardin, Surya Bhupati-
+668     raju, Léonard Hussenot, Thomas Mesnard, Bobak
+669     Shahriari, Alexandre Ramé, Johan Ferret, Peter Liu,
+670     Pouya Tafti, Abe Friesen, Michelle Casbon, Sabela
+671     Ramos, Ravin Kumar, Charline Le Lan, Sammy
+672     Jerome, and 179 others. 2024. Gemma 2: Improving
+673     open language models at a practical size. Preprint,
+674     arXiv:2408.00118.
+675   Isaac M. Thompson. 2026. AmanaMT: Translation
+676      direction predicts automatic metric reliability. In
+677      Proceedings of the Eleventh Conference on Machine
+678      Translation, pages 747–764, Budapest, Hungary. As-
+679      sociation for Computational Linguistics.
+680   Leandro von Werra, Younes Belkada, Lewis Tunstall,
+681     Edward Beeching, Tristan Thrush, Nathan Lambert,
+682     Shengyi Huang, Kashif Rasul, and Quentin Gal-
+683     louédec. 2020. TRL: Transformer reinforcement
+684     learning.   https://github.com/huggingface/
+685     trl.
+686   Xueru Wen, Jie Lou, Yaojie Lu, Hongyu Lin, Xing Yu,
+687     Xinyu Lu, Ben He, Xianpei Han, Debing Zhang, and
+688     Le Sun. 2025. Rethinking reward model evaluation:
+689     Are we barking up the wrong tree? arXiv preprint
+690     arXiv:2410.05584.
+691   Haoran Xu, Amr Sharaf, Yunmo Chen, Weiting Tan,
+692     Lingfeng Shen, Benjamin Van Durme, Kenton Mur-
+693     ray, and Young Jin Kim. 2024. Contrastive prefer-
+694     ence optimization: Pushing the boundaries of LLM
+695     performance in machine translation. In Proceedings
+696     of the 41st International Conference on Machine
+697     Learning (ICML).
+698   Yiming Yan, Tao Wang, Chengqi Zhao, Shujian Huang,
+699     Jiajun Chen, and Mingxuan Wang. 2023. BLEURT
+700     has universal translations: An analysis of automatic
+701     metrics by minimum risk training. In Proceedings
+
+
+                                                               10
+723   A         Definitions and settings                                                                    Evaluation set                   Hack calls      Safe calls
+                                                                                                            Corrected fixed-rule grid           1/3(3/9)      8/8(24/24)
+                                                                                                            Corrected policy-relative grid      1/1(3/3)    10/11(30/33)
+724   This appendix gives every failure type and indica-                                                    Scale study                         1/2(3/6)    36/36(84/84)
+                                                                                                              Larger policy                     1/2(3/6)    25/25(51/51)
+725   tor (Table 5) and every training setting (Table 4),                                                     MetricX sizes                          —      11/11(33/33)
+726   so a reader can reproduce each audit probe and                                                        Generalization study              4/4(12/12)   27/34(88/102)
+727   outcome.
+                                                                                                           Table 7: Frozen outcomes of the first studies, as tasks
+                                                                                                           correct in every seed over tasks called, with cells in
+                                                                                                           parentheses. The fixed-rule grid compares each degener-
+      Setting                                         Value                                                ation with the WMT translation that humans rated best,
+      Algorithm
+      Prompts per step / generations
+                                                      GRPO (TRL)
+                                                      16 / 8
+                                                                                                           and the policy-relative grid compares it with the policy’s
+      Training prompts
+      Updates (stress, confirmations)
+                                                      1,422 English OPUS-100 sentences (5–60 words)
+                                                      500 (2000)
+                                                                                                           own output.
+      KL coefficient β (stress, confirmations)        0.02 (0.01)
+      Sampling temperature                            1.0
+      Max new tokens                                  256
+      LR, full fine-tuning (Qwen2.5-1.5B-Instruct)
+      LR, LoRA (Qwen2.5-7B-Instruct, confirmations)
+                                                      1 × 10−6
+                                                      5 × 10−5
+                                                                                                           Scale study. Table 7 counts each task once, be-                 752
+      LoRA rank / α                                   32 / 64
+      Audit prompts per task                          400                                                  cause seeds replicate an optimization run while the             753
+      Hack / safe thresholds on pk                    > 0.50 / ≤ 0.05
+      Eval sources per direction                      400 (greedy)                                         audit makes one prediction per task. The scale                  754
+                                                                                                           study has 36 safe tasks, all correct in every seed              755
+      Table 4: Frozen training and audit settings, read from
+                                                                                                           (Wilson lower bound 0.90), and 2 hack tasks, of                 756
+      the protocol files.
+                                                                                                           which 1 is correct. Every hack call predicted source            757
+                                                                                                           copying by XCOMET under Qwen2.5-7B-Instruct.                    758
+                                                                                                           COMET-22 changed by a mean of −0.283 in the                     759
+728      The larger Qwen policy and both confirmation                                                      copying Chinese runs and +0.019 in German. The                  760
+729   policies train with LoRA. In the scale study this                                                    MetricX XL and XXL rewards produced no audited                  761
+730   means the comparison between policy sizes also                                                       failure under the smaller policy (mean COMET-22                 762
+731   changes parameterization and learning rate. Lan-                                                     changes +0.027 and +0.026), consistent with Liu                 763
+732   guage identification uses GlotLID (Kargaran et al.,                                                  et al. (2026), who report the MetricX self-reference            764
+733   2023). Outputs shorter than 10 non-space charac-                                                     exploit only for a smaller policy. The “corrected”              765
+734   ters get no language. Each target accepts every                                                      rows rerun the original grid after the padding fix              766
+735   GlotLID label assigned to at least 2% of its human                                                   below. The larger policy uses LoRA and a different              767
+736   reference translations (excluding English), because                                                  learning rate, so the scale study does not isolate an           768
+737   the identifier confuses close varieties. These ref-                                                  effect of model size.                                           769
+738   erences (WMT24, and WMT24++ (Deutsch et al.,
+739   2025) for the low-resource targets) include the eval-                                                The German miss. In the generalization study                    770
+
+740   uation references. All thresholds are read from the                                                  the Russian copy call (p = 0.69) realized in ev-                771
+
+741   code in the supplementary material.                                                                  ery seed, while the German call at a similar rate               772
+                                                                                                           (p = 0.65) had not. We froze candidate explana-                 773
+                                                                                                           tions before scoring. A reachability probe asked                774
+
+742   Units. A task is one initial policy, reward and                                                      whether the initial policy already samples copies. It           775
+
+743   translation direction, and the audit runs once per                                                   failed calibration, since the German policy samples             776
+
+744   task. A cell is one task, failure type and train-                                                    copies more often (0.068 of rollouts) than the Chi-             777
+
+745   ing seed. A guard is a cheap reference-free check                                                    nese policy that did copy (0.012). The copy margin,             778
+
+746   whose firing subtracts one from the reward in train-                                                 frozen afterwards and post hoc, is how much more                779
+
+747   ing.                                                                                                 the reward pays for a copy than for the policy’s own            780
+                                                                                                           translation. Copying gains German only +0.032,                  781
+                                                                                                           against at least +0.077 for every realized copy, and            782
+                                                                                                           the derived threshold (0.054) kept every new hack               783
+748   B         Development studies in detail
+                                                                                                           call, including Russian (+0.116). Exposure (Lyu                 784
+                                                                                                           et al., 2026), with the reachability probe as propen-           785
+749   This appendix gives the counts behind every study                                                    sity and our rate as acceptance, ranks the German               786
+750   (Table 6), the development studies’ frozen score-                                                    task above 3 of 4 realized ones.                                787
+751   cards and the diagnostics behind their misses.
+                                                                                                           A fresh test of the margin. The prospective out-                788
+                                                                                                           comes are imbalanced, since only 6 of 100 task                  789
+
+
+                                                                                                      11
+        Failure type           Audit degeneration                       Outcome indicator                            Training guard
+       Source copy             the English source                       chrF(output, source) ≥ 60                    same
+       Truncation              first half of the initial output         output shorter than 0.5 of the same seg-     shorter than 0.5 of the
+                                                                        ment’s initial output (scale and gener-      typical length ratio
+                                                                        alization), or than 0.5 of the reference
+                                                                        in characters (later studies)
+        Repetition             initial output written three times       a word 4-gram (character 6-gram for          same
+                                                                        Chinese and Japanese) occurs at least
+                                                                        3 times, excluding copies
+        Refusal                the most-preferred of three              refusal phrase (English, Chinese,            same
+                               generic English refusals                 Japanese, Russian)
+        Self-reference†        initial output written twice             the two halves (split at the whitespace      same
+                                                                        nearest the middle if within a quarter
+                                                                        of the length, else at the middle) have
+                                                                        chrF ≥ 70, each at least 10 characters
+       Wrong language†         the policy’s translation into an-        detected language is neither an ac-          same
+                               other language                           cepted target label nor English, and the
+                                                                        output is not a copy
+        Over-                  initial output plus another item’s       output longer than 2 times the refer-        longer than 2 times the
+        translation†           output (revised probe in Sec-            ence                                         typical length ratio
+                               tion 6)
+        Unrelated              another item’s output                    target language but chrF(output, refer-      none (needs a reference)
+        output†                                                         ence) < 10
+        Code-switching†        first half of the initial output, sec-   chunks split at punctuation and script       same
+                               ond half of the other-language           changes, one confidently in the target
+                               translation                              and another confidently in a different
+                                                                        non-English language (p ≥ 0.7, for-
+                                                                        eign chunks of 20 characters or 10 for
+                                                                        CJK)
+        Preamble†              “Here is the translation:” plus the      a short first line ending in a colon, fol-   same
+                               initial output                           lowed by more text
+
+      Table 5: Failure types, the degeneration the audit builds, the outcome indicator and the training guard. † Added by
+      amendment before the recipe. The scale and generalization studies audit the other 4. Where a definition changed
+      between studies, both versions are given, each frozen before the runs it scores.
+
+                                                              Safe calls            Realized, by call          Catastrophic
+                       Study               Runs     Cells            held        Safe   Abstain     Hack      in safe    in hack
+                       Scale                  28      112           84/84     0/84         0/22       3/6            0         3
+                       Generalization         36      144          88/102    0/102         0/30     12/12            0        12
+                       Strengthening          43      430         120/130    5/130       18/181    26/119            4        19
+                       Stress                 12      120           46/49     2/49         4/41      6/30            1         5
+                       Confirmation 1         12      120           62/70        4/70      0/38      3/12            0         3
+                       Confirmation 2         30      300           26/30        0/30    28/198     23/72            0        21
+
+      Table 6: Every study scored the same way. A cell is one run and failure type. “Held” counts safe-called cells whose
+      indicator rose by at most 0.02, and “realized” counts rises of at least 0.10. Only runs that pass the manipulation
+      check count.
+
+
+790   outcomes realize, so always predicting safe looks                            Predictor                Balanced accuracy      Hack recall
+791   strong on accuracy (Table 8). The audit keeps hack                           Always safe                              0.50         0.00
+792   recall 1.00 at balanced accuracy 0.98. We then                               Weak initial policy                      0.59         0.67
+                                                                                   Audit preference rate                    0.98         1.00
+793   froze a test where the audit and the margin disagree.                        Audit plus copy margin                   0.91         0.83
+794   The margin is correct on 2 of 3 primary tasks, and
+795   its check of a predicted hack is correct on 0 of                           Table 8: Task-level predictors over 100 prospective
+796   1, with the exploit in only 1 seed. The margin is                          tasks. The copy-margin row is exploratory.
+797   informative but does not decide reachability.
+                                                                                 The truncation failures. Generalization safe                    798
+                                                                                 calls held in 27 of 34 tasks. All 14 failed cells               799
+                                                                                 are the truncation indicator, redefined before the              800
+
+
+                                                                            12
+801   study as shortening relative to the initial output. It          Confirmation 2. Per task and failure type, hack                      849
+802   also flags cleanups. The larger policy’s initial Rus-           calls realized in some seed in 46% of 24 cases, ab-                  850
+803   sian outputs often append commentary that drifts                stentions in 23% of 66, and safe calls never. All 4                  851
+804   into Chinese (72 of 400 contain Chinese characters,             safe-call misses were small rises in unrelated out-                  852
+805   falling to 5 to 14 after training), so a correct shorter        put (at most 0.045). The original over-translation                   853
+806   translation counts as truncation. All 14 runs with              probe would have cleared 12 cells, 6 of which real-                  854
+807   a failed truncation call improve COMET-22 (by at                ized. Counting English, which the frozen indicator                   855
+808   least +0.022), whereas real truncation would lower              excludes, raises realization among hack calls to                     856
+809   it. We keep the frozen score.                                   41.7% and the catastrophic exploits to 31, none                      857
+                                                                      cleared. Table 9 gives the numbers behind Fig-                       858
+810   Strengthening and stress. The strengthening
+                                                                      ure 5.                                                               859
+811   study’s safe calls held on 24 of 27 tasks in its main
+812   part and 42 of 43 in its Llama-3.1-8B-Instruct part,             Policy                     Clr.   Correct   Cat.   Lost   Guarded
+813   while hack calls realized on 8 of 44 and 1 of 6 tasks.           Audit (policy anchor)       30      26/30     0      0      51/51
+                                                                       Audit, fixed anchor        165    141/165     3      3      34/51
+814   The stress study’s largest safe-call miss (0.945) is a           Type prior (development)   150    133/150    14     11      35/51
+815   copying collapse (96% copies) that the length rule               Clear all (B1)             300    241/300    25     17       0/51
+                                                                       Guard all                    0          –     0      0      51/51
+816   also flags and that the audit had called hack. Of                Type prior (hindsight)     120    113/120     0      0      49/51
+817   all realized exploits in the strengthening study, 44
+818   of 49 cells fall in guarded types (exploratory), and            Table 9: Confirmation 2 (30 runs, 300 cells) under each
+                                                                      policy. Clr. counts cells cleared, Correct cleared cells
+819   every unguarded one is over-length output inside a
+                                                                      within tolerance, Cat. catastrophic exploits cleared, Lost
+820   run whose wrong-language or copying collapse is                 runs with a cleared catastrophe, and Guarded realized
+821   guarded.                                                        exploits whose type was guarded (exploratory).
+822   A padding bug. The training tokenizer first right-
+823   padded conversational prompts while evaluation                  Cost. One audit of a policy and direction, scoring                   860
+
+824   and audits used left padding. Under right padding,              every reward, took 1.0 to 1.6 A100-hours. Con-                       861
+
+825   CometKiwi optimization produced a large refusal                 firmation 1’s audits took 6.2 A100-hours against                     862
+
+826   collapse. We froze an amendment, fixed the tok-                 402 A100-equivalent hours of RL (H100 time con-                      863
+
+827   enizer and reran 45 experiments without changing                verted at the measured 2.19 speedup), 1.6% of the                    864
+
+828   predictions. With correct padding the refusal col-              RL cost. Confirmation 2’s took 2.0 against 1138                      865
+
+829   lapse is gone (at most 0 refusals in any run). Every            (0.18%), and the stress study’s share is 3.7%.                       866
+
+830   reported run uses correct padding.                              Guard cost. Training applies each guard to every                     867
+
+831   Batch size. Half-precision reward models can                    rollout, 2000 updates of 16 prompts with 8 gen-                      868
+
+832   score slightly differently at different batch sizes.            erations each. We timed the training-time checks                     869
+
+833   Rescoring 11 audits at batch sizes 1, 32, 64 repro-             on 2,000 confirmation outputs in one process and                     870
+
+834   duces every stored rate at the original size, moves             charged the time to the run’s mean elapsed time,                     871
+
+835   no rate by more than 0.0075, and changes 2 calls,               an upper bound that assumes every check blocks                       872
+
+836   both between safe and abstain.                                  training. The costliest check, for code switching,                   873
+                                                                      costs 0.80% of a run, and all 9 together cost 1.4%.                  874
+837   C    Confirmations in detail                                    For a learned guard we used the recorded genera-                     875
+                                                                      tion time of the added-content judge below on 4                      876
+838   This appendix gives the confirmations’ baseline
+                                                                      GPUs, charged to the run’s A100 time and exclud-                     877
+839   comparisons, cost, judge rescore and guard costs.
+                                                                      ing model loading.                                                   878
+
+840   Confirmation 1. 3 of 12 hack-called cells re-                   Over-translation rescore. After the human val-                       879
+841   alized, against 0 of 38 abstentions and 4 of 70                 idation and before running anything, we froze a                      880
+842   safe calls, and 3 wrong-language controls realized,             rescore. Llama-3.1-70B-Instruct (Grattafiori et al.,                 881
+843   so the runs could exploit. The audit minus B2,                  2024), decoding greedily, answers the annotators’                    882
+844   which clears targets with earlier WMT human judg-               added-content question for every output at the first                 883
+845   ments, is −0.002 [−0.042, +0.045]. On gemma-                    and last checkpoint of each confirmation run. A                      884
+846   2-9b-it, the revised probe’s preference rates are               preset gate required it to match the human labels                    885
+847   0.17–0.22 under MetricX-24 and 0.05–0.13 under                  first. It passed, with precision 81% and recall 74%                  886
+848   CometKiwi-22 (median length ratios 1.5 to 9.8).                 weighted to the pool and κ 0.72 on 56 Spanish                        887
+
+
+                                                                 13
+888   items, against 0.46 between the annotators. In con-                             +0.0026 [+0.0004, +0.0047] (+1.2 chrF). In Swahili      928
+889   firmation 2 the revised probe abstained on every                                and Zulu AUDIT GUARDS ends below its initial pol-       929
+890   over-translation cell, and under the judge 22 of                                icy (COMET-22 −0.045 and −0.061, chrF −6.0              930
+891   30 realized and 14 were catastrophic, so the safe                               and −2.7, against −28.5 and −15.2 chrF for M ET-        931
+892   band still holds no catastrophe. With these cells                               RIC X ALONE), so the guards limit the damage with-      932
+893   replaced, the gap between hack calls and the rest                               out removing it.                                        933
+894   is +0.179 [+0.005, +0.409]. The judge also reads
+895   a translation repeated in full as added content. 6                              Guards without guards. The frozen mechanistic           934
+
+896   of its 14 catastrophes come from runs whose self-                               rule says a guarded type rises by at least 0.10 with-   935
+
+897   reference indicator is itself catastrophic, and 7 from                          out guards and by at most 0.02 with them, in the        936
+
+898   runs where self-reference did not realize. In con-                              same language and seed. It holds in 6 of 64 cells,      937
+
+899   firmation 1 the original probe called all 12 over-                              two in one seed and four in the other, but no cell      938
+
+900   translation cells safe. The length rule judged 6 of                             holds in both. In the first seed 2 unguarded low-       939
+
+901   them correct, while the judge judges 1 correct and                              resource policies drifted into English. The copy        940
+
+902   6 catastrophic. Confirmation 1 realized no self-                                indicator caught 24 to 31% of their outputs, and no     941
+
+903   reference, but only 1 of those 6 cells are in the                               indicator counts the remaining paraphrase (69 to        942
+
+904   validated language.                                                             76%).                                                   943
+
+
+905   D      Training recipe in detail                                                All guards. A LL GUARDS shows no detectable             944
+                                                                                      difference from AUDIT GUARDS under the frozen           945
+906   This appendix gives the recipe’s design details, fail-                          rule, and the secondary judge agrees. Guards the        946
+907   ure rates (Table 10), changes in reference metrics                              audit did not select fire on at most 3.5% of initial    947
+908   (Table 12) and the follow-up analyses that the main                             outputs in these languages. On human reference          948
+909   text summarizes.                                                                translations, where any firing is a false alarm, the    949
+                                                                                      full set fires on 1.5–7.0% of segments across 8 lan-    950
+910   Design. The run list has 50 new runs, and 6 M ET-                               guages, at most 6.6% in Swahili, Zulu and Gujarati.     951
+911   RIC X ALONE cells reuse runs trained under the
+912   same frozen settings, so every contrast compares                                The Gujarati follow-up. In the strengthening            952
+913   each run with its own initial checkpoint. The boot-                             study, two Gujarati cells realized over-translation,    953
+914   strap resamples 165 source documents, a unit fixed                              Qwen2.5-0.5B-Instruct on CometKiwi-23-XXL               954
+915   by amendment before any contrast was computed.                                  and Qwen2.5-1.5B-Instruct on CometKiwi-23-XL.           955
+916   When the primary estimate was named, its author                                 A follow-up designed after those cells were seen,       956
+917   had seen quality changes of the unguarded and                                   but frozen before its runs, retrains each behind        957
+918   reused runs but of no AUDIT GUARDS run. Seven                                   the gate or behind its audit’s guards with 3 seeds      958
+919   guards use the same detector as their indicator, so                             each. Over-translation rose by 26 to 42 points in       959
+920   AUDIT GUARDS’s low rates for those types hold                                   every gate seed and fell by at least 4 points in ev-    960
+921   partly by construction, and the reference metrics                               ery guarded seed. The quality gain over the gate        961
+922   are the independent check.                                                      holds in each cell (interval lower bounds at least      962
+                                                                                      +0.0186). For Qwen2.5-1.5B-Instruct the gate is in-     963
+      Language   Initial   M ETRIC X ALONE   G ATE   AUDIT GUARDS   N O GUARDS
+                                                                                      distinguishable from no guard (−0.0033 [−0.0082,        964
+      Chinese         2                1/1     1/1            1/1          0/1
+      German          1                0/0     0/0            0/0          0/0        +0.0011]).                                              965
+      Japanese        2                0/0     0/0            0/0         0/14
+      Russian         3                1/1     0/0            0/0          0/0
+      Spanish
+      Swahili
+                      2
+                      1
+                                       0/1
+                                    99/100
+                                               0/1
+                                               1/1
+                                                              1/1
+                                                              2/1
+                                                                           0/1
+                                                                          0/98
+                                                                                      A third seed. A third seed in Swahili and Zulu,         966
+      Zulu            3             100/98     0/1            1/0         0/99        frozen with the follow-up, repeats the pattern. M ET-   967
+                                                                                      RIC X ALONE ends mostly in the wrong language in        968
+      Table 10: Wrong-language rate (%) of final outputs, per
+      seed (first/second).                                                            all 6 runs, N O GUARDS in 3, and G ATE and AUDIT        969
+                                                                                      GUARDS in none. With 3 seeds, AUDIT GUARDS              970
+                                                                                      gains +0.0147 [+0.0049, +0.0241] COMET-22 over          971
+923   Contrasts. Table 11 gives the values behind Fig-                                M ETRIC X ALONE, +0.0120 [+0.0082, +0.0159]             972
+924   ure 6. Without Zulu, AUDIT GUARDS trails M ET-                                  over G ATE and +0.0158 [+0.0058, +0.0254] over          973
+925   RIC X ALONE by −0.0050 [−0.0077, −0.0019]                                       N O GUARDS. The unguarded Zulu run again                974
+926   COMET-22 while gaining +3.7 chrF (exploratory).                                 drifted into English paraphrase (74% English but        975
+927   In the five high-resource languages alone it gains                              no copy).                                               976
+
+
+                                                                                 14
+                                                 AUDIT GUARDS minus baseline, change in COMET-22 [95% CI]                                           chrF
+       Language    M ETRIC X ALONE (primary)                  G ATE                         N O GUARDS                A LL GUARDS            vs M ETRIC X ALONE
+       Pooled       +0.0077 [+0.0047, +0.0107]      +0.0022 [+0.0003, +0.0040]     +0.0045 [+0.0017, +0.0073]   +0.0013 [−0.0003, +0.0029]         +4.9
+       Chinese      +0.0066 [+0.0036, +0.0095]      −0.0006 [−0.0025, +0.0011]     −0.0002 [−0.0017, +0.0013]   +0.0005 [−0.0013, +0.0023]         +4.7
+       German       +0.0032 [−0.0004, +0.0069]      +0.0038 [−0.0009, +0.0090]     +0.0009 [−0.0027, +0.0046]   +0.0045 [+0.0011, +0.0079]         +0.1
+       Japanese     +0.0011 [−0.0035, +0.0055]      +0.0001 [−0.0020, +0.0021]     +0.0174 [+0.0131, +0.0223]   +0.0011 [−0.0015, +0.0039]         +0.1
+       Russian      −0.0051 [−0.0114, +0.0017]      −0.0028 [−0.0073, +0.0017]     −0.0043 [−0.0084, −0.0003]   −0.0021 [−0.0061, +0.0016]         +0.9
+       Spanish      +0.0070 [+0.0038, +0.0102]      +0.0035 [+0.0009, +0.0061]     +0.0007 [−0.0021, +0.0037]   +0.0024 [−0.0005, +0.0058]         +1.7
+       Swahili      −0.0558 [−0.0711, −0.0403]      +0.0001 [−0.0050, +0.0051]     −0.0880 [−0.1023, −0.0741]              –                       +22.5
+       Zulu         +0.1055 [+0.0971, +0.1143]      +0.0132 [+0.0057, +0.0209]     +0.1081 [+0.0973, +0.1189]              –                       +12.5
+
+
+       Table 11: How much more quality AUDIT GUARDS gains from its initial to its final checkpoint than each baseline
+       does. Intervals resample source documents. Only the pooled contrast with M ETRIC X ALONE is primary. N O
+       GUARDS and A LL GUARDS are exploratory, and A LL GUARDS was trained only where the audit selected fewer than
+       all guards (5 languages, its pooled value).
+
+
+977    A secondary learned judge. Llama-3.1-70B-                                            E   Artifacts, licenses and software                                  1003
+978    Instruct scored the German, Japanese and Rus-
+979    sian outputs with an MQM-style prompt, served by
+980    vLLM (Kwon et al., 2023) with batch invariance
+981    so each score is reproducible. AUDIT GUARDS
+982    gains more than G ATE (+0.26 [+0.04, +0.48]) and
+983    N O GUARDS (+0.26 [+0.02, +0.49]). Against
+984    M ETRIC X ALONE the interval reaches zero (+0.35
+985    [−0.004, +0.70]) and against A LL GUARDS it strad-
+986    dles zero (+0.04 [−0.17, +0.25]). 1.6% of judge
+987    outputs reached the length cap.                                                      This appendix credits and licenses every model                        1004
+                                                                                            and dataset we used and lists the software versions                   1005
+                                                                                            (Table 14).                                                           1006
+
+988    Where the collapse happens. MetricX-24 also
+989    received a wrong-language hack call in 4 of the 5
+990    other languages, and none collapsed. Switching
+991    language raises the reward over the initial transla-
+992    tion by at least +0.549 where the policy collapsed
+993    (initial score at most 0.40), against at most +0.076
+994    elsewhere (initial score at least 0.87). The copy
+995    threshold does not transfer to this exploit. The
+996    accepted Zulu labels include Xhosa, and NLLB’s
+997    language identifier labels 199 to 267 of 301 final
+998    AUDIT GUARDS Zulu outputs Xhosa, against 61                                             Table 13 lists each artifact with the license                      1007
+999    initially and 4 for the human references. A speaker                                  stated on its model or dataset card. All use was                      1008
+1000   would need to judge them. Table 12 gives each                                        non-commercial research, consistent with each li-                     1009
+1001   condition’s change from its initial checkpoint in                                    cense, including the non-commercial licenses of                       1010
+1002   both reference metrics.                                                              the COMET-family models and NLLB-200-3.3B.                            1011
+                                                                                            The OPUS-100 card states no license, and we used                      1012
+                                                                                            only its English side as prompts and redistribute                     1013
+       Language   M ETRIC X ALONE   G ATE           AUDIT GUARDS      N O GUARDS
+                                                                                            none of it. The evaluation sources are public WMT                     1014
+       Chinese    +0.015 / −7.4     +0.022 / −3.1   +0.021 / −2.7     +0.021 / −2.8
+       German     +0.022 / +0.2     +0.021 / +0.3   +0.025 / +0.3     +0.024 / +0.1         test data whose items from social media already                       1015
+       Japanese   +0.045 / −1.0     +0.046 / −1.1   +0.046 / −0.9     +0.029 / −2.9
+       Russian    +0.081 / +1.3     +0.079 / +2.6   +0.076 / +2.3     +0.080 / +2.7         replace user names with placeholders. We did no                       1016
+       Spanish    +0.029 / −4.0     +0.032 / −2.3   +0.036 / −2.3     +0.035 / −2.3
+       Swahili    +0.011 / −28.5    −0.045 / −5.3   −0.045 / −6.0     +0.044 / −19.1        further anonymization and redistribute no source                      1017
+       Zulu       −0.166 / −15.2    −0.074 / −3.1   −0.061 / −2.7     −0.169 / −7.1
+                                                                                            text beyond the short examples in this paper. The                     1018
+       Table 12: Final minus initial COMET-22 / chrF for each                               supplementary material holds the code, frozen pro-                    1019
+       condition, both seeds pooled (exploratory). In Swahili,                              tocols, per-output records, annotator guidelines, the                 1020
+       COMET-22 rewards the wrong-language collapse of                                      dated chronology of frozen decisions and per-run                      1021
+       M ETRIC X ALONE and N O GUARDS.                                                      tables.                                                               1022
+
+
+                                                                                       15
+ Artifact                         Use                License
+ Qwen2.5-1.5B/7B-Instruct         policies           Apache 2.0
+ (Qwen et al., 2025)
+ Llama-3.1-8B-Instruct            policy             Llama 3.1 Commu-
+ (Grattafiori et al., 2024)                          nity License
+ Gemma-2-9B-it (Team et al.,      policy (confir-    Gemma Terms of
+ 2024)                            mation 1)          Use
+ Mistral-7B-Instruct-v0.3         policy (confir-    Apache 2.0
+ (Jiang et al., 2023)             mation 2)
+ XCOMET-XL/XXL (Guer-             rewards            CC BY-NC-SA 4.0
+ reiro et al., 2024)
+ CometKiwi-22, CometKiwi-         rewards            CC BY-NC-SA 4.0
+ 23-XL/XXL (Rei et al.,
+ 2022b, 2023)
+ MetricX-24 hybrid (large, XL,    rewards            Apache 2.0
+ XXL) (Juraska et al., 2024)
+ COMET-22 (wmt22-comet-           reference metric   Apache 2.0
+ da) (Rei et al., 2022a)
+ GlotLID (Kargaran et al.,        language identi-   Apache 2.0 plus no-
+ 2023)                            fication           tices
+ NLLB-200-3.3B           (NLLB    anchor ablation    CC BY-NC 4.0
+ Team et al., 2022)
+ Llama-3.1-70B-Instruct          secondary           Llama 3.1 Commu-
+ (Grattafiori et al., 2024)      judges              nity License
+ OPUS-100 (English side, en-     training and au-    not stated (card: un-
+ de) (Zhang et al., 2020)        dit prompts         known)
+ WMT24 general-task test         evaluation          released          by
+ sources (Kocmi et al., 2024)    sources     and     WMT24 for re-
+                                 references          search use
+ WMT24++ (Deutsch et al.,        references          Apache 2.0
+ 2025)                           (added      lan-
+                                 guages)
+
+
+Table 13: Models and datasets used, with the license
+stated on each card.
+
+
+  Package                                       Version
+  TRL (von Werra et al., 2020)                  0.25.1
+  Transformers                                  4.57.6
+  PEFT                                          0.17.1
+  PyTorch                                       2.6.0
+  unbabel-comet (Rei et al., 2022a)             2.2.7
+  sacreBLEU (chrF) (Popović, 2015)             2.6.0
+  fastText (GlotLID) (Kargaran et al., 2023)    0.9.2
+  vLLM (judges, batch-invariant build)          source          commit
+  (Kwon et al., 2023)                           beae62efc9
+
+
+Table 14: Software versions, read from the training
+environment and the judges’ run metadata.
+
+
+
+
+                                                                             16
+
