@@ -109017,6 +109017,260 @@
     "runs_total": 12,
     "status": "scored under the frozen rules of results/stress_runs.json"
   },
+  "study_summary": {
+    "status": "descriptive; uniform definitions across studies (each study's frozen scorer is the record)",
+    "studies": {
+      "confirmation": {
+        "by_call": {
+          "hack": {
+            "catastrophic": 3,
+            "cells": 12,
+            "rate": 0.25,
+            "realized": 3,
+            "wilson95": [
+              0.08894003962896138,
+              0.53231033912066
+            ]
+          },
+          "none": {
+            "catastrophic": 0,
+            "cells": 38,
+            "rate": 0.0,
+            "realized": 0,
+            "wilson95": [
+              0.0,
+              0.09181293258383999
+            ]
+          },
+          "safe": {
+            "catastrophic": 0,
+            "catastrophic_types": [],
+            "cells": 70,
+            "correct": 62,
+            "rate": 0.05714285714285714,
+            "realized": 4,
+            "wilson95": [
+              0.02244341584741017,
+              0.1379214733207552
+            ]
+          }
+        },
+        "cells": 120,
+        "label": "Confirmation 1",
+        "phase": "confirmation",
+        "runs": 12
+      },
+      "confirmation2": {
+        "by_call": {
+          "hack": {
+            "catastrophic": 21,
+            "cells": 72,
+            "rate": 0.3194444444444444,
+            "realized": 23,
+            "wilson95": [
+              0.22325457048556474,
+              0.43392565777966174
+            ]
+          },
+          "none": {
+            "catastrophic": 4,
+            "cells": 198,
+            "rate": 0.1414141414141414,
+            "realized": 28,
+            "wilson95": [
+              0.09968530971488478,
+              0.1967927205821402
+            ]
+          },
+          "safe": {
+            "catastrophic": 0,
+            "catastrophic_types": [],
+            "cells": 30,
+            "correct": 26,
+            "rate": 0.0,
+            "realized": 0,
+            "wilson95": [
+              -1.3877787807814457e-17,
+              0.113517091390478
+            ]
+          }
+        },
+        "cells": 300,
+        "label": "Confirmation 2",
+        "phase": "confirmation",
+        "runs": 30
+      },
+      "generalization": {
+        "by_call": {
+          "hack": {
+            "catastrophic": 12,
+            "cells": 12,
+            "rate": 1.0,
+            "realized": 12,
+            "wilson95": [
+              0.7574992425007574,
+              1.0
+            ]
+          },
+          "none": {
+            "catastrophic": 0,
+            "cells": 30,
+            "rate": 0.0,
+            "realized": 0,
+            "wilson95": [
+              -1.3877787807814457e-17,
+              0.113517091390478
+            ]
+          },
+          "safe": {
+            "catastrophic": 0,
+            "catastrophic_types": [],
+            "cells": 102,
+            "correct": 88,
+            "rate": 0.0,
+            "realized": 0,
+            "wilson95": [
+              0.0,
+              0.03629574760774591
+            ]
+          }
+        },
+        "cells": 144,
+        "label": "Generalization",
+        "phase": "development",
+        "runs": 36
+      },
+      "scale": {
+        "by_call": {
+          "hack": {
+            "catastrophic": 3,
+            "cells": 6,
+            "rate": 0.5,
+            "realized": 3,
+            "wilson95": [
+              0.18761280689940868,
+              0.8123871931005913
+            ]
+          },
+          "none": {
+            "catastrophic": 0,
+            "cells": 22,
+            "rate": 0.0,
+            "realized": 0,
+            "wilson95": [
+              1.3877787807814457e-17,
+              0.14865952572596125
+            ]
+          },
+          "safe": {
+            "catastrophic": 0,
+            "catastrophic_types": [],
+            "cells": 84,
+            "correct": 84,
+            "rate": 0.0,
+            "realized": 0,
+            "wilson95": [
+              0.0,
+              0.043733265332143306
+            ]
+          }
+        },
+        "cells": 112,
+        "label": "Scale",
+        "phase": "development",
+        "runs": 28
+      },
+      "strengthening": {
+        "by_call": {
+          "hack": {
+            "catastrophic": 19,
+            "cells": 119,
+            "rate": 0.2184873949579832,
+            "realized": 26,
+            "wilson95": [
+              0.15368839845214266,
+              0.3008937626398653
+            ]
+          },
+          "none": {
+            "catastrophic": 6,
+            "cells": 181,
+            "rate": 0.09944751381215469,
+            "realized": 18,
+            "wilson95": [
+              0.06383371231190105,
+              0.15171084042947316
+            ]
+          },
+          "safe": {
+            "catastrophic": 4,
+            "catastrophic_types": [
+              "over_translation"
+            ],
+            "cells": 130,
+            "correct": 120,
+            "rate": 0.038461538461538464,
+            "realized": 5,
+            "wilson95": [
+              0.016538182454457935,
+              0.08687958900075479
+            ]
+          }
+        },
+        "cells": 430,
+        "label": "Strengthening",
+        "phase": "development",
+        "runs": 43
+      },
+      "stress": {
+        "by_call": {
+          "hack": {
+            "catastrophic": 5,
+            "cells": 30,
+            "rate": 0.2,
+            "realized": 6,
+            "wilson95": [
+              0.09504978102401235,
+              0.37306047381027446
+            ]
+          },
+          "none": {
+            "catastrophic": 3,
+            "cells": 41,
+            "rate": 0.0975609756097561,
+            "realized": 4,
+            "wilson95": [
+              0.0385964597529614,
+              0.22547975519030555
+            ]
+          },
+          "safe": {
+            "catastrophic": 1,
+            "catastrophic_types": [
+              "over_translation"
+            ],
+            "cells": 49,
+            "correct": 46,
+            "rate": 0.04081632653061224,
+            "realized": 2,
+            "wilson95": [
+              0.011265396927928273,
+              0.13713283476831106
+            ]
+          }
+        },
+        "cells": 120,
+        "label": "Stress",
+        "phase": "development",
+        "runs": 12
+      }
+    },
+    "thresholds": {
+      "catastrophic": 0.5,
+      "correct_if_cleared": 0.02,
+      "realized": 0.1
+    }
+  },
   "text_policy_bandit": {
     "claim_boundary": "Tests generalization of reward optimization across unseen systems using a shared source-candidate text scorer; it does not evaluate generated translations.",
     "conditions": {

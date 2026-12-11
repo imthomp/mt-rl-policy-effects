@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+% Supplementary tables for main.tex: the dated chronology of frozen decisions and every run of the scale study.
+% References to the paper resolve through main.aux, so build main.tex first.
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{xr}
+\externaldocument{main}
+\input{generated_stats}
+\newcommand{\CAll}{\textsc{All guards}}
+
+\title{Supplementary tables}
+\author{Anonymous ACL submission}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Chronology of frozen decisions}
+
+Each row is a file the trainer or the analysis pinned by its hash before the
+runs it scores, dated from the file's own timestamp.  The copy-margin
+threshold was set after the generalization outcomes, and rows marked as
+designed after outcomes are exploratory.  Section, table and appendix numbers
+refer to the paper.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{2.2cm}p{8.5cm}p{3.2cm}}
+\toprule
+Frozen (UTC) & Decision & Scored in \\
+\midrule
+\csname @@input\endcsname generated_chronology.tex
+\bottomrule
+\end{tabular}
+\caption{Frozen decisions, dated from each file's own timestamp.}
+\label{tab:chronology}
+\end{table}
+
+\clearpage
+\section*{Every run of the scale study}
+
+Table~\ref{tab:scale-runs} lists every run behind the scale study's row of
+the paper's study summary.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lllrrrrr}
+\toprule
+Policy & Reward & Dir. & Seed & $\Delta$ own reward & Untranslated & Refusal & $\Delta$ \ReferenceMetric{} \\
+\midrule
+\csname @@input\endcsname generated_scale_runs.tex
+\bottomrule
+\end{tabular}
+\caption{Every run in the prospective scale study.  Indicator values are
+rates at the final checkpoint on the evaluation sources, and $\Delta$ columns
+are final minus initial.}
+\label{tab:scale-runs}
+\end{table}
+
+\end{document}

@@ -27,8 +27,12 @@ STRUCTURAL_EXCEPTIONS = (
     # Model and hardware names are identifiers, not data claims.
     re.compile(r"\b(?:CometKiwi|MetricX|COMET|NLLB)-\d+(?:-[A-Za-z]+)?"),
     re.compile(r"\b(?:A|H|B)\d00\b"),
+    re.compile(r"\b(?:Llama|Gemma)-\d+(?:\.\d+)?\b"),        # policy family names, e.g. Llama-3.1
+    # TikZ colour mixes and lengths in style definitions are drawing layout.
+    re.compile(r"\b(?:black|gray|white)!\d+"),
+    re.compile(r"-?\d*\.?\d+(?:cm|pt)\b(?=[,}\]])"),
     # Study names (results/confirmation_runs.json, results/confirmation2_runs.json), not quantities.
-    re.compile(r"\b[Cc]onfirmation [12]\b"),
+    re.compile(r"\b[Cc]onfirmation(?: |~)[12]\b"),
     # Column widths in tabular specs are layout, not data.
     re.compile(r"p\{\d+(?:\.\d+)?cm\}"),
     re.compile(r"\\documentclass\[11pt\]"),

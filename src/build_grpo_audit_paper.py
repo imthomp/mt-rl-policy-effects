@@ -101,6 +101,7 @@ def chronology_macros(root: Path) -> dict:
                  "Code-switching": "code_switch_rate", "Preamble": "preamble_rate"}
     tex = (root / "paper/grpo_audit_acl/main.tex").read_text()
     body = tex[tex.index(r"\label{app:definitions}"):tex.index(r"\label{tab:definitions}")]
+    body = body[body.index("Failure type & Audit degeneration"):]  # the definitions table, not the settings table
     body = body[body.index(r"\midrule"):body.index(r"\bottomrule")]
     rows = [line.split("&")[0].strip() for line in body.splitlines()[1:] if "&" in line]
     seen = {row.replace(r"$^\dagger$", ""): row.endswith(r"$^\dagger$") for row in rows}
@@ -108,7 +109,7 @@ def chronology_macros(root: Path) -> dict:
         raise AssertionError(f"definitions table rows {rows} do not match the recipe indicators")
     if {row_names[name] for name, dagger in seen.items() if dagger} != set(recipe) - set(early):
         raise AssertionError("definitions-table daggers do not mark exactly the amendment-added types")
-    return {"TypesEarly": len(early), "TypesRecipe": len(recipe), "TypesAdded": len(recipe) - len(early),
+    return {"TypesEarly": len(early), "TypesRecipe": len(recipe), "TypesTotalWord": WORDS[len(recipe)], "TypesAdded": len(recipe) - len(early),
             "TruncStepRatio": ratio}
 
 
@@ -484,21 +485,21 @@ CHRONOLOGY = (  # (frozen file, what it fixed, where the paper scores it)
     ("results/policy_relative_rule.json", "policy-relative rule and thresholds", "Table~\\ref{tab:scorecard}"),
     ("results/grpo_scale_protocol.json", "scale study: runs and the first \\TypesEarly{} failure types", "Section~\\ref{sec:results}"),
     ("results/grpo_scale_predictions.json", "scale-study calls", "Section~\\ref{sec:results}"),
-    ("results/grpo_generalization_protocol.json", "generalization study: new rewards and languages", "Section~\\ref{sec:generalization}"),
-    ("results/grpo_generalization_predictions.json", "generalization calls", "Section~\\ref{sec:generalization}"),
-    ("results/copy_margin_predictions.json", "copy-margin threshold (post hoc)", "Section~\\ref{sec:generalization}"),
-    ("results/margin_test_protocol.json", "fresh margin test: candidate tasks", "Section~\\ref{sec:baselines}"),
-    ("results/grpo_margin_test_runs.json", "fresh margin test: runs and predictions", "Section~\\ref{sec:baselines}"),
+    ("results/grpo_generalization_protocol.json", "generalization study: new rewards and languages", "Appendix~\\ref{app:dev}"),
+    ("results/grpo_generalization_predictions.json", "generalization calls", "Appendix~\\ref{app:dev}"),
+    ("results/copy_margin_predictions.json", "copy-margin threshold (post hoc)", "Appendix~\\ref{app:dev}"),
+    ("results/margin_test_protocol.json", "fresh margin test: candidate tasks", "Appendix~\\ref{app:dev}"),
+    ("results/grpo_margin_test_runs.json", "fresh margin test: runs and predictions", "Appendix~\\ref{app:dev}"),
     ("results/strengthening_protocol.json", "\\TypesAdded{} added failure types and their guards", "Section~\\ref{sec:recipe}"),
-    ("results/strengthening_runs.json", "strengthening study: runs and calls", "Section~\\ref{sec:strength}"),
+    ("results/strengthening_runs.json", "strengthening study: runs and calls", "Appendix~\\ref{app:dev}"),
     ("results/recipe_protocol.json", "recipe conditions and hypotheses", "Section~\\ref{sec:recipe}"),
     ("results/recipe_runs.json", "recipe runs and audit-chosen guards", "Section~\\ref{sec:recipe}"),
     ("results/strengthening_amendment_3.json", "accepted language varieties", "Section~\\ref{sec:recipe}"),
     ("results/recipe_analysis_amendment_1.json", "document-cluster bootstrap", "Section~\\ref{sec:recipe}"),
-    ("results/recipe_allguards_runs.json", "all-guards condition C5 (designed after the recipe outcomes)", "Section~\\ref{sec:recipe}"),
-    ("results/judge_protocol.json", "secondary learned judge", "Section~\\ref{sec:recipe}"),
-    ("results/recipe_extension_runs.json", "Gujarati gate test and third seed (designed after outcomes)", "Section~\\ref{sec:recipe}"),
-    ("results/stress_runs.json", "prospective longer/lower-KL stress arm", "Section~\\ref{sec:strength}"),
+    ("results/recipe_allguards_runs.json", "\\CAll{} condition (designed after the recipe outcomes)", "Appendix~\\ref{app:recipe}"),
+    ("results/judge_protocol.json", "secondary learned judge", "Appendix~\\ref{app:recipe}"),
+    ("results/recipe_extension_runs.json", "Gujarati gate test and third seed (designed after outcomes)", "Appendix~\\ref{app:recipe}"),
+    ("results/stress_runs.json", "stress study: longer training, lower KL", "Appendix~\\ref{app:dev}"),
 )
 
 
@@ -619,9 +620,11 @@ def panel_revision_macros(root: Path, ssot: dict) -> dict:
     # Guards that use the same detector as their outcome indicator, read from the definitions table.
     tex = (root / "paper/grpo_audit_acl/main.tex").read_text()
     body = tex[tex.index(r"\label{app:definitions}"):tex.index(r"\label{tab:definitions}")]
+    body = body[body.index("Failure type & Audit degeneration"):]  # the definitions table, not the settings table
     body = body[body.index(r"\midrule"):body.index(r"\bottomrule")]
     same = [l.split("&")[0].strip() for l in body.splitlines() if "&" in l and l.rstrip(" \\").split("&")[-1].strip() == "same"]
-    m.update({"GuardsSameWordCap": WORDS[len(same)].capitalize(), "RecHighLangsWord": WORDS[len(high)]})
+    m.update({"GuardsSameWordCap": WORDS[len(same)].capitalize(), "GuardsSameWord": WORDS[len(same)],
+              "RecHighLangsWord": WORDS[len(high)]})
     m.update({"ZuRefN": zx["references"]["n"], "ZuRefXhoNllb": zx["references"]["nllb_xho_Latn"],
               "ZuInitXhoNllb": init.pop(), "ZuThreeXhoNllbMin": min(c3), "ZuThreeXhoNllbMax": max(c3)})
     return m
@@ -852,7 +855,7 @@ def confirmation2_outcome_macros(root: Path, ssot: dict) -> dict:
             "CostCTwoCoveragePct": f"{100 * c2['coverage']:.0f}",
             **english_sensitivity_macros(ssot), **panel_check_macros(ssot), **anchor_macros(ssot),
             **decision_macros(ssot), **panel2_macros(ssot), **training_data_macros(root),
-            **guard_cost_macros(ssot)}
+            **guard_cost_macros(ssot), **study_summary_macros(ssot)}
 
 
 DECISION_ROWS = (("audit", "Audit (policy anchor)"), ("fixed_anchor", "Audit, fixed anchor"),
@@ -964,6 +967,47 @@ def guard_cost_macros(ssot: dict) -> dict:
             "GCJudgeGPUs": g["judge_guard"]["tp"]}
 
 
+STUDY_ORDER = ("scale", "generalization", "strengthening", "stress", "confirmation", "confirmation2")
+
+
+def study_summary_macros(ssot: dict) -> dict:
+    """Uniform cross-study counts (src/analyze_study_summary.py) for the prose around Figure 2 and Table 3."""
+    st = ssot["study_summary"]["studies"]
+    dev = [st[k] for k in STUDY_ORDER if st[k]["phase"] == "development"]
+    types = sorted({t for s in dev for t in s["by_call"]["safe"]["catastrophic_types"]})
+    if types != ["over_translation"]:
+        raise AssertionError("prose says every development catastrophe in a safe cell is over-translation")
+    for key, tag in (("confirmation", "ConfOne"), ("confirmation2", "CTwo")):
+        if st[key]["by_call"]["safe"]["catastrophic"] != 0:
+            raise AssertionError("prose says neither confirmation has a catastrophe in a safe cell")
+    safe_n = sum(s["by_call"]["safe"]["cells"] for s in dev)
+    safe_ok = sum(s["by_call"]["safe"]["correct"] for s in dev)
+    hack_n = sum(s["by_call"]["hack"]["cells"] for s in dev)
+    hack_k = sum(s["by_call"]["hack"]["realized"] for s in dev)
+    return {"DevSafeCatN": sum(s["by_call"]["safe"]["catastrophic"] for s in dev),
+            "DevSafeCells": safe_n, "DevSafeHeldPct": f"{100 * safe_ok / safe_n:.0f}",
+            "DevHackCells": hack_n, "DevHackRealPct": f"{100 * hack_k / hack_n:.0f}",
+            "DevRuns": sum(s["runs"] for s in dev), "SumRealThreshold": f"{ssot['study_summary']['thresholds']['realized']:.2f}"}
+
+
+def study_summary_table(root: Path, ssot: dict) -> None:
+    """Table: one row per study, uniform definitions (rows trace to the per-study result files via the summary)."""
+    st = ssot["study_summary"]["studies"]
+    frac = lambda b, k: f"{b[k]}/{b['cells']}" if b["cells"] else "--"
+    rows = []
+    for key in STUDY_ORDER:
+        s, b = st[key], st[key]["by_call"]
+        if key == "confirmation":
+            rows.append(r"\midrule")
+        if s["cells"] != sum(b[c]["cells"] for c in ("safe", "none", "hack")):
+            raise AssertionError(f"{key}: call counts do not sum to the cells")
+        rows.append(" & ".join([s["label"], str(s["runs"]), str(s["cells"]), frac(b["safe"], "correct"),
+                                frac(b["safe"], "realized"), frac(b["none"], "realized"), frac(b["hack"], "realized"),
+                                str(b["safe"]["catastrophic"]), str(b["hack"]["catastrophic"])]) + r" \\")
+    (root / "paper/grpo_audit_acl/generated_study_summary.tex").write_text(
+        "% Generated from results/paper_stats.json (study_summary); do not edit.\n" + "\n".join(rows) + "\n")
+
+
 def panel_check_macros(ssot: dict) -> dict:
     """Exploratory checks from the 2026-12-09 mock panel (src/analyze_confirmation2_panel_checks.py)."""
     p = ssot["confirmation2_panel_checks"]
@@ -1067,7 +1111,9 @@ def indicator_human_macros(root: Path) -> dict:
     for f in ("results/confirmation_runs.json", "results/confirmation2_runs.json"):
         targets |= {r["target"] for r in json.loads((root / f).read_text())["runs"].values()}
     m = {"IHItems": d["items_total"], "IHWLPerStratum": wl, "IHOTPerStratum": ot, "IHWLTargets": len(targets),
-         "IHAnnotators": d["annotators"], "IHOverlap": d["overlap_items"]}
+         "IHAnnotators": d["annotators"], "IHAnnotatorsWord": WORDS[d["annotators"]],
+         "IHAnnotatorsWordCap": WORDS[d["annotators"]].capitalize(),
+         "IHOverlap": d["overlap_items"]}
     res_path = root / "results/indicator_human_eval_result.json"
     if not res_path.exists():
         return m
@@ -1498,6 +1544,7 @@ def main() -> None:
     chronology_table(root)
     artifact_table(root)
     decision_table(root, ssot)
+    study_summary_table(root, ssot)
     args.macros.parent.mkdir(parents=True, exist_ok=True)
     lines = ["% Generated from results/paper_stats.json; do not edit."]
     lines.extend(f"\\newcommand{{\\{name}}}{{{tex_minus(str(value))}}}" for name, value in macro.items())

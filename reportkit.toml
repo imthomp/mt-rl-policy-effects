@@ -16,6 +16,8 @@ prefixes = ["en"]
 allow = ["policy-relative", "hack-band", "reward-hacking", "wrong-language", "word-alignment", "copy-margin",
          "audit-guided", "reference-free", "square-root", "self-generated-reference", "low-resource",
          "source-copy", "preamble-stripped",
+         # audit outcomes and the over-translation question, defined in Section 3 and Appendix A
+         "safe-called", "hack-called", "safe-call", "added-content",
          # standard RL terms used in the class report (paper/class_report)
          "policy-gradient", "group-relative"]
 
@@ -54,23 +56,3 @@ reason = "recipe intervals and counts the generated tables carry; available if a
 macros = ["RewardHackTasks", "RewardHackTasksCorrect", "GeneralizationStatus", "RecipeStatus", "ScaleDirections",
           "StrARuns", "StrCRuns", "CovMissesCooccur", "XARuns", "XBRuns"]
 reason = "status flags and run counts the builder asserts on; spares for the prose"
-
-# Verbatim annotator instructions (Appendix app:guidelines, docs/INDICATOR_HUMAN_EVAL_GUIDE.md): the checklist (D1)
-# asks for the full text given to participants, so their wording is quoted as given.
-[[keep]]
-check = "hyphen-coinage"
-text = "invented-looking"
-reason = "verbatim annotator instruction (ARR checklist D1 asks for the full text as given)"
-files = ["paper/grpo_audit_acl/main.tex"]
-
-[[keep]]
-check = "hyphen-coinage"
-text = "language-detection"
-reason = "verbatim annotator instruction (ARR checklist D1 asks for the full text as given)"
-files = ["paper/grpo_audit_acl/main.tex"]
-
-[[keep]]
-check = "not-contrast"
-text = "Judge only added content, not omissions or mistranslations."
-reason = "verbatim annotator instruction; it heads off annotators counting omissions or mistranslations as added content"
-files = ["paper/grpo_audit_acl/main.tex"]
