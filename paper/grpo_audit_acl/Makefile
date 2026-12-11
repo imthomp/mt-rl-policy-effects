@@ -1,7 +1,7 @@
 PYTHON ?= python
 LATEXMK ?= latexmk
 TECTONIC ?= tectonic
-.PHONY: all stats scan tectonic clean
+.PHONY: all stats scan tectonic clean class
 
 all: stats scan
 	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error main.tex
@@ -17,3 +17,8 @@ tectonic: stats scan
 
 clean:
 	$(LATEXMK) -C main.tex
+
+# CS 401R copy: named author, no line numbers; main.tex stays anonymous.
+class: stats scan
+	cd ../.. && $(PYTHON) scripts/build_class_copy.py
+	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error main_class.tex
