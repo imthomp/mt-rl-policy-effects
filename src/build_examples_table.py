@@ -84,6 +84,7 @@ def main() -> None:
                 raise AssertionError("annotated item does not come from the named run and segment")
         lines.append(rf"\multicolumn{{2}}{{@{{}}l}}{{\textit{{{esc(ex['label'])}}}}} \\")
         lines.append(rf"\quad Source & {esc(src)} \\")
+        lines.append(rf"\quad Reference & {esc(rec[row['segment_key']]['reference'])} \\")
         lines.append(rf"\quad Output & {shorten(out, ex['keep'])} \\[3pt]")
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(OUT)

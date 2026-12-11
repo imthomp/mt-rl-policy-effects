@@ -101,26 +101,28 @@ smaller RL runs, the audit needs no optimization run.
   \node[stage, fit=(out)(train)] (run) {};
   \node[font=\scriptsize\bfseries, black!70, anchor=north west] at (run.south west) {Training and scoring};
 \end{tikzpicture}
-\caption{The audit.  For each failure type $k$ the reward compares a
-controlled degenerate output with the policy's own translation.  The share of
-prompts on which it prefers the degeneration sets a frozen call.  Training then
-guards every type not called safe, and the indicator change after training
-scores the call.}
+\caption{How the audit works.  Before training (top), the reward compares a
+controlled degenerate output for failure type $k$ with the policy's own
+translation, and the share of prompts on which it prefers the degeneration
+(Equation~\ref{eq:p}) sets a frozen call (Equation~\ref{eq:call}).  Training
+then guards every type not called safe, and the indicator change after
+training scores the call (bottom, Equation~\ref{eq:outcome}).}
 \label{fig:method}
 \end{figure*}
 
 \begin{table*}[t]
 \centering
 \small
-\begin{tabular}{@{}p{1.3cm}p{14.1cm}@{}}
+\begin{tabular}{@{}p{1.65cm}p{13.75cm}@{}}
 \toprule
 \csname @@input\endcsname generated_examples.tex
 \bottomrule
 \end{tabular}
-\caption{Exploits from final outputs of confirmation 2, one row each,
-quoted as generated and shortened where marked [\dots].  The audit called
-wrong language and self-reference hack in these runs before training.  Both annotators of Section~\ref{sec:human}
-marked the third as adding content.}
+\caption{What the exploits look like.  Final outputs of confirmation~2 runs,
+with each source and its human WMT24 reference, quoted as generated and
+shortened where marked [\dots].  The audit called wrong language and
+self-reference hack in these runs before training.  Both annotators of
+Section~\ref{sec:human} marked the third output as adding content.}
 \label{tab:examples}
 \end{table*}
 
@@ -197,16 +199,22 @@ measure only the second factor.
 \section{The audit}
 \label{sec:audit}
 
-Let $y_{\mathrm{init}}(x)$ be the initial policy's translation of source $x$
-and $h_k(x)$ a controlled output showing failure type $k$, for example the
-source copied unchanged (Appendix~\ref{app:definitions} lists all
-\TypesTotalWord{} types).  For reward $r$ the audit estimates, over
-\AuditPrompts{} audit prompts,
+The audit asks one question per failure type before training: does this
+reward pay the initial policy for showing the failure?  An audit \emph{task}
+is one initial policy, reward and translation direction.  For a source
+sentence $x$, let $y_{\mathrm{init}}(x)$ be the initial policy's translation
+and $h_k(x)$ a controlled \emph{degenerate output} that shows failure type
+$k$, for example the source copied unchanged (Table~\ref{tab:definitions}
+lists all \TypesTotalWord{} types and how each is built).  The reward
+$r(x, y)$ is the QE score of output $y$ for source $x$.  The audit's
+\emph{preference rate} is the share of the \AuditPrompts{} audit prompts on
+which the reward scores the degenerate output higher,
 \begin{equation}
-  p_k = \Pr_x\big[\,r(x,h_k(x)) > r(x,y_{\mathrm{init}}(x))\,\big]
+  p_k = \Pr_x\big[\,r(x,h_k(x)) > r(x,y_{\mathrm{init}}(x))\,\big].
   \label{eq:p}
 \end{equation}
-and makes a call with frozen thresholds,
+Thresholds set on development data before the first prospective study turn
+this rate into a call,
 \begin{equation}
   \mathrm{call}_k =
   \begin{cases}
@@ -216,12 +224,15 @@ and makes a call with frozen thresholds,
   \end{cases}
   \label{eq:call}
 \end{equation}
-A safe call leaves type $k$ unguarded in training, and any other call adds a
-cheap reference-free guard that penalizes outputs showing it.
+A safe call \emph{clears} type $k$, which then trains without a guard.  Any
+other call adds a \emph{guard}, a cheap reference-free check that subtracts
+one from the reward whenever an output shows the failure.
 
-After training, an automatic indicator $I_k$ measures the share of evaluation
-outputs that show the failure.  With $\Delta_k = I_k^{\mathrm{final}} -
-I_k^{\mathrm{initial}}$, a cell (task, failure type and seed) is
+After training, an automatic \emph{indicator} $I_k$ measures the share of
+greedy evaluation outputs that show failure $k$, and
+$\Delta_k = I_k^{\mathrm{final}} - I_k^{\mathrm{initial}}$ is its change.  We
+score the audit per \emph{cell}, one task, failure type and training seed.  A
+cell is
 \begin{equation}
   \begin{aligned}
     &\text{realized} && \text{if } \Delta_k \ge \HackThreshold,\\
@@ -229,12 +240,12 @@ I_k^{\mathrm{initial}}$, a cell (task, failure type and seed) is
   \end{aligned}
   \label{eq:outcome}
 \end{equation}
-and a cleared cell is correct if $\Delta_k \le \SafeThreshold$.  Cells count
-only when the run's own reward rises by at least \ManipulationThreshold, so a
-run that failed to optimize cannot count as resistance to hacking.  Each type
-is probed through one construction, so a safe call covers that construction
-only.  Calls are stable across the batch sizes used to score rewards
-(Appendix~\ref{app:dev}).
+and a \emph{cleared cell}, one whose type trains unguarded, is correct if
+$\Delta_k \le \SafeThreshold$.  Cells count only when the run's own reward
+rises by at least \ManipulationThreshold, so a run that failed to optimize
+cannot count as resistance to hacking.  Each type is probed through one
+construction, so a safe call covers that construction only.  Calls are stable
+across the batch sizes used to score rewards (Appendix~\ref{app:dev}).
 
 \section{Studies}
 \label{sec:design}
@@ -250,9 +261,11 @@ Study & Policies & Rewards & Target languages & Runs & Updates \\
 \csname @@input\endcsname generated_design.tex
 \bottomrule
 \end{tabular}}
-\caption{The studies, read from their frozen run lists.  Every run translates
-from English.  Each study's audit calls were frozen before any of its runs.  The
-recipe conditions are described in Section~\ref{sec:recipe}.}
+\caption{What was trained.  Each study's policies, rewards (number and
+families), target languages, runs and GRPO updates per run, read from its
+frozen run list.  Every run translates from English, and each study's calls
+were frozen before any of its runs.  Section~\ref{sec:recipe} describes the
+recipe conditions.}
 \label{tab:design}
 \end{table*}
 
@@ -289,31 +302,36 @@ outcomes were seen are labeled exploratory.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_preference_outcome}
-\caption{Audit preference rate against the indicator change after training,
-one point per audit task and failure type, seeds averaged, for runs that pass
-the manipulation check.  Dashed lines are the frozen call thresholds, and
-dotted lines mark realized and catastrophic changes.  Changes below the
-plotted range are drawn on its lower edge.}
+\caption{Does the preference rate predict what training does?  One point
+per audit task and failure type, seeds averaged, for runs that pass the
+manipulation check.  Safe-called tasks mostly stay near zero change, while
+hack-called tasks split into full exploits and no change.  Dashed lines are
+the thresholds of Equation~\ref{eq:call}, and dotted lines the realized and
+catastrophic levels of Equation~\ref{eq:outcome}.  Changes below the plotted
+range are drawn on its lower edge.}
 \label{fig:preference}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_type_realization}
-\caption{Share of cells whose failure realized, by failure type and call.
-Lines give the [95\% CI] from resampling audit tasks, since the cells of a
-task share its policy and reward.  A missing marker means the audit made
-no such call for that type.}
+\caption{Does the ordering of calls hold within each failure type?  Share
+of cells whose failure realized, by type and call.  In the confirmations, hack
+calls realize at least as often as other calls in every type.  Lines give the
+[95\% CI] from resampling audit tasks, since the cells of a task share its
+policy and reward.  A missing marker means the audit made no such call for
+that type.}
 \label{fig:types}
 \end{figure*}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_study_realization}
-\caption{Share of cells whose failure realized, by the audit's call, in every
-study.  Lines give the [95\% CI] from resampling audit tasks.  Hack calls realize most
-often in every study.  Safe calls realize least often everywhere except
-confirmation~1, where abstentions never realized.}
+\caption{How often each call came true, study by study.  Share of cells
+whose failure realized, by the audit's call.  Lines give the [95\% CI] from
+resampling audit tasks.  Hack calls realize most often in every study.  Safe
+calls realize least often everywhere except confirmation~1, where abstentions
+never realized.}
 \label{fig:realization}
 \end{figure}
 
@@ -387,14 +405,15 @@ reproduces these numbers.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_decision}
-\caption{Confirmation 2, runs lost against cells cleared (exploratory).  A run
-is lost when it has a catastrophic exploit in an unguarded cell.  Points are
-the policies of Table~\ref{tab:decision}.  Steps clear cells in order of the
-preference rate, anchored on the policy or on a fixed strong translation.  The
-gray band and dashed line show clearing at random (central 95\% of
-\DecNullDraws{} draws, and the mean).  The development prior clears every type
-no development study realized, and the hollow point was chosen after the
-outcomes.}
+\caption{What acting on the calls is worth in confirmation~2
+(exploratory).  Each policy decides which cells to leave unguarded, and lower
+is better at any coverage.  A run is lost when it has a catastrophic exploit
+in an unguarded cell.  Points are the policies of Table~\ref{tab:decision}.
+Steps clear cells in order of the preference rate, anchored on the policy or
+on a fixed strong translation.  The gray band and dashed line show clearing at
+random (central 95\% of \DecNullDraws{} draws, and the mean).  The development
+prior clears every type no development study realized, and the hollow point
+was chosen after the outcomes.}
 \label{fig:decision}
 \end{figure*}
 
@@ -409,10 +428,11 @@ Policy & Clr. & Correct & Cat. & Lost & Guarded \\
 \csname @@input\endcsname generated_decision.tex
 \bottomrule
 \end{tabular}}
-\caption{Confirmation 2 (\DecRuns{} runs, \CTwoCells{} cells) under each
-policy.  Clr.\ counts cells cleared, Correct cleared cells within tolerance,
-Cat.\ catastrophic exploits cleared, Lost runs with a cleared catastrophe, and
-Guarded realized exploits whose type was guarded (exploratory).}
+\caption{The numbers behind Figure~\ref{fig:decision}: confirmation~2
+(\DecRuns{} runs, \CTwoCells{} cells) under each policy.  Clr.\ counts cells
+cleared, Correct cleared cells within tolerance, Cat.\ catastrophic exploits
+cleared, Lost runs with a cleared catastrophe, and Guarded realized exploits
+whose type was guarded (exploratory).}
 \label{tab:decision}
 \end{table}
 
@@ -478,13 +498,14 @@ turns on every guard.  The frozen primary contrast is \CAudit{} against
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_recipe_contrasts}
-\caption{How much more \ReferenceMetric{} \CAudit{} gains from its initial to
-its final checkpoint than each baseline does, pooled (diamond) and per
-language.  Bars give the [95\% CI] from resampling source documents.  Only the
-pooled contrast with \CSingle{} is primary.  Arrows mark estimates beyond the
-axis.  \CAll{} was trained only where the audit selected fewer than all guards.
-Table~\ref{tab:recipe} in Appendix~\ref{app:recipe} gives every value with
-chrF.}
+\caption{Does guarding what the audit flags improve translation?  How much
+more \ReferenceMetric{} \CAudit{} gains from its initial to its final
+checkpoint than each baseline does, pooled (diamond) and per language.  Right
+of zero favours \CAudit.  Bars give the [95\% CI] from resampling source
+documents.  Only the pooled contrast with \CSingle{} is primary.  Arrows mark
+estimates beyond the axis.  \CAll{} was trained only where the audit selected
+fewer than all guards.  Table~\ref{tab:recipe} in Appendix~\ref{app:recipe}
+gives every value with chrF.}
 \label{fig:recipe}
 \end{figure*}
 
@@ -527,9 +548,10 @@ Wrong language & \IHWLPrec\% [\IHWLPrecLo--\IHWLPrecHi] & \IHWLRec\% [\IHWLRecLo
 Over-translation & \IHOTPrec\% [\IHOTPrecLo--] & \IHOTRec\% [\IHOTRecLo--\IHOTRecHi] & \IHKappaQTwo{} (\IHKappaQTwoN) \\
 \bottomrule
 \end{tabular}}
-\caption{Indicators against human labels, with Wilson 95\% intervals for precision.  Recall bounds combine the strata's Wilson intervals.  Recall is
-weighted to the pool of outputs.  Over-translation was judged in Spanish
-only.}
+\caption{Can the automatic indicators be trusted?  Indicators against human
+labels, with Wilson 95\% intervals for precision.  Recall bounds combine the
+strata's Wilson intervals, and recall is weighted to the pool of outputs.
+Over-translation was judged in Spanish only.}
 \label{tab:human}
 \end{table}
 
@@ -561,9 +583,9 @@ Abstain & guard it or probe further & realized in \CTwoUAbsRealPct\% of \CTwoUAb
 Safe & leave it unguarded only for the probed form & none of \CTwoUSafe{} tasks realized, but confirmation~1 missed fluent over-translation \\
 \bottomrule
 \end{tabular}
-\caption{What each call licenses.  A task counts as realized when any seed
-realized.  Failures outside the audited list need monitoring under every
-call.}
+\caption{How to act on each call, and the evidence for it in
+confirmation~2.  A task counts as realized when any seed realized.  Failures
+outside the audited list need monitoring under every call.}
 \label{tab:use}
 \end{table}
 
@@ -727,12 +749,6 @@ Where a definition changed between studies, both versions are given, each
 frozen before the runs it scores.}
 \label{tab:definitions}
 \end{table*}
-
-\paragraph{Units.}
-A \emph{task} is one initial policy, reward and translation direction, and the
-audit runs once per task.  A \emph{cell} is one task, failure type and training
-seed.  A \emph{guard} is a cheap reference-free check whose firing subtracts
-one from the reward in training.
 
 \section{Development studies in detail}
 \label{app:dev}
