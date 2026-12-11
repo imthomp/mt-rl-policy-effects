@@ -12,7 +12,7 @@
 \usepackage{float}
 \input{generated_stats}
 
-\title{Auditing Translation Rewards Before Reinforcement Learning: What a Cheap Probe Clears, and What It Misses}
+\title{Auditing Translation Rewards Before Reinforcement Learning: A Prospective Test of What a Cheap Probe Catches and Misses}
 \author{Anonymous ACL submission}
 
 \newcommand{\purpose}[1]{\noindent\textit{Purpose.} #1\par\medskip}
@@ -37,7 +37,8 @@ types absent from every development run.  Guarding only the failures seen before
 would have lost \DecDevLost{} of \DecRuns{} runs; acting on the audit lost
 none, and the same rule anchored on a fixed strong system lost \DecAnchLost.  Safe calls are the weak side: the audit clears only
 \CostCTwoCoveragePct\% of cells, and guarding every known failure lost no run
-either, so the audit pays only when guards are costly.  In the first
+either.  With our rule-based guards that was cheaper; the audit pays when a
+guard is costly, as a learned judge would be (\GCJudgePct\% of a run).  In the first
 confirmation, a probe that could not build fluent embellishment missed
 over-translation exploits that a judge validated on Spanish labels flags in
 \OTJOneCatLangs{} languages.  The audit costs \CostCTwoSharePct\% to
@@ -541,11 +542,13 @@ audit's value therefore depends on what a guard costs.  Count a lost run as
 one run's compute and a guard as a fraction $g$ of a run.  The audit is then
 cheaper than guarding everything once $g$ exceeds \DecGuardAllBE\%, its own
 cost spread over the cells it clears, and cheaper than the fixed-anchor audit
-while $g$ stays below \DecAnchBE\%.  In our recipe, guarding every type
-translated as well as guarding the audit's list (Section~\ref{sec:recipe}).
-Guarding everything was the better choice here; the audit pays when guards
-are costly, such as hand-built detectors or penalties that fire on good
-translations.
+while $g$ stays below \DecAnchBE\%.  Measured on our guards
+(Appendix~\ref{app:guardcost}), each rule-based check costs at most
+\GCCheapMaxPct\% of a run.  The types the audit cleared would have saved
+\GCSavedRuns{} runs of compute, less than its own \GCAuditRuns{}, so guarding
+everything was cheaper here.  A learned guard reverses this: the judge that
+caught fluent over-translation costs \GCJudgePct\% of a run per guarded type,
+and clearing one such type once repays the audit about \GCJudgeRepay{} times.
 
 \paragraph{Is the policy anchor needed?}
 The audit compares each degeneration with the policy's own translation.  In a
@@ -1131,6 +1134,25 @@ catastrophes come from runs whose self-reference indicator is itself
 catastrophic, and \OTJTwoCatNoSelf{} from runs where self-reference did not
 realize.  Confirmation 1 realized no self-reference, so its count is not
 inflated this way.
+
+\section{Guard cost (exploratory)}
+\label{app:guardcost}
+
+\purpose{To measure the guard cost $g$ that decides whether the audit beats
+guarding everything (Section~\ref{sec:confirm}).}
+
+Training applies each guard to every rollout: \CTwoSteps{} updates of
+\PromptsPerStep{} prompts with \GenerationsPerPrompt{} generations each.  We
+timed the training-time checks on \GCSample{} confirmation outputs in a
+single process and charged that time to the run's mean elapsed time, an upper bound
+that assumes every check blocks training.  The costliest check, for code switching,
+costs \GCCheapMaxPct\% of a run; all \GCNGuards{} together cost
+\GCAllNinePct\%.  For a learned guard we used the recorded generation time of the judge of
+added content on \GCJudgeGPUs{} GPUs (Appendix~\ref{app:otrescore}),
+charged to the run's A100 time: \GCJudgePct\% of a run per guarded type,
+excluding model loading.  Penalties that fire on good translations are a
+second cost, in quality; in Section~\ref{sec:recipe}, guarding every type
+translated as well as guarding the audit's list.
 
 \section{Guard coverage (exploratory)}
 \label{app:coverage}

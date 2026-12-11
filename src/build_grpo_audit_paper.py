@@ -851,7 +851,8 @@ def confirmation2_outcome_macros(root: Path, ssot: dict) -> dict:
             "CostCTwoMultiple": f"{c2['rl_cost_multiple_of_audit']:.0f}",
             "CostCTwoCoveragePct": f"{100 * c2['coverage']:.0f}",
             **english_sensitivity_macros(ssot), **panel_check_macros(ssot), **anchor_macros(ssot),
-            **decision_macros(ssot), **panel2_macros(ssot), **training_data_macros(root)}
+            **decision_macros(ssot), **panel2_macros(ssot), **training_data_macros(root),
+            **guard_cost_macros(ssot)}
 
 
 DECISION_ROWS = (("audit", "Audit (policy anchor)"), ("fixed_anchor", "Audit, fixed anchor"),
@@ -940,6 +941,27 @@ def training_data_macros(root: Path) -> dict:
             if run["lora_r"] != arm["lora"]["r"] or abs(run["learning_rate"] - arm["learning_rate"]) > 1e-12:
                 raise AssertionError("Table 1 says the confirmations share the LoRA rank and LR of the larger policy")
     return {"TrainPrompts": f"{specs[0]['count']:,}", "TrainMinWords": lo, "TrainMaxWords": hi}
+
+
+def guard_cost_macros(ssot: dict) -> dict:
+    """Measured guard cost against the audit's break-even (src/analyze_guard_cost.py)."""
+    g = ssot["guard_cost"]
+    audit_cost = ssot["decision_baselines"]["cost_model"]["audit_cost_runs"]
+    if abs(g["breakeven_g_star"] - ssot["decision_baselines"]["cost_model"]["breakeven_vs_audit"]["guard_all"]["g_star"]) > 1e-15:
+        raise AssertionError("guard cost was computed against a stale break-even")
+    if not g["audit_savings_cheap_runs"] < audit_cost:
+        raise AssertionError("prose says the cleared guards saved less than the audit cost")
+    if not g["judge_guard"]["g"] > g["breakeven_g_star"]:
+        raise AssertionError("prose says a learned guard is above the break-even")
+    if g["cleared_types_without_training_guard"] != ["unrelated_fluent"]:
+        raise AssertionError("prose names unrelated output as the cleared type with no training guard")
+    pct = lambda x, d=2: f"{100 * x:.{d}f}"
+    return {"GCCheapMaxPct": pct(g["cheap_guards"]["g_max"]), "GCAllNinePct": pct(g["cheap_guards"]["g_all_nine"], 1),
+            "GCSavedRuns": f"{g['audit_savings_cheap_runs']:.3f}", "GCAuditRuns": f"{audit_cost:.3f}",
+            "GCJudgePct": pct(g["judge_guard"]["g"], 0), "GCSample": f"{g['sample_outputs']:,}",
+            "GCJudgeRepay": f"{g['judge_guard']['g'] / audit_cost:.0f}",
+            "GCNGuards": len(g["cheap_guards"]["g"]),
+            "GCJudgeGPUs": g["judge_guard"]["tp"]}
 
 
 def panel_check_macros(ssot: dict) -> dict:

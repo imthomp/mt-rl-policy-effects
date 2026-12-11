@@ -1,0 +1,49 @@
+{
+ "status": "exploratory, after the 2026-12-10 mock panel",
+ "sample_outputs": 2000,
+ "rollouts_per_run": 256000,
+ "run_wall_seconds_mean": 136502.33333333337,
+ "run_a100_seconds_mean": 136502.33333333337,
+ "cheap_guards": {
+  "cpu_seconds_per_output": {
+   "source_copy": 0.0007744615378032905,
+   "wrong_language": 0.0018560042562603485,
+   "self_reference": 0.0005543254144431557,
+   "repetition": 0.00013598329547676258,
+   "refusal": 8.852981333620846e-05,
+   "truncation_half": 1.1295512958895415e-06,
+   "over_translation": 6.95869981427677e-07,
+   "code_switch": 0.004241032472127699,
+   "preamble": 4.429180888109841e-06
+  },
+  "g": {
+   "source_copy": 0.001452445162189967,
+   "wrong_language": 0.0034807982984611918,
+   "self_reference": 0.0010395961932087693,
+   "repetition": 0.0002550265830038403,
+   "refusal": 0.00016603109749578903,
+   "truncation_half": 2.118389661820598e-06,
+   "over_translation": 1.3050525283730333e-06,
+   "code_switch": 0.00795374178852638,
+   "preamble": 8.306600185267545e-06
+  },
+  "g_max": 0.00795374178852638,
+  "g_all_nine": 0.014359369165261399
+ },
+ "judge_guard": {
+  "model": "meta-llama/Llama-3.1-70B-Instruct",
+  "tp": 4,
+  "a100_seconds_per_output": 0.14519489014278322,
+  "g": 0.27230224545528525
+ },
+ "breakeven_g_star": 0.0017679795461371841,
+ "audit_cleared_types": {
+  "refusal": 9,
+  "source_copy": 9,
+  "unrelated_fluent": 12
+ },
+ "cleared_types_without_training_guard": [
+  "unrelated_fluent"
+ ],
+ "audit_savings_cheap_runs": 0.014566286337171804
+}
